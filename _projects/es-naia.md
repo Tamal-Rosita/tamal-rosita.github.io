@@ -7,6 +7,7 @@ lang: es
 permalink: /es/projects/naia/
 description: "Aventura prehistorica en la peninsula de Yucatan hecha en GB Studio."
 tagline: "Aventura prehistorica en la peninsula de Yucatan"
+category: gameboy
 console: gameboy
 ---
 

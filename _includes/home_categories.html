@@ -1,23 +1,12 @@
+{% assign lang_prefix = "" %}
+{% if page.lang == "es" %}{% assign lang_prefix = "/es" %}{% endif %}
 <!-- Categories -->
 <div class="gallery gallery-categories">
-  <!-- Gameboy Category -->
-  <a href="{% if page.lang == 'es' %}{{ '/es/projects/#gameboy' | relative_url }}{% else %}{{ '/projects/#gameboy' | relative_url }}{% endif %}" class="frame-link">
-    <div class="frame-game console-icon" aria-label="Gameboy Games">
-      <img src="{{ '/assets/console-gameboy.png' | relative_url }}" alt="Gameboy Games" />
+  {% for cat in site.data.categories %}
+  <a href="{{ lang_prefix | append: '/projects/#' | append: cat.id | relative_url }}" class="frame-link">
+    <div class="frame-game console-icon" aria-label="{{ cat.alt }}">
+      <img src="{{ cat.icon | relative_url }}" alt="{{ cat.alt }}" />
     </div>
   </a>
-
-  <!-- Godot Category -->
-  <a href="{% if page.lang == 'es' %}{{ '/es/projects/#godot' | relative_url }}{% else %}{{ '/projects/#godot' | relative_url }}{% endif %}" class="frame-link">
-    <div class="frame-game console-icon" aria-label="Godot Games">
-      <img src="{{ '/assets/godot-icon.png' | relative_url }}" alt="Godot Games" />
-    </div>
-  </a>
-
-  <!-- VRM Category -->
-  <a href="{% if page.lang == 'es' %}{{ '/es/projects/#vrm' | relative_url }}{% else %}{{ '/projects/#vrm' | relative_url }}{% endif %}" class="frame-link">
-    <div class="frame-game console-icon" aria-label="VRM Novel Engine">
-      <img src="{{ '/assets/vrm-icon.png' | relative_url }}" alt="VRM Novel Engine" />
-    </div>
-  </a>
+  {% endfor %}
 </div>

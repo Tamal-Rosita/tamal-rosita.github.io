@@ -1,9 +1,6 @@
+{% assign i18n = site.data.i18n[page.lang] %}
 <div class="about-section">
-  {% if page.lang == 'es' %}
-  <h2 class="about-heading">Colaboraciones Artísticas</h2>
-  {% else %}
-  <h2 class="about-heading">Artistic collaborations</h2>
-  {% endif %}
+  <h2 class="about-heading">{{ i18n.about.collaborations_heading }}</h2>
   <div class="about-team-grid">
     {% for collab in site.data.collaborations %}
     {% assign collab_url = collab.url | default: "" | strip %}

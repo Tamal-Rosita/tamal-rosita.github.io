@@ -1,8 +1,10 @@
+{% assign lang_prefix = "" %}
+{% if page.lang == "es" %}{% assign lang_prefix = "/es" %}{% endif %}
 <nav class="retro-nav" id="mainNav" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
-    <a href="{{ site.data.i18n[page.lang].nav.lang_switch_url | replace: '/es/', '/' | relative_url }}" class="nav-logo"
-      aria-label="Tamal Rosita Home">
-      <img src="{{ '/assets/tamal-rosita-logo.png' | relative_url }}" alt="Tamal Rosita" class="nav-logo-img" />
+    <a href="{{ lang_prefix | append: '/' | relative_url }}" class="nav-logo"
+      aria-label="{{ site.title }} Home">
+      <img src="{{ '/assets/tamal-rosita-logo.png' | relative_url }}" alt="{{ site.title }}" class="nav-logo-img" />
     </a>
 
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
@@ -13,19 +15,19 @@
 
     <ul class="nav-links" id="navLinks">
       <li>
-        <a href="{% if page.lang == 'es' %}{{ '/es/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}"
+        <a href="{{ lang_prefix | append: '/' | relative_url }}"
           class="nav-link{% if page.url == '/' or page.url == '/es/' %} nav-active{% endif %}">
           {{ site.data.i18n[page.lang].nav.home }}
         </a>
       </li>
       <li>
-        <a href="{% if page.lang == 'es' %}{{ '/es/about' | relative_url }}{% else %}{{ '/about' | relative_url }}{% endif %}"
+        <a href="{{ lang_prefix | append: '/about' | relative_url }}"
           class="nav-link{% if page.url contains '/about' %} nav-active{% endif %}">
           {{ site.data.i18n[page.lang].nav.about }}
         </a>
       </li>
       <li>
-        <a href="{% if page.lang == 'es' %}{{ '/es/projects/' | relative_url }}{% else %}{{ '/projects/' | relative_url }}{% endif %}"
+        <a href="{{ lang_prefix | append: '/projects/' | relative_url }}"
           class="nav-link{% if page.url contains '/projects' %} nav-active{% endif %}">
           {{ site.data.i18n[page.lang].nav.projects }}
         </a>

@@ -32,10 +32,12 @@ start_jekyll() {
 start_jekyll
 
 while true; do
-  inotifywait -q -e modify,move,create,delete "$CONFIG_FILE" &
+  inotifywait -q -e modify,move,create,delete,move_self,delete_self "$CONFIG_FILE" &
   inotify_pid=$!
   wait "$inotify_pid" || true
 
+  # Allow atomic editor saves to settle before restarting Jekyll
+  sleep 0.2
   echo "Change detected in $CONFIG_FILE, restarting Jekyll..."
   kill "$jekyll_pid" 2>/dev/null || true
   wait "$jekyll_pid" 2>/dev/null || true

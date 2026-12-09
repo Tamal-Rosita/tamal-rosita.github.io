@@ -8,7 +8,6 @@ nav:
   about: "About"
   projects: "Projects"
   lang_label: "ES"
-  lang_switch_url: "/es/"
 
 # Home page
 home:
@@ -34,6 +33,8 @@ about:
   skill_chiptune_desc: "Original soundtracks, from nostalgic chiptunes to immersive 3D soundscapes."
   skill_story_title: "Storytelling"
   skill_story_desc: "Narratives rooted in culture, myth, and imagination."
+  team_heading: "Meet the Team"
+  collaborations_heading: "Artistic Collaborations"
   connect_heading: "Connect With Us"
 
 # Projects page
@@ -51,11 +52,6 @@ project:
   back_btn: "← All Projects"
   screenshots_heading: "Screenshots"
 
-# Social links
-social:
-  itchio: "Our itch.io"
-  personal: "Personal Site"
-
 # Footer
 footer:
-  copyright: "Tamal Rosita"
+  tagline: "Experimental Games for Weird Souls."

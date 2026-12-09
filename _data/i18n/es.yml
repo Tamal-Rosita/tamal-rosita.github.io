@@ -8,7 +8,6 @@ nav:
   about: "Nosotros"
   projects: "Proyectos"
   lang_label: "EN"
-  lang_switch_url: "/"
 
 # Home page
 home:
@@ -34,6 +33,8 @@ about:
   skill_chiptune_desc: "Soundtracks originales, desde chiptune nostálgico hasta paisajes sonoros 3D inmersivos."
   skill_story_title: "Narrativa"
   skill_story_desc: "Historias enraizadas en cultura, mito e imaginación."
+  team_heading: "Conoce al Equipo"
+  collaborations_heading: "Colaboraciones Artísticas"
   connect_heading: "Conéctate Con Nosotros"
 
 # Projects page
@@ -51,11 +52,6 @@ project:
   back_btn: "← Todos los Proyectos"
   screenshots_heading: "Capturas de Pantalla"
 
-# Social links
-social:
-  itchio: "Nuestro itch.io"
-  personal: "Sitio Personal"
-
 # Footer
 footer:
-  copyright: "Tamal Rosita"
+  tagline: "Juegos Experimentales para Almas Raras."

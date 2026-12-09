@@ -1,0 +1,36 @@
+---
+layout: default
+---
+
+{% assign i18n = site.data.i18n[page.lang] %}
+
+<div class="room" id="room">
+
+  <!-- ── Wall ── -->
+  <section class="wall">
+
+    {% include lamps.html %}
+
+    <!-- Title -->
+    <header class="title-block" role="banner">
+      <h1 class="site-title">{{ site.title | replace: " ", "<br>" }}</h1>
+    </header>
+
+    <!-- Categories -->
+    {% include home_categories.html %}
+
+  </section>
+
+  <!-- ── Floor ── -->
+  <section class="floor">
+    <div class="floor-tiles" aria-hidden="true"></div>
+
+    <div class="floor-content">
+      <h2 class="wip-title">{{ i18n.home.social_heading }}</h2>
+      {% include social_links.html %}
+    </div>
+
+    {% include footer.html %}
+  </section>
+
+</div>
