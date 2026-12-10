@@ -28,8 +28,8 @@
 - Core & verified sub-tokens in `day.png`:
   - `--tr-bg`: `#F6EEE3`
   - `--tr-surface`: `#EADFD0`
-  - `--tr-bg-deep`: `#DFD2C0`
-  - `--tr-border`: **`#8C7760`** (`3.71:1` on `#F6EEE3`, `3.24:1` on `#EADFD0` — meets `>= 3.0:1` UI border requirement; replaces `#C7B49E`)
+  - `--tr-bg-deep`: `#E5D9C8` (`#9A3F58` = `4.68:1 >= 4.5:1`; `#8C7760` = `3.07:1 >= 3.0:1`)
+  - `--tr-border`: **`#8C7760`** (`3.71:1` on `#F6EEE3`, `3.24:1` on `#EADFD0`, `3.07:1` on `#E5D9C8` — meets `>= 3.0:1` UI border requirement; replaces `#C7B49E`)
   - `--tr-text`: `#2A1A33` (`14.11:1` / `12.34:1`)
   - `--tr-text-2`: `#513A5E` (`8.63:1` / `7.54:1`)
   - `--tr-text-3`: `#634B70` (`6.59:1` / `5.76:1`)

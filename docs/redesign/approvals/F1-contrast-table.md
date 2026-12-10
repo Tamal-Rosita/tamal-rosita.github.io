@@ -59,21 +59,21 @@ Overall status: **PASS (0 failures)**
 
 ## Day (Light Mode)
 
-- `--tr-bg-deep`: `#DFD2C0` · `--tr-bg`: `#F6EEE3` · `--tr-surface`: `#EADFD0`
+- `--tr-bg-deep`: `#E5D9C8` · `--tr-bg`: `#F6EEE3` · `--tr-surface`: `#EADFD0`
 
 | Token / Pair | Against | Contrast Ratio | Requirement | Status |
 |---|---|---|---|---|
-| --tr-text (`#2A1A33`) | bg `#F6EEE3` / surface `#EADFD0` | 14.11:1 / 12.34:1 | AA normal text >= 4.5:1 | PASS |
-| --tr-text-2 (`#513A5E`) | bg `#F6EEE3` / surface `#EADFD0` | 8.63:1 / 7.54:1 | AA normal text >= 4.5:1 | PASS |
-| --tr-text-3 (`#634B70`) | bg `#F6EEE3` / surface `#EADFD0` | 6.59:1 / 5.76:1 | AA normal text >= 4.5:1 | PASS |
-| --tr-accent (`#9A3F58`) | bg `#F6EEE3` / surface `#EADFD0` | 5.66:1 / 4.95:1 | AA normal text >= 4.5:1 | PASS |
-| --tr-accent-2 (`#7A4626`) | bg `#F6EEE3` / surface `#EADFD0` | 6.68:1 / 5.84:1 | AA normal text >= 4.5:1 | PASS |
-| --tr-info (`#3E4885`) | bg `#F6EEE3` / surface `#EADFD0` | 7.39:1 / 6.46:1 | AA normal text >= 4.5:1 | PASS |
-| --tr-coin (`#4A526B`) | bg `#F6EEE3` / surface `#EADFD0` | 6.74:1 / 5.89:1 | AA normal text >= 4.5:1 | PASS |
-| --tr-ok (`#3B5E08`) | bg `#F6EEE3` / surface `#EADFD0` | 6.54:1 / 5.72:1 | AA normal text >= 4.5:1 | PASS |
+| --tr-text (`#2A1A33`) | bg `#F6EEE3` / surface `#EADFD0` / bg-deep `#E5D9C8` | 14.11:1 / 12.34:1 / 11.66:1 | AA normal text >= 4.5:1 | PASS |
+| --tr-text-2 (`#513A5E`) | bg `#F6EEE3` / surface `#EADFD0` / bg-deep `#E5D9C8` | 8.63:1 / 7.54:1 / 7.13:1 | AA normal text >= 4.5:1 | PASS |
+| --tr-text-3 (`#634B70`) | bg `#F6EEE3` / surface `#EADFD0` / bg-deep `#E5D9C8` | 6.59:1 / 5.76:1 / 5.45:1 | AA normal text >= 4.5:1 | PASS |
+| --tr-accent (`#9A3F58`) | bg `#F6EEE3` / surface `#EADFD0` / bg-deep `#E5D9C8` | 5.66:1 / 4.95:1 / 4.68:1 | AA normal text >= 4.5:1 | PASS |
+| --tr-accent-2 (`#7A4626`) | bg `#F6EEE3` / surface `#EADFD0` / bg-deep `#E5D9C8` | 6.68:1 / 5.84:1 / 5.52:1 | AA normal text >= 4.5:1 | PASS |
+| --tr-info (`#3E4885`) | bg `#F6EEE3` / surface `#EADFD0` / bg-deep `#E5D9C8` | 7.39:1 / 6.46:1 / 6.11:1 | AA normal text >= 4.5:1 | PASS |
+| --tr-coin (`#4A526B`) | bg `#F6EEE3` / surface `#EADFD0` / bg-deep `#E5D9C8` | 6.74:1 / 5.89:1 / 5.57:1 | AA normal text >= 4.5:1 | PASS |
+| --tr-ok (`#3B5E08`) | bg `#F6EEE3` / surface `#EADFD0` / bg-deep `#E5D9C8` | 6.54:1 / 5.72:1 / 5.41:1 | AA normal text >= 4.5:1 | PASS |
 | --tr-on-accent on --tr-accent (`#FEFEFC`) | accent `#9A3F58` | 6.45:1 | AA button text >= 4.5:1 | PASS |
-| --tr-focus (`#3E4885`) | bg `#F6EEE3` / surface `#EADFD0` | 7.39:1 / 6.46:1 | UI focus ring >= 3.0:1 | PASS |
-| --tr-border (`#8C7760`) | bg `#F6EEE3` / surface `#EADFD0` | 3.71:1 / 3.24:1 | UI border >= 3.0:1 | PASS |
+| --tr-focus (`#3E4885`) | bg `#F6EEE3` / surface `#EADFD0` / bg-deep `#E5D9C8` | 7.39:1 / 6.46:1 / 6.11:1 | UI focus ring >= 3.0:1 | PASS |
+| --tr-border (`#8C7760`) | bg `#F6EEE3` / surface `#EADFD0` / bg-deep `#E5D9C8` | 3.71:1 / 3.24:1 / 3.07:1 | UI border >= 3.0:1 | PASS |
 
 ### Decorative / Large / Button-Fill-Only Classifications
 
