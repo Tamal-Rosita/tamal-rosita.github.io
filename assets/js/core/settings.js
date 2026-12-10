@@ -29,12 +29,13 @@ function isPlainObject(value) {
 
 function sanitizeFxValue(value) {
   if (value === 'auto') return 'auto';
-  if (value === undefined || value === null || value === '' || typeof value === 'boolean') {
-    return undefined;
+  if (typeof value === 'number') {
+    return Number.isInteger(value) && value >= 0 && value <= 3 ? value : undefined;
   }
-  const num = typeof value === 'number' ? value : Number(value);
-  if (!Number.isFinite(num)) return undefined;
-  return Math.max(0, Math.min(3, Math.round(num)));
+  if (typeof value === 'string' && /^[0-3]$/.test(value)) {
+    return Number(value);
+  }
+  return undefined;
 }
 
 /**

@@ -8,18 +8,14 @@ const SETTINGS_KEY = 'tr.settings.v1';
 const FX_SESSION_KEY = 'tr.fx.session';
 
 function normalizeFx(value) {
-  if (
-    value === undefined ||
-    value === null ||
-    value === '' ||
-    value === 'auto' ||
-    typeof value === 'boolean'
-  ) {
-    return 'auto';
+  if (value === 'auto') return 'auto';
+  if (typeof value === 'number') {
+    return Number.isInteger(value) && value >= 0 && value <= 3 ? value : 'auto';
   }
-  const num = typeof value === 'number' ? value : Number(value);
-  if (!Number.isFinite(num)) return 'auto';
-  return Math.max(0, Math.min(3, Math.round(num)));
+  if (typeof value === 'string' && /^[0-3]$/.test(value)) {
+    return Number(value);
+  }
+  return 'auto';
 }
 
 /**
