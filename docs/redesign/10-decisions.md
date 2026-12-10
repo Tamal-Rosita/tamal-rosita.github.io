@@ -19,21 +19,25 @@
 | D-22 | Painted mascot is preserved as-is, placed in a pixel world (as in the splash art). | It is the signature contrast. | 2026-12-09 |
 | D-23 | Engagement systems are local-only, cosmetic, and clearable; no accounts, no dark patterns. | Ethics + privacy. | 2026-12-09 |
 
+| D-27 | News feed is a Liquid-rendered Atom file over `_data/news.yml` (not `jekyll-feed`). | `jekyll-feed` cannot read data files; keeps one source of truth with the home strip. | 2026-12-09 |
+| D-28 | Contract amendments A-01…A-20 (`04 §12`) adopted after issue-spec review. | Removes ambiguities found by the seven spec writers. | 2026-12-09 |
+| D-29 | Analytics deferral (TR-I6) is P0 for cutover; the consent/provider choice (D-09) stays open with a default. | Zero third-party requests on first paint is a budget item. | 2026-12-09 |
+
 ## Open questions for the owner (with defaults)
 
 | ID | Question | Default agents use meanwhile | Blocks | Needed by |
 |---|---|---|---|---|
-| D-02 | Approve (a) the new **coin-yellow** `#FFD36B` accent for trophies/scores and (b) a **pixel-art mascot sprite** (32/64 px) for tiny UI uses? | (a) yes, trophies only; (b) not produced until approved (F2b stays P2) | F1, F4, G1 polish | Wave 2 review |
+| D-02 | Approve (a) the new **silver-platinum** `#FFD36B` accent for trophies/scores and (b) a **pixel-art mascot sprite** (32/64 px) for tiny UI uses? | (a) yes, trophies only; | F1, F4, G1 polish | Wave 2 review |
 | D-03 | Name of the custom console/theme: "Tamal Station" is a **working name**. Real name? | Use "Tamal Station" in i18n keys-values only (one place: `console.name`) so it can be swapped globally | H4, C5 | Before launch |
-| D-04 | Confirm hero sub-line claims: "Arcade-style & Game Boy games made in Mexico. Now running on our own handheld." | Use it; flagged in `home.hero.sub` | C2 | Before launch |
-| D-05 | Provide photos/renders of the Raspberry-Pi console + EmulationStation theme screenshots (H-01/H-02). | Placeholders (placeholder policy, `05 §5`) | H4 final | Before launch |
+| D-04 | Confirm hero sub-line claims: "Arcade-style & Game Boy games made in Mexico. Now running on our own consoles and handhelds." | Use it; flagged in `home.hero.sub` | C2 | Before launch |
+| D-05 | Provide photos/renders of the Raspberry-Pi console + EmulationStation theme screenshots (H-01/H-02). | Photos placed in assets/consoles/ and youtube short videos are inside the yt_video_list.txt file | H4 final | Before launch |
 | D-06 | Will the ES theme be **downloadable/open-source**? | No download CTA; "Follow for updates" only | H4 | Before launch |
-| D-07 | Which font is used in the splash wordmark ("Tamal Rosita / Game studio")? | Ship wordmark as image; don't retype | F2, A3 | Wave 1 |
+| D-07 | Which font is used in the splash wordmark ("Tamal Rosita / Game studio")? | Font is Press Start 2P | F2, A3 | Wave 1 |
 | D-08 | Newsletter or contact form? | None; mailto + social links | G6, H5 | – |
-| D-09 | **Analytics:** keep GA4 (deferred + consent banner) or switch to privacy-friendly (GoatCounter/Plausible)? | Keep GA4, load on idle, no banner yet; flagged for owner | I6 | Before launch |
+| D-09 | **Analytics:** keep GA4 (deferred + consent banner) or switch to privacy-friendly (GoatCounter/Plausible)? | Keep GA4, load on site load, add consent banner | I6 | Before launch |
 | D-10 | Provide a chiptune loop (≤ 300 KB) for the Console page? Who composes/licenses? | None; silent | F8/H4 | – |
-| D-11 | Which of the 21 itch.io games appear on the main site (`featured`, `hidden`)? Any rights concerns (e.g. *The Beatles Help!* demo, third-party assets)? Missing metadata (year, engine, platform) for 14 games. | All listed, `itch_only: true` for ones without a page; Beatles entry hidden until confirmed | D1, D2, C3 | Wave 2 |
-| D-24 | Team portraits: provide references/permission for 64×64 pixel portraits of the 4 members. | Generic silhouette avatars (palette-tinted initials) | C7, H3 | Before launch |
+| D-11 | Which of the 21 itch.io games appear on the main site (`featured`, `hidden`)? Any rights concerns (e.g. *The Beatles Help!* demo, third-party assets)? Missing metadata (year, engine, platform) for 14 games. | There should only be the 15 top games on itch.io, bottom 6 are studio recommendations for players, not own. Please add entry for missing games (from those 15) and update metadata | D1, D2, C3 | Wave 2 |
+| D-24 | Team portraits: provide references/permission for 64×64 pixel portraits of the 4 members. | Added assets/team/character_portrait.png sprite for myself, Use generic silhouette avatars for the rest | C7, H3 | Before launch |
 | D-25 | Jam list accuracy for the "Save Files" timeline (years, jam names). | Derived from itch descriptions (2018, 2019, 2021, 2023, 2024, MGWJ 2025/2026, 1-BIT JAM 14) | C6 | Wave 2 |
 | D-26 | Is the studio comfortable with sound-on opt-in "boot" jingle at first visit? | No (silent boot) | C1 | – |
 

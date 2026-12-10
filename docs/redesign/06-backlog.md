@@ -3,6 +3,8 @@
 > This file is the **single source of truth for issue IDs, priorities, sizes and dependencies**. Detailed specs (Do / Files / Acceptance) live in `issues/WS-*.md`.
 > Status is tracked in the **Status** column here (agents update it when they start/finish — one line change, low conflict risk).
 
+Dependency notation: the table uses short IDs (`A1`); issue files write the same IDs with the `TR-` prefix (`TR-A1`). Decision IDs (`D-09`) are non-blocking: the default in `10-decisions.md` applies if unanswered. "soft" = can start with a stub.
+
 Legend — **P0** = needed for a coherent launch (MVP); **P1** = polish that makes it special; **P2** = stretch.
 **Size** (agent-minutes of focused work): **S** ≈ 15–25 · **M** ≈ 30–50 · **L** ≈ 60–90.
 **Status:** `todo` · `wip` · `review` · `done` · `blocked`.
@@ -53,12 +55,12 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-C5 | Tamal Station teaser section | P0 | S | 2 | A7, F6 | L4 | todo |
 | TR-C6 | "Save Files" jam timeline | P1 | M | 2 | A7, D1 | L4 | todo |
 | TR-C7 | "Player Select" team section | P1 | M | 2 | A7, F4 | L4 | todo |
-| TR-C8 | Home composition, rhythm & integration | P0 | S | 3 | C2–C7, B1 | L4 | todo |
+| TR-C8 | Home composition, rhythm & integration | P0 | S | 3 | C2–C7, B1, B2 | L4 | todo |
 | **WS-D Games catalog** (`issues/WS-D-games.md`) |
 | TR-D1 | Game data model, `ref` pairing, import 21-game catalog | P0 | L | 1 | A1, H2 | L3 | todo |
 | TR-D2 | Library page: filters, search, sort | P0 | M | 2 | D1, D4 | L3 | todo |
 | TR-D3 | Game page template | P0 | M | 2 | D1, D4, A7 | L3 | todo |
-| TR-D4 | Cartridge & game-card components (all shells) | P0 | M | 2 | A7 (soft F3) | L3 | todo |
+| TR-D4 | Cartridge & game-card components (all shells) | P0 | M | 2 | D1, A7 (soft F3) | L3 | todo |
 | TR-D5 | Screenshot lightbox | P1 | S | 2 | D3 | L3 | todo |
 | TR-D6 | Per-game OG card generator | P1 | M | 3 | D1, F2 | L3 | todo |
 | **WS-E WebGL & Shaders** (`issues/WS-E-webgl.md`) |
@@ -86,7 +88,7 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-F9 | Cover normalisation (10:9 labels, WebP, focus) | P0 | M | 2 | D1, F6 | L6 | todo |
 | **WS-G Engagement** (`issues/WS-G-engagement.md`) |
 | TR-G1 | Local profile + trophies engine + trophy shelf | P1 | M | 2 | A4, A6 | L2 | todo |
-| TR-G2 | Mini-game "Tamal Catch" | P1 | L | 2 | A5, F8 | L7 | todo |
+| TR-G2 | Mini-game "Tamal Catch" | P1 | L | 2 | A5, F8, G1 | L7 | todo |
 | TR-G3 | Easter eggs: Konami, mascot click, cheat-code list | P1 | S | 3 | G1 | L2 | todo |
 | TR-G4 | News data + devlog page + Atom feed | P0 | M | 2 | A5, H2 | L3 | todo |
 | TR-G5 | Welcome-back toast & NEW badges | P1 | S | 3 | G1, G4 | L2 | todo |
@@ -94,20 +96,20 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | **WS-H Content & i18n** (`issues/WS-H-content-i18n.md`) |
 | TR-H1 | Voice guide + copy rewrite (EN/ES) | P0 | M | 2 | H2 | L3 | todo |
 | TR-H2 | i18n structure: namespaces, pairing, fallbacks | P0 | S | 1 | A1 | L3 | todo |
-| TR-H3 | About page redesign | P0 | M | 2 | A7, H1 | L3 | todo |
+| TR-H3 | About page redesign | P0 | M | 2 | A7, H1 (soft C7, F4) | L3 | todo |
 | TR-H4 | Console page (`/console/`) | P0 | L | 2 | A7, F6, E1 (soft) | L7 | todo |
 | TR-H5 | Press kit page | P2 | S | 3 | A7 | L3 | todo |
 | **WS-I Quality & Release** (`issues/WS-I-quality-release.md`) |
 | TR-I1 | Test harness: Lighthouse, axe, Playwright matrix, link & asset checkers | P0 | M | 2 | A1 | L8 | todo |
-| TR-I2 | Fallback verification: no-JS, reduced-motion, no-WebGL, context loss | P0 | M | 3 | most of W2 | L8 | todo |
-| TR-I3 | Performance budget verification & tuning | P0 | M | 3 | W2 | L8 | todo |
-| TR-I4 | Cross-browser & device pass | P1 | M | 3 | W2 | L8 | todo |
-| TR-I5 | Docs finalisation, screenshots, placeholder audit | P0 | M | 3 | W2 | L8 | todo |
-| TR-I6 | Analytics events + consent handling | P1 | S | 3 | D-09 | L1 | todo |
-| TR-I7 | Cutover: remove legacy files, redirects check, release PR | P0 | S | 3 | I2, I3, I5 | L8 | todo |
-| TR-I8 | Post-launch review (2 weeks) | P2 | S | – | I7 | L8 | todo |
+| TR-I2 | Fallback verification: no-JS, reduced-motion, no-WebGL, context loss | P0 | M | 3 | all Wave 2 P0 issues | L8 | todo |
+| TR-I3 | Performance budget verification & tuning | P0 | M | 3 | all Wave 2 P0 issues | L8 | todo |
+| TR-I4 | Cross-browser & device pass | P1 | M | 3 | all Wave 2 issues | L8 | todo |
+| TR-I5 | Docs finalisation, screenshots, placeholder audit | P0 | M | 3 | all Wave 2 issues | L8 | todo |
+| TR-I6 | Analytics events + consent handling | P0 | S | 3 | A5, D-09 (default applies) | L1 | todo |
+| TR-I7 | Cutover: remove legacy files, redirects check, release PR | P0 | S | 3 | I2, I3, I5, I6 | L8 | todo |
+| TR-I8 | Post-launch review (2 weeks) | P2 | S | post-launch | I7 | L8 | todo |
 
-Counts: P0 = 38 · P1 = 22 · P2 = 7 (computed from the table by `tools/backlog-stats.mjs` once created in TR-I1; keep in sync).
+Counts: P0 = 44 · P1 = 18 · P2 = 6 (total 68; `tools/backlog-stats.mjs` from TR-I1 recomputes this from the table — keep it in sync).
 
 ## 3. Dependency graph (critical path in bold)
 
@@ -124,7 +126,8 @@ flowchart TD
   F2 & F5 --> C2
   A4 & A5 --> E1
   E1 & F5 --> E2 --> E3
-  E1 --> E4 & E6 & E7 & E11
+  E1 --> E4 & E6 & E7
+  A4 & A5 & F5 --> E11
   E1 & C3 & F3 --> E5
   C2 & C3 & C4 & C5 --> C8
   C8 & D2 & D3 & H3 & H4 --> I2 --> I7
@@ -181,6 +184,8 @@ Minimum viable staffing for P0 in ~2 h: **L1, L2, L3, L4, L5, L6** (6 agents) + 
 | `assets/img/**`, `assets/video/**`, `assets/fonts/**`, `tools/**`, `_source/**` | L6 (L1 for fonts, L8 for test tools) | – |
 | `docs/redesign/**` | all (own your issue block); L8 final pass | status column & issue block only |
 
+> **Ownership amendments** (from issue-spec review) are in `04-technical-architecture.md §12` (A-18) and override this table where they differ.
+
 ## 6. Interface freeze points
 
 To let lanes run in parallel, these are frozen at the end of **Wave 1** (changes need a `10-decisions.md` entry and a ping in every affected issue):
@@ -190,4 +195,5 @@ To let lanes run in parallel, these are frozen at the end of **Wave 1** (changes
 3. File/folder layout (§04-3).
 4. Front-matter schema for games (TR-D1).
 5. Component class names (`.tr-btn`, `.tr-panel`, `.tr-badge`, `.tr-cart`, `.tr-card`…) from TR-A7/D4.
-6. i18n namespace map (above).
+6. i18n namespace map (above, extended by `04 §12` A-17).
+7. The amendments A-01…A-20 in `04-technical-architecture.md §12`.

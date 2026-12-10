@@ -67,13 +67,13 @@ else:
 │   │                badge.html panel.html section-head.html settings-dialog.html toast.html fx-canvas.html footer.html
 │   └─ home/         hero.html game-select.html whats-new.html station.html save-files.html player-select.html insert-coin.html
 ├─ _data/           i18n/{en,es}.yml  games meta in _projects front matter  news.yml  jams.yml  team.yml  socials.yml
-│                   nav.yml (new)  assets.yml (css/js load order)  trophies.yml (new)
+│                   nav.yml (new)  assets.yml (css/js load order)  trophies.yml (new)  jams.yml (new)  console.yml (new)
 ├─ _projects/       one file per game per language (add `ref:` key)           ← unchanged location
 ├─ assets/
 │   ├─ css/   reset.css tokens.css base.css layout.css
 │   │         components/*.css  themes/{night,dmg,day}.css  pages/{home,library,game,about,console,404}.css  fx.css  print.css
 │   ├─ js/
-│   │   ├─ head-boot.js            (inlined by head-boot.html; <1 KB)
+│   │   ├─ head-boot.js            (testable mirror only; the inline source of truth is _includes/head-boot.html — Pages `--safe` mode cannot include files from assets/)
 │   │   ├─ core/ main.js settings.js capabilities.js profile.js trophies.js sfx.js i18n-strings.js fx-loader.js
 │   │   ├─ ui/   carousel.js gamepad-nav.js library-filter.js lightbox.js nav.js toast.js boot-overlay.js konami.js
 │   │   ├─ games/ tamal-catch.js
@@ -83,7 +83,7 @@ else:
 │   │            util/ renderer.js lowres-target.js palette.js textures.js
 │   ├─ vendor/three/  three.module.min.js  (pinned, see VERSION.md)  [optional later: three.fx.min.js tree-shaken]
 │   ├─ fonts/   *.woff2  LICENSES.md
-│   ├─ img/     hero/ cartridges/ ui/ covers/ screenshots/ og/ icons/ (all optimised)
+│   ├─ img/     brand/ bg/ hero/ cartridges/ consoles/ ui/ team/ covers/ screenshots/ og/ icons/ (all optimised; exact names pinned in WS-F)
 │   ├─ video/   station-boot.webm  station-boot.mp4  station-boot-poster.webp
 │   └─ audio/   (optional, empty by default)
 ├─ _source/         .kra .aseprite .psd masters, original large PNG/MP4   ← excluded from Jekyll
@@ -180,7 +180,7 @@ export function play(name)  // 'move'|'select'|'back'|'coin'|'error'|'boot' — 
 - **Use only:** `WebGLRenderer`, `Scene`, `OrthographicCamera`/`PerspectiveCamera`, `PlaneGeometry`, `BoxGeometry`, `Points`/`BufferGeometry`, `ShaderMaterial`, `WebGLRenderTarget`, `Texture`/`TextureLoader`, `Clock`. **No** loaders for GLTF/FBX, no physics, no `OrbitControls`, no lights/PBR (all look is hand-written shaders → small, deterministic, theme-able).
 - **Renderer config:** `antialias:false`, `alpha:true`, `powerPreference:'low-power'` (Tier 2) / `'high-performance'` (Tier 3), `setPixelRatio(1)` (we manage resolution ourselves), `preserveDrawingBuffer:false`, sRGB output set explicitly. One shared renderer/canvas per page where possible (hero + carousel use the same canvas, different scenes by scroll position) to avoid multiple contexts.
 - **Pixel look:** render each scene into a `WebGLRenderTarget` of size `(cssW/--tr-px, cssH/--tr-px)` with `NearestFilter`, then draw a full-screen quad (CRT shader) to the canvas. Tier 3 uses `--tr-px/2`.
-- **Textures:** `NearestFilter`, `generateMipmaps=false`, `colorSpace=SRGBColorSpace`; load WebP; free with `dispose()` on destroy.
+- **Textures:** pixel-art sprites use `NearestFilter`; the **painted mascot and covers use `LinearFilter`** (never pixelate the owner's painterly art, `03 §9.1`). `generateMipmaps=false`, `colorSpace=SRGBColorSpace`; load WebP; free with `dispose()` on destroy.
 
 ## 6. Performance governor (`fx/governor.js`)
 
@@ -250,13 +250,38 @@ Optional overlay canvas on internal link navigation: 120 ms in → `location.ass
 - Keep GA4 (decision D-09), but load it **after consent or idle**, never before first paint; add events: `itch_click`, `fx_tier`, `theme_change`, `trophy`, `game_select`. Region/consent handling decided by owner; implementation in TR-I6.
 - No third-party fonts/CDNs. Local storage keys documented in Options → "What's stored".
 
-## 12. Testing hooks
+## 12. Amendments after issue-spec review (binding; supersede earlier text)
+
+| # | Amendment |
+|---|---|
+| A-01 | **`maybeLoadFX(ctx)`** also owns Tier-1: when tier is 1, or after `tr:fxfail`, it dynamically imports `fx/fallback2d.js` (≈3 KB) instead of the three.js chunk. Options "Retry effects" calls `maybeLoadFX({force:true})` / dispatches `tr:fxretry`. |
+| A-02 | **`initCarousel(root)` returns** `{ select(i), next(), prev(), getState(), destroy() }` and also sets `root._trCarousel`. `getCarousel(root)` is exported. `[data-game-card]` additionally carries `data-featured="true|false"`. |
+| A-03 | **One shared canvas.** `fx/index.js` creates a single fixed, full-viewport `<canvas class="tr-fx-canvas" aria-hidden>` appended to `<body>` (`z-index: 0`, content layer `--tr-z-content: 1` above it; never negative z-index). `[data-fx-canvas="hero|carousel|bg|transition"]` elements are **layout placeholders** whose bounding rects define viewport/scissor regions; sections must not use `overflow: clip/hidden` on ancestors of the placeholder if that would clip the canvas region (canvas is outside the section). |
+| A-04 | **Pre-paint script source of truth** = inline `<script>` inside `_includes/head-boot.html` (< 1024 bytes). `assets/js/head-boot.js` is a mirror used only by tests. |
+| A-05 | **`settings.get()`** returns resolved fields `{theme, fx, motion, sound, volume, text, crt, debug}` plus `raw` (stored values incl. `'auto'`). Defaults: `theme:'auto', fx:'auto', motion:'auto', sound:false, volume:0.6, text:'pixel', crt:60`. `reset({all:true})` clears every `tr.*` key. |
+| A-06 | **`tr.profile.v1`** gains `themes:{night:true,…}` (themes tried) and `sections:{id:true}` (sections visited) for trophies. |
+| A-07 | **Debug hook:** `window.TR` and the FX overlay appear with `?debug=fx` or `?debug=1`. |
+| A-08 | **News feed:** `jekyll-feed` cannot read `_data`; `/feed.xml` is a Liquid-rendered Atom file over `_data/news.yml` (TR-G4), and `jekyll-feed` is **not** enabled to avoid overwriting it. |
+| A-09 | **Touch target vs pixel unit:** `--tr-nav-h: max(48px, calc(var(--tr-px) * 12))`; all interactive HUD controls have a ≥ 44 px hit area regardless of `--tr-px`. |
+| A-10 | **Mobile HUD:** logo · sound toggle · language · Options (top); the 4-tab bottom bar carries Home/Games/Console/About. Sound toggle therefore stays within 2 Tab stops of page start. |
+| A-11 | **Inline style exception:** `style="--icon: url(…)"` on `.tr-icon` is allowed alongside `[data-game-card]` custom properties (custom-property-only inline styles are OK; no property declarations). |
+| A-12 | **Tokens added** (TR-A2): `--tr-text-xs…4xl`, `--tr-space-1…16`, `--tr-bevel-hi: #F4B1B1`, `--tr-z-toast: 90`, `--tr-sky-horizon`, `--tr-grid` (per theme; needed by shaders), plus complete `dmg`/`day` semantic mappings incl. border and secondary-text. |
+| A-13 | **Asset allowlist** in `tools/check-assets.mjs`: vendored `assets/vendor/three/*`, `assets/video/*` (≤ 600 KB each), `press-kit.zip`. Everything else ≤ 250 KB. |
+| A-14 | **Event for analytics** `fx_tier` is emitted on `tr:fxready`; settings changes emit `theme_change`. (`02 §9` "tr.settings" wording means this.) |
+| A-15 | **`tr:navigate`** is cancelable (`preventDefault` ⇒ transition code lets the browser navigate normally); TR-B4 and TR-E8 share this contract. |
+| A-16 | **Reduced motion vs tier:** `prefers-reduced-motion` caps the *auto* tier at 1 but Options may raise it with Motion = Full. |
+| A-17 | **New i18n namespaces:** `error404.*`, `news.*`, `footer.*`, `press.*`, `trophy.*`, `toast.*`, `options.*`, `fx.*`, `common.*`; `nav.skip_to_content`. |
+| A-18 | **Ownership clarifications:** `assets/js/core/sfx.js` → L7 (TR-F8); `manifest.webmanifest` → L6 (TR-F7) with L1 (TR-B6) editing only `theme_color/background_color`; `assets/css/fx.css` → L5 (TR-E11); `_includes/seo.html` → L1 (TR-B6); `assets/js/ui/{nav,toast,reveals,outbound}.js` → the issue that creates them (B1/A6/B4/G6). |
+| A-19 | `_projects` entries with `itch_only: true` must **not** emit indexable pages: either `published: false` pages with cards linking out, or `<meta name="robots" content="noindex">` + excluded from sitemap (TR-D1 decides, default: no page generated). |
+| A-20 | Trophy count is **8** (`02 §7` lists the headline six; `_data/trophies.yml` has all eight). |
+
+## 13. Testing hooks
 
 | URL param | Effect |
 |---|---|
 | `?fx=0|1|2|3` | force tier (persisted for session) |
 | `?theme=night|dmg|day` | force theme |
 | `?motion=reduced` | force reduced motion |
-| `?debug=fx` | show FX overlay + `window.TR` |
+| `?debug=fx` (alias `?debug=1`) | show FX overlay + `window.TR`; add `&t=0` to freeze shader time for screenshots |
 | `?boot=1` | force boot overlay |
 | `?lang` not used (path-based) | – |

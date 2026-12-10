@@ -148,7 +148,7 @@ Choreography:
 
 1. **Do not edit the mascot's painted look.** Scale with high-quality filtering; do not pixelate it. A *separate* pixel-art mascot sprite (32×32 / 64×64) for tiny UI uses requires owner approval (D-02).
 2. Game covers keep their native look; the cart label crops to 10:9 with `object-position` per game (front-matter `cover_focus`).
-3. New pixel art follows the palette in §2 plus ≤ 8 extra tones per asset. Quantise with `magick … +dither +remap palette.png`.
+3. New pixel art follows the palette in §2 plus ≤ 8 extra tones per asset. Quantise with `magick … +dither -remap palette.png`.
 4. No stock photos. AI-generated imagery may be used for **concept/reference only** unless the owner approves a specific asset for production (consistency + licensing).
 5. Every shipped raster has: WebP (and AVIF for photos) + PNG fallback for sprites that must stay lossless; `width`/`height` attributes; `srcset` where > 1 display size.
 6. Source files (`.kra`, `.aseprite`, large PNG/PSD/MP4) live in `_source/` (excluded from Jekyll build) — never in `assets/` (fixes F-18).

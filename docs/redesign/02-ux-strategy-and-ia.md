@@ -147,7 +147,7 @@ FOOTER                         tagline, © year, links, Options, privacy note
 
 ### 5.5 404
 
-- "GAME OVER — Continue? 9 8 7…" countdown that returns to home; button "Insert coin" launches the mini-game (G2 of TR-G).
+- "GAME OVER — Continue? 9 8 7…" countdown that returns to home; button "Insert coin" launches the mini-game (TR-G2).
 
 ## 6. Navigation & wayfinding
 

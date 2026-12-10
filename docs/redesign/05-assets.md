@@ -86,7 +86,7 @@ Legend — **Producer**: `PA` pixel-art agent/artist · `FX` WebGL agent · `ENG
 
 | ID | Asset | Spec | Producer | Issue |
 |---|---|---|---|---|
-| T-01 | Team portraits ×4 (CaffeineWorks collab list is text-only) | 64×64 pixel portraits in the shared palette, 2-frame idle; `idle` shown on hover/focus; owner supplies references or approves generated drafts | PA + OWN | TR-F4 / TR-C7 |
+| T-01 | Team portraits ×4 (members in `_data/team.yml`; collaborators in `collaborations.yml` stay text-only) | 64×64 pixel portraits in the shared palette, 2-frame idle; `idle` shown on hover/focus; owner supplies references or approves generated drafts | PA + OWN | TR-F4 / TR-C7 |
 | T-02 | Collaborator logos (optional) | 1-bit/mono version | OWN | – |
 
 ### 2.6 Console (hardware) showcase
