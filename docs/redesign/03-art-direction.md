@@ -31,7 +31,7 @@ Sampled from the owner's itch.io theme CSS (exact) and splash art (approximate, 
 | `--tr-coral-600` | `#BF6C6A` | Pressed state, shadows of coral | tamal filling ≈ | — |
 | `--tr-husk-400` | `#D19574` | **Secondary accent**: badges, highlights, "warm light" | tamal corn husk ≈ | 7.2 ✓ |
 | `--tr-plate-300` | `#AEB4E8` | Info / tertiary accent | tamal plate ≈ | 9.1 ✓ |
-| `--tr-coin-400` | `#E2E6F3` *(proposed silver-platinum; D-02a confirms vs `#FFD36B`)* | Trophies, scores, badge highlights (D-02) | new | 14.8 ✓ |
+| `--tr-coin-400` | `#E2E6F3` *(confirmed silver-platinum, `D-02a`)* | Trophies, scores, badge highlights (`D-02a`) | new | 14.8 ✓ |
 | `--tr-ok-400` | `#8BAC0F` | Success; also DMG mid-light | Game Boy | 7.0 ✓ |
 
 Button text on coral: `--tr-night-800` on `--tr-coral-400` = **7.2:1** ✓.
@@ -164,15 +164,18 @@ Choreography:
     --tr-void-900:#150E28; --tr-night-800:#1C0D2F; --tr-panel-700:#27183A; --tr-line-600:#402563;
     --tr-grid-500:#7B3FBF; --tr-ink-50:#FEFEFC; --tr-lilac-300:#B8A9E0; --tr-muted-400:#A89BC4;
     --tr-coral-400:#E78889; --tr-coral-600:#BF6C6A; --tr-husk-400:#D19574; --tr-plate-300:#AEB4E8;
-    --tr-coin-400:#FFD36B; --tr-ok-400:#8BAC0F;
+    --tr-coin-400:#E2E6F3; --tr-ok-400:#8BAC0F;
 
     /* semantic (themes override ONLY these) */
     --tr-bg: var(--tr-night-800);   --tr-bg-deep: var(--tr-void-900);
     --tr-surface: var(--tr-panel-700); --tr-border: var(--tr-line-600);
     --tr-text: var(--tr-ink-50);    --tr-text-2: var(--tr-lilac-300); --tr-text-3: var(--tr-muted-400);
     --tr-accent: var(--tr-coral-400); --tr-accent-press: var(--tr-coral-600);
+    --tr-accent-hi: #F4B1B1; --tr-bevel-hi: var(--tr-accent-hi);
     --tr-accent-2: var(--tr-husk-400); --tr-info: var(--tr-plate-300); --tr-focus: var(--tr-plate-300);
     --tr-on-accent: var(--tr-night-800);
+    --tr-coin: var(--tr-coin-400); --tr-ok: var(--tr-ok-400);
+    --tr-grid: var(--tr-grid-500); --tr-sky-horizon: #2A1245;
 
     /* pixel unit */
     --tr-px: 4px;
@@ -184,9 +187,9 @@ Choreography:
     --tr-dur-fast:120ms; --tr-dur-med:220ms; --tr-dur-slow:480ms;
     --tr-ease-step: steps(4,end); --tr-ease-out: cubic-bezier(.2,.8,.2,1);
     /* layout */
-    --tr-max: 72rem; --tr-gutter: clamp(1rem, 4vw, 2.5rem); --tr-nav-h: calc(var(--tr-px) * 12);
+    --tr-max: 72rem; --tr-gutter: clamp(1rem, 4vw, 2.5rem); --tr-nav-h: max(48px, calc(var(--tr-px) * 12));
     /* z-index scale */
-    --tr-z-bg:-1; --tr-z-content:1; --tr-z-nav:50; --tr-z-dialog:80; --tr-z-boot:100;
+    --tr-z-bg:-1; --tr-z-content:1; --tr-z-nav:50; --tr-z-dialog:80; --tr-z-toast:90; --tr-z-boot:100;
   }
   @media (max-width: 1279px){ :root{ --tr-px:3px } }
   @media (max-width: 767px){  :root{ --tr-px:2px } }

@@ -7,7 +7,9 @@
 | ID | Decision | Rationale | Date |
 |---|---|---|---|
 | D-01 | All work integrates onto branch `redesign`; per-issue branches use `tr/<ID>-<slug>` (changed from `redesign/main` + `redesign/<ID>` because Git cannot hold both `refs/heads/redesign` and `refs/heads/redesign/*`); no partial merges to `main`; single cutover (TR-I7). | Live site must never be half-redesigned; matches existing `redesign` branch. | 2026-12-10 |
-| D-02b | Pixel-art mascot sprite (`TR-F2b`, 32/64 px) remains deferred/P2 for now; trophies use the approved silver-platinum accent (hex confirmation tracked in `D-02a`). | Keeps Wave 1–2 focused on core brand + trophy accent. | 2026-12-10 |
+| D-02a | **`#E2E6F3`** (silver-platinum, `14.67:1` on `#1C0D2F`, `13.18:1` on `#27183A`) confirmed for `--tr-coin-400` / `--tr-coin` (replaces `#FFD36B`). | Confirmed by owner / Wave 1 F1 contrast pack (`F1-owner-pack.md`); passes WCAG AA/AAA on Night. | 2026-12-10 |
+| D-02b | Pixel-art mascot sprite (`TR-F2b`, 32/64 px) remains deferred/P2 for now; trophies use the approved silver-platinum accent (`D-02a` = `#E2E6F3`). | Keeps Wave 1–2 focused on core brand + trophy accent. | 2026-12-10 |
+| D-03 | Brand name of the custom console/theme confirmed as **`"Tamal Station"`**, stored in `_data/i18n/{en,es}.yml` under `console.name`. | Confirmed during Wave 1 (`TR-H2`); single i18n key allows global swap if needed later. | 2026-12-10 |
 | D-04 | Hero sub-line confirmed: `"Arcade-style & Game Boy games made in Mexico. Now running on our own consoles and handhelds."` | Confirmed by owner in Wave 0 (`home.hero.sub`). | 2026-12-10 |
 | D-05 | Console hardware photo (`assets/consoles/GamePi_Custom_BatoceraLinux.jpg`) and 3 YouTube Shorts (`assets/consoles/yt_video_list.txt`) provided for `/console/` and home teaser. Embed Shorts via click-to-load `youtube-nocookie.com` facades so zero third-party bytes load on first paint. | Owner supplied hardware media in Wave 0. | 2026-12-10 |
 | D-06 | EmulationStation theme is **not** downloadable/open-source yet; Console page uses `"Follow for updates"` CTAs only. | Confirmed by owner in Wave 0. | 2026-12-10 |
@@ -28,6 +30,7 @@
 | D-22 | Painted mascot is preserved as-is, placed in a pixel world (as in the splash art). | It is the signature contrast. | 2026-12-09 |
 | D-23 | Engagement systems are local-only, cosmetic, and clearable; no accounts, no dark patterns. | Ethics + privacy. | 2026-12-09 |
 | D-24a | Use owner-provided sprite (`assets/team/character_portrait.png` 64×64 + `character_spritesheet.png` 288×240) for the owner's team card, and palette-tinted silhouette avatars for the other 3 members. | Owner supplied sprite assets in Wave 0. | 2026-12-10 |
+| D-24b | Owner sprite (`assets/team/character_portrait.png` + `character_spritesheet.png`) mapped to **`jaime-hdz`** in `_data/team.yml` (implemented in Wave 2 `TR-F4` / `TR-C7`). | Confirmed default mapping from Wave 0/1; one-line slug swap if changed later. | 2026-12-10 |
 | D-25 | Jam timeline derived from itch descriptions (2018, 2019, 2021, 2023, 2024, MGWJ 2025/2026, 1-BIT JAM 14). | Confirmed by owner in Wave 0. | 2026-12-10 |
 | D-26 | Boot overlay is silent (no first-visit boot jingle). | Confirmed by owner in Wave 0. | 2026-12-10 |
 | D-27 | News feed is a Liquid-rendered Atom file over `_data/news.yml` (not `jekyll-feed`). | `jekyll-feed` cannot read data files; keeps one source of truth with the home strip. | 2026-12-09 |
@@ -36,11 +39,7 @@
 
 ## Open questions for the owner (with defaults — non-blocking)
 
-| ID | Question | Default agents use meanwhile | Blocks | Needed by |
-|---|---|---|---|---|
-| D-02a | Confirm hex for trophy/score accent (`--tr-coin-400`): owner changed name to **silver-platinum** while keeping `#FFD36B` (yellow/gold). Use `#E2E6F3` (silver-platinum, 14.8:1 contrast on `#1C0D2F`) or keep `#FFD36B` (gold)? | `#E2E6F3` (silver-platinum) - Great! | TR-F1, TR-A2 | Wave 1 / TR-F1 |
-| D-03 | Final brand name of the custom console/theme: keep `"Tamal Station"` or replace? | Use `"Tamal Station"` in i18n (`console.name`) so it can be swapped globally - Alright! | H4, C5 | Before launch |
-| D-24b | Which `_data/team.yml` member receives `assets/team/character_portrait.png` + `character_spritesheet.png` (`jaime-hdz` or `d-corona`)? | Map to `jaime-hdz` as default and flag for one-line swap in `_data/team.yml` - Good! | TR-F4, TR-C7 | Wave 2 |
+No open blocking questions remain for Wave 1–2 (`D-02a`, `D-03`, and `D-24b` moved to **Decided** on `2026-12-10`). Any new Wave 2/3 product questions can be appended below with defaults before work proceeds.
 
 ## Change log of this plan
 
@@ -49,5 +48,4 @@
 | 2026-12-09 | Initial plan, audit, architecture and backlog created | Planning agent |
 | 2026-12-10 | Added decisions by owner on some of the open questions, others set to default. | Owner |
 | 2026-12-10 | Synced Wave 0 completion, branch convention (`redesign` + `tr/*`), and owner decisions across redesign docs. | Orchestrator |
-
-| 2026-12-10 | Synced Wave 0 completion, branch convention (`redesign` + `tr/*`), and owner decisions across redesign docs. | Orchestrator |
+| 2026-12-10 | Wave 1 completed & contracts frozen (`04 §12 A-05` `crt: 60`/`volume: 0.6`, `A-12`, Day `--tr-bg-deep: #E5D9C8` & `--tr-border: #8C7760`); moved `D-02a`, `D-03`, and `D-24b` to Decided. | Orchestrator |

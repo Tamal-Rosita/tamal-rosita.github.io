@@ -1,6 +1,6 @@
 # Tamal Rosita — Website Redesign Plan ("Boot into the Tamal Station")
 
-> **Status:** planning complete · Wave 0 complete (2026-12-10) · ready for Wave 1 · created 2026-12-09
+> **Status:** Wave 1 Foundation complete & frozen (2026-12-10) · ready for Wave 2 · created 2026-12-09
 > This folder is the single place where the redesign is planned, delegated, documented and later maintained. Jekyll ignores it (`docs/` is excluded in `_config.yml`).
 
 ## 1. The idea in 60 seconds
@@ -54,21 +54,21 @@ flowchart TB
 
 ## 5. Current status board
 
-Maintained in [06-backlog.md](06-backlog.md#2-master-issue-table) (single source of truth). Wave 0 complete; ready for Wave 1.
+Maintained in [06-backlog.md](06-backlog.md#2-master-issue-table) (single source of truth). Wave 1 Foundation complete and contracts frozen; ready for Wave 2.
 
 | Wave | Status |
 |---|---|
 | 0 — Owner prerequisites | ☑ done (2026-12-10) |
-| 1 — Foundation | ☐ ready to start |
-| 2 — Build-out | ☐ not started |
+| 1 — Foundation | ☑ done (2026-12-10) |
+| 2 — Build-out | ☐ ready to start |
 | 3 — Integrate & cutover | ☐ not started |
 
 ## 6. Things worth knowing up front
 
-- **Splash & Wave 0 assets are merged on `redesign`:** `assets/splash/` is present, `.kra` masters and `chayanne.aseprite` are already moved to `_source/`, 14 covers are in `_source/covers/` (+ `assets/naia.png`), and console/team assets sit in `assets/consoles/` and `assets/team/`. TR-A1/TR-F6 still move heavy masters (`assets/consoles/GamePi_Custom_BatoceraLinux.jpg`, raw `assets/splash/` files, `yt_video_list.txt`) out of published `assets/`.
-- **Catalog scope (D-11):** the top 15 games on itch.io are Tamal Rosita games; the bottom 6 on the profile are external studio recommendations (excluded).
-- **Wordmark font (D-07):** confirmed as `Press Start 2P`.
+- **Wave 1 assets & hygiene completed on `redesign`:** `assets/splash/` and `assets/consoles/` raw masters were moved to `_source/` (`TR-A1`), legacy duplicates were removed and heavy legacy assets moved to `_source/legacy/` (`TR-F6`), muted `station-boot.{webm,mp4}` + poster were encoded, brand exports (`mascot-tamal-{256,512,1024}` + `logo-wordmark*`) were generated (`TR-F2`), and `tools/palettes/*.png` + `tools/contrast.mjs` passed WCAG AA (`TR-F1`).
+- **Owner decisions finalised in Wave 1 (`10-decisions.md`):** `D-02a` confirmed `--tr-coin-400` as `#E2E6F3` (silver-platinum), `D-03` confirmed `"Tamal Station"` in `console.name` i18n, and `D-24b` mapped the owner sprite (`assets/team/character_portrait.png`) to `jaime-hdz`.
+- **Catalog scope (D-11):** the top 15 games on itch.io are seeded as 30 bilingual `_projects/*.md` files (`TR-D1`); the bottom 6 on the profile are external studio recommendations (excluded).
+- **Wordmark font (D-07):** confirmed as `Press Start 2P`, self-hosted alongside `Jersey 15` and `Atkinson Hyperlegible` (`TR-A3`).
 - The old concept image (`docs/concept/wip-landing-page.jpg`) contains a photo of a real person used as a placeholder frame — do not reuse it on the site.
 - The itch.io profile is the visual reference for colours (`#1C0D2F` bg, `#27183A` cards, `#402563` borders, `#E78889` links, Jersey 15 font).
 - All numbers in "targets" are *proposals* until a GA4 baseline is exported (`01-audit.md §4`).
-- "Tamal Station" is a **working name** for the console/theme (decision D-03).

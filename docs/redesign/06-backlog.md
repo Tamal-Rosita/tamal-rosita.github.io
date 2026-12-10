@@ -21,7 +21,7 @@ flowchart LR
 | Wave | Goal | Exit criteria (gate) |
 |---|---|---|
 | **0** | Owner pulls remote, answers blocking decisions, provides/approves raw assets | `git pull` done; D-01…D-26 resolved; branch `redesign` exists; 15 covers in `_source/covers/` (**Done 2026-12-10**) |
-| **1** | Contracts exist: tokens, layers, themes, fonts, settings, tier detection, base layout, primitives, data model, optimised assets | Site builds with new base layout; `?fx=0..3`, `?theme=` work; style guide shows all primitives; no console errors; Lighthouse Perf ≥ 90 on an empty page |
+| **1** | Contracts exist: tokens, layers, themes, fonts, settings, tier detection, base layout, primitives, data model, optimised assets | Site builds with new base layout; `?fx=0..3`, `?theme=` work; style guide shows all primitives; no console errors; Lighthouse Perf ≥ 90 on an empty page (**Done 2026-12-10**; `/styleguide/` page lands in Wave 2 `TR-A8`) |
 | **2** | All pages & features built against the contracts, in parallel | Each issue's acceptance checklist ticked; each page works at Tier 0 **and** Tier 1; Tier 2 FX behind flag works |
 | **3** | Integrate, fallback matrix, perf, a11y, docs, cutover | `08-qa-a11y-perf.md` all green; placeholders audit clean; legacy files removed; PR merged to `main` |
 
@@ -32,13 +32,13 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | ID | Title | P | Size | Wave | Depends on | Lane | Status |
 |---|---|---|---|---|---|---|---|
 | **WS-A Foundation** (`issues/WS-A-foundation.md`) |
-| TR-A1 | Repo hygiene: branch, pull splash assets, move sources, config, tools scaffold | P0 | S | 1 | – | L1 | todo |
-| TR-A2 | CSS architecture: layers, reset, tokens, themes, asset loader | P0 | M | 1 | A1 | L1 | todo |
-| TR-A3 | Self-hosted, subsetted fonts | P0 | S | 1 | A1 | L1 | todo |
-| TR-A4 | Pre-paint boot script, settings store, theme system, capability detection | P0 | M | 1 | A1 | L2 | todo |
-| TR-A5 | Base layout, head partials, skip link, JS entry, FX loader stub | P0 | M | 1 | A2, A3, A4 | L2 | todo |
+| TR-A1 | Repo hygiene: branch, pull splash assets, move sources, config, tools scaffold | P0 | S | 1 | – | L1 | done |
+| TR-A2 | CSS architecture: layers, reset, tokens, themes, asset loader | P0 | M | 1 | A1 | L1 | done |
+| TR-A3 | Self-hosted, subsetted fonts | P0 | S | 1 | A1 | L1 | done |
+| TR-A4 | Pre-paint boot script, settings store, theme system, capability detection | P0 | M | 1 | A1 | L2 | done |
+| TR-A5 | Base layout, head partials, skip link, JS entry, FX loader stub | P0 | M | 1 | A2, A3, A4 | L2 | done |
 | TR-A6 | Options dialog (theme, FX tier, motion, sound, CRT, text, reset) | P0 | M | 2 | A4, A5, A7 | L2 | todo |
-| TR-A7 | Component primitives: button, panel, badge, section head, toast, icon mask system | P0 | M | 1 | A2 | L1 | todo |
+| TR-A7 | Component primitives: button, panel, badge, section head, toast, icon mask system | P0 | M | 1 | A2 | L1 | done |
 | TR-A8 | Living style guide page (`/styleguide/`, noindex) | P1 | S | 2 | A7 | L1 | todo |
 | **WS-B Layout & Navigation** (`issues/WS-B-layout-navigation.md`) |
 | TR-B1 | HUD nav + mobile bottom tabs + ref-based language switch | P0 | M | 2 | A5, A7, H2 | L4 | todo |
@@ -57,7 +57,7 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-C7 | "Player Select" team section | P1 | M | 2 | A7, F4 | L4 | todo |
 | TR-C8 | Home composition, rhythm & integration | P0 | S | 3 | C2–C7, B1, B2 | L4 | todo |
 | **WS-D Games catalog** (`issues/WS-D-games.md`) |
-| TR-D1 | Game data model, `ref` pairing, import 15-game catalog | P0 | L | 1 | A1, H2 | L3 | todo |
+| TR-D1 | Game data model, `ref` pairing, import 15-game catalog | P0 | L | 1 | A1, H2 | L3 | done |
 | TR-D2 | Library page: filters, search, sort | P0 | M | 2 | D1, D4 | L3 | todo |
 | TR-D3 | Game page template | P0 | M | 2 | D1, D4, A7 | L3 | todo |
 | TR-D4 | Cartridge & game-card components (all shells) | P0 | M | 2 | D1, A7 (soft F3) | L3 | todo |
@@ -76,13 +76,13 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-E10 | Tree-shaken FX bundle build (local esbuild, committed output) | P2 | S | 3 | E1–E7 | L5 | todo |
 | TR-E11 | Tier 1 fallback: canvas-2D starfield + CSS steam/CRT overlay | P0 | M | 2 | A4, A5, F5 | L5 | todo |
 | **WS-F Art & Assets** (`issues/WS-F-art-assets.md`) |
-| TR-F1 | Palette finalisation, palette PNGs, owner approval pack | P0 | S | 1 | – | L6 | todo |
-| TR-F2 | Brand set: mascot + wordmark exports | P0 | S | 1 | A1 | L6 | todo |
+| TR-F1 | Palette finalisation, palette PNGs, owner approval pack | P0 | S | 1 | – | L6 | done |
+| TR-F2 | Brand set: mascot + wordmark exports | P0 | S | 1 | A1 | L6 | done |
 | TR-F2b | Mascot pixel-art sprite (needs owner approval) | P2 | M | 3 | F1, F2 | L6 | todo |
 | TR-F3 | Cartridge shells + console sprites | P0 | L | 2 | F1 | L6 | todo |
 | TR-F4 | UI kit: icon set, glyphs, cursors, badges, trophies, CRT frame, portraits | P0 | L | 2 | F1 | L6 | todo |
 | TR-F5 | Backgrounds & hero static pre-render (Tier 0 fallback) | P0 | M | 2 | F1, F2 | L6 | todo |
-| TR-F6 | Optimise existing assets, re-encode video, remove duplicates | P0 | M | 1 | A1 | L6 | todo |
+| TR-F6 | Optimise existing assets, re-encode video, remove duplicates | P0 | M | 1 | A1 | L6 | done |
 | TR-F7 | Favicons, app icons, manifest | P1 | S | 2 | F2 | L6 | todo |
 | TR-F8 | Synth SFX module (WebAudio) | P1 | S | 2 | A4 | L7 | todo |
 | TR-F9 | Cover normalisation (10:9 labels, WebP, focus) | P0 | M | 2 | D1, F6 | L6 | todo |
@@ -95,7 +95,7 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-G6 | Outbound-CTA component (itch/Instagram/TikTok) + click events | P1 | S | 2 | B2 | L1 | todo |
 | **WS-H Content & i18n** (`issues/WS-H-content-i18n.md`) |
 | TR-H1 | Voice guide + copy rewrite (EN/ES) | P0 | M | 2 | H2 | L3 | todo |
-| TR-H2 | i18n structure: namespaces, pairing, fallbacks | P0 | S | 1 | A1 | L3 | todo |
+| TR-H2 | i18n structure: namespaces, pairing, fallbacks | P0 | S | 1 | A1 | L3 | done |
 | TR-H3 | About page redesign | P0 | M | 2 | A7, H1 (soft C7, F4) | L3 | todo |
 | TR-H4 | Console page (`/console/`) | P0 | L | 2 | A7, F6, E1 (soft) | L7 | todo |
 | TR-H5 | Press kit page | P2 | S | 3 | A7 | L3 | todo |
@@ -188,12 +188,12 @@ Minimum viable staffing for P0 in ~2 h: **L1, L2, L3, L4, L5, L6** (6 agents) + 
 
 ## 6. Interface freeze points
 
-To let lanes run in parallel, these are frozen at the end of **Wave 1** (changes need a `10-decisions.md` entry and a ping in every affected issue):
+**Wave 1 contracts are FROZEN (2026-12-10).** Changes require a `10-decisions.md` entry and a ping in every affected issue:
 
-1. Token names in `tokens.css` (§03-10).
-2. `<html>` state attributes, storage keys, events, module APIs, DOM hooks (§04-4).
-3. File/folder layout (§04-3).
-4. Front-matter schema for games (TR-D1).
-5. Component class names (`.tr-btn`, `.tr-panel`, `.tr-badge`, `.tr-cart`, `.tr-card`…) from TR-A7/D4.
-6. i18n namespace map (above, extended by `04 §12` A-17).
-7. The amendments A-01…A-20 in `04-technical-architecture.md §12`.
+1. **CSS tokens & theme contracts (`TR-A2`, `TR-F1`):** `assets/css/tokens.css` (`--tr-coin-400: #E2E6F3`, `--tr-accent-hi: #F4B1B1`, `--tr-bevel-hi`, `--tr-z-toast: 90`, `--tr-nav-h: max(48px, calc(var(--tr-px) * 12))`) and `assets/css/themes/{night,dmg,day}.css` (`dmg` `--tr-surface: #0F380F`; `day` `--tr-bg-deep: #E5D9C8`, `--tr-border: #8C7760`, `--tr-accent: #9A3F58`).
+2. **State attributes, storage keys, events, and core JS APIs (`TR-A4`, `TR-A5`):** `04 §12 A-05` defaults (`theme: 'auto'`, `fx: 'auto'`, `motion: 'auto'`, `sound: false`, `volume: 0.6`, `text: 'pixel'`, `crt: 60`), `tr.settings.v1` / `tr.fx.session`, `settings.{get,set,subscribe,reset}`, `capabilities.{resolveTier,webgl2Supported,detect}`, `fx-loader.maybeLoadFX`, `tr:settings` & `tr:fxfail`, and `window.TR` debug-only exposure.
+3. **File/folder layout & asset loader (`TR-A1`, `TR-A2`, `TR-A3`, `TR-A5`):** `_data/assets.yml` (`preload_fonts` strictly 2 WOFF2s, ordered `css:` layers), `_layouts/base.html`, `_includes/{head,head-boot,head-legacy,assets-css}.html`.
+4. **Game front-matter schema (`TR-D1`):** 30 `_projects/*.md` files (15 EN/ES `ref` pairs, `layout: game`, `description <= 140` chars, `itch_only: true` stubs with `sitemap: false`, validated by `tools/validate-games.mjs`).
+5. **Component primitives (`TR-A7`):** `.tr-btn`, `.tr-panel`, `.tr-badge`, `.tr-section-head`, `.tr-toast`, `.tr-icon` CSS classes, `_includes/components/{panel,badge,section-head,toast,icon}.html` signatures, and `assets/js/ui/toast.js` (`showToast(message, opts)`). *(Cartridge `.tr-cart` / `.tr-game-card` lands in Wave 2 `TR-D4`.)*
+6. **i18n namespace map & `ref` pairing (`TR-H2`):** 14 namespaces (`common`, `nav`, `home`, `lib`, `game`, `about`, `console`, `options`, `fx`, `trophy`, `toast`, `news`, `press`, `error404`) + `# legacy` in `_data/i18n/{en,es}.yml`, `_includes/helpers/lang-pair.html` variables, validated by `tools/check-i18n.mjs`.
+7. **Contract amendments:** `A-01`…`A-20` in `04-technical-architecture.md §12`.

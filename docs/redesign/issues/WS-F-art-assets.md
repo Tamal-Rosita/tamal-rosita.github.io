@@ -13,7 +13,7 @@
 
 ### TR-F1 — Palette finalisation, palette PNGs, owner approval pack
 - **Priority:** P0 | **Size:** S | **Wave:** 1 | **Lane:** L6 | **Depends:** – | **Closes:** F-08, F-23
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Produce canonical 1 px-per-colour palette PNG strips (`night`, `dmg`, `day`, shared 16-colour extended), regenerate and verify the WCAG 2.1 contrast table across all three themes, and assemble an owner approval pack for coin-yellow (`D-02a`).
 
@@ -33,10 +33,10 @@
 **Files (owns).** `tools/palettes/night.png`, `tools/palettes/dmg.png`, `tools/palettes/day.png`, `tools/palettes/extended-night.png`, `tools/contrast.mjs`, `docs/redesign/approvals/F1-contrast-table.md`, `docs/redesign/approvals/F1-swatch-sheet.png`, `docs/redesign/approvals/F1-owner-pack.md`, `docs/redesign/placeholders.md` (create). *Reads:* `docs/redesign/03-art-direction.md`, `docs/redesign/10-decisions.md`.
 
 **Acceptance.**
-- [ ] `magick identify tools/palettes/*.png` reports `14x1`, `4x1`, `9x1`, `16x1` dimensions with exact unique colour counts (`magick <f> -format "%k\n" info:` → `14`, `4`, `9`, `16`).
-- [ ] `node tools/contrast.mjs` exits `0` and writes `docs/redesign/approvals/F1-contrast-table.md` confirming all text pairs ≥ 4.5:1 and focus/UI borders ≥ 3.0:1 across `night`, `dmg`, and `day`.
-- [ ] `F1-swatch-sheet.png` and `F1-owner-pack.md` clearly present D-02a (`#FFD36B`) for owner review and confirm proceeding on D-02a default (`trophies/scores only`).
-- [ ] Zero files created inside `assets/` or outside L6 ownership.
+- [x] `magick identify tools/palettes/*.png` reports `14x1`, `4x1`, `9x1`, `16x1` dimensions with exact unique colour counts (`magick <f> -format "%k\n" info:` → `14`, `4`, `9`, `16`).
+- [x] `node tools/contrast.mjs` exits `0` and writes `docs/redesign/approvals/F1-contrast-table.md` confirming all text pairs ≥ 4.5:1 and focus/UI borders ≥ 3.0:1 across `night`, `dmg`, and `day` (using Day `--tr-bg-deep: #E5D9C8` & `--tr-border: #8C7760`, DMG `--tr-surface: #0F380F`).
+- [x] `F1-swatch-sheet.png` and `F1-owner-pack.md` clearly document confirmed `D-02a` (`#E2E6F3` silver-platinum, `14.67:1` on `#1C0D2F`) and verified sub-tokens.
+- [x] Zero files created inside `assets/` or outside L6 ownership.
 
 **Fallback / a11y notes.** Enforces WCAG 2.2 AA contrast (`08 §3`) across all themes before CSS tokens and shaders freeze; `#7B3FBF` and `#306230` (on `#9BBC0F`) are flagged decorative/large-only.
 
@@ -44,11 +44,19 @@
 
 **Handoff.** Provides `tools/palettes/*.png` to `TR-F2b`, `TR-F3`, `TR-F4`, `TR-F5`, `TR-F6`. File a Handoff request to L1 (`TR-A2`) with the verified Day sub-tokens (`bg-deep`, `border`, `text-2`, `text-3`, `accent-press`) so `themes/day.css` matches `tools/palettes/day.png`.
 
+**Handoff note — TR-F1 — Wave 1 Implementer — 2026-12-10**
+- What changed: Created `tools/palettes/{night,dmg,day,extended-night}.png`, `tools/contrast.mjs`, `docs/redesign/approvals/{F1-contrast-table.md,F1-owner-pack.md,F1-swatch-sheet.png}`, and `docs/redesign/placeholders.md`.
+- Public API / hooks added or used: `node tools/contrast.mjs`; canonical palette PNGs (`night.png` 14×1, `dmg.png` 4×1, `day.png` 9×1 with `--tr-bg-deep: #E5D9C8` & `--tr-border: #8C7760`, `extended-night.png` 16×1).
+- How to verify: `magick identify tools/palettes/*.png` (`14x1`, `4x1`, `9x1`, `16x1`) and `node tools/contrast.mjs` (`Contrast check PASSED across night, dmg, day`).
+- Screenshots: `docs/redesign/approvals/F1-swatch-sheet.png`.
+- Known gaps / follow-ups: None; `D-02a` confirmed as `#E2E6F3` (silver-platinum) and synced with `TR-A2`.
+- Decisions made: `D-02a` (`#E2E6F3`), `04 §12 A-12`.
+
 ---
 
 ### TR-F2 — Brand set: mascot + wordmark exports
 - **Priority:** P0 | **Size:** S | **Wave:** 1 | **Lane:** L6 | **Depends:** A1 | **Closes:** F-08, F-10, F-16
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Export clean, lightweight, transparent WebP and PNG mascot sizes from `Chest_logo.png` without altering its painterly look, and extract integer-scaled pixel wordmark variants (horizontal & stacked, dark-bg & light-bg) while requesting owner font confirmation (`D-07`).
 
@@ -72,16 +80,24 @@
 **Files (owns).** `assets/img/brand/mascot-tamal-{256,512,1024}.{webp,png}`, `assets/img/brand/logo-wordmark.{png,webp}`, `assets/img/brand/logo-wordmark-{horiz,stacked}-{light,dark}-{1x,2x,3x}.{png,webp}`, `docs/redesign/approvals/F2-wordmark-font-sheet.png`. *Reads:* `_source/splash/Chest_logo.png`, `_source/splash/boot-logo.png`, `_source/splash/TamalRosita Game Studio.png`.
 
 **Acceptance.**
-- [ ] `magick identify assets/img/brand/mascot-tamal-*` confirms longest edges `256`, `512`, `1024` with alpha channel preserved, stripped metadata, and WebP sizes ≤ 15 KB / 35 KB / 60 KB.
-- [ ] Side-by-side visual check of `mascot-tamal-512.webp` over `#1C0D2F`, `#0F380F`, and `#F6EEE3` shows zero edge haloing and unchanged painterly shading (no pixelation).
-- [ ] `logo-wordmark-*` renders crisp on light and dark backgrounds with integer 1×/2×/3× scaling and each file ≤ 30 KB.
-- [ ] `F2-wordmark-font-sheet.png` posted for D-07 sign-off.
+- [x] `magick identify assets/img/brand/mascot-tamal-*` confirms longest edges `256` (`256×143`), `512` (`512×285`), `1024` (`1024×569`) with alpha channel preserved, stripped metadata, and WebP sizes ≤ 15 KB / 35 KB / 60 KB (`12,974` B / `34,386` B / `59,796` B).
+- [x] Side-by-side visual check of `mascot-tamal-512.webp` over `#1C0D2F`, `#0F380F`, and `#F6EEE3` shows zero edge haloing and unchanged painterly shading (no pixelation).
+- [x] `logo-wordmark-*` renders crisp on light and dark backgrounds with integer 1×/2×/3× scaling and each file ≤ 30 KB (`124–284` B WebP, `218–388` B PNG).
+- [x] `F2-wordmark-font-sheet.png` posted for D-07 verification.
 
 **Fallback / a11y notes.** Wordmark `<img>` elements in consumers (`TR-B1`, `TR-C1`, `TR-C2`) must carry `alt="Tamal Rosita"` (or `alt=""` if adjacent visible `<h1>` already announces it) and explicit `width`/`height`; mascot `<img>` must omit `.tr-pixel` so `image-rendering: auto` applies (`F-10`).
 
 **Out of scope.** Creating a pixel-art mascot variant (`TR-F2b`), deleting old logo copies (`TR-F6`), or editing templates (`TR-B1`, `TR-C2`).
 
 **Handoff.** `TR-C1`, `TR-C2`, `TR-E3`, `TR-F5`, `TR-F7`, `TR-D6` consume `assets/img/brand/mascot-tamal-{256,512,1024}.webp` and `logo-wordmark-*`. Record exact pixel `width`/`height` of all exported files in the issue handoff note.
+
+**Handoff note — TR-F2 — Wave 1 Implementer — 2026-12-10**
+- What changed: Exported `assets/img/brand/mascot-tamal-{256,512,1024}.{webp,png}`, `assets/img/brand/logo-wordmark.{png,webp}`, `assets/img/brand/logo-wordmark-{horiz,stacked}-{light,dark}-{1x,2x,3x}.{png,webp}`, and `docs/redesign/approvals/F2-wordmark-font-sheet.png`.
+- Public API / hooks added or used: Exact dimensions for consumers: `mascot-tamal-256.*` (`256×143`, WebP `12,974` B), `mascot-tamal-512.*` (`512×285`, WebP `34,386` B), `mascot-tamal-1024.*` (`1024×569`, WebP `59,796` B); `logo-wordmark.*` & `stacked-*-2x.*` (`196×98`), `stacked-*-1x.*` (`98×49`), `stacked-*-3x.*` (`294×147`); `horiz-*-1x.*` (`186×18`), `horiz-*-2x.*` (`372×36`), `horiz-*-3x.*` (`558×54`), all `124–388` B.
+- How to verify: `magick identify -format "%f: %wx%h %[size]\n" assets/img/brand/*.webp` and `node tools/optimize-images.mjs --check`.
+- Screenshots: `docs/redesign/approvals/F2-wordmark-font-sheet.png`.
+- Known gaps / follow-ups: None; `TR-C1`/`TR-C2`/`TR-E3`/`TR-F5`/`TR-F7`/`TR-D6` can bind exact `width`/`height` attributes from above.
+- Decisions made: `D-07`, `D-22`.
 
 ---
 
@@ -256,7 +272,7 @@
 
 ### TR-F6 — Optimise existing assets, re-encode video, remove duplicates
 - **Priority:** P0 | **Size:** M | **Wave:** 1 | **Lane:** L6 | **Depends:** A1 | **Closes:** F-06, F-10, F-16, F-17, F-18
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build the reproducible `tools/optimize-images.mjs` + `tools/assets.manifest.json` pipeline, move all master/source files into `_source/` (`F-18`), delete duplicate logos (`F-17`), re-encode `TamalRositaSplashVideo.mp4` into muted WebM/MP4 + poster (`05 §2.6` H-03), subset splash/console gallery imagery, and update all repo references so nothing 404s.
 
@@ -286,17 +302,25 @@
 **Files (owns).** `tools/assets.manifest.json`, `tools/optimize-images.mjs`, `assets/video/station-boot.{webm,mp4}`, `assets/video/station-boot-poster.webp`, `assets/img/console/theme-{boot,logo}*.{webp,avif}`, `assets/img/console/splash-loading-*.webp`, `_source/**` (organised masters), deletions under `assets/logo/` & `assets/chayanne.png` & raw duplicates. *Reads:* `_includes/`, `_layouts/`, `_data/`, `_projects/`, `manifest.webmanifest`.
 
 **Acceptance.**
-- [ ] `find assets -type f \( -name "*.kra" -o -name "*.psd" -o -name "*.aseprite" \)` returns 0 results; `assets/logo/` and `assets/chayanne.png` no longer exist.
-- [ ] `find assets -type f -size +250k` lists *only* `assets/video/station-boot.{webm,mp4}` (each ≤ 600 KB); zero images > 250 KB exist in `assets/`.
-- [ ] `ffprobe` confirms `station-boot.{webm,mp4}` are `960x540`, `24 fps`, `0` audio streams (`-an`), and `station-boot.mp4` has `moov` atom at start (`+faststart`).
-- [ ] `node tools/optimize-images.mjs --check` exits `0`.
-- [ ] Grep for deleted/moved paths outside `docs/` and `_source/` returns 0 hits, and `jekyll build` has zero broken local image/video URLs.
+- [x] `find assets -type f \( -name "*.kra" -o -name "*.psd" -o -name "*.aseprite" \)` returns 0 results; `assets/logo/` and `assets/chayanne.png` no longer exist.
+- [x] `find assets -type f -size +250k` lists *only* `assets/video/station-boot.{webm,mp4}` (each ≤ 600 KB: `415,983` B WebM, `306,282` B MP4); zero images > 250 KB exist in `assets/`.
+- [x] `ffprobe` confirms `station-boot.{webm,mp4}` are `960x540`, `24 fps`, `0` audio streams (`-an`), and `station-boot.mp4` has `moov` atom at start (`+faststart`).
+- [x] `node tools/optimize-images.mjs --check` exits `0`.
+- [x] Grep for deleted/moved paths outside `docs/` and `_source/` returns 0 hits, and `jekyll build` has zero broken local image/video URLs.
 
 **Fallback / a11y notes.** `station-boot` video consumers (`TR-C5`, `TR-H4`) must render `muted loop playsinline preload="none" poster="/assets/video/station-boot-poster.webp"` and show only the static poster under `prefers-reduced-motion`.
 
 **Out of scope.** Cropping all 15 game covers (`TR-F9`), regenerating favicons (`TR-F7`), or writing `tools/check-links.mjs` / `tools/check-assets.mjs` test suite (`TR-I1`).
 
 **Handoff.** File Handoff requests to `TR-D1` (move 4 legacy covers to `_source/covers/` and migrate `_projects/*.md` `cover:` to `TR-F9`), `TR-H3` (`_layouts/about.html` portrait replacement), `TR-C5` & `TR-H4` (`assets/video/station-boot.*` + `assets/video/station-boot-poster.webp` — align `TR-H4` `console.yml` path from `img/console/` to `video/` — + `assets/img/console/*`), and `TR-I1` (`tools/assets.manifest.json` budgets).
+
+**Handoff note — TR-F6 — Wave 1 Implementer — 2026-12-10**
+- What changed: Moved heavy legacy originals to `_source/legacy/`, deleted `assets/logo/`, `assets/chayanne.png`, `assets/tamal-rosita_logo_nowords.png`, and `assets/console-n64.png`, replaced active legacy PNGs (`tamal-rosita-logo.png`, `console-gameboy.png`, `godot-icon.png`, `vrm-icon.png`, `dani-cover.png`) with optimised ≤ 54 KB PNG-8 files, swapped `_layouts/about.html` portrait to `/assets/img/brand/mascot-tamal-256.webp`, created `tools/assets.manifest.json` + `tools/optimize-images.mjs`, exported console/splash sets, and encoded `assets/video/station-boot.{webm,mp4}` + poster.
+- Public API / hooks added or used: `node tools/optimize-images.mjs --check`; `assets/video/station-boot.{webm,mp4}` (`960×540`, `24 fps`, muted; `415,983` B WebM / `306,282` B MP4) + `station-boot-poster.webp` (`960×540`, `12,866` B); `assets/img/console/gamepi-hardware-{1200,600,300}.{webp,avif}` (`904×1200`, `452×600`, `226×300`, `6–29` KB), `theme-{boot,logo}.{webp,avif}` + `-640.webp` (`1280×720` / `640×360`, `14–41` KB), `splash-loading-{1280,640}.webp` (`1280×714` `42` KB / `640×357` `15` KB).
+- How to verify: `node tools/optimize-images.mjs --check` (`52 manifest outputs verified, 115 files in assets/ within ceilings`), `find assets -type f -size +250k`, `ffprobe` on `assets/video/station-boot.{webm,mp4}`.
+- Screenshots: N/A (asset pipeline & optimised media outputs).
+- Known gaps / follow-ups: Active legacy PNGs (`tamal-rosita-logo.png`, `console-gameboy.png`, `godot-icon.png`, `vrm-icon.png`, `dani-cover.png`, `{naia,boturini,spr64}.png`) remain optimised under `assets/` until Wave 2/3 (`TR-F9`/`TR-I7`) retires them.
+- Decisions made: `D-05`, `04 §9`.
 
 ---
 

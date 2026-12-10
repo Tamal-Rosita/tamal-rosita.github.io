@@ -87,7 +87,7 @@
 
 ### TR-H2 — i18n structure: namespaces, pairing, fallbacks
 - **Priority:** P0 | **Size:** S | **Wave:** 1 | **Lane:** L3 | **Depends:** A1 | **Closes:** F-05, F-07
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Establish the namespaced `_data/i18n/{en,es}.yml` contract, build a `ref`-based translation-pairing Liquid helper with graceful fallback for missing translations and `hreflang` output, define `_config.yml` `defaults:` for `lang` by path, and ship `tools/check-i18n.mjs`.
 
@@ -145,10 +145,10 @@
 - *Reads:* `_config.yml`, `_projects/*.md`
 
 **Acceptance.**
-- [ ] `_data/i18n/{en,es}.yml` define all required namespaces (`common`, `nav`, `home`, `lib`, `game`, `about`, `console`, `options`, `fx`, `trophy`, `toast`, `news`, `press`, `error404`).
-- [ ] `{% include helpers/lang-pair.html %}` resolves matching `ref` URLs across both `site.pages` and `site.projects`, sets `lang_pair_found: false` and routes to `/?untranslated=1` / `/es/?untranslated=1` when no counterpart exists, and sets `lang_pair_{en,es}_url` cleanly for `hreflang`.
-- [ ] `node tools/check-i18n.mjs` exits `0` on valid files and fails (`1`) when tested with a missing key, empty string, or mismatched `{token}`.
-- [ ] `_config.yml` `defaults:` verified via Handoff with `TR-A1` (`jekyll build` sets `<html lang="en|es">` automatically for root and `/es/` pages).
+- [x] `_data/i18n/{en,es}.yml` define all required namespaces (`common`, `nav`, `home`, `lib`, `game`, `about`, `console`, `options`, `fx`, `trophy`, `toast`, `news`, `press`, `error404`) plus `# legacy` continuity keys.
+- [x] `{% include helpers/lang-pair.html %}` resolves matching `ref` URLs across both `site.pages` and `site.projects`, sets `lang_pair_found: false` and routes to `/?untranslated=1` / `/es/?untranslated=1` when no counterpart exists, and sets `lang_pair_{en,es}_url` cleanly for `hreflang`.
+- [x] `node tools/check-i18n.mjs` exits `0` on valid files and fails (`1`) when tested with a missing key, empty string, or mismatched `{token}`.
+- [x] `_config.yml` `defaults:` verified via Handoff with `TR-A1` (`jekyll build` sets `<html lang="en|es">` automatically for root and `/es/` pages).
 
 **Fallback / a11y notes.** Language switch link always includes `hreflang` and `lang` attributes (`08-qa-a11y-perf.md §3`); missing translations degrade at Tier 0 to a valid link to the target language home page instead of a 404.
 
@@ -157,6 +157,14 @@
 **Handoff.**
 - File Handoff request to `TR-A1` (L1) for `_config.yml` `defaults:` block and `package.json` `"check:i18n"` script.
 - Consumed immediately by `TR-D1`, `TR-B1` (HUD nav toggle + toast trigger), `TR-B6` (`hreflang` in `seo.html`), and `TR-H1`.
+
+**Handoff note — TR-H2 — Wave 1 Implementer — 2026-12-10**
+- What changed: Rewrote `_data/i18n/{en,es}.yml` into the 14 canonical namespaces (preserving `nav.skip_to_content` and `# legacy` keys), created `_includes/helpers/lang-pair.html` and `tools/check-i18n.mjs`, and added `ref:` front matter to `{index,about,projects}.html` and `es/{index,about,projects}.html`.
+- Public API / hooks added or used: `{% include helpers/lang-pair.html %}` (`lang_pair_current`, `lang_pair_target`, `lang_pair_found`, `lang_pair_url`, `lang_pair_en_url`, `lang_pair_es_url`); `console.name: "Tamal Station"` (`D-03`); `node tools/check-i18n.mjs` / `npm --prefix tools run check:i18n`.
+- How to verify: `node tools/check-i18n.mjs` (`14 namespaces verified across en.yml & es.yml; 6 pages (3 ref pairs) checked`) and `BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/_site`.
+- Screenshots: N/A (i18n schema & Liquid helper).
+- Known gaps / follow-ups: Wave 2 `TR-H1` polishes final EN/ES copy; `TR-B1` and `TR-B6` consume `helpers/lang-pair.html`.
+- Decisions made: `D-03`, `04 §12 A-17`.
 
 ---
 

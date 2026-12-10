@@ -26,7 +26,7 @@ merge:   squash (or --no-ff); the issue's Status → done; 06 table row → done
 
 > **Branch note (D-01):** Because the integration branch is named `redesign`, Git cannot create `redesign/*` sub-branches (`refs/heads/redesign` is a file). Always branch per-issue work as `tr/<ID>-<slug>`.
 
-Local preview: `docker compose up` → http://localhost:4000 (or `bundle exec jekyll serve --livereload` if Ruby is installed). Test hooks: `?fx=0|1|2|3`, `?theme=`, `?motion=reduced`, `?debug=fx`, `?boot=1`.
+Local preview: `BUNDLE_PATH=vendor/bundle bundle exec jekyll serve --livereload` → http://localhost:4000 (one-shot build: `BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/_site`; or `docker compose up` via Docker). Test hooks: `?fx=0|1|2|3`, `?theme=`, `?motion=reduced`, `?debug=fx`, `?boot=1`.
 
 ### PR checklist (paste into PR body)
 
@@ -115,16 +115,24 @@ Report back with: issues completed, handoff notes, screenshots, blockers.
 
 ## 10. Running in Antigravity IDE on Artix Linux (runit) + Docker
 
-### 10.1 One-time host setup (Artix Linux / runit + Docker)
+### 10.1 One-time host setup (Artix Linux / runit + Native Ruby 3.4 or Docker)
 
-Ruby/Bundler are not installed natively on the host; Jekyll builds and live previews run in Docker (`Dockerfile` + `docker-compose.yml`). Host CLI tools already available natively: `node` v20.19.6, `npm`, `python3`, `git`, `magick` (WebP + AVIF), `ffmpeg` (`libvpx`, `libx264`, `libaom-av1`), `avifenc`, `woff2_compress`.
+`ruby` (`3.4.13`) and `ruby-bundler` are installed natively on the host with `github-pages` gems vendored in `vendor/bundle/` (`gem "erb"` is included in `Gemfile` for Ruby 3.4 compatibility). Host CLI tools already available natively: `node` v20.19.6, `npm`, `python3`, `git`, `magick` (WebP + AVIF), `ffmpeg` (`libvpx`, `libx264`, `libaom-av1`), `avifenc`, `woff2_compress`.
 
-1. Verify and start the Docker daemon under `runit`:
+**Option A — Native Jekyll (active host workflow):**
+```bash
+BUNDLE_PATH=vendor/bundle bundle install
+BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/_site
+BUNDLE_PATH=vendor/bundle bundle exec jekyll serve --livereload   # http://localhost:4000
+```
+
+**Option B — Docker workflow (if using containers):**
+1. Verify and start the Docker daemon under `runit` (Artix service name is **`docker`**, not `dockerd`):
    ```bash
-   sudo sv status dockerd
+   sudo sv status docker
    # If not enabled/running yet:
-   sudo ln -s /etc/runit/sv/dockerd /run/runit/service/
-   sudo sv up dockerd
+   sudo ln -s /etc/runit/sv/docker /run/runit/service/
+   sudo sv up docker
    ```
 2. Verify your user can talk to `/var/run/docker.sock` without `sudo`:
    ```bash
@@ -133,7 +141,7 @@ Ruby/Bundler are not installed natively on the host; Jekyll builds and live prev
 3. Verify live preview and one-shot Jekyll build:
    ```bash
    docker compose up -d                 # http://localhost:4000
-   docker compose run --rm jekyll bundle exec jekyll build
+   docker compose run --rm jekyll bundle exec jekyll build --destination /tmp/_site
    ```
 
 ### 10.2 Mode A (Recommended): Parallel orchestration inside Antigravity (`run_workflow` / parallel subagents)

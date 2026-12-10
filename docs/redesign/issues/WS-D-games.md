@@ -8,7 +8,7 @@
 
 ### TR-D1 — Game data model, `ref` pairing, import 15-game catalog
 - **Priority:** P0 | **Size:** L | **Wave:** 1 | **Lane:** L3 | **Depends:** A1, H2 | **Closes:** F-02, F-03, F-05
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Define the canonical game front-matter schema, migrate the 4 existing bilingual games without breaking their URLs, seed bilingual EN/ES entries for the remaining 11 studio games from `../05-assets.md §4` (15 total per `D-11`), and ship `tools/validate-games.mjs` to enforce schema, `ref` pairing, and asset integrity.
 
@@ -89,12 +89,12 @@
 - *Reads:* `../05-assets.md §4`, `../10-decisions.md` (D-11), `_data/categories.yml`
 
 **Acceptance.**
-- [ ] All 15 studio catalog entries from `05 §4` exist in `_projects/` as 30 bilingual files (`<ref>.md` + `es-<ref>.md`), and the bottom 6 itch.io recommendations are excluded per `D-11`.
-- [ ] Migrated 4 games keep exact existing URLs (`/projects/{naia,el-tesoro-de-boturini,super-penguin-rescue-64,dani-mi-verdad-e0}/` and `/es/projects/.../`).
-- [ ] `dani-mi-verdad-e0.md` has an English `description` ≤ 140 chars and `console: vr`.
-- [ ] Every game `description` is ≤ 140 characters in both EN and ES.
-- [ ] `node tools/validate-games.mjs` runs cleanly and exits `0` (and exits `1` when tested locally with a broken `ref` pair, > 140 char description, or missing image path).
-- [ ] `bundle exec jekyll build` completes with zero errors.
+- [x] All 15 studio catalog entries from `05 §4` exist in `_projects/` as 30 bilingual files (`<ref>.md` + `es-<ref>.md`), and the bottom 6 itch.io recommendations are excluded per `D-11`.
+- [x] Migrated 4 games keep exact existing URLs (`/projects/{naia,el-tesoro-de-boturini,super-penguin-rescue-64,dani-mi-verdad-e0}/` and `/es/projects/.../`).
+- [x] `dani-mi-verdad-e0.md` has an English `description` ≤ 140 chars and `console: vr`.
+- [x] Every game `description` is ≤ 140 characters in both EN and ES.
+- [x] `node tools/validate-games.mjs` runs cleanly and exits `0` (verified exiting `1` on broken `ref` pair, > 140 char description, or missing image path).
+- [x] `BUNDLE_PATH=vendor/bundle bundle exec jekyll build` completes with zero errors and zero missing-layout warnings (using Wave 1 `_layouts/game.html` shim).
 
 **Fallback / a11y notes.** `cover_pixel` ensures painterly covers never get blocky `image-rendering: pixelated` (F-10); `hidden: true` and `itch_only: true` preserve clean no-JS catalog structure without broken internal pages.
 
@@ -103,6 +103,14 @@
 **Handoff.**
 - Exposes canonical front-matter schema to TR-D2, TR-D3, TR-D4, TR-D6, TR-C3 (`featured: true`, `order`), TR-C6 (`jam`), and TR-F9 (`cover`, `cover_focus`).
 - Add Handoff request in `WS-A` if `_config.yml` `defaults` or `package.json` script registration is needed.
+
+**Handoff note — TR-D1 — Wave 1 Implementer — 2026-12-10**
+- What changed: Migrated the 4 existing bilingual games (`naia`, `el-tesoro-de-boturini`, `super-penguin-rescue-64`, `dani-mi-verdad-e0`) and created 11 bilingual `itch_only: true` stub pairs (30 `_projects/*.md` files total), created `assets/img/covers/placeholder-cover.webp` (`320×288`), created minimal Wave 1 `_layouts/game.html` shim (extending `base.html`), updated `docs/redesign/placeholders.md`, and created `tools/validate-games.mjs`.
+- Public API / hooks added or used: Canonical `_projects/*.md` front-matter schema (`layout: game`, `ref`, `lang`, `platform`, `engine`, `console`, `type`, `year`, `jam`, `status`, `play_url`, `featured`, `order`, `itch_only`, `hidden`, `sitemap: false` on stubs); `node tools/validate-games.mjs` / `npm --prefix tools run check:games`.
+- How to verify: `node tools/validate-games.mjs` (`30 files, 15 EN/ES ref pairs validated`); `BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/_site`.
+- Screenshots: N/A (data catalog & Wave 1 layout shim).
+- Known gaps / follow-ups: `_layouts/game.html` is a minimal Wave 1 shim (`TR-D3` replaces it in Wave 2); 11 `itch_only` stubs use `placeholder-cover.webp` until `TR-F9` crops real covers from `_source/covers/`; `super-penguin-rescue-64` and `itch_only` stubs retain `"TBD-owner"` metadata pending owner details (`D-11`). Legacy `/projects/` category grids render empty until Wave 2 `TR-D2` migrates `_layouts/projects.html` off `category:`.
+- Decisions made: `D-11`, `04 §12 A-19`.
 
 ---
 
