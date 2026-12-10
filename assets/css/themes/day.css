@@ -2,7 +2,7 @@
   html[data-theme="day"] {
     --tr-bg: #F6EEE3;
     --tr-surface: #EADFD0;
-    --tr-bg-deep: #DFD2C0;
+    --tr-bg-deep: #E5D9C8;
     --tr-border: #8C7760;
     --tr-text: #2A1A33;
     --tr-text-2: #513A5E;
@@ -22,10 +22,11 @@
   }
 
   @media (prefers-color-scheme: light) {
+    html.no-js:not([data-theme="dmg"]),
     :root:not([data-theme="night"]):not([data-theme="dmg"]) {
       --tr-bg: #F6EEE3;
       --tr-surface: #EADFD0;
-      --tr-bg-deep: #DFD2C0;
+      --tr-bg-deep: #E5D9C8;
       --tr-border: #8C7760;
       --tr-text: #2A1A33;
       --tr-text-2: #513A5E;
