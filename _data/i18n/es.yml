@@ -2,21 +2,135 @@
 # Spanish UI Strings & Content
 # ═══════════════════════════════════════
 
-# Navigation
+common:
+  studio_name: "Tamal Rosita"
+  external_hint: "(abre en pestaña nueva)"
+  sound_on: "Sonido: Activado"
+  sound_off: "Sonido: Desactivado"
+  storage_blocked: "Tu navegador bloquea guardado local; tus opciones aplican solo en esta visita."
+  back_to_top: "Volver arriba"
+  close: "Cerrar"
+  loading: "Cargando…"
+
 nav:
+  skip_to_content: "Ir al contenido"
   home: "Inicio"
   about: "Nosotros"
   projects: "Proyectos"
+  games: "Juegos"
+  console: "Consola"
+  news: "Novedades"
+  press: "Prensa"
+  options: "Opciones"
   lang_label: "EN"
-  skip_to_content: "Ir al contenido"
+  lang_switch_label: "Switch to English"
+  aria_main: "Navegación principal"
+  aria_mobile: "Navegación móvil"
+  sound_on: "Sonido: Activado"
+  sound_off: "Sonido: Desactivado"
 
-# Home page
 home:
   title: "Tamal Rosita"
   description: "Tamal Rosita — estudio indie experimental creando aventuras únicas con corazón y alma."
   social_heading: "Encuéntranos"
+  hero:
+    tagline: "Juegos Experimentales para Almas Raras."
+    sub: "Juegos arcade y de Game Boy hechos en México. Ahora corriendo en nuestras propias consolas y portátiles."
+    cta_start: "▶ INICIAR"
+    cta_itch: "Jugar en itch.io"
+    press_key: "Presiona cualquier tecla o toca para continuar"
+    mascot_boop: "Toca a la mascota tamal"
+  games:
+    eyebrow: "Selección de juego"
+    heading: "Cartuchos destacados"
+    all_cta: "Ver todos los juegos"
+    carousel_label: "Carrusel de juegos destacados"
+    prev: "Juego anterior"
+    next: "Siguiente juego"
+    play_now: "Jugar ahora"
+    play_itch: "Jugar en itch.io"
+    details_cta: "Detalles"
+  news:
+    eyebrow: "Bitácora"
+    heading: "Novedades"
+    all_cta: "Todas las novedades"
+    new_badge: "NUEVO"
+    empty: "Todavía no hay notas. ¡Vuelve pronto!"
+  station:
+    eyebrow: "Hardware propio"
+    heading: "Tamal Station"
+    lead: "Nuestra consola portátil en Raspberry Pi y tema de EmulationStation hechos para correr nuestros juegos."
+    sub: "Explora la secuencia de arranque, el prototipo de hardware y las pantallas del tema."
+    cta: "Ver {name}"
+    video_alt: "Vista previa del arranque de {name}"
+  jams:
+    eyebrow: "Partidas guardadas"
+    heading: "Historial de Game Jams"
+    sub: "Desde la Global Game Jam 2018 hasta aventuras de Game Boy en 2026."
+    list_label: "Hitos de game jams"
+  team:
+    eyebrow: "Selección de jugador"
+    heading: "Conoce al equipo"
+    about_cta: "Sobre el estudio"
+    collabs_heading: "Colaboraciones artísticas"
+  boot:
+    aria: "Pantalla de arranque del estudio"
+    typed: "TAMAL ROSITA"
+    hint: "Presiona cualquier tecla para saltar"
+    skip: "Saltar intro"
 
-# About page
+lib:
+  title: "Juegos"
+  description: "Explora los 15 juegos indie de Tamal Rosita para Game Boy, Web, PC, Arduboy y VR."
+  page_title: "Selección de juego"
+  filter_platform: "Plataforma"
+  filter_type: "Tipo"
+  filter_lang: "Idioma del juego"
+  filter_playable: "Jugable en navegador"
+  filter_all: "Todos"
+  search_label: "Buscar cartuchos"
+  search_placeholder: "Título, motor, jam…"
+  sort_label: "Ordenar por"
+  sort_newest: "Más recientes"
+  sort_az: "A–Z"
+  count_live: "Mostrando {count} de {total} cartuchos"
+  empty_title: "Ningún cartucho coincide. ¿Probamos soplar los contactos?"
+  empty_reset: "Limpiar filtros"
+  undated_heading: "Archivo"
+  all_itch_cta: "Todos los juegos en itch.io"
+
+game:
+  back_to_library: "← Volver a Juegos"
+  play_cta: "Jugar en itch.io"
+  source_cta: "Ver código"
+  itch_only_note: "Este cartucho vive directamente en itch.io."
+  specs_heading: "Ficha técnica"
+  spec_platform: "Plataforma"
+  spec_engine: "Motor"
+  spec_year: "Año"
+  spec_jam: "Game Jam"
+  spec_players: "Jugadores"
+  spec_controls: "Controles"
+  spec_languages: "Idiomas"
+  spec_playtime: "Duración"
+  spec_status: "Estado"
+  screenshots_heading: "Capturas"
+  credits_heading: "Créditos"
+  pager_label: "Navegación entre cartuchos"
+  prev_cart: "Cartucho anterior"
+  next_cart: "Siguiente cartucho"
+  related_heading: "Cartuchos relacionados"
+  share_btn: "Copiar enlace"
+  lightbox_prev: "Captura anterior"
+  lightbox_next: "Siguiente captura"
+  lightbox_close: "Cerrar visor"
+  lightbox_counter: "Captura {current} de {total}"
+  statuses:
+    released: "Publicado"
+    jam: "Juego de Jam"
+    prototype: "Prototipo"
+    early-access: "Acceso anticipado"
+
 about:
   title: "Nosotros"
   description: "Conoce a Tamal Rosita — un estudio indie experimental creando experiencias con corazón y alma."
@@ -38,7 +152,68 @@ about:
   collaborations_heading: "Colaboraciones Artísticas"
   connect_heading: "Conéctate Con Nosotros"
 
-# Projects page
+console:
+  name: "Tamal Station"
+  title: "Tamal Station"
+  description: "Consola portátil en Raspberry Pi y tema de EmulationStation creados por Tamal Rosita."
+  follow_cta: "Sigue las novedades"
+  statuses:
+    prototype: "Prototipo"
+    wip: "En progreso"
+    done: "Listo"
+
+options:
+  title: "Opciones"
+  dialog_label: "Opciones del sitio"
+  theme_label: "Tema"
+  theme_auto: "Auto"
+  theme_night: "Noche Arcade"
+  theme_dmg: "Game Boy (DMG)"
+  theme_day: "Día"
+  fx_label: "Efectos"
+  motion_label: "Movimiento"
+  sound_label: "Sonido"
+  crt_label: "Líneas CRT"
+  text_label: "Texto legible"
+  reset_btn: "Borrar datos locales"
+  reset_confirm: "¿Borrar preferencias, trofeos y puntajes guardados?"
+
+fx:
+  downgraded: "Bajamos los efectos para que corra fluido. Puedes ajustarlo en Opciones."
+  context_lost: "El video se reinició; cambiamos al modo seguro."
+  retry: "Reintentar efectos"
+
+trophy:
+  shelf_heading: "Vitrina de trofeos"
+  locked: "Bloqueado"
+  unlocked: "Desbloqueado"
+
+toast:
+  untranslated: "Aún no está en español — te trajimos al Inicio."
+  welcome_back: "De vuelta, Jugador 1. {count} novedades desde el {date}."
+  link_copied: "¡Enlace copiado!"
+  trophy_unlocked: "¡Trofeo desbloqueado: {name}!"
+  data_reset: "Datos locales borrados."
+
+news:
+  title: "Novedades"
+  description: "Novedades, devlog y lanzamientos de Tamal Rosita."
+  empty: "Todavía no hay notas. ¡Vuelve pronto!"
+
+press:
+  title: "Kit de Prensa"
+  description: "Logotipos oficiales, paleta, biografía del estudio y capturas de Tamal Rosita."
+  copy_bio: "Copiar texto"
+  download_zip: "Descargar Kit de Prensa"
+
+error404:
+  heading: "GAME OVER — ¿Continuar?"
+  countdown: "Volviendo a la pantalla de título en {seconds}…"
+  continue_btn: "Continuar"
+  insert_coin: "Inserta moneda"
+  message: "Esta ranura de cartucho está vacía."
+
+# legacy (drop at TR-I7)
 projects:
   title: "Proyectos"
   description: "Explora los juegos y proyectos creados por Tamal Rosita — aventuras indie en pixel art."
@@ -47,12 +222,10 @@ projects:
   collection_subtitle: "¡Haz clic en un cartucho para saber más!"
   all_games_btn: "Todos los Juegos en itch.io"
 
-# Project detail
 project:
   play_btn: "Jugar en itch.io"
   back_btn: "← Todos los Proyectos"
   screenshots_heading: "Capturas de Pantalla"
 
-# Footer
 footer:
   tagline: "Juegos Experimentales para Almas Raras."

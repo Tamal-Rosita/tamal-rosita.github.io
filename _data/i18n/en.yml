@@ -2,21 +2,135 @@
 # English UI Strings & Content
 # ═══════════════════════════════════════
 
-# Navigation
+common:
+  studio_name: "Tamal Rosita"
+  external_hint: "(opens in new tab)"
+  sound_on: "Sound: On"
+  sound_off: "Sound: Off"
+  storage_blocked: "Local saves blocked by browser settings; options apply to this visit only."
+  back_to_top: "Back to top"
+  close: "Close"
+  loading: "Loading…"
+
 nav:
+  skip_to_content: "Skip to content"
   home: "Home"
   about: "About"
   projects: "Projects"
+  games: "Games"
+  console: "Console"
+  news: "What's New"
+  press: "Press Kit"
+  options: "Options"
   lang_label: "ES"
-  skip_to_content: "Skip to content"
+  lang_switch_label: "Cambiar a Español"
+  aria_main: "Main navigation"
+  aria_mobile: "Mobile navigation"
+  sound_on: "Sound: On"
+  sound_off: "Sound: Off"
 
-# Home page
 home:
   title: "Tamal Rosita"
   description: "Tamal Rosita — experimental indie game studio crafting unique adventures with heart and soul."
   social_heading: "Find Us"
+  hero:
+    tagline: "Experimental Games for Weird Souls."
+    sub: "Arcade-style & Game Boy games made in Mexico. Now running on our own consoles and handhelds."
+    cta_start: "▶ START"
+    cta_itch: "Play on itch.io"
+    press_key: "Press any key or tap to continue"
+    mascot_boop: "Boop the tamal mascot"
+  games:
+    eyebrow: "Game Select"
+    heading: "Featured Cartridges"
+    all_cta: "Browse all games"
+    carousel_label: "Featured games carousel"
+    prev: "Previous game"
+    next: "Next game"
+    play_now: "Play now"
+    play_itch: "Play on itch.io"
+    details_cta: "Details"
+  news:
+    eyebrow: "Devlog"
+    heading: "What's New"
+    all_cta: "All updates"
+    new_badge: "NEW"
+    empty: "No devlog entries yet. Check back soon!"
+  station:
+    eyebrow: "Custom Hardware"
+    heading: "Tamal Station"
+    lead: "Our custom Raspberry Pi handheld and EmulationStation theme built to run our games."
+    sub: "Explore the boot sequence, hardware prototype, and theme screens."
+    cta: "See {name}"
+    video_alt: "{name} boot sequence preview"
+  jams:
+    eyebrow: "Save Files"
+    heading: "Game Jam Timeline"
+    sub: "From Global Game Jam 2018 to Game Boy adventures in 2026."
+    list_label: "Game jam milestones"
+  team:
+    eyebrow: "Player Select"
+    heading: "Meet the Crew"
+    about_cta: "About the studio"
+    collabs_heading: "Artistic Collaborations"
+  boot:
+    aria: "Studio boot screen"
+    typed: "TAMAL ROSITA"
+    hint: "Press any key to skip"
+    skip: "Skip boot"
 
-# About page
+lib:
+  title: "Games"
+  description: "Browse all 15 Tamal Rosita indie games across Game Boy, Web, PC, Arduboy, and VR."
+  page_title: "Game Select"
+  filter_platform: "Platform"
+  filter_type: "Type"
+  filter_lang: "In-game language"
+  filter_playable: "Playable in browser"
+  filter_all: "All"
+  search_label: "Search cartridges"
+  search_placeholder: "Title, engine, jam…"
+  sort_label: "Sort by"
+  sort_newest: "Newest"
+  sort_az: "A–Z"
+  count_live: "Showing {count} of {total} cartridges"
+  empty_title: "No cartridges match. Blow on the contacts?"
+  empty_reset: "Reset filters"
+  undated_heading: "Archive"
+  all_itch_cta: "All Games on itch.io"
+
+game:
+  back_to_library: "← Back to Games"
+  play_cta: "Play on itch.io"
+  source_cta: "View source"
+  itch_only_note: "This cartridge is hosted directly on itch.io."
+  specs_heading: "Spec Sheet"
+  spec_platform: "Platform"
+  spec_engine: "Engine"
+  spec_year: "Year"
+  spec_jam: "Game Jam"
+  spec_players: "Players"
+  spec_controls: "Controls"
+  spec_languages: "Languages"
+  spec_playtime: "Play time"
+  spec_status: "Status"
+  screenshots_heading: "Screenshots"
+  credits_heading: "Credits"
+  pager_label: "Cartridge navigation"
+  prev_cart: "Previous cartridge"
+  next_cart: "Next cartridge"
+  related_heading: "Related Cartridges"
+  share_btn: "Copy link"
+  lightbox_prev: "Previous screenshot"
+  lightbox_next: "Next screenshot"
+  lightbox_close: "Close lightbox"
+  lightbox_counter: "Screenshot {current} of {total}"
+  statuses:
+    released: "Released"
+    jam: "Jam Entry"
+    prototype: "Prototype"
+    early-access: "Early Access"
+
 about:
   title: "About"
   description: "Meet Tamal Rosita — an experimental indie game studio crafting experiences with heart and soul."
@@ -38,7 +152,68 @@ about:
   collaborations_heading: "Artistic Collaborations"
   connect_heading: "Connect With Us"
 
-# Projects page
+console:
+  name: "Tamal Station"
+  title: "Tamal Station"
+  description: "Custom Raspberry Pi handheld and EmulationStation theme built by Tamal Rosita."
+  follow_cta: "Follow for updates"
+  statuses:
+    prototype: "Prototype"
+    wip: "In progress"
+    done: "Ready"
+
+options:
+  title: "Options"
+  dialog_label: "Site Options"
+  theme_label: "Theme"
+  theme_auto: "Auto"
+  theme_night: "Night Arcade"
+  theme_dmg: "Game Boy (DMG)"
+  theme_day: "Daylight"
+  fx_label: "Effects"
+  motion_label: "Motion"
+  sound_label: "Sound"
+  crt_label: "CRT Scanlines"
+  text_label: "Readable text"
+  reset_btn: "Reset local data"
+  reset_confirm: "Reset all saved preferences, trophies, and high scores?"
+
+fx:
+  downgraded: "Effects lowered for smoother play. Change in Options."
+  context_lost: "Graphics reset — switched to safe mode."
+  retry: "Retry effects"
+
+trophy:
+  shelf_heading: "Trophy Shelf"
+  locked: "Locked"
+  unlocked: "Unlocked"
+
+toast:
+  untranslated: "That page isn't in English yet — landed on Home."
+  welcome_back: "Welcome back, Player 1. {count} new things since {date}."
+  link_copied: "Link copied!"
+  trophy_unlocked: "Trophy unlocked: {name}!"
+  data_reset: "Local data cleared."
+
+news:
+  title: "What's New"
+  description: "Devlog updates and releases from Tamal Rosita."
+  empty: "No devlog entries yet. Check back soon!"
+
+press:
+  title: "Press Kit"
+  description: "Official logos, palette, studio bio, and screenshots for Tamal Rosita."
+  copy_bio: "Copy text"
+  download_zip: "Download Press Kit"
+
+error404:
+  heading: "GAME OVER — Continue?"
+  countdown: "Returning to Title Screen in {seconds}…"
+  continue_btn: "Continue"
+  insert_coin: "Insert Coin"
+  message: "This cartridge slot is empty."
+
+# legacy (drop at TR-I7)
 projects:
   title: "Projects"
   description: "Explore the games and projects crafted by Tamal Rosita — indie pixel-art adventures."
@@ -47,12 +222,10 @@ projects:
   collection_subtitle: "Click a cartridge to learn more!"
   all_games_btn: "All Games on itch.io"
 
-# Project detail
 project:
   play_btn: "Play on itch.io"
   back_btn: "← All Projects"
   screenshots_heading: "Screenshots"
 
-# Footer
 footer:
   tagline: "Experimental Games for Weird Souls."

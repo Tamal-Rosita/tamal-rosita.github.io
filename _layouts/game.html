@@ -1,0 +1,54 @@
+---
+layout: base
+---
+{%- comment -%}
+  Minimal Wave-1 shim for _layouts/game.html (TR-D1).
+  Replaced in Wave 2 by TR-D3 (full 7-section Game detail template).
+{%- endcomment -%}
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[lang] -%}
+{%- assign lib_url = '/projects/' -%}
+{%- if lang == 'es' -%}
+  {%- assign lib_url = '/es/projects/' -%}
+{%- endif -%}
+
+<article class="tr-container tr-game-shim">
+  <p>
+    <a href="{{ lib_url | relative_url }}">{{ i18n.game.back_to_library | default: '← Back to Games' }}</a>
+  </p>
+
+  <header class="tr-game-shim__hero">
+    {%- if page.cover -%}
+    <div class="tr-game-shim__cover">
+      <img
+        src="{{ page.cover | relative_url }}"
+        alt="{{ page.title | escape }}"
+        {% if page.cover_pixel %}class="tr-pixel"{% endif %}
+        width="320"
+        height="288"
+        loading="eager"
+      />
+    </div>
+    {%- endif -%}
+
+    <div class="tr-game-shim__meta">
+      <h1>{{ page.title }}</h1>
+      {%- if page.tagline and page.tagline != 'TBD-owner' and page.tagline != '' -%}
+      <p>{{ page.tagline }}</p>
+      {%- endif -%}
+      <p>{{ page.description }}</p>
+
+      {%- if page.play_url -%}
+      <p>
+        <a class="tr-btn tr-btn--primary" href="{{ page.play_url }}" target="_blank" rel="noopener noreferrer">
+          ▶ {{ i18n.game.play_cta | default: 'Play on itch.io' }}
+        </a>
+      </p>
+      {%- endif -%}
+    </div>
+  </header>
+
+  <div class="tr-game-shim__body">
+    {{ content }}
+  </div>
+</article>
