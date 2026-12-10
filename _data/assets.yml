@@ -1,0 +1,35 @@
+# Ordered asset manifest consumed by _includes/assets-css.html and _includes/head.html
+# Slots allow parallel Wave 1/2 lanes to register files without touching layouts.
+
+preload_fonts: []
+
+css:
+  # [slot: fonts]
+
+  - href: /assets/css/reset.css
+    layer: reset
+  - href: /assets/css/tokens.css
+    layer: tokens
+  - href: /assets/css/base.css
+    layer: base
+  - href: /assets/css/layout.css
+    layer: layout
+
+  # [slot: components]
+
+  - href: /assets/css/themes/night.css
+    layer: themes
+  - href: /assets/css/themes/dmg.css
+    layer: themes
+  - href: /assets/css/themes/day.css
+    layer: themes
+
+  # [slot: pages]
+
+  # [slot: fx]
+
+  - href: /assets/css/print.css
+    layer: utilities
+    media: print
+
+js: []

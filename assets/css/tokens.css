@@ -1,0 +1,103 @@
+@layer tokens {
+  :root {
+    /* Core palette (Night default) */
+    --tr-void-900: #150E28;
+    --tr-night-800: #1C0D2F;
+    --tr-panel-700: #27183A;
+    --tr-line-600: #402563;
+    --tr-grid-500: #7B3FBF;
+    --tr-ink-50: #FEFEFC;
+    --tr-lilac-300: #B8A9E0;
+    --tr-muted-400: #A89BC4;
+    --tr-coral-400: #E78889;
+    --tr-coral-600: #BF6C6A;
+    --tr-husk-400: #D19574;
+    --tr-plate-300: #AEB4E8;
+    --tr-coin-400: #E2E6F3;
+    --tr-ok-400: #8BAC0F;
+
+    /* Semantic tokens (themes override ONLY these) */
+    --tr-bg: var(--tr-night-800);
+    --tr-bg-deep: var(--tr-void-900);
+    --tr-surface: var(--tr-panel-700);
+    --tr-border: var(--tr-line-600);
+    --tr-text: var(--tr-ink-50);
+    --tr-text-2: var(--tr-lilac-300);
+    --tr-text-3: var(--tr-muted-400);
+    --tr-accent: var(--tr-coral-400);
+    --tr-accent-press: var(--tr-coral-600);
+    --tr-accent-hi: #F4B1B1;
+    --tr-bevel-hi: var(--tr-accent-hi);
+    --tr-accent-2: var(--tr-husk-400);
+    --tr-info: var(--tr-plate-300);
+    --tr-focus: var(--tr-plate-300);
+    --tr-on-accent: var(--tr-night-800);
+    --tr-coin: var(--tr-coin-400);
+    --tr-ok: var(--tr-ok-400);
+    --tr-grid: var(--tr-grid-500);
+    --tr-sky-horizon: #2A1245;
+
+    /* Pixel unit */
+    --tr-px: 4px;
+
+    /* Typography */
+    --tr-font-ui: 'Jersey 15', 'Atkinson Hyperlegible', system-ui, sans-serif;
+    --tr-font-label: 'Press Start 2P', ui-monospace, monospace;
+    --tr-font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+    /* Type scale */
+    --tr-text-xs: 0.75rem;
+    --tr-text-sm: 0.875rem;
+    --tr-text-md: 1rem;
+    --tr-text-lg: 1.25rem;
+    --tr-text-xl: 1.5rem;
+    --tr-text-2xl: 2rem;
+    --tr-text-3xl: 3rem;
+    --tr-text-4xl: 4.5rem;
+    --tr-text-h1: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+    --tr-text-h2: clamp(1.75rem, 2.5vw + 1rem, 2.75rem);
+    --tr-text-h3: clamp(1.25rem, 1vw + 1rem, 1.5rem);
+
+    /* Spacing scale (art pixels) */
+    --tr-space-1: calc(var(--tr-px) * 1);
+    --tr-space-2: calc(var(--tr-px) * 2);
+    --tr-space-3: calc(var(--tr-px) * 3);
+    --tr-space-4: calc(var(--tr-px) * 4);
+    --tr-space-6: calc(var(--tr-px) * 6);
+    --tr-space-8: calc(var(--tr-px) * 8);
+    --tr-space-12: calc(var(--tr-px) * 12);
+    --tr-space-16: calc(var(--tr-px) * 16);
+
+    /* Motion */
+    --tr-dur-fast: 120ms;
+    --tr-dur-med: 220ms;
+    --tr-dur-slow: 480ms;
+    --tr-ease-step: steps(4, end);
+    --tr-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    /* Layout */
+    --tr-max: 72rem;
+    --tr-gutter: clamp(1rem, 4vw, 2.5rem);
+    --tr-nav-h: max(48px, calc(var(--tr-px) * 12));
+
+    /* Z-index scale */
+    --tr-z-bg: -1;
+    --tr-z-content: 1;
+    --tr-z-nav: 50;
+    --tr-z-dialog: 80;
+    --tr-z-toast: 90;
+    --tr-z-boot: 100;
+  }
+
+  @media (max-width: 1279px) {
+    :root {
+      --tr-px: 3px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    :root {
+      --tr-px: 2px;
+    }
+  }
+}
