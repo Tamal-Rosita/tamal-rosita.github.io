@@ -1,0 +1,41 @@
+---
+layout: game
+ref: godot-vrm-viewer
+lang: en
+title: "Godot VRM Viewer"
+tagline: "TBD-owner"
+description: "A VRM model viewer based on the V-Sekai plugin for Godot game engine."
+cover: /assets/img/covers/placeholder-cover.webp
+cover_focus: "50% 50%"
+cover_pixel: false
+screenshots: []
+platform:
+  - pc
+  - browser
+  - vr
+engine: "Godot"
+console: vr
+type: tool
+year: "TBD-owner"
+jam: null
+status: released
+play_url: "https://tamalrosita.itch.io/godot-vrm-viewer"
+source_url: null
+featured: false
+order: 999
+players: "TBD-owner"
+controls: "TBD-owner"
+languages:
+  - TBD-owner
+playtime: "TBD-owner"
+accent: "--tr-plate-300"
+credits: []
+license: null
+itch_only: true
+sitemap: false
+hidden: false
+og_image: null
+permalink: /projects/godot-vrm-viewer/
+---
+
+A VRM model viewer based on the V-Sekai plugin for Godot game engine.
