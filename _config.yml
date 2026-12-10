@@ -8,6 +8,26 @@ collections:
     output: true
     permalink: /projects/:slug/
 
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: "en"
+  - scope:
+      path: "es"
+    values:
+      lang: "es"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "game"
+      lang: "en"
+
 google_analytics: "G-JF510QX21V"
 
 # Exclude dev files from the built site
@@ -22,3 +42,8 @@ exclude:
   - docs/
   - .editables/
   - vendor/
+  - _source/
+  - tools/
+  - node_modules/
+  - package.json
+  - package-lock.json
