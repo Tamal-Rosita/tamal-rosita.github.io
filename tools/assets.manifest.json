@@ -1,0 +1,146 @@
+{
+  "$schema": "assets.manifest.v1",
+  "ceilingBytes": 256000,
+  "videoCeilingBytes": 614400,
+  "entries": [
+    {
+      "id": "brand-mascot",
+      "source": "_source/splash/Chest_logo.png",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/brand/mascot-tamal-256.webp", "width": 256, "format": "webp", "maxBytes": 15360 },
+        { "path": "assets/img/brand/mascot-tamal-256.png", "width": 256, "format": "png8", "maxBytes": 61440 },
+        { "path": "assets/img/brand/mascot-tamal-512.webp", "width": 512, "format": "webp", "maxBytes": 35840 },
+        { "path": "assets/img/brand/mascot-tamal-512.png", "width": 512, "format": "png8", "maxBytes": 102400 },
+        { "path": "assets/img/brand/mascot-tamal-1024.webp", "width": 1024, "format": "webp", "maxBytes": 61440 },
+        { "path": "assets/img/brand/mascot-tamal-1024.png", "width": 1024, "format": "png8", "maxBytes": 256000 }
+      ]
+    },
+    {
+      "id": "brand-wordmarks",
+      "source": "_source/splash/Chest_logo.png",
+      "kind": "pixel",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/brand/logo-wordmark.png", "width": 196, "height": 98, "format": "png8", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark.webp", "width": 196, "height": 98, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-horiz-light-1x.png", "width": 186, "height": 18, "format": "png8", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-horiz-light-1x.webp", "width": 186, "height": 18, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-horiz-light-2x.png", "width": 372, "height": 36, "format": "png8", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-horiz-light-2x.webp", "width": 372, "height": 36, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-horiz-light-3x.png", "width": 558, "height": 54, "format": "png8", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-horiz-light-3x.webp", "width": 558, "height": 54, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-horiz-dark-1x.png", "width": 186, "height": 18, "format": "png8", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-horiz-dark-1x.webp", "width": 186, "height": 18, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-horiz-dark-2x.png", "width": 372, "height": 36, "format": "png8", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-horiz-dark-2x.webp", "width": 372, "height": 36, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-horiz-dark-3x.png", "width": 558, "height": 54, "format": "png8", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-horiz-dark-3x.webp", "width": 558, "height": 54, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-stacked-light-1x.png", "width": 98, "height": 49, "format": "png8", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-stacked-light-1x.webp", "width": 98, "height": 49, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-stacked-light-2x.png", "width": 196, "height": 98, "format": "png8", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-stacked-light-2x.webp", "width": 196, "height": 98, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-stacked-light-3x.png", "width": 294, "height": 147, "format": "png8", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-stacked-light-3x.webp", "width": 294, "height": 147, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-stacked-dark-1x.png", "width": 98, "height": 49, "format": "png8", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-stacked-dark-1x.webp", "width": 98, "height": 49, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-stacked-dark-2x.png", "width": 196, "height": 98, "format": "png8", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-stacked-dark-2x.webp", "width": 196, "height": 98, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-stacked-dark-3x.png", "width": 294, "height": 147, "format": "png8", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/brand/logo-wordmark-stacked-dark-3x.webp", "width": 294, "height": 147, "format": "webp", "lossless": true, "maxBytes": 30720 }
+      ]
+    },
+    {
+      "id": "legacy-tamal-rosita-logo",
+      "source": "_source/legacy/tamal-rosita-logo.png",
+      "kind": "painterly",
+      "outputs": [
+        { "path": "assets/tamal-rosita-logo.png", "width": 512, "height": 512, "fit": "inside", "format": "png8", "quality": 85, "maxBytes": 81920 }
+      ]
+    },
+    {
+      "id": "legacy-console-gameboy",
+      "source": "_source/legacy/console-gameboy.png",
+      "kind": "pixel",
+      "outputs": [
+        { "path": "assets/console-gameboy.png", "width": 256, "height": 256, "fit": "inside", "format": "png8", "quality": 90, "maxBytes": 81920 }
+      ]
+    },
+    {
+      "id": "legacy-godot-icon",
+      "source": "_source/legacy/godot-icon.png",
+      "kind": "painterly",
+      "outputs": [
+        { "path": "assets/godot-icon.png", "width": 256, "height": 256, "fit": "inside", "format": "png8", "quality": 85, "maxBytes": 81920 }
+      ]
+    },
+    {
+      "id": "legacy-vrm-icon",
+      "source": "_source/legacy/vrm-icon.png",
+      "kind": "painterly",
+      "outputs": [
+        { "path": "assets/vrm-icon.png", "width": 256, "height": 256, "fit": "inside", "format": "png8", "quality": 85, "maxBytes": 81920 }
+      ]
+    },
+    {
+      "id": "legacy-dani-cover",
+      "source": "_source/legacy/dani-cover.png",
+      "kind": "painterly",
+      "outputs": [
+        { "path": "assets/dani-cover.png", "width": 400, "fit": "inside", "format": "png8", "quality": 80, "maxBytes": 81920 }
+      ]
+    },
+    {
+      "id": "console-gamepi-hardware",
+      "source": "_source/consoles/GamePi_Custom_BatoceraLinux.jpg",
+      "kind": "photo",
+      "outputs": [
+        { "path": "assets/img/console/gamepi-hardware-1200.webp", "width": 904, "height": 1200, "fit": "inside", "format": "webp", "quality": 80, "maxBytes": 92160 },
+        { "path": "assets/img/console/gamepi-hardware-1200.avif", "width": 904, "height": 1200, "fit": "inside", "format": "avif", "quality": 50, "maxBytes": 92160 },
+        { "path": "assets/img/console/gamepi-hardware-600.webp", "width": 452, "height": 600, "fit": "inside", "format": "webp", "quality": 80, "maxBytes": 40960 },
+        { "path": "assets/img/console/gamepi-hardware-600.avif", "width": 452, "height": 600, "fit": "inside", "format": "avif", "quality": 50, "maxBytes": 40960 },
+        { "path": "assets/img/console/gamepi-hardware-300.webp", "width": 226, "height": 300, "fit": "inside", "format": "webp", "quality": 80, "maxBytes": 20480 },
+        { "path": "assets/img/console/gamepi-hardware-300.avif", "width": 226, "height": 300, "fit": "inside", "format": "avif", "quality": 50, "maxBytes": 20480 }
+      ]
+    },
+    {
+      "id": "console-theme-boot",
+      "source": "_source/splash/boot-logo.png",
+      "kind": "painterly",
+      "outputs": [
+        { "path": "assets/img/console/theme-boot.webp", "width": 1280, "height": 720, "fit": "inside", "format": "webp", "quality": 80, "maxBytes": 122880 },
+        { "path": "assets/img/console/theme-boot.avif", "width": 1280, "height": 720, "fit": "inside", "format": "avif", "quality": 50, "maxBytes": 122880 },
+        { "path": "assets/img/console/theme-boot-640.webp", "width": 640, "height": 360, "fit": "inside", "format": "webp", "quality": 80, "maxBytes": 46080 }
+      ]
+    },
+    {
+      "id": "console-theme-logo",
+      "source": "_source/splash/logo.png",
+      "kind": "painterly",
+      "outputs": [
+        { "path": "assets/img/console/theme-logo.webp", "width": 1280, "height": 720, "fit": "inside", "format": "webp", "quality": 80, "maxBytes": 122880 },
+        { "path": "assets/img/console/theme-logo.avif", "width": 1280, "height": 720, "fit": "inside", "format": "avif", "quality": 50, "maxBytes": 122880 },
+        { "path": "assets/img/console/theme-logo-640.webp", "width": 640, "height": 360, "fit": "inside", "format": "webp", "quality": 80, "maxBytes": 46080 }
+      ]
+    },
+    {
+      "id": "console-splash-loading",
+      "source": "_source/splash/Gemini_Generated_TamalRosita-loading-splash.jpg",
+      "kind": "photo",
+      "outputs": [
+        { "path": "assets/img/console/splash-loading-1280.webp", "width": 1280, "fit": "inside", "format": "webp", "quality": 80, "maxBytes": 92160 },
+        { "path": "assets/img/console/splash-loading-640.webp", "width": 640, "fit": "inside", "format": "webp", "quality": 80, "maxBytes": 35840 }
+      ]
+    },
+    {
+      "id": "video-station-boot-poster",
+      "source": "_source/splash/TamalRositaSplashVideo.mp4",
+      "kind": "photo",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/video/station-boot-poster.webp", "width": 960, "height": 540, "format": "webp", "maxBytes": 46080 }
+      ]
+    }
+  ]
+}
