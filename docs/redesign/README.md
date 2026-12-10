@@ -8,7 +8,7 @@
 The studio's three public surfaces — **itch.io profile**, **EmulationStation boot/loading splash** for the custom Raspberry-Pi console, and **this website** — currently look like three different brands. The redesign unifies them into one metaphor: *the website is the studio's own console booting up.*
 
 - **Look:** "Night Arcade" — deep-purple night, synthwave perspective grid, chunky pixel UI, warm coral/corn-husk accents, and the **hand-painted tamal mascot** as the signature hero. Game Boy-green (**DMG**) and **Day** themes as alternates.
-- **Experience:** a short skippable boot → a **title screen** → a **Game Select carousel** of cartridges → a full searchable library of all 21 games → a **Console page** that tells the Raspberry-Pi story → jam timeline, team "Player Select", news. Plus trophies, a 30-second mini-game, easter eggs, and a feed — reasons to come back.
+- **Experience:** a short skippable boot → a **title screen** → a **Game Select carousel** of cartridges → a full searchable library of all 15 games → a **Console page** that tells the Raspberry-Pi story → jam timeline, team "Player Select", news. Plus trophies, a 30-second mini-game, easter eggs, and a feed — reasons to come back.
 - **Tech:** Jekyll + plain CSS (`@layer` + tokens) + ES modules. **three.js and custom shaders** (perspective grid, starfield, CRT post-process, dithered palette backgrounds, 3D cartridge carousel) as *progressive enhancement* in four tiers. **Tier 0 (no JS, no WebGL) is a complete, fast, accessible site.** A runtime governor steps effects down on slow devices; users control effects in Options.
 
 ## 2. Reading order
@@ -20,7 +20,7 @@ The studio's three public surfaces — **itch.io profile**, **EmulationStation b
 | 02 | [UX strategy & IA](02-ux-strategy-and-ia.md) | goals, personas, site map, page structure, return-visit systems, metrics | UX, content, front-end |
 | 03 | [Art direction](03-art-direction.md) | palette, themes, fonts, pixel grid, components, motion, effects, tokens | designers, CSS, art |
 | 04 | [Technical architecture](04-technical-architecture.md) | tiers & fallbacks, file layout, **contracts**, three.js delivery, shaders, budgets | engineers |
-| 05 | [Assets](05-assets.md) | inventory, verdicts, what to produce, pipeline, 21-game catalog seed | art, content |
+| 05 | [Assets](05-assets.md) | inventory, verdicts, what to produce, pipeline, 15-game catalog seed | art, content |
 | 06 | [Backlog](06-backlog.md) | **master issue table**, waves, dependency graph, lanes, ownership | project lead, all agents |
 | – | [Issues](issues/) | **68 issue specs** by workstream (≈ 55k words): [A Foundation](issues/WS-A-foundation.md) · [B Layout & nav](issues/WS-B-layout-navigation.md) · [C Home](issues/WS-C-home.md) · [D Games](issues/WS-D-games.md) · [E WebGL](issues/WS-E-webgl.md) · [F Art & assets](issues/WS-F-art-assets.md) · [G Engagement](issues/WS-G-engagement.md) · [H Content & i18n](issues/WS-H-content-i18n.md) · [I Quality & release](issues/WS-I-quality-release.md) | the agent doing the work |
 | 07 | [Agent playbook](07-agent-playbook.md) | rules, workflow, PR checklist, handoff templates, kickoff prompt | all agents |
@@ -32,9 +32,9 @@ The studio's three public surfaces — **itch.io profile**, **EmulationStation b
 
 - [x] **`git pull`** on `main`: the remote has one commit (`2a67770 Add splash assets for retro console theming`) that this local clone does not. `assets/splash/` (boot/loading splash, logos, 10 s boot video, `.kra` masters) is required by Waves 1–2.
 - [x] Skim **`10-decisions.md` → Open questions** and answer any you care about; every question has a default, so none block the start. Most valuable: D-07 (wordmark font), D-11 (which itch.io games to show), D-05 (console photos), D-24 (team portraits).
-- [ ] Export (or approve downloading) **cover images** for the 21 games into `_source/covers/` (itch thumbnails are 315×250; originals are better).
+- [x] Export (or approve downloading) **cover images** for the 15 games into `_source/covers/` (itch thumbnails are 315×250; originals are better). -> Missing originals are the itch.io versions for now, will replace later.
 - [x] Decide analytics (D-09) before TR-I6.
-- [ ] Create branch `redesign/main` (TR-A1 does this if you prefer to delegate it).
+- [x] Create branch `redesign/main` (TR-A1 does this if you prefer to delegate it).
 
 ## 4. How delegation works
 

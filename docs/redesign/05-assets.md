@@ -125,27 +125,21 @@ Legend — **Producer**: `PA` pixel-art agent/artist · `FX` WebGL agent · `ENG
 
 | # | Title | itch description | On site | Probable platform/engine (verify) |
 |---|---|---|---|---|
-| 1 | Frutiger Escape | Escape from the Frutiger Aero horrors in this 2000s corporate combat simulator. | – | PC/Web (?) |
-| 2 | Flappy BACON-A-TOR | Flappy bird but with a eggy baconator | – | Web (?) |
-| 3 | Supermassive Whitehole | Seize some space capital before the supermassive whitehole catches you! Arduboy game for the 1-BIT JAM 14 | – | **Arduboy**, jam 1-BIT JAM 14 |
+| 1 | Frutiger Escape | Escape from the Frutiger Aero horrors in this 2000s corporate combat simulator. | – | PC/Web (Godot Engine) |
+| 2 | Flappy BACON-A-TOR | Flappy bird but with a eggy baconator | – | Web/Mobile (Unity Engine)) |
+| 3 | Supermassive Whitehole | Seize some space capital before the supermassive whitehole catches you! Arduboy game for the 1-BIT JAM 14 | – | **Arduboy**, jam 1-BIT JAM 14 (Arduno,C++) |
 | 4 | NAIA | Aventura prehistórica en la península de Yucatán hecha en GB Studio. MGWJ 2026: Conservación del Patrimonio Subacuático | ✔ | **Game Boy** (GB Studio), jam MGWJ 2026 |
-| 5 | Dani: Mi Verdad – Episodio 0 (Piloto) | Episodio 0 (Piloto): Detrás del Telón. Novela visual 3D con temática de Día de Muertos y Panteones. | ✔ | VRM / Godot |
+| 5 | Dani: Mi Verdad – Episodio 0 (Piloto) | Episodio 0 (Piloto): Detrás del Telón. Novela visual 3D con temática de Día de Muertos y Panteones. | ✔ | PC/Web (Godot Engine / VRM) |
 | 6 | El Tesoro de Boturini | Aventura gráfica hecha en GB Studio para la Mini Game Work Jam 2025: Conservación de Patrimonio Documental | ✔ | **Game Boy** (GB Studio), jam MGWJ 2025 |
-| 7 | Dope Me Laugh | GGJ 2024 "Make me laugh" | – | Jam (GGJ 2024) |
-| 8 | Dye my Roots HEX | GGJ 2023 – Help Ms Kelly to fade non-dyed hair roots. | – | Jam (GGJ 2023) |
-| 9 | Super Penguin Rescue 64 | Rescue baby penguins thrown uncarefully from a cliff | ✔ | Godot, N64-style 3D |
-| 10 | Lost in the Deep | GGJ 2021 – Back to the surface… if you can. | – | Jam (GGJ 2021) |
-| 11 | BOOM! Destroy Planets | Funny outer space musical memory game | – | ? |
-| 12 | Lighter | GGJ 2019 – Home is where light is… light it up! | – | Jam (GGJ 2019) |
-| 13 | Godot VRM Viewer | A VRM model viewer based on the V-Sekai plugin for Godot game engine. | – | Tool (Godot) |
-| 14 | Mañitas (Early Access) | Mañitas: cazador de fantasmas | – | ? |
-| 15 | Chicken Flu! | GGJ 2018 | – | Jam (GGJ 2018) |
-| 16 | Taiyaki Fabulous Museum of Fish | Nonogram Exploration Adventure | – | ? (GB Studio?) |
-| 17 | El Tesoro de Boturini (second listing) | same description as #6 | ✔ | duplicate/other language on itch — decide |
-| 18 | GB Picross Prototype | A small prototype for a picross game made in GB studio. | – | **Game Boy** (GB Studio) |
-| 19 | Deep Forest | Magical adventure in a wicked forest. | – | ? |
-| 20 | Kaiju Kai Kai | Daily adventures of Kaiju Kai Kai | – | ? |
-| 21 | The Beatles Help! – DEMO | A collection of mini-games based on Help! | – | ? |
+| 7 | Dope Me Laugh | GGJ 2024 "Make me laugh" | – | Web (Godot Engine) Jam (GGJ 2024) |
+| 8 | Dye my Roots HEX | GGJ 2023 – Help Ms Kelly to fade non-dyed hair roots. | – | RaspberryPi/Web (Godot Engine) Jam (GGJ 2023) |
+| 9 | Super Penguin Rescue 64 | Rescue baby penguins thrown uncarefully from a cliff | ✔ | RaspberryPi/Web (Godot), N64-style 3D |
+| 10 | Lost in the Deep | GGJ 2021 – Back to the surface… if you can. | – | PC (Unity Engine) Jam (GGJ 2021) |
+| 11 | BOOM! Destroy Planets | Funny outer space musical memory game | – | Web/Mobile (Unity)  |
+| 12 | Lighter | GGJ 2019 – Home is where light is… light it up! | – | Web/PC (Unity) Jam (GGJ 2019) |
+| 13 | Godot VRM Viewer | A VRM model viewer based on the V-Sekai plugin for Godot game engine. | – | PC/Web Tool (Godot) |
+| 14 | Mañitas (Early Access) | Mañitas: cazador de fantasmas | – | PC/Consoles (Unity) |
+| 15 | Chicken Flu! | GGJ 2018 | – | PC (Unity) Jam (GGJ 2018) |
 
 Cover images for all of the above are available at `img.itch.zone` (315×250 thumbnails). **Do not hot-link** — the owner exports covers (or approves downloading them) into `_source/covers/` and TR-F9 processes them. Licence/rights note: the Beatles-themed entry and any third-party-asset games need an owner decision on whether to show them on the main site (D-11).
 

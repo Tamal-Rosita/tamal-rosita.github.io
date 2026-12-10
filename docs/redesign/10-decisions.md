@@ -46,3 +46,4 @@
 | Date | Change | By |
 |---|---|---|
 | 2026-12-09 | Initial plan, audit, architecture and backlog created | Planning agent |
+| 2026-12-10 | Added decisions by owner on some of the open questions, others set to default. | Owner |
