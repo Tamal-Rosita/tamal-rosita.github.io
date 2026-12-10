@@ -1,0 +1,22 @@
+{% assign lang = page.lang | default: 'en' %}
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="no-js" data-theme="night" data-fx="0" data-motion="full" data-sound="off" data-text="pixel" data-crt="60">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  <a class="tr-skip-link" href="#main">{{ site.data.i18n[lang].nav.skip_to_content | default: "Skip to content" }}</a>
+
+  <header class="tr-hud" data-hud></header>
+
+  <main id="main" tabindex="-1">
+    {{ content }}
+  </main>
+
+  <footer class="tr-footer"></footer>
+
+  {% include components/toast.html %}
+
+  <script type="module" src="{{ '/assets/js/core/main.js' | relative_url }}"></script>
+</body>
+</html>

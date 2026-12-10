@@ -1,4 +1,5 @@
-{% assign i18n_page = site.data.i18n[page.lang][page.i18n_key] %}
+{% assign head_lang = page.lang | default: 'en' %}
+{% assign i18n_page = site.data.i18n[head_lang][page.i18n_key] %}
 {% assign page_title = page.title | default: i18n_page.title %}
 {% assign page_description = page.description | default: i18n_page.description | default: site.description %}
 {% if page_title and page_title != site.title %}
@@ -10,12 +11,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{{ full_title }}</title>
 <meta name="description" content="{{ page_description }}" />
+<meta name="theme-color" content="#1C0D2F" />
+{% if page.noindex or page.itch_only %}<meta name="robots" content="noindex, nofollow" />{% endif %}
 <link rel="canonical" href="{{ page.url | absolute_url }}" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap"
-  rel="stylesheet" />
-<link rel="stylesheet" href="{{ '/style.css' | relative_url }}" />
+
+{% for href in site.data.assets.preload_fonts %}
+<link rel="preload" as="font" type="font/woff2" href="{{ href | relative_url }}" crossorigin />
+{% endfor %}
+
+{% include head-boot.html %}
+{% include assets-css.html %}
 
 <!-- Favicons -->
 <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" sizes="any">

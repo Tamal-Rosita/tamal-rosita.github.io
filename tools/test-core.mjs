@@ -659,3 +659,39 @@ test('settings.js degrades gracefully when storage is completely blocked', async
     ctx.restore();
   }
 });
+
+// ---------------------------------------------------------------------------
+// 5. fx-loader.js (Wave 1 tier < 2 zero-fetch & tier >= 2 graceful fallback)
+// ---------------------------------------------------------------------------
+
+test('fx-loader.js returns early for tier < 2 and falls back gracefully on missing fx/index.js', async () => {
+  const ctx = await loadSettingsInBrowserMock({ search: '' });
+  let removedHidden = false;
+  ctx.doc.querySelector = () => null;
+  ctx.doc.querySelectorAll = (selector) => {
+    if (selector === '[data-fx-fallback]') {
+      return [{ removeAttribute(attr) { if (attr === 'hidden') removedHidden = true; } }];
+    }
+    return [];
+  };
+
+  try {
+    const fxEvents = [];
+    ctx.doc.addEventListener('tr:fxfail', (e) => fxEvents.push(e.detail));
+
+    const fxLoaderUrl = `${pathToFileURL(path.join(repoRoot, 'assets/js/core/fx-loader.js')).href}?test=${Math.random()}`;
+    const { maybeLoadFX } = await import(fxLoaderUrl);
+
+    assert.equal(await maybeLoadFX({ tier: 0 }), null);
+    assert.equal(await maybeLoadFX({ tier: 1 }), null);
+    assert.equal(fxEvents.length, 0);
+
+    const res = await maybeLoadFX({ tier: 2 });
+    assert.equal(res, null);
+    assert.equal(ctx.doc.documentElement.dataset.fx, '1');
+    assert.equal(removedHidden, true);
+    assert.deepEqual(fxEvents, [{ reason: 'load-failed' }]);
+  } finally {
+    ctx.restore();
+  }
+});
