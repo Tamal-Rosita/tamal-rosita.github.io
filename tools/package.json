@@ -1,0 +1,14 @@
+{
+  "name": "tamal-rosita-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:i18n": "node check-i18n.mjs",
+    "check:games": "node validate-games.mjs",
+    "check:images": "node optimize-images.mjs --check"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.1.0",
+    "sharp": "^0.33.0"
+  }
+}

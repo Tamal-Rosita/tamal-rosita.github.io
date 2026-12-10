@@ -3,4 +3,9 @@ vendor/
 _site/
 .bundle/
 .sass-cache/
+.jekyll-cache/
 Gemfile.lock
+
+# Node / Dev tools
+node_modules/
+tools/node_modules/
