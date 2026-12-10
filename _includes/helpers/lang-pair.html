@@ -1,0 +1,77 @@
+{%- comment -%}
+  Helper: _includes/helpers/lang-pair.html
+  Contract (TR-H2):
+    Pure Liquid helper that resolves translation pairs by `page.ref` across
+    `site.projects`, `site.pages`, and `site.posts` without emitting visible HTML.
+
+  Usage:
+    {% include helpers/lang-pair.html %}
+
+  Inputs (from `page`):
+    - page.ref   (shared translation key, e.g. "home", "about", "naia")
+    - page.lang  ("en" | "es", defaults to "en")
+    - page.url
+
+  Outputs (assigned in caller scope):
+    - lang_pair_current : "en" | "es"
+    - lang_pair_target  : "es" | "en"
+    - lang_pair_found   : true | false
+    - lang_pair_url     : counterpart URL, or "/es/?untranslated=1" / "/?untranslated=1" fallback
+    - lang_pair_en_url  : exact EN URL or nil when no EN version exists
+    - lang_pair_es_url  : exact ES URL or nil when no ES version exists
+{%- endcomment -%}
+{%- assign lang_pair_current = page.lang | default: 'en' -%}
+{%- if lang_pair_current == 'es' -%}
+  {%- assign lang_pair_target = 'en' -%}
+{%- else -%}
+  {%- assign lang_pair_current = 'en' -%}
+  {%- assign lang_pair_target = 'es' -%}
+{%- endif -%}
+{%- assign lang_pair_found = false -%}
+{%- assign lang_pair_alt_url = nil -%}
+{%- if page.ref and page.ref != '' -%}
+  {%- for item in site.projects -%}
+    {%- assign item_lang = item.lang | default: 'en' -%}
+    {%- if item.ref == page.ref and item_lang == lang_pair_target -%}
+      {%- assign lang_pair_found = true -%}
+      {%- assign lang_pair_alt_url = item.url -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- unless lang_pair_found -%}
+    {%- for item in site.pages -%}
+      {%- assign item_lang = item.lang | default: 'en' -%}
+      {%- if item.ref == page.ref and item_lang == lang_pair_target -%}
+        {%- assign lang_pair_found = true -%}
+        {%- assign lang_pair_alt_url = item.url -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endunless -%}
+  {%- unless lang_pair_found -%}
+    {%- if site.posts and site.posts.size > 0 -%}
+      {%- for item in site.posts -%}
+        {%- assign item_lang = item.lang | default: 'en' -%}
+        {%- if item.ref == page.ref and item_lang == lang_pair_target -%}
+          {%- assign lang_pair_found = true -%}
+          {%- assign lang_pair_alt_url = item.url -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}
+{%- if lang_pair_found -%}
+  {%- assign lang_pair_url = lang_pair_alt_url -%}
+{%- elsif lang_pair_target == 'es' -%}
+  {%- assign lang_pair_url = '/es/?untranslated=1' -%}
+{%- else -%}
+  {%- assign lang_pair_url = '/?untranslated=1' -%}
+{%- endif -%}
+{%- if lang_pair_current == 'en' -%}
+  {%- assign lang_pair_en_url = page.url -%}
+  {%- assign lang_pair_es_url = lang_pair_alt_url -%}
+{%- else -%}
+  {%- assign lang_pair_es_url = page.url -%}
+  {%- assign lang_pair_en_url = lang_pair_alt_url -%}
+{%- endif -%}
