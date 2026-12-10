@@ -110,7 +110,8 @@ const THEMES = {
     label: 'Day (Light Mode)',
     bg: '#F6EEE3',
     surface: '#EADFD0',
-    bgDeep: '#DFD2C0',
+    bgDeep: '#E5D9C8',
+    checkBgDeep: true,
     tokens: {
       '--tr-text': '#2A1A33',
       '--tr-text-2': '#513A5E',
@@ -140,20 +141,27 @@ function evaluate() {
   for (const [themeKey, theme] of Object.entries(THEMES)) {
     const rows = [];
 
-    // Normal text & accent pairs (>= 4.5:1) against bg and surface
+    // Normal text & accent pairs (>= 4.5:1) against bg, surface, and (when enabled) bgDeep
     for (const [token, hex] of Object.entries(theme.tokens)) {
       const rBg = contrastRatio(hex, theme.bg);
       const rSurf = contrastRatio(hex, theme.surface);
+      const rDeep = theme.checkBgDeep ? contrastRatio(hex, theme.bgDeep) : null;
       const passBg = rBg >= 4.5;
       const passSurf = rSurf >= 4.5;
+      const passDeep = rDeep === null || rDeep >= 4.5;
       if (!passBg) failures.push(`${themeKey} ${token} (${hex}) vs --tr-bg (${theme.bg}): ${fmt(rBg)} < 4.50:1`);
       if (!passSurf) failures.push(`${themeKey} ${token} (${hex}) vs --tr-surface (${theme.surface}): ${fmt(rSurf)} < 4.50:1`);
+      if (!passDeep) failures.push(`${themeKey} ${token} (${hex}) vs --tr-bg-deep (${theme.bgDeep}): ${fmt(rDeep)} < 4.50:1`);
       rows.push({
         check: `${token} (\`${hex}\`)`,
-        target: `bg \`${theme.bg}\` / surface \`${theme.surface}\``,
-        ratio: `${fmt(rBg)} / ${fmt(rSurf)}`,
+        target: rDeep === null
+          ? `bg \`${theme.bg}\` / surface \`${theme.surface}\``
+          : `bg \`${theme.bg}\` / surface \`${theme.surface}\` / bg-deep \`${theme.bgDeep}\``,
+        ratio: rDeep === null
+          ? `${fmt(rBg)} / ${fmt(rSurf)}`
+          : `${fmt(rBg)} / ${fmt(rSurf)} / ${fmt(rDeep)}`,
         rule: 'AA normal text >= 4.5:1',
-        status: passBg && passSurf ? 'PASS' : 'FAIL',
+        status: passBg && passSurf && passDeep ? 'PASS' : 'FAIL',
       });
     }
 
@@ -171,17 +179,22 @@ function evaluate() {
       status: passOnAccent ? 'PASS' : 'FAIL',
     });
 
-    // --tr-focus (>= 3.0:1) against bg and surface
+    // --tr-focus (>= 3.0:1) against bg, surface, and (when enabled) bgDeep
     const rFocusBg = contrastRatio(theme.focus.hex, theme.bg);
     const rFocusSurf = contrastRatio(theme.focus.hex, theme.surface);
-    const passFocus = rFocusBg >= 3.0 && rFocusSurf >= 3.0;
+    const rFocusDeep = theme.checkBgDeep ? contrastRatio(theme.focus.hex, theme.bgDeep) : null;
+    const passFocus = rFocusBg >= 3.0 && rFocusSurf >= 3.0 && (rFocusDeep === null || rFocusDeep >= 3.0);
     if (!passFocus) {
-      failures.push(`${themeKey} ${theme.focus.token} (${theme.focus.hex}) vs bg/surface: ${fmt(rFocusBg)} / ${fmt(rFocusSurf)} < 3.00:1`);
+      failures.push(`${themeKey} ${theme.focus.token} (${theme.focus.hex}) vs bg/surface/bg-deep: ${fmt(rFocusBg)} / ${fmt(rFocusSurf)}${rFocusDeep !== null ? ` / ${fmt(rFocusDeep)}` : ''} < 3.00:1`);
     }
     rows.push({
       check: `${theme.focus.token} (\`${theme.focus.hex}\`)`,
-      target: `bg \`${theme.bg}\` / surface \`${theme.surface}\``,
-      ratio: `${fmt(rFocusBg)} / ${fmt(rFocusSurf)}`,
+      target: rFocusDeep === null
+        ? `bg \`${theme.bg}\` / surface \`${theme.surface}\``
+        : `bg \`${theme.bg}\` / surface \`${theme.surface}\` / bg-deep \`${theme.bgDeep}\``,
+      ratio: rFocusDeep === null
+        ? `${fmt(rFocusBg)} / ${fmt(rFocusSurf)}`
+        : `${fmt(rFocusBg)} / ${fmt(rFocusSurf)} / ${fmt(rFocusDeep)}`,
       rule: 'UI focus ring >= 3.0:1',
       status: passFocus ? 'PASS' : 'FAIL',
     });
@@ -189,14 +202,19 @@ function evaluate() {
     // --tr-border (>= 3.0:1 unless explicitly exempt)
     const rBorderBg = contrastRatio(theme.border.hex, theme.bg);
     const rBorderSurf = contrastRatio(theme.border.hex, theme.surface);
-    const passBorder = theme.border.exempt || (rBorderBg >= 3.0 && rBorderSurf >= 3.0);
+    const rBorderDeep = theme.checkBgDeep ? contrastRatio(theme.border.hex, theme.bgDeep) : null;
+    const passBorder = theme.border.exempt || (rBorderBg >= 3.0 && rBorderSurf >= 3.0 && (rBorderDeep === null || rBorderDeep >= 3.0));
     if (!passBorder) {
-      failures.push(`${themeKey} ${theme.border.token} (${theme.border.hex}) vs bg/surface: ${fmt(rBorderBg)} / ${fmt(rBorderSurf)} < 3.00:1`);
+      failures.push(`${themeKey} ${theme.border.token} (${theme.border.hex}) vs bg/surface/bg-deep: ${fmt(rBorderBg)} / ${fmt(rBorderSurf)}${rBorderDeep !== null ? ` / ${fmt(rBorderDeep)}` : ''} < 3.00:1`);
     }
     rows.push({
       check: `${theme.border.token} (\`${theme.border.hex}\`)`,
-      target: `bg \`${theme.bg}\` / surface \`${theme.surface}\``,
-      ratio: `${fmt(rBorderBg)} / ${fmt(rBorderSurf)}`,
+      target: rBorderDeep === null
+        ? `bg \`${theme.bg}\` / surface \`${theme.surface}\``
+        : `bg \`${theme.bg}\` / surface \`${theme.surface}\` / bg-deep \`${theme.bgDeep}\``,
+      ratio: rBorderDeep === null
+        ? `${fmt(rBorderBg)} / ${fmt(rBorderSurf)}`
+        : `${fmt(rBorderBg)} / ${fmt(rBorderSurf)} / ${fmt(rBorderDeep)}`,
       rule: theme.border.exempt ? 'Decorative line (exempt)' : 'UI border >= 3.0:1',
       status: theme.border.exempt ? 'EXEMPT (decorative)' : (passBorder ? 'PASS' : 'FAIL'),
     });
