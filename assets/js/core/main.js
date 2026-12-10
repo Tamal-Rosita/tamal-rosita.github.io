@@ -12,8 +12,8 @@ import { maybeLoadFX } from './fx-loader.js';
 import { showToast } from '../ui/toast.js';
 
 const UNTRANSLATED_COPY = {
-  en: 'This page is not available in this language yet — showing English.',
-  es: 'Esta página aún no está disponible en español; mostrando la versión en inglés.'
+  en: "That page isn't in English yet — landed on Home.",
+  es: 'Aún no está en español — te trajimos al Inicio.'
 };
 
 function applyResolvedAttributes(resolved) {

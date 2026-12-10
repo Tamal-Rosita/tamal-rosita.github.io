@@ -330,13 +330,15 @@ test('resolveTier covers every branch in 04 §2.1', () => {
   // Full desktop -> 3
   assert.equal(resolveTier(baseDesktop), 3);
 
-  // User override always wins and clamps 0..3
+  // User override wins strictly for integers in [0, 3]; out-of-range values fall back to auto
   assert.equal(resolveTier({ ...baseDesktop, requestedFx: 0 }), 0);
   assert.equal(resolveTier({ ...baseDesktop, requestedFx: '1' }), 1);
   assert.equal(resolveTier({ ...baseDesktop, requestedFx: 2, webgl2: false }), 2);
   assert.equal(resolveTier({ ...baseDesktop, requestedFx: 3, prefersReducedMotion: true }), 3);
-  assert.equal(resolveTier({ ...baseDesktop, requestedFx: 99 }), 3);
-  assert.equal(resolveTier({ ...baseDesktop, requestedFx: -4 }), 0);
+  assert.equal(resolveTier({ ...baseDesktop, requestedFx: 99, prefersReducedMotion: true }), 1);
+  assert.equal(resolveTier({ ...baseDesktop, requestedFx: -4, webgl2: false }), 1);
+  assert.equal(resolveTier({ ...baseDesktop, requestedFx: ' -1', saveData: true }), 1);
+  assert.equal(resolveTier({ ...baseDesktop, requestedFx: 1.5, webgl2: false }), 1);
 
   // Auto clamps to 1
   assert.equal(resolveTier({ ...baseDesktop, prefersReducedMotion: true }), 1);
@@ -438,10 +440,15 @@ test('parseSettings and sanitizePatch handle malformed JSON and out-of-range val
   );
 
   assert.deepEqual(sanitizePatch({ fx: 7, crt: 49.6, volume: -0.4 }), {
-    fx: 3,
     crt: 50,
     volume: 0
   });
+  assert.deepEqual(sanitizePatch({ fx: -1 }), {});
+  assert.deepEqual(sanitizePatch({ fx: '99' }), {});
+  assert.deepEqual(sanitizePatch({ fx: ' -1' }), {});
+  assert.deepEqual(sanitizePatch({ fx: 2 }), { fx: 2 });
+  assert.deepEqual(sanitizePatch({ fx: '3' }), { fx: 3 });
+  assert.deepEqual(sanitizePatch({ fx: 'auto' }), { fx: 'auto' });
 });
 
 test('resolveSettings enforces precedence URL > sessionStorage > localStorage > matchMedia > defaults', () => {
@@ -694,4 +701,105 @@ test('fx-loader.js returns early for tier < 2 and falls back gracefully on missi
   } finally {
     ctx.restore();
   }
+});
+
+// ---------------------------------------------------------------------------
+// 6. Regressions: out-of-range fx consistency & untranslated toast copy
+// ---------------------------------------------------------------------------
+
+test('out-of-range ?fx=-1/?fx=99 and stored fx:-1/fx:99 resolve identically to auto across all modules', async () => {
+  const { script } = extractInlineBootScript();
+
+  for (const badFx of ['-1', '99', ' -1', '1.5']) {
+    const search = `?fx=${encodeURIComponent(badFx)}`;
+    const session = createStorageMock();
+
+    // 1. head-boot.html inline script (prefersReducedMotion: true -> auto resolves '1'; standard -> '2')
+    const vmAutoReduced = runInlineBootInVm(script, {
+      search,
+      sessionStorage: session,
+      media: { '(prefers-reduced-motion: reduce)': true }
+    });
+    assert.equal(vmAutoReduced.doc.documentElement.dataset.fx, '1');
+    assert.equal(session.getItem(FX_SESSION_KEY), null);
+
+    // 2. head-boot.js mirror
+    const mirrorDoc = createDocMock();
+    const mirrorWin = {
+      location: { search },
+      localStorage: createStorageMock(),
+      sessionStorage: createStorageMock(),
+      matchMedia: createMatchMediaMock({ '(prefers-reduced-motion: reduce)': true }),
+      navigator: {}
+    };
+    const mirrorOut = runHeadBoot(mirrorDoc.documentElement, mirrorWin);
+    assert.equal(mirrorOut.fx, '1');
+
+    // 3. settings.js resolveSettings
+    const resolved = resolveSettings(DEFAULTS, {
+      search,
+      prefersReducedMotion: true,
+      webgl2: true
+    });
+    assert.equal(resolved.fx, 1);
+
+    // 4. capabilities.js detect() under browser mock
+    const ctx = await loadSettingsInBrowserMock({
+      search,
+      media: { '(prefers-reduced-motion: reduce)': true }
+    });
+    try {
+      assert.equal(ctx.mod.get().fx, 1);
+      assert.equal(detect({ prefersReducedMotion: true, webgl2: true }).tier, 1);
+      assert.equal(detect({ prefersReducedMotion: false, webgl2: true, memory: 8, cores: 8 }).tier, 3);
+    } finally {
+      ctx.restore();
+    }
+  }
+
+  // Stored invalid values {"fx":-1} / {"fx":99} must also resolve to auto, not clamp to 0 or 3
+  for (const badStoredFx of [-1, 99]) {
+    const rawJson = JSON.stringify({ fx: badStoredFx });
+    const parsed = parseSettings(rawJson);
+    assert.equal(parsed.fx, 'auto');
+
+    const vmStored = runInlineBootInVm(script, {
+      localStorage: createStorageMock({ [STORAGE_KEY]: rawJson }),
+      media: { '(prefers-reduced-motion: reduce)': false }
+    });
+    assert.equal(vmStored.doc.documentElement.dataset.fx, '2');
+
+    const mirrorDoc = createDocMock();
+    const mirrorOut = runHeadBoot(mirrorDoc.documentElement, {
+      location: { search: '' },
+      localStorage: createStorageMock({ [STORAGE_KEY]: rawJson }),
+      sessionStorage: createStorageMock(),
+      matchMedia: createMatchMediaMock({}),
+      navigator: {}
+    });
+    assert.equal(mirrorOut.fx, '2');
+
+    const ctx = await loadSettingsInBrowserMock({
+      localStorage: createStorageMock({ [STORAGE_KEY]: rawJson })
+    });
+    try {
+      assert.equal(ctx.mod.get().raw.fx, 'auto');
+      assert.equal(ctx.mod.get().fx, 3);
+      assert.equal(detect({ webgl2: true, memory: 8, cores: 8 }).tier, 3);
+    } finally {
+      ctx.restore();
+    }
+  }
+});
+
+test('main.js UNTRANSLATED_COPY matches _data/i18n/{en,es}.yml toast.untranslated', () => {
+  const mainSrc = fs.readFileSync(path.join(repoRoot, 'assets/js/core/main.js'), 'utf8');
+  const enYml = fs.readFileSync(path.join(repoRoot, '_data/i18n/en.yml'), 'utf8');
+  const esYml = fs.readFileSync(path.join(repoRoot, '_data/i18n/es.yml'), 'utf8');
+
+  const enMatch = enYml.match(/^\s*untranslated:\s*"([^"]+)"/m);
+  const esMatch = esYml.match(/^\s*untranslated:\s*"([^"]+)"/m);
+  assert.ok(enMatch && esMatch, 'toast.untranslated must exist in en.yml and es.yml');
+  assert.ok(mainSrc.includes(enMatch[1]), `main.js must contain EN copy: ${enMatch[1]}`);
+  assert.ok(mainSrc.includes(esMatch[1]), `main.js must contain ES copy: ${esMatch[1]}`);
 });
