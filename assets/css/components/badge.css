@@ -1,0 +1,43 @@
+@layer components {
+  .tr-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--tr-space-1);
+    padding: 3px 6px;
+    font-family: var(--tr-font-label);
+    font-size: 0.5rem;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    background: var(--tr-bg-deep);
+    color: var(--tr-text-2);
+    border: 1px solid var(--tr-border);
+  }
+
+  .tr-badge--platform {
+    color: var(--tr-info);
+    border-color: var(--tr-info);
+  }
+
+  .tr-badge--jam {
+    color: var(--tr-accent-2);
+    border-color: var(--tr-accent-2);
+  }
+
+  .tr-badge--new,
+  .tr-badge--coin {
+    color: var(--tr-coin);
+    border-color: var(--tr-coin);
+  }
+
+  .tr-badge--lang {
+    color: var(--tr-text-2);
+    border-color: var(--tr-border);
+  }
+
+  .tr-badge--ok {
+    color: var(--tr-ok);
+    border-color: var(--tr-ok);
+  }
+}

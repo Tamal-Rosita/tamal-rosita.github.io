@@ -20,6 +20,18 @@ css:
     layer: layout
 
   # [slot: components]
+  - href: /assets/css/components/button.css
+    layer: components
+  - href: /assets/css/components/panel.css
+    layer: components
+  - href: /assets/css/components/badge.css
+    layer: components
+  - href: /assets/css/components/section-head.css
+    layer: components
+  - href: /assets/css/components/toast.css
+    layer: components
+  - href: /assets/css/components/icon.css
+    layer: components
 
   - href: /assets/css/themes/night.css
     layer: themes

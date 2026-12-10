@@ -1,0 +1,17 @@
+{% assign heading_tag = include.heading_level | default: 'h2' %}
+<div class="tr-section-head{% if include.class %} {{ include.class }}{% endif %}">
+  <div class="tr-section-head__copy">
+    {% if include.eyebrow %}
+      <span class="tr-section-head__eyebrow">{{ include.eyebrow }}</span>
+    {% endif %}
+    <{{ heading_tag }} class="tr-section-head__title"{% if include.id %} id="{{ include.id }}"{% endif %}>{{ include.title }}</{{ heading_tag }}>
+    {% if include.sub %}
+      <p class="tr-section-head__sub">{{ include.sub }}</p>
+    {% endif %}
+  </div>
+  {% if include.action_label and include.action_href %}
+    <div class="tr-section-head__action">
+      <a class="tr-btn tr-btn--secondary tr-btn--sm" href="{{ include.action_href | relative_url }}">{{ include.action_label }}</a>
+    </div>
+  {% endif %}
+</div>
