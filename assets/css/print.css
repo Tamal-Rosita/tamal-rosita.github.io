@@ -1,0 +1,40 @@
+@media print {
+  [data-fx-canvas],
+  .tr-fx-canvas,
+  .tr-hud,
+  .tr-bottom-tabs,
+  .tr-button-hints,
+  .tr-boot,
+  dialog,
+  .tr-toast-region,
+  .tr-skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    background: transparent !important;
+    color: #000 !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+
+  .tr-panel {
+    border: 1px solid #000 !important;
+  }
+}

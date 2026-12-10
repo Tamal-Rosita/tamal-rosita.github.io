@@ -1,0 +1,40 @@
+@layer components {
+  .tr-icon {
+    display: inline-block;
+    width: var(--tr-icon-size, 1rem);
+    height: var(--tr-icon-size, 1rem);
+    flex-shrink: 0;
+    vertical-align: -0.15em;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) no-repeat center / contain;
+    mask: var(--icon) no-repeat center / contain;
+  }
+
+  .tr-icon--home { --icon: url('../../img/ui/icons/home.svg'); }
+  .tr-icon--games { --icon: url('../../img/ui/icons/games.svg'); }
+  .tr-icon--console { --icon: url('../../img/ui/icons/console.svg'); }
+  .tr-icon--about { --icon: url('../../img/ui/icons/about.svg'); }
+  .tr-icon--gear { --icon: url('../../img/ui/icons/gear.svg'); }
+  .tr-icon--sound-on { --icon: url('../../img/ui/icons/sound-on.svg'); }
+  .tr-icon--sound-off { --icon: url('../../img/ui/icons/sound-off.svg'); }
+  .tr-icon--play { --icon: url('../../img/ui/icons/play.svg'); }
+  .tr-icon--close { --icon: url('../../img/ui/icons/close.svg'); }
+  .tr-icon--external { --icon: url('../../img/ui/icons/external.svg'); }
+  .tr-icon--arrow-left { --icon: url('../../img/ui/icons/arrow-left.svg'); }
+  .tr-icon--arrow-right { --icon: url('../../img/ui/icons/arrow-right.svg'); }
+  .tr-icon--trophy { --icon: url('../../img/ui/icons/trophy.svg'); }
+  .tr-icon--coin { --icon: url('../../img/ui/icons/coin.svg'); }
+  .tr-icon--check { --icon: url('../../img/ui/icons/check.svg'); }
+  .tr-icon--language { --icon: url('../../img/ui/icons/language.svg'); }
+
+  @media (forced-colors: active) {
+    .tr-icon {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+
+    .tr-btn .tr-icon {
+      background-color: ButtonText;
+    }
+  }
+}
