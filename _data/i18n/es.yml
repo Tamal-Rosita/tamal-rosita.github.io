@@ -8,6 +8,7 @@ nav:
   about: "Nosotros"
   projects: "Proyectos"
   lang_label: "EN"
+  skip_to_content: "Ir al contenido"
 
 # Home page
 home:
