@@ -1,0 +1,25 @@
+@layer components {
+  .tr-panel {
+    background: var(--tr-surface);
+    color: var(--tr-text);
+    border: 2px solid var(--tr-border);
+    box-shadow: var(--tr-px) var(--tr-px) 0 var(--tr-bg-deep);
+  }
+
+  .tr-panel__title {
+    margin: 0;
+    padding: var(--tr-space-2) var(--tr-space-4);
+    font-family: var(--tr-font-label);
+    font-size: 0.5rem;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--tr-text-2);
+    border-bottom: 2px solid var(--tr-border);
+    background: var(--tr-bg-deep);
+  }
+
+  .tr-panel__body {
+    padding: var(--tr-space-4);
+  }
+}

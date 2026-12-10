@@ -1,0 +1,28 @@
+@layer themes {
+  html[data-theme="night"] {
+    --tr-bg: var(--tr-night-800);
+    --tr-bg-deep: var(--tr-void-900);
+    --tr-surface: var(--tr-panel-700);
+    --tr-border: var(--tr-line-600);
+    --tr-text: var(--tr-ink-50);
+    --tr-text-2: var(--tr-lilac-300);
+    --tr-text-3: var(--tr-muted-400);
+    --tr-accent: var(--tr-coral-400);
+    --tr-accent-press: var(--tr-coral-600);
+    --tr-accent-hi: #F4B1B1;
+    --tr-bevel-hi: var(--tr-accent-hi);
+    --tr-accent-2: var(--tr-husk-400);
+    --tr-info: var(--tr-plate-300);
+    --tr-focus: var(--tr-plate-300);
+    --tr-on-accent: var(--tr-night-800);
+    --tr-coin: var(--tr-coin-400);
+    --tr-ok: var(--tr-ok-400);
+    --tr-grid: var(--tr-grid-500);
+    --tr-sky-horizon: #2A1245;
+  }
+
+  html[data-text="readable"] {
+    --tr-font-ui: var(--tr-font-body);
+    --tr-font-label: var(--tr-font-body);
+  }
+}

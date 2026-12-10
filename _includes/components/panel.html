@@ -1,0 +1,10 @@
+{% assign panel_tag = include.tag | default: 'div' %}
+<{{ panel_tag }} class="tr-panel{% if include.class %} {{ include.class }}{% endif %}"{% if include.id %} id="{{ include.id }}"{% endif %}{% if include.title and include.title_id %} aria-labelledby="{{ include.title_id }}"{% endif %}>
+  {% if include.title %}
+    {% assign heading_tag = include.heading_level | default: 'h3' %}
+    <{{ heading_tag }} class="tr-panel__title"{% if include.title_id %} id="{{ include.title_id }}"{% endif %}>{{ include.title }}</{{ heading_tag }}>
+  {% endif %}
+  <div class="tr-panel__body">
+    {{ include.body }}
+  </div>
+</{{ panel_tag }}>

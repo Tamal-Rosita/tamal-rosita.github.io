@@ -1,0 +1,23 @@
+@layer themes {
+  html[data-theme="dmg"] {
+    --tr-bg: #0F380F;
+    --tr-bg-deep: #0F380F;
+    --tr-surface: #0F380F;
+    --tr-border: #8BAC0F;
+    --tr-text: #9BBC0F;
+    --tr-text-2: #8BAC0F;
+    --tr-text-3: #8BAC0F;
+    --tr-accent: #9BBC0F;
+    --tr-on-accent: #0F380F;
+    --tr-accent-hi: #9BBC0F;
+    --tr-bevel-hi: var(--tr-accent-hi);
+    --tr-accent-press: #8BAC0F;
+    --tr-accent-2: #8BAC0F;
+    --tr-info: #9BBC0F;
+    --tr-focus: #9BBC0F;
+    --tr-coin: #9BBC0F;
+    --tr-ok: #8BAC0F;
+    --tr-grid: #306230;
+    --tr-sky-horizon: #306230;
+  }
+}
