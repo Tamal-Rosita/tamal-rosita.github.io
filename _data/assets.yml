@@ -1,10 +1,14 @@
 # Ordered asset manifest consumed by _includes/assets-css.html and _includes/head.html
 # Slots allow parallel Wave 1/2 lanes to register files without touching layouts.
 
-preload_fonts: []
+preload_fonts:
+  - /assets/fonts/jersey-15-latin.woff2
+  - /assets/fonts/atkinson-hyperlegible-400-latin.woff2
 
 css:
   # [slot: fonts]
+  - href: /assets/css/fonts.css
+    layer: base
 
   - href: /assets/css/reset.css
     layer: reset
