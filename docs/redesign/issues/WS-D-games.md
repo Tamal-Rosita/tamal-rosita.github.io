@@ -1,18 +1,18 @@
 # WS-D — Games catalog
 
 > Lane(s): L3 · Owns: `_projects/**`, `_layouts/{library,game}.html`, `_includes/components/{cartridge,game-card,lightbox}.html`, `assets/css/components/{cartridge,game-card,lightbox}.css`, `assets/css/pages/{library,game}.css`, `assets/js/ui/{library-filter,lightbox}.js`, `assets/img/og/**`, `tools/{validate-games,make-og}.mjs`, `_data/i18n/{en,es}.yml` (`lib.*`, `game.*`) · Reads: `../01-audit.md`, `../02-ux-strategy-and-ia.md`, `../03-art-direction.md`, `../04-technical-architecture.md`, `../05-assets.md`, `../06-backlog.md`, `../10-decisions.md`
-> Workstream goal: Replace the legacy 4-game engine-grouped catalog with the full 21-game bilingual (`ref`-paired) catalog, CSS-first multi-shell cartridge cards, progressive-enhancement Library filtering/search/sort, redesigned Game detail pages with an integer-scaled screenshot lightbox, and automated 1200×630 Open Graph cards.
+> Workstream goal: Replace the legacy 4-game engine-grouped catalog with the full 15-game bilingual (`ref`-paired) studio catalog (`D-11`), CSS-first multi-shell cartridge cards, progressive-enhancement Library filtering/search/sort, redesigned Game detail pages with an integer-scaled screenshot lightbox, and automated 1200×630 Open Graph cards.
 > Shared rules: Never edit `_config.yml` or `_includes/seo.html` directly (request L1 changes via Handoff); keep all user-facing strings in `_data/i18n/{en,es}.yml` (`lib.*`, `game.*`); preserve existing `/projects/<slug>/` and `/es/projects/<slug>/` URLs; every page must work fully at Tier 0 (`?fx=0` / no JS) before adding JS behavior.
 
 ## Issues
 
-### TR-D1 — Game data model, `ref` pairing, import 21-game catalog
+### TR-D1 — Game data model, `ref` pairing, import 15-game catalog
 - **Priority:** P0 | **Size:** L | **Wave:** 1 | **Lane:** L3 | **Depends:** A1, H2 | **Closes:** F-02, F-03, F-05
 - **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
 
-**Goal.** Define the canonical game front-matter schema, migrate the 4 existing bilingual games without breaking their URLs, seed bilingual EN/ES stubs for the remaining 17 games from `../05-assets.md §4`, and ship `tools/validate-games.mjs` to enforce schema, `ref` pairing, and asset integrity.
+**Goal.** Define the canonical game front-matter schema, migrate the 4 existing bilingual games without breaking their URLs, seed bilingual EN/ES entries for the remaining 11 studio games from `../05-assets.md §4` (15 total per `D-11`), and ship `tools/validate-games.mjs` to enforce schema, `ref` pairing, and asset integrity.
 
-**Context.** Currently `_projects/` holds only 4 games grouped by engine (`category: gameboy|godot|vrm`), uses `link` and `console: tv`, has no shared translation key between `<slug>.md` and `es-<slug>.md` (F-05), and misses 17 itch.io titles (F-02, F-03). See `../01-audit.md §2.1`, `../02-ux-strategy-and-ia.md §5.1–5.2`, `../04-technical-architecture.md §3`, `../05-assets.md §4`, and `../10-decisions.md` D-11.
+**Context.** Currently `_projects/` holds only 4 games grouped by engine (`category: gameboy|godot|vrm`), uses `link` and `console: tv`, has no shared translation key between `<slug>.md` and `es-<slug>.md` (F-05), and misses 11 studio titles from the top 15 on itch.io (`D-11` excludes the bottom 6 external recommendations). See `../01-audit.md §2.1`, `../02-ux-strategy-and-ia.md §5.1–5.2`, `../04-technical-architecture.md §3`, `../05-assets.md §4`, and `../10-decisions.md` D-11.
 
 **Do.**
 1. Adopt the following canonical YAML front-matter schema for every file in `_projects/*.md` (replaces legacy `layout: project`, `category:`, and `link:`):
@@ -29,7 +29,7 @@
 | `cover_focus` | CSS `object-position` | No | `"50% 50%"` | Crop focus inside 10:9 cartridge label (e.g. `"50% 25%"`). |
 | `cover_pixel` | boolean | No | `false` | `true` for native pixel-art covers (adds `.tr-pixel`); `false` for painterly/3D covers (fixes F-10). |
 | `screenshots` | array of `{ src, alt, width?, height?, pixel? }` | No | `[]` | Empty `[]` on `itch_only` stubs; `pixel: true` triggers integer scaling in TR-D5 lightbox. |
-| `platform` | array of `gameboy` \| `browser` \| `arduboy` \| `pc` \| `vr` | Yes | — | Replaces `category`. Include `browser` whenever playable in browser on itch.io. |
+| `platform` | array of `gameboy` \| `browser` \| `arduboy` \| `pc` \| `mobile` \| `console` \| `vr` | Yes | — | Replaces `category`. Include `browser` whenever playable in browser on itch.io; `console` covers custom Raspberry Pi / Batocera targets (`05 §4`). |
 | `engine` | string \| `"TBD-owner"` | Yes* | — | e.g. `"GB Studio"`, `"Godot"`, `"Arduboy"`, `"VRM Novel Engine"`. |
 | `console` | `gameboy` \| `arcade` \| `n64` \| `pc` \| `vr` \| `generic` | Yes | `"generic"` | Cartridge shell variant in TR-D4 / TR-F3. Replaces legacy `tv` (`tv` → `vr`). |
 | `type` | `jam` \| `full` \| `tool` | Yes | — | Drives Library `Type` filter chip (`02 §5.1` & TR-D2). |
@@ -58,28 +58,22 @@
 3. **Migrate the 4 existing games** (preserving URLs `/projects/<ref>/` and `/es/projects/<ref>/`):
    - `naia` (`_projects/naia.md`, `_projects/es-naia.md`): `platform: [gameboy, browser]`, `engine: "GB Studio"`, `console: gameboy`, `type: jam`, `year: 2026`, `jam: { name: "MGWJ", year: 2026, theme: "Underwater Cultural Heritage Conservation" }` (ES theme localized), `status: jam`, `featured: true`, `order: 1`, `cover_pixel: true`, `accent: "--tr-plate-300"`. Fix missing Spanish diacritics in `es-naia.md`.
    - `el-tesoro-de-boturini` (`_projects/el-tesoro-de-boturini.md`, `_projects/es-el-tesoro-de-boturini.md`): `platform: [gameboy, browser]`, `engine: "GB Studio"`, `console: gameboy`, `type: jam`, `year: 2025`, `jam: { name: "MGWJ", year: 2025, theme: "Conservation of Documentary Heritage" }`, `status: jam`, `featured: true`, `order: 2`, `cover_pixel: true`, `accent: "--tr-husk-400"`.
-   - `super-penguin-rescue-64` (`_projects/super-penguin-rescue-64.md`, `_projects/es-super-penguin-rescue-64.md`): `platform: [pc, browser]`, `engine: "Godot"`, `console: n64`, `type: full`, `year: "TBD-owner"` (pending D-11 confirmation), `status: released`, `source_url: "https://github.com/Tamal-Rosita/Super-Penguin-Rescue-64"`, `featured: true`, `order: 3`, `cover_pixel: false`, move third-party Lakitu/Penguin credits into `credits` + `license`.
-   - `dani-mi-verdad-e0` (`_projects/dani-mi-verdad-e0.md`, `_projects/es-dani-mi-verdad-e0.md`): `platform: [vr, pc]`, `engine: "VRM Novel Engine"`, `console: vr` (migrated from `tv`), `type: jam`, `year: 2025` (from repo `GJDDM2025`), `status: prototype`, `source_url: "https://github.com/Tamal-Rosita/GJDDM2025"`, `featured: true`, `order: 4`, `cover_pixel: false`, move Music/Voices/3D Models into `credits`. **Fix existing bug**: `dani-mi-verdad-e0.md` currently has a Spanish `description:` — rewrite `description:` in English (≤ 140 chars).
-4. **Create 17 EN+ES stub pairs (34 files)** from `../05-assets.md §4` with `itch_only: true`, `featured: false`, `cover: /assets/img/covers/placeholder-cover.webp` (create one small ≤ 10 KB Night-palette placeholder cover with `"PLACEHOLDER"` stripe and log it in `docs/redesign/placeholders.md` until TR-F9), and `TBD-owner` on unverified metadata:
-   - `frutiger-escape` (#1): `platform: [pc, browser]`, `console: pc`, `type: full`, `year: TBD-owner`, `status: released`, `play_url: https://tamalrosita.itch.io/frutiger-escape`.
-   - `flappy-bacon-a-tor` (#2): `platform: [browser]`, `console: arcade`, `type: full`, `year: TBD-owner`, `status: released`.
-   - `supermassive-whitehole` (#3): `platform: [arduboy]`, `engine: "Arduboy"`, `console: gameboy`, `type: jam`, `year: TBD-owner`, `jam: { name: "1-BIT JAM 14", year: TBD-owner, theme: "TBD-owner" }`, `status: jam`, `cover_pixel: true`.
-   - `dope-me-laugh` (#7): `platform: [browser]`, `console: generic`, `type: jam`, `year: 2024`, `jam: { name: "GGJ", year: 2024, theme: "Make me laugh" }`, `status: jam`.
-   - `dye-my-roots-hex` (#8): `platform: [browser]`, `console: generic`, `type: jam`, `year: 2023`, `jam: { name: "GGJ", year: 2023, theme: "Roots" }`, `status: jam`.
-   - `lost-in-the-deep` (#10): `platform: [browser]`, `console: generic`, `type: jam`, `year: 2021`, `jam: { name: "GGJ", year: 2021, theme: "Lost and Found" }`, `status: jam`.
-   - `boom-destroy-planets` (#11): `platform: [browser]`, `console: arcade`, `type: full`, `year: TBD-owner`, `status: released`.
-   - `lighter` (#12): `platform: [browser]`, `console: generic`, `type: jam`, `year: 2019`, `jam: { name: "GGJ", year: 2019, theme: "What home means to you" }`, `status: jam`.
-   - `godot-vrm-viewer` (#13): `platform: [pc]`, `engine: "Godot"`, `console: vr`, `type: tool`, `year: TBD-owner`, `status: released`.
-   - `manitas` (#14): `platform: [pc]`, `console: generic`, `type: full`, `year: TBD-owner`, `status: early-access`.
-   - `chicken-flu` (#15): `platform: [browser]`, `console: generic`, `type: jam`, `year: 2018`, `jam: { name: "GGJ", year: 2018, theme: "Transmission" }`, `status: jam`.
-   - `taiyaki-fabulous-museum-of-fish` (#16): `platform: [gameboy]`, `console: gameboy`, `type: full`, `year: TBD-owner`, `status: released`.
-   - `el-tesoro-de-boturini-alt` (#17 duplicate itch listing): `hidden: true` (pending D-11 merge/remove confirmation).
-   - `gb-picross-prototype` (#18): `platform: [gameboy]`, `engine: "GB Studio"`, `console: gameboy`, `type: full`, `year: TBD-owner`, `status: prototype`, `cover_pixel: true`.
-   - `deep-forest` (#19): `platform: [pc]`, `console: generic`, `type: full`, `year: TBD-owner`, `status: released`.
-   - `kaiju-kai-kai` (#20): `platform: [pc]`, `console: arcade`, `type: full`, `year: TBD-owner`, `status: released`.
-   - `the-beatles-help-demo` (#21): `hidden: true` (pending D-11 IP/rights clearance).
-   - Verify exact itch.io slugs on `play_url` before cutover (use `https://tamalrosita.itch.io/<ref>` as initial stub URL and flag in D-11 review).
-   - Keep `description` ≤ 140 chars in both EN and ES for all 17 stubs (adapt `05 §4` itch verbatim text if > 140 chars or preserve verbatim when ≤ 140 chars).
+   - `super-penguin-rescue-64` (`_projects/super-penguin-rescue-64.md`, `_projects/es-super-penguin-rescue-64.md`): `platform: [console, browser, pc]`, `engine: "Godot"`, `console: n64`, `type: full`, `year: "TBD-owner"` (pending D-11 confirmation), `status: released`, `source_url: "https://github.com/Tamal-Rosita/Super-Penguin-Rescue-64"`, `featured: true`, `order: 3`, `cover_pixel: false`, move third-party Lakitu/Penguin credits into `credits` + `license`.
+   - `dani-mi-verdad-e0` (`_projects/dani-mi-verdad-e0.md`, `_projects/es-dani-mi-verdad-e0.md`): `platform: [pc, browser, vr]`, `engine: "Godot / VRM"`, `console: vr` (migrated from `tv`), `type: jam`, `year: 2025` (from repo `GJDDM2025`), `status: prototype`, `source_url: "https://github.com/Tamal-Rosita/GJDDM2025"`, `featured: true`, `order: 4`, `cover_pixel: false`, move Music/Voices/3D Models into `credits`. **Fix existing bug**: `dani-mi-verdad-e0.md` currently has a Spanish `description:` — rewrite `description:` in English (≤ 140 chars).
+4. **Create 11 EN+ES stub pairs (22 files)** from `../05-assets.md §4` (entries #1–3, #7–8, #10–15; bottom 6 itch.io listings are external recommendations and must **not** be imported per `D-11`) with `itch_only: true`, `featured: false`, `cover: /assets/img/covers/placeholder-cover.webp` until `TR-F9` generates real covers from `_source/covers/`, and `TBD-owner` on unverified metadata:
+   - `frutiger-escape` (#1): `platform: [pc, browser]`, `engine: "Godot"`, `console: pc`, `type: full`, `year: TBD-owner`, `status: released`, `play_url: https://tamalrosita.itch.io/frutiger-escape`.
+   - `flappy-bacon-a-tor` (#2): `platform: [browser, mobile]`, `engine: "Unity"`, `console: arcade`, `type: full`, `year: TBD-owner`, `status: released`.
+   - `supermassive-whitehole` (#3): `platform: [arduboy]`, `engine: "Arduboy (Arduino, C++)"`, `console: gameboy`, `type: jam`, `year: TBD-owner`, `jam: { name: "1-BIT JAM 14", year: TBD-owner, theme: "TBD-owner" }`, `status: jam`, `cover_pixel: true`.
+   - `dope-me-laugh` (#7): `platform: [browser]`, `engine: "Godot"`, `console: generic`, `type: jam`, `year: 2024`, `jam: { name: "GGJ", year: 2024, theme: "Make me laugh" }`, `status: jam`.
+   - `dye-my-roots-hex` (#8): `platform: [console, browser]`, `engine: "Godot"`, `console: generic`, `type: jam`, `year: 2023`, `jam: { name: "GGJ", year: 2023, theme: "Roots" }`, `status: jam`.
+   - `lost-in-the-deep` (#10): `platform: [pc]`, `engine: "Unity"`, `console: generic`, `type: jam`, `year: 2021`, `jam: { name: "GGJ", year: 2021, theme: "Lost and Found" }`, `status: jam`.
+   - `boom-destroy-planets` (#11): `platform: [browser, mobile]`, `engine: "Unity"`, `console: arcade`, `type: full`, `year: TBD-owner`, `status: released`.
+   - `lighter` (#12): `platform: [browser, pc]`, `engine: "Unity"`, `console: generic`, `type: jam`, `year: 2019`, `jam: { name: "GGJ", year: 2019, theme: "What home means to you" }`, `status: jam`.
+   - `godot-vrm-viewer` (#13): `platform: [pc, browser, vr]`, `engine: "Godot"`, `console: vr`, `type: tool`, `year: TBD-owner`, `status: released`.
+   - `manitas` (#14): `platform: [pc, console]`, `engine: "Unity"`, `console: generic`, `type: full`, `year: TBD-owner`, `status: early-access`.
+   - `chicken-flu` (#15): `platform: [pc]`, `engine: "Unity"`, `console: generic`, `type: jam`, `year: 2018`, `jam: { name: "GGJ", year: 2018, theme: "Transmission" }`, `status: jam`.
+   - Verify exact itch.io slugs on `play_url` before cutover (use `https://tamalrosita.itch.io/<ref>` as initial stub URL and verify against `tamalrosita.itch.io`).
+   - Keep `description` ≤ 140 chars in both EN and ES for all 11 stubs (adapt `05 §4` itch verbatim text if > 140 chars or preserve verbatim when ≤ 140 chars).
 5. **Create `tools/validate-games.mjs`** (Node ESM, dev-only):
    - Reads all `_projects/*.md`, parses YAML front matter, validates every field against the schema table above (`layout === 'game'`, valid enums, `description.length <= 140`, `"TBD-owner"` allowed only when `itch_only === true`).
    - Verifies every `ref` has exactly one `en` file (`/projects/<ref>/`) and one `es` file (`/es/projects/<ref>/`), with no duplicate `(ref, lang)`.
@@ -88,14 +82,14 @@
 6. Request L1 (TR-A1) via Handoff to remove `_data/categories.yml` at cutover (TR-I7) and verify `_config.yml` defaults (`layout: game` for `projects`).
 
 **Files (owns).**
-- `_projects/*.md` (modify 8 existing, create 34 new EN/ES stub files)
+- `_projects/*.md` (modify 8 existing, create 22 new EN/ES stub files)
 - `assets/img/covers/placeholder-cover.webp` (create, temporary placeholder until TR-F9)
 - `docs/redesign/placeholders.md` (create/append placeholder entry)
 - `tools/validate-games.mjs` (create)
 - *Reads:* `../05-assets.md §4`, `../10-decisions.md` (D-11), `_data/categories.yml`
 
 **Acceptance.**
-- [ ] All 21 catalog entries from `05 §4` exist in `_projects/` as 42 bilingual files (`<ref>.md` + `es-<ref>.md`), with `#17` and `#21` flagged `hidden: true` per D-11.
+- [ ] All 15 studio catalog entries from `05 §4` exist in `_projects/` as 30 bilingual files (`<ref>.md` + `es-<ref>.md`), and the bottom 6 itch.io recommendations are excluded per `D-11`.
 - [ ] Migrated 4 games keep exact existing URLs (`/projects/{naia,el-tesoro-de-boturini,super-penguin-rescue-64,dani-mi-verdad-e0}/` and `/es/projects/.../`).
 - [ ] `dani-mi-verdad-e0.md` has an English `description` ≤ 140 chars and `console: vr`.
 - [ ] Every game `description` is ≤ 140 characters in both EN and ES.
@@ -104,7 +98,7 @@
 
 **Fallback / a11y notes.** `cover_pixel` ensures painterly covers never get blocky `image-rendering: pixelated` (F-10); `hidden: true` and `itch_only: true` preserve clean no-JS catalog structure without broken internal pages.
 
-**Out of scope.** Downloading or cropping real itch.io cover art (TR-F9), deleting legacy `_layouts/project.html` before TR-D3 lands, or writing long-form prose for the 17 `itch_only` games without owner input.
+**Out of scope.** Downloading or cropping real itch.io cover art (TR-F9), deleting legacy `_layouts/project.html` before TR-D3 lands, or writing long-form prose for the 11 `itch_only` games without owner input.
 
 **Handoff.**
 - Exposes canonical front-matter schema to TR-D2, TR-D3, TR-D4, TR-D6, TR-C3 (`featured: true`, `order`), TR-C6 (`jam`), and TR-F9 (`cover`, `cover_focus`).
@@ -128,13 +122,13 @@
    - Group games by `year` descending (`2026`, `2025`, …) with a trailing `"Undated / Archive"` group for any `year == "TBD-owner"` items; sort items within each year by `order` ascending then `title`.
    - Render each year group as `<section class="tr-lib-year" data-year-group="{{ grp_year }}">` with an `<h2>` year heading and `<ul class="tr-lib-grid">` of `<li>{% include components/game-card.html game=game variant="grid" %}</li>`.
 4. Render the **interactive toolbar** wrapped in `<div class="tr-lib-controls js-only" data-library-controls>` (hidden cleanly when `html.js` is absent):
-   - **Platform chips** (`role="group"`, `aria-label` from `lib.filter_platform`): All, Game Boy (`gameboy`), Browser (`browser`), Arduboy (`arduboy`), PC/Godot (`pc`), VR/VRM (`vr`).
+   - **Platform chips** (`role="group"`, `aria-label` from `lib.filter_platform`): All, Game Boy (`gameboy`), Browser (`browser`), Arduboy (`arduboy`), Console/Pi (`console`), Mobile (`mobile`), PC/Godot (`pc`), VR/VRM (`vr`).
    - **Type chips** (`role="group"`): All, Jam (`jam`), Full game (`full`), Tool (`tool`).
    - **In-game language chips** (`role="group"`): All, EN (`en`), ES (`es`).
    - **Playable in browser** toggle button (`aria-pressed="false"`, `data-filter-playable`).
    - **Search input**: `<label for="tr-lib-search">` + `<input id="tr-lib-search" type="search" data-lib-search>` matching substrings (case/diacritic-normalized) against `data-search` (`title + description + tagline + engine + jam`).
    - **Sort select**: `<label for="tr-lib-sort">` + `<select id="tr-lib-sort" data-lib-sort>` with `newest` (default) and `az`.
-   - **Live result counter**: `<p class="tr-lib-count" aria-live="polite" data-lib-count></p>` announcing e.g. `"Showing 19 of 19 cartridges"`.
+   - **Live result counter**: `<p class="tr-lib-count" aria-live="polite" data-lib-count></p>` announcing e.g. `"Showing 15 of 15 cartridges"`.
    - **Empty state** (`hidden` by default, `[data-lib-empty]`): displays `lib.empty_title` + `"Blow on the contacts?"` copy + `<button type="button" data-lib-reset>` that resets all filters, search, and URL params.
 5. Implement `assets/js/ui/library-filter.js` (vanilla ES module, initialized when `[data-library]` is present, zero globals):
    - Reads `[data-game-card]` attributes (`data-platforms`, `data-type`, `data-langs`, `data-playable`, `data-year`, `data-search`, `data-slug`) into memory on init.

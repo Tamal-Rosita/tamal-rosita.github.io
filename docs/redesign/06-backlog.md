@@ -20,7 +20,7 @@ flowchart LR
 
 | Wave | Goal | Exit criteria (gate) |
 |---|---|---|
-| **0** | Owner pulls remote, answers blocking decisions, provides/approves raw assets | `git pull` done; D-01…D-05 answered or defaulted; branch `redesign/main` exists |
+| **0** | Owner pulls remote, answers blocking decisions, provides/approves raw assets | `git pull` done; D-01…D-26 resolved; branch `redesign` exists; 15 covers in `_source/covers/` (**Done 2026-12-10**) |
 | **1** | Contracts exist: tokens, layers, themes, fonts, settings, tier detection, base layout, primitives, data model, optimised assets | Site builds with new base layout; `?fx=0..3`, `?theme=` work; style guide shows all primitives; no console errors; Lighthouse Perf ≥ 90 on an empty page |
 | **2** | All pages & features built against the contracts, in parallel | Each issue's acceptance checklist ticked; each page works at Tier 0 **and** Tier 1; Tier 2 FX behind flag works |
 | **3** | Integrate, fallback matrix, perf, a11y, docs, cutover | `08-qa-a11y-perf.md` all green; placeholders audit clean; legacy files removed; PR merged to `main` |
@@ -57,7 +57,7 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-C7 | "Player Select" team section | P1 | M | 2 | A7, F4 | L4 | todo |
 | TR-C8 | Home composition, rhythm & integration | P0 | S | 3 | C2–C7, B1, B2 | L4 | todo |
 | **WS-D Games catalog** (`issues/WS-D-games.md`) |
-| TR-D1 | Game data model, `ref` pairing, import 21-game catalog | P0 | L | 1 | A1, H2 | L3 | todo |
+| TR-D1 | Game data model, `ref` pairing, import 15-game catalog | P0 | L | 1 | A1, H2 | L3 | todo |
 | TR-D2 | Library page: filters, search, sort | P0 | M | 2 | D1, D4 | L3 | todo |
 | TR-D3 | Game page template | P0 | M | 2 | D1, D4, A7 | L3 | todo |
 | TR-D4 | Cartridge & game-card components (all shells) | P0 | M | 2 | D1, A7 (soft F3) | L3 | todo |

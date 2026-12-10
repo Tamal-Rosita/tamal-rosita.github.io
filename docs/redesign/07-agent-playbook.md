@@ -18,11 +18,13 @@
 ## 2. Workflow
 
 ```
-branch:  redesign/<ID>-<slug>        (from redesign/main)    e.g. redesign/TR-A2-css-architecture
+branch:  tr/<ID>-<slug>              (from redesign)         e.g. tr/TR-A2-css-architecture
 commits: <ID>: <imperative summary>                           e.g. "TR-A2: add tokens.css and theme layers"
-PR:      into redesign/main, title "<ID> — <title>", body = checklist below
-merge:   squash; the issue's Status → done; 06 table row → done
+PR:      into redesign, title "<ID> — <title>", body = checklist below
+merge:   squash (or --no-ff); the issue's Status → done; 06 table row → done
 ```
+
+> **Branch note (D-01):** Because the integration branch is named `redesign`, Git cannot create `redesign/*` sub-branches (`refs/heads/redesign` is a file). Always branch per-issue work as `tr/<ID>-<slug>`.
 
 Local preview: `docker compose up` → http://localhost:4000 (or `bundle exec jekyll serve --livereload` if Ruby is installed). Test hooks: `?fx=0|1|2|3`, `?theme=`, `?motion=reduced`, `?debug=fx`, `?boot=1`.
 
@@ -44,7 +46,7 @@ Local preview: `docker compose up` → http://localhost:4000 (or `bundle exec je
 
 ## 3. Definition of Done (per issue)
 
-An issue is **done** when: acceptance boxes are ticked **and** evidenced; PR merged to `redesign/main`; the fallback tiers behave as specified; docs updated; a **handoff note** is posted (below); and the Status is `done` in both places.
+An issue is **done** when: acceptance boxes are ticked **and** evidenced; PR merged to `redesign`; the fallback tiers behave as specified; docs updated; a **handoff note** is posted (below); and the Status is `done` in both places.
 
 ## 4. Handoff note (append to the issue block when moving to `review`/`done`)
 
@@ -93,7 +95,7 @@ An issue is **done** when: acceptance boxes are ticked **and** evidenced; PR mer
 - **Strongest agents on the critical path** (A1 → A2 → A5 → D1 → D4 → C3 → C8 → I2 → I7).
 - **Visual work needs visual feedback.** Agents in L4/L5/L6 must run the site and look at screenshots (headless Playwright screenshot is fine) — not just write CSS blind.
 - **Image generation agents (L6)**: use the *generation briefs* in `issues/WS-F-art-assets.md`; always post a **contact sheet** (all candidates in one PNG) for owner approval; never overwrite approved assets.
-- **Rebase often** on `redesign/main`; resolve conflicts in *your* files only; if conflict is in someone else's file, stop and file a handoff request.
+- **Rebase often** on `redesign`; resolve conflicts in *your* files only; if conflict is in someone else's file, stop and file a handoff request.
 - **Parallel safety checks:** shared files (`_data/i18n/*.yml`, `_data/assets.yml`) are append-only within your namespace/section.
 - **Review loop:** each wave ends with L8 smoke-test + owner screenshot review (≤ 15 min). Fix list becomes a "Bugs" section in the relevant workstream file.
 
@@ -101,7 +103,7 @@ An issue is **done** when: acceptance boxes are ticked **and** evidenced; PR mer
 
 ```text
 You are agent <NAME> on the Tamal Rosita website redesign, lane <L#>.
-Repository: /home/dorito/Developer/web/tamal-rosita.github.io (branch redesign/main).
+Repository: /home/dorito/Developer/web/tamal-rosita.github.io (branch redesign; branch issues as tr/<ID>-<slug>).
 Read, in order: docs/redesign/README.md, 07-agent-playbook.md, 04-technical-architecture.md,
 03-art-direction.md, docs/redesign/issues/WS-<X>-*.md.
 Your issues, in order: <IDs>. Claim one, implement it to its acceptance criteria, verify at
@@ -110,3 +112,67 @@ Follow the playbook strictly: stay in your file-ownership area, do not change co
 no new runtime dependencies, no hard-coded copy, respect the owner's art.
 Report back with: issues completed, handoff notes, screenshots, blockers.
 ```
+
+## 10. Running in Antigravity IDE on Artix Linux (runit) + Docker
+
+### 10.1 One-time host setup (Artix Linux / runit + Docker)
+
+Ruby/Bundler are not installed natively on the host; Jekyll builds and live previews run in Docker (`Dockerfile` + `docker-compose.yml`). Host CLI tools already available natively: `node` v20.19.6, `npm`, `python3`, `git`, `magick` (WebP + AVIF), `ffmpeg` (`libvpx`, `libx264`, `libaom-av1`), `avifenc`, `woff2_compress`.
+
+1. Verify and start the Docker daemon under `runit`:
+   ```bash
+   sudo sv status dockerd
+   # If not enabled/running yet:
+   sudo ln -s /etc/runit/sv/dockerd /run/runit/service/
+   sudo sv up dockerd
+   ```
+2. Verify your user can talk to `/var/run/docker.sock` without `sudo`:
+   ```bash
+   groups | grep -w docker || echo "Run: sudo usermod -aG docker $USER && re-login"
+   ```
+3. Verify live preview and one-shot Jekyll build:
+   ```bash
+   docker compose up -d                 # http://localhost:4000
+   docker compose run --rm jekyll bundle exec jekyll build
+   ```
+
+### 10.2 Mode A (Recommended): Parallel orchestration inside Antigravity (`run_workflow` / parallel subagents)
+
+Run wave-by-wave from `redesign` using isolated `workspace="share"` subagents (or a `run_workflow` script that calls `parallel(...)` per wave):
+
+- **Wave 1 (Foundation — sequential `TR-A1`, then 3–4 parallel lanes):**
+  1. Run **`TR-A1`** first on `redesign` (cleans raw masters, sets `_config.yml`, scaffolds `tools/`).
+  2. Fan out **in parallel** (`workspace="share"`):
+     - **L1:** `TR-A2 → TR-A3 → TR-A7`
+     - **L2:** `TR-A4 → TR-A5` (wait for `A2`/`A3` before final `A5` merge)
+     - **L3:** `TR-H2 → TR-D1`
+     - **L6:** `TR-F1 → TR-F2 → TR-F6`
+  3. Merge each lane back into `redesign` in order (`L1 → L2 → L6 → L3`), verify Jekyll build via Docker, and freeze Wave 1 contracts.
+- **Wave 2 (Build-out — up to 7–8 parallel lanes):**
+  Fan out `L1`, `L2`, `L3`, `L4`, `L5`, `L6`, `L7`, and `L8` (`TR-I1` test harness) in parallel `workspace="share"` branches. Because file ownership (`06-backlog.md §5`) is disjoint across lanes, merges into `redesign` stay conflict-free (only append-only `_data/assets.yml` and namespaced `_data/i18n/*.yml` need trivial merges).
+- **Wave 3 (Integrate, QA & Cutover):**
+  Merge Wave 2 lanes → run integration tasks (`TR-C8`, `TR-D6`, `TR-E8..E10`, `TR-I6`) → run `L8` full QA (`TR-I2 → TR-I3 → TR-I4 → TR-I5 → TR-I7`) → PR `redesign` → `main` + tag `v2.0.0`.
+
+### 10.3 Mode B: Multi-provider / separate Antigravity windows with Git worktrees
+
+If you prefer running different model providers side by side in separate Antigravity windows:
+
+```bash
+# From repo root on branch redesign:
+git worktree add ../tamal-L1 -b tr/lane-L1 redesign
+git worktree add ../tamal-L2 -b tr/lane-L2 redesign
+git worktree add ../tamal-L3 -b tr/lane-L3 redesign
+git worktree add ../tamal-L4 -b tr/lane-L4 redesign
+git worktree add ../tamal-L5 -b tr/lane-L5 redesign
+git worktree add ../tamal-L6 -b tr/lane-L6 redesign
+```
+
+Open each `../tamal-L*` folder in its own window, paste the §9 kickoff prompt for that lane, and preview on non-colliding ports if running Docker simultaneously (`docker compose run --rm -p 4001:4000 jekyll ...`). Merge each `tr/lane-*` back into `redesign` at the end of the wave, then clean up with `git worktree remove`.
+
+### 10.4 Fallback sequential priority order (single-agent / token-conserving)
+
+If running sequentially instead of in parallel, execute **P0** issues in this exact dependency-safe order:
+
+`TR-A1 → TR-A2 → TR-A3 → TR-A4 → TR-A5 → TR-A7 → TR-H2 → TR-F1 → TR-F2 → TR-F6 → TR-D1 → TR-D4 → TR-B1 → TR-B2 → TR-B5 → TR-B6 → TR-A6 → TR-F3 → TR-F4 → TR-F5 → TR-F9 → TR-C2 → TR-C3 → TR-C4 → TR-C5 → TR-G4 → TR-D2 → TR-D3 → TR-H1 → TR-H3 → TR-H4 → TR-E1 → TR-E2 → TR-E3 → TR-E4 → TR-E7 → TR-E11 → TR-C8 → TR-I1 → TR-I6 → TR-I2 → TR-I3 → TR-I5 → TR-I7`
+
+Add **P1/P2** polish (`TR-A8`, `TR-B3`, `TR-B4`, `TR-C1`, `TR-C6`, `TR-C7`, `TR-D5`, `TR-D6`, `TR-E5`, `TR-E6`, `TR-E8..E10`, `TR-F7`, `TR-F8`, `TR-G1..G3`, `TR-G5..G6`, `TR-H5`, `TR-I4`) during Wave 2/3 as capacity allows.

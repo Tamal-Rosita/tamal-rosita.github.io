@@ -1,6 +1,6 @@
 # Tamal Rosita — Website Redesign Plan ("Boot into the Tamal Station")
 
-> **Status:** planning complete · implementation not started · created 2026-12-09
+> **Status:** planning complete · Wave 0 complete (2026-12-10) · ready for Wave 1 · created 2026-12-09
 > This folder is the single place where the redesign is planned, delegated, documented and later maintained. Jekyll ignores it (`docs/` is excluded in `_config.yml`).
 
 ## 1. The idea in 60 seconds
@@ -34,7 +34,7 @@ The studio's three public surfaces — **itch.io profile**, **EmulationStation b
 - [x] Skim **`10-decisions.md` → Open questions** and answer any you care about; every question has a default, so none block the start. Most valuable: D-07 (wordmark font), D-11 (which itch.io games to show), D-05 (console photos), D-24 (team portraits).
 - [x] Export (or approve downloading) **cover images** for the 15 games into `_source/covers/` (itch thumbnails are 315×250; originals are better). -> Missing originals are the itch.io versions for now, will replace later.
 - [x] Decide analytics (D-09) before TR-I6.
-- [x] Create branch `redesign/main` (TR-A1 does this if you prefer to delegate it).
+- [x] Create integration branch `redesign` (per-issue branches use `tr/<ID>-<slug>`, updated in `10-decisions.md` D-01).
 
 ## 4. How delegation works
 
@@ -54,19 +54,20 @@ flowchart TB
 
 ## 5. Current status board
 
-Maintained in [06-backlog.md](06-backlog.md#2-master-issue-table) (single source of truth). Wave 0 not yet complete.
+Maintained in [06-backlog.md](06-backlog.md#2-master-issue-table) (single source of truth). Wave 0 complete; ready for Wave 1.
 
 | Wave | Status |
 |---|---|
-| 0 — Owner prerequisites | ☐ not started |
-| 1 — Foundation | ☐ not started |
+| 0 — Owner prerequisites | ☑ done (2026-12-10) |
+| 1 — Foundation | ☐ ready to start |
 | 2 — Build-out | ☐ not started |
 | 3 — Integrate & cutover | ☐ not started |
 
 ## 6. Things worth knowing up front
 
-- The **splash assets are not in the local clone yet** (see Wave 0).
-- `assets/splash/*.kra` (~7 MB each) must **not** be published; TR-A1 moves them to `_source/`.
+- **Splash & Wave 0 assets are merged on `redesign`:** `assets/splash/` is present, `.kra` masters and `chayanne.aseprite` are already moved to `_source/`, 14 covers are in `_source/covers/` (+ `assets/naia.png`), and console/team assets sit in `assets/consoles/` and `assets/team/`. TR-A1/TR-F6 still move heavy masters (`assets/consoles/GamePi_Custom_BatoceraLinux.jpg`, raw `assets/splash/` files, `yt_video_list.txt`) out of published `assets/`.
+- **Catalog scope (D-11):** the top 15 games on itch.io are Tamal Rosita games; the bottom 6 on the profile are external studio recommendations (excluded).
+- **Wordmark font (D-07):** confirmed as `Press Start 2P`.
 - The old concept image (`docs/concept/wip-landing-page.jpg`) contains a photo of a real person used as a placeholder frame — do not reuse it on the site.
 - The itch.io profile is the visual reference for colours (`#1C0D2F` bg, `#27183A` cards, `#402563` borders, `#E78889` links, Jersey 15 font).
 - All numbers in "targets" are *proposals* until a GA4 baseline is exported (`01-audit.md §4`).

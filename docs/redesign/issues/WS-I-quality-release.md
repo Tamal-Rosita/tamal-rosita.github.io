@@ -57,7 +57,7 @@
 **Context.** DOM-first progressive enhancement (`../04-technical-architecture.md §2`) only guarantees `G6` if every degradation path in `../08-qa-a11y-perf.md §2` (`FB-1`–`FB-12`) and `§3` is exercised after Wave 2 integration (`C8`, `D2`, `D3`, `E7`, `E11`, `H3`, `H4`).
 
 **Do.**
-1. Run `npm run build:site`, `npm run test:a11y`, and `npm run lint:links` against the integrated `redesign/main` build.
+1. Run `npm run build:site`, `npm run test:a11y`, and `npm run lint:links` against the integrated `redesign` build.
 2. Execute the 12 fallback scenarios (`FB-1` through `FB-12`) defined in `../08-qa-a11y-perf.md §2` across `/`, `/projects/`, `/projects/naia/`, `/console/`, `/about`, and `/404.html` (plus `/es/` spot checks):
    - **Automatable via Playwright:** `FB-1` (`javaScriptEnabled: false`), `FB-2` (`?fx=1` and `--disable-webgl` asserting 0 requests matching `/assets/js/fx/*`), `FB-3` (`reducedMotion: 'reduce'` + `?motion=reduced`), `FB-4` (`Save-Data: on` + 2G throttle asserting `data-fx` ≤ 1 and transfer `≤ 250 KB`), `FB-5` (`WEBGL_lose_context.loseContext()` asserting `tr:fxfail`, static fallback, toast, and Options → Retry), `FB-6` (`route.abort('**/assets/js/fx/**')`), `FB-8` (override `localStorage`/`sessionStorage` setters to throw `SecurityError`), `FB-9` (`media: 'print'`), `FB-10` (`forcedColors: 'active'`), `FB-12` (tab hidden / scrolled past hero asserting `?debug=fx` frame counter pauses).
    - **Manual DevTools passes:** `FB-7` (Chrome 6× CPU throttle + SwiftShader verifying governor steps down within ~5 s, shows toast, and keeps FPS `≥ 30`) and `FB-11` (navigate away and browser Back/Forward verifying bfcache restores or cleanly re-mounts without duplicate `<canvas>` elements).
@@ -207,7 +207,7 @@
 **Context.** `../05-assets.md §5` blocks cutover if any placeholder remains without owner waiver, while the repo's root `README.md` and `docs/*-walkthrough.md` still describe the legacy v1 layout, categories, and flat `assets/` layout.
 
 **Do.**
-1. **Finalise `docs/redesign/09-maintenance.md`:** review every `**(planned)**` section in the planner draft against implemented `redesign/main` files and scripts, verify accuracy, and remove the `**(planned)**` markers and draft banner:
+1. **Finalise `docs/redesign/09-maintenance.md`:** review every `**(planned)**` section in the planner draft against implemented `redesign` files and scripts, verify accuracy, and remove the `**(planned)**` markers and draft banner:
    - Adding/updating games in `_projects/` (required front matter, `ref:` EN/ES pairing, `cover_focus`, `itch_only`, `featured`, `order`, cover & OG generation).
    - Adding news (`_data/news.yml`), jams (`_data/jams.yml`), console specs (`_data/console.yml` if created in `TR-H4`), trophies (`_data/trophies.yml`), team/collaborators (`_data/team.yml`, `_data/collaborations.yml`), and translations (`_data/i18n/{en,es}.yml` namespaces).
    - Running asset pipelines (`tools/optimize-images.mjs`, `tools/make-og.mjs`, `_source/` discipline) and all `tools/` QA commands + thresholds from `TR-I1` (verify whether `npm run contrast` exists or update `§5` to reference `npm run test:a11y`).
@@ -224,7 +224,7 @@
 **Files (owns).** `docs/redesign/09-maintenance.md`, `docs/redesign/placeholders.md` (verify/update), `docs/redesign/screenshots/v2.0.0/**`, `README.md`, `docs/jekyll-walkthrough.md`, `docs/localization-walkthrough.md`, `../10-decisions.md` (changelog entry). *Reads:* `../04-technical-architecture.md`, `../05-assets.md §5`, `../06-backlog.md`, `../08-qa-a11y-perf.md §5`, `tools/README.md`.
 
 **Acceptance.**
-- [ ] `docs/redesign/09-maintenance.md` is complete and accurate against the implemented `redesign/main` files and `tools/` scripts.
+- [ ] `docs/redesign/09-maintenance.md` is complete and accurate against the implemented `redesign` files and `tools/` scripts.
 - [ ] `docs/redesign/screenshots/v2.0.0/` contains annotated screenshots covering every shipped page, all 3 themes, and Tiers 0/1/2 (zero screenshots added inside `assets/`).
 - [ ] `docs/redesign/placeholders.md` is empty or contains 100 % owner-waived entries with matching `10-decisions.md` notes, and repo scan finds 0 unwaived placeholders.
 - [ ] `README.md`, `docs/jekyll-walkthrough.md`, `docs/localization-walkthrough.md`, and the changelog entry match the v2 architecture with no broken file links.
@@ -243,13 +243,13 @@
 
 **Goal.** Replace unconditional render-blocking Google Analytics with privacy-respecting, idle/consent-deferred analytics supporting the owner's `D-09` decision, firing the five redesigned product events with zero PII.
 
-**Context.** `_includes/analytics.html` currently loads `gtag.js` unconditionally in `<head>` (`F-20`), violating `../04-technical-architecture.md §9` (0 third-party requests on first paint) and `§11`. Decision `D-09` (`../10-decisions.md`) asks whether to keep GA4 behind a consent banner or switch to GoatCounter/Plausible; note `TR-I3` requires analytics deferral before cutover even though `TR-I6` is listed `P1`.
+**Context.** `_includes/analytics.html` currently loads `gtag.js` unconditionally in `<head>` (`F-20`), violating `../04-technical-architecture.md §9` (0 third-party requests on first paint) and `§11`. Decision `D-09` (`../10-decisions.md`) is now **decided**: keep GA4 with an in-brand user consent/acknowledge banner, loaded non-blocking after `load` so first paint stays at 0 third-party requests for `TR-I3`.
 
 **Do.**
-1. Confirm owner resolution of `D-09` in `../10-decisions.md` (if still open, follow the documented path and keep the provider cleanly abstracted behind one tiny module `assets/js/core/analytics.js` + `_includes/analytics.html`):
-   - **Option A — Keep GA4 + in-brand consent banner:** remove eager `<script async src="https://www.googletagmanager.com/...">` from `<head>` (`_includes/analytics.html` outputs only a `<meta name="tr-ga-id" content="{{ site.google_analytics }}">` or data attribute when configured). Show a non-blocking, in-brand pixel `.tr-panel` consent bar at the bottom of the screen (EN/ES strings via `_data/i18n/{en,es}.yml` under `analytics.*`, clear Accept / Decline buttons, reachable by keyboard, `role="region"` with `aria-label`, never obscuring primary hero CTAs or blocking scrolling). Store choice (`'granted'|'denied'`) in `tr.settings.v1` or `tr.consent.v1`. Inject `gtag.js` **only** after explicit consent **and** after `window` `load` + `requestIdleCallback` (with `anonymize_ip: true`, `allow_google_signals: false`, `allow_ad_personalization_signals: false`).
-   - **Option B — Privacy-friendly alternative (GoatCounter or Plausible):** replace GA4 snippet in `_includes/analytics.html` / `analytics.js` with a cookieless script injected **after** `load` + `requestIdleCallback` (no cookies/PII → no consent banner needed; update `site.analytics_provider` in `_config.yml`).
-   - *Interim fallback if D-09 stays open at cutover:* keep GA4 (`D-09` default) **deferred** until `load` + `requestIdleCallback` (so first paint = 0 third-party requests for `TR-I3`) with the consent banner ready behind a feature flag or enabled by default in EU/global until owner confirms.
+1. Implement `D-09` (`GA4 + in-brand consent/acknowledge banner`) cleanly abstracted behind `assets/js/core/analytics.js` + `_includes/analytics.html`:
+   - Remove eager `<script async src="https://www.googletagmanager.com/...">` from `<head>` (`_includes/analytics.html` outputs only `<meta name="tr-ga-id" content="{{ site.google_analytics }}">` when configured).
+   - Show a non-blocking, in-brand pixel `.tr-panel` consent/acknowledge bar at the bottom of the screen (EN/ES strings via `_data/i18n/{en,es}.yml` under `analytics.*`, clear Accept / Decline buttons, reachable by keyboard, `role="region"` with `aria-label`, never obscuring primary hero CTAs or blocking scrolling). Store choice (`'granted'|'denied'`) in `tr.settings.v1` or `tr.consent.v1`.
+   - Inject `gtag.js` **after** `window` `load` + `requestIdleCallback` (with Consent Mode v2 denied by default until acknowledged, `anonymize_ip: true`, `allow_google_signals: false`, `allow_ad_personalization_signals: false`) so first paint has 0 third-party requests.
 2. Implement event tracking in `assets/js/core/analytics.js` listening to contract `CustomEvent`s (`../04-technical-architecture.md §4.3`) and outbound hooks (`TR-G6`) — **strictly zero PII** (no user IDs, no personal text, no full query strings, no `localStorage` dump):
    - `itch_click`: triggered on `[data-outbound="itch"]` clicks (props: `game_slug`, `surface`: `'hero'|'carousel'|'library'|'game'|'footer'`).
    - `fx_tier`: triggered on `tr:fxready` / `tr:fxfail` (props: `tier`: `0..3`, `source`: `'auto'|'user'|'governor'`).
@@ -280,9 +280,9 @@
 - **Priority:** P0 | **Size:** S | **Wave:** 3 | **Lane:** L8 | **Depends:** I2, I3, I5, I6 | **Closes:** F-12, F-15, F-17
 - **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
 
-**Goal.** Remove all legacy v1 stylesheets, scripts, includes, and unoptimised duplicate assets on `redesign/main`, confirm all legacy URLs and `CNAME` remain intact, pass every automated and manual gate, merge the release PR to `main`, and tag `v2.0.0`.
+**Goal.** Remove all legacy v1 stylesheets, scripts, includes, and unoptimised duplicate assets on `redesign`, confirm all legacy URLs and `CNAME` remain intact, pass every automated and manual gate, merge the release PR to `main`, and tag `v2.0.0`.
 
-**Context.** Per `D-01` (`../10-decisions.md`), live `main` has remained untouched while all work progressed on `redesign/main`. A single verified cutover closes `F-12`, `F-15`, `F-17` cleanly with a zero-downtime rollback path.
+**Context.** Per `D-01` (`../10-decisions.md`), live `main` has remained untouched while all work progressed on `redesign`. A single verified cutover closes `F-12`, `F-15`, `F-17` cleanly with a zero-downtime rollback path.
 
 **Do.**
 1. **Verify prerequisites:** confirm `TR-I2`, `TR-I3`, `TR-I5`, and (if required for zero-third-party-requests budget) `TR-I6` are `done`, all P0 issues in `../06-backlog.md` are `done`, and 0 `S0`/`S1` bugs remain open across any `WS-*.md`.
@@ -314,7 +314,7 @@
    - `npm run test:lh`
    - `npm run test:visual`
    - `node tools/backlog-stats.mjs`
-6. **Tag pre-cutover `main` & open Release PR (`redesign/main` → `main`):**
+6. **Tag pre-cutover `main` & open Release PR (`redesign` → `main`):**
    - Tag current `main` (e.g., `v1.0.0-pre-redesign`) for clean reference.
    - Open PR titled `Release v2.0.0 — Night Arcade Website Redesign` containing: full verification checklist (pasted command results, links to `docs/redesign/results/fallbacks-*.md`, `a11y-*.md`, `perf-*.md`, `compat-*.md`, clean `placeholders.md`, `screenshots/v2.0.0/`), list of deleted legacy files, URL parity check, and the **Rollback plan**:
      ```bash
@@ -333,7 +333,7 @@
 - [ ] Every legacy URL listed in Step 3 plus new v2 URLs (`/console/`, `/404.html`, `/feed.xml`) returns HTTP 200 (or valid redirect) in `_site/` and on live `tamalrosita.com`.
 - [ ] `CNAME` (`tamalrosita.com`) is completely unchanged (`git diff main -- CNAME` empty).
 - [ ] All 9 automated checks (`build:site`, `lint:links`, `check:assets`, `check:i18n`, `check:games`, `test:a11y`, `test:lh`, `test:visual`, `backlog-stats.mjs`) pass on the final PR commit.
-- [ ] Release PR from `redesign/main` → `main` merged with verified checklist + tested rollback instructions, and `v2.0.0` tag pushed after live smoke verification.
+- [ ] Release PR from `redesign` → `main` merged with verified checklist + tested rollback instructions, and `v2.0.0` tag pushed after live smoke verification.
 
 **Fallback / a11y notes.** Final PR check confirms Tier 0 (`?fx=0`), Tier 1, Tier 2, all 3 themes, and WCAG 2.2 AA gates remain green on the exact merged commit.
 

@@ -1,7 +1,7 @@
 # WS-A — Foundation
 
 > Lane(s): L1 (`TR-A1`–`A3`, `TR-A7`–`A8`), L2 (`TR-A4`–`A6`) · Owns: `_config.yml`, `.gitignore`, `.dockerignore`, `_data/assets.yml`, `assets/css/{reset,tokens,base,layout,fonts,print}.css`, `assets/css/themes/{night,dmg,day}.css`, `assets/css/components/{button,panel,badge,section-head,toast,icon,settings-dialog}.css`, `assets/css/pages/styleguide.css`, `assets/fonts/*`, `assets/img/ui/icons/*`, `assets/CREDITS.md`, `assets/js/head-boot.js`, `assets/js/core/{main,settings,capabilities,fx-loader}.js`, `assets/js/ui/{toast,settings-dialog}.js`, `_layouts/base.html`, `_includes/{head,head-boot,head-legacy,assets-css}.html`, `_includes/components/{panel,badge,section-head,toast,icon,settings-dialog}.html`, `_data/i18n/{en,es}.yml` (`nav.skip_to_content`, `options.*`, `fx.*`, `common.*`), `styleguide.html`, `_source/`, `tools/package.json`, `tools/README.md`, `tools/test-core.mjs` · Reads: `../01-audit.md`, `../02-ux-strategy-and-ia.md`, `../03-art-direction.md`, `../04-technical-architecture.md`, `../05-assets.md`, `../06-backlog.md`, `../07-agent-playbook.md`, `../08-qa-a11y-perf.md`, `../09-maintenance.md`, `../10-decisions.md`
-> Workstream goal: Establish the clean `redesign/main` branch, source-asset separation, CSS cascade/token/theme foundation, self-hosted fonts, pre-paint boot/settings/tier-detection JS core, accessible base HTML shell, UI component primitives, Options dialog, and `/styleguide/` reference page. All Wave 1 interface contracts freeze upon completion of `TR-A1`–`TR-A5` and `TR-A7` so Wave 2 lanes can build pages and WebGL scenes in parallel without conflicts.
+> Workstream goal: Establish the clean `redesign` integration branch, source-asset separation, CSS cascade/token/theme foundation, self-hosted fonts, pre-paint boot/settings/tier-detection JS core, accessible base HTML shell, UI component primitives, Options dialog, and `/styleguide/` reference page. All Wave 1 interface contracts freeze upon completion of `TR-A1`–`TR-A5` and `TR-A7` so Wave 2 lanes can build pages and WebGL scenes in parallel without conflicts.
 > Shared rules: Stay strictly inside lane ownership (`../06-backlog.md §5`); keep `_layouts/default.html`, `style.css`, and root `main.js` functional for legacy pages until `TR-I7` cutover; never hard-code user-facing copy outside `_data/i18n/{en,es}.yml`; test every change at `?fx=0`, `?fx=1`, `?fx=2`, in `night`/`dmg`/`day` themes, with JS disabled, and under `prefers-reduced-motion`.
 
 ## Issues
@@ -10,30 +10,20 @@
 - **Priority:** P0 | **Size:** S | **Wave:** 1 | **Lane:** L1 | **Depends:** – | **Closes:** F-18, F-07
 - **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
 
-**Goal.** Establish the `redesign/main` working branch with all remote `assets/splash/` files pulled, move Krita/master source files out of published `assets/` into `_source/`, configure Jekyll excludes/plugins/lang defaults, and scaffold dev-only `tools/` with a verified Docker preview workflow.
+**Goal.** Finalise repo hygiene on the `redesign` branch: move remaining raw splash/console masters out of published `assets/` into `_source/`, configure Jekyll excludes/plugins/lang defaults, and scaffold dev-only `tools/` with a verified Docker preview workflow.
 
-**Context.** `origin/main` has commit `2a67770` adding ~24 MB of splash masters (`*.kra`, `*.mp4`, multi-MB PNGs/JPGs) under `assets/splash/`, while redesign docs live on branch `improve-webdesign` (`8f7a4d8`). Jekyll currently publishes everything in `assets/` (`../01-audit.md` F-18) and lists no plugins (`F-07` partial), whereas `Gemfile.lock` already pins `github-pages` 233 (`jekyll` 3.10.0) with `jekyll-sitemap` 1.4.0, `jekyll-feed` 0.18.0, and `jekyll-seo-tag` 2.9.1. See `../04-technical-architecture.md §1, §3`, `../05-assets.md §1.2, §3`, and `../10-decisions.md` D-01, D-13, D-21.
+**Context.** Wave 0 already merged `origin/main` (`2a67770`), created branch `redesign`, staged 14 covers in `_source/covers/`, and moved `*.kra` + `chayanne.aseprite` to `_source/`. However, `assets/splash/` still holds heavy raw PNGs/JPGs/MP4, `assets/consoles/` holds `GamePi_Custom_BatoceraLinux.jpg` (686 KB, 6144×8160) and `yt_video_list.txt`, and Jekyll publishes everything in `assets/` (`../01-audit.md` F-18) with no configured plugins (`F-07` partial), whereas `Gemfile.lock` already pins `github-pages` 233 (`jekyll` 3.10.0) with `jekyll-sitemap` 1.4.0, `jekyll-feed` 0.18.0, and `jekyll-seo-tag` 2.9.1. See `../04-technical-architecture.md §1, §3`, `../05-assets.md §1.2, §3`, and `../10-decisions.md` D-01, D-13, D-21, D-27.
 
 **Do.**
-1. Sync remote and create the integration branch (note: `git fetch` / `git pull` requires network access; if sandboxed without network, run with elevated permission or stop and ask the owner to pull `origin/main` per `../07-agent-playbook.md §6`):
-   - Fast-forward `main` to `origin/main` (`2a67770`): `git checkout main && git pull --ff-only origin main`.
-   - Create `redesign/main` from `main` and merge `improve-webdesign` (`8f7a4d8`) so `redesign/main` has both `assets/splash/` and `docs/redesign/`: `git checkout -b redesign/main && git merge --no-ff improve-webdesign`.
-   - Create issue branch `redesign/TR-A1-repo-hygiene` from `redesign/main`.
-2. Move unpublished source masters from `assets/splash/` into `_source/splash/` using `git mv`:
-   - `TamalRosita-LoadingScreen.kra` (~6.95 MB)
-   - `TamalRosita-SplashScreen.kra` (~6.94 MB)
-   - `TamalRositaSplashVideo.mp4` (~2.10 MB)
-   - `Back_logo.png` (~2.69 MB)
-   - `boot-logo.png` (~2.42 MB)
-   - `logo.png` (~2.38 MB)
-   - `Gemini_Generated_TamalRosita-boot-splash.jpg` (~1.91 MB)
-   - `Gemini_Generated_TamalRosita-loading-splash.jpg` (~1.93 MB)
-   - `Chest_logo.png` (~617 KB)
-   - `TamalRosita Game Studio.png` (~80 KB)
-   - Leave existing legacy files (`assets/tamal-rosita-logo.png`, `assets/console-*.png`, `assets/naia.png`, etc.) in place for now so current pages render until `TR-F2`/`TR-F6`/`TR-I7`.
+1. Verify you are on `redesign` (`778cdd6` or newer) with `assets/splash/` and `docs/redesign/` both present, then create issue branch `tr/TR-A1-repo-hygiene` from `redesign` (per `D-01`: issue branches use `tr/*` to avoid Git ref collision with `redesign`).
+2. Move unpublished raw/source files out of published `assets/` into `_source/` using `git mv`:
+   - From `assets/splash/` into `_source/splash/`: `TamalRositaSplashVideo.mp4` (~2.10 MB), `Back_logo.png` (~2.69 MB), `boot-logo.png` (~2.42 MB), `logo.png` (~2.38 MB), `Gemini_Generated_TamalRosita-boot-splash.jpg` (~1.91 MB), `Gemini_Generated_TamalRosita-loading-splash.jpg` (~1.93 MB), `Chest_logo.png` (~617 KB), `TamalRosita Game Studio.png` (~80 KB).
+   - From `assets/consoles/` into `_source/consoles/`: `GamePi_Custom_BatoceraLinux.jpg` (686 KB master) and `yt_video_list.txt` (keeping a reference copy for `TR-H4` / `_data/console.yml` so no raw `.txt` ships in `assets/`).
+   - Leave existing legacy files (`assets/tamal-rosita-logo.png`, `assets/console-*.png`, `assets/naia.png`, `assets/team/character_*.png`, etc.) in place for now so current pages render until `TR-F2`/`TR-F6`/`TR-I7`.
+   - Keep `docs/concept/jekyll-walkthrough.md` and `docs/concept/localization-walkthrough.md` cleanly intact as moved by the owner (`docs/` is excluded from `_site/`).
 3. Verify `jekyll-sitemap`, `jekyll-feed`, and `jekyll-seo-tag` in `Gemfile.lock` (already confirmed under `github-pages` 233: `jekyll-feed 0.18.0`, `jekyll-seo-tag 2.9.1`, `jekyll-sitemap 1.4.0`), then update `_config.yml`:
    - Add to `exclude:` (preserving existing entries `Gemfile`, `Gemfile.lock`, `README.md`, `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `bin/`, `.editables/`, `vendor/`): `_source/`, `tools/`, `node_modules/`, `package.json`, `package-lock.json`, `docs/` (list both `package.json` and `package-lock.json` explicitly instead of `package*.json` glob because Jekyll 3.10 path matching is exact/prefix-based).
-   - Add `plugins:` containing `jekyll-sitemap`, `jekyll-feed`, and `jekyll-seo-tag`.
+   - Add `plugins:` containing `jekyll-sitemap` and `jekyll-seo-tag` (do **not** enable `jekyll-feed` per `D-27` / `04 §12 A-08` so Liquid `/feed.xml` over `_data/news.yml` isn't overwritten).
    - Add `defaults:` for `lang` by path (`scope: { path: "" }` → `values: { lang: "en" }`; `scope: { path: "es" }` → `values: { lang: "es" }`), ensuring explicit `lang: es` front matter in `_projects/es-*.md` continues to take precedence.
 4. Update `.gitignore` to ignore `node_modules/`, `tools/node_modules/`, and `.jekyll-cache/` (keeping `vendor/`, `_site/`, `.bundle/`, `.sass-cache/`, `Gemfile.lock`). Update `.dockerignore` to also ignore `node_modules`, `_source`, and `tools`.
 5. Scaffold `tools/`:
@@ -43,21 +33,21 @@
      - Clean one-shot build check: `docker compose run --rm jekyll bundle exec jekyll build --destination /tmp/_site`.
 6. Run the Jekyll build check (`docker compose run --rm jekyll bundle exec jekyll build --destination /tmp/_site`) and verify `_site/` contains zero files from `_source/`, `tools/`, `docs/`, `node_modules/`, or `package*.json`.
 
-**Files (owns).** `_config.yml`, `.gitignore`, `.dockerignore`, `_source/splash/*` (moved from `assets/splash/*`), `tools/package.json`, `tools/README.md` (create/modify). *Reads:* `Gemfile`, `Gemfile.lock`, `Dockerfile`, `docker-compose.yml`, `bin/entry_point.sh`, `README.md`.
+**Files (owns).** `_config.yml`, `.gitignore`, `.dockerignore`, `_source/splash/*` (moved from `assets/splash/*`), `_source/consoles/*` (moved from `assets/consoles/*`), `tools/package.json`, `tools/README.md` (create/modify). *Reads:* `Gemfile`, `Gemfile.lock`, `Dockerfile`, `docker-compose.yml`, `bin/entry_point.sh`, `README.md`.
 
 **Acceptance.**
-- [ ] Branch `redesign/main` exists locally and contains both `2a67770` (`assets/splash/` origin) and `docs/redesign/`.
-- [ ] Zero `.kra` files or raw `assets/splash/` masters remain under `assets/`; all 10 files live in `_source/splash/`.
-- [ ] `_config.yml` lists `_source/`, `tools/`, `node_modules/`, `package.json`, `package-lock.json`, `docs/` in `exclude:`, enables `jekyll-sitemap`, `jekyll-feed`, `jekyll-seo-tag` in `plugins:`, and sets `lang` `defaults:`.
+- [ ] Branch `redesign` contains both `2a67770` (`assets/splash/` origin) and `docs/redesign/`.
+- [ ] Zero `.kra` files, raw `assets/splash/` masters, or raw `assets/consoles/` files remain under `assets/`; splash files live in `_source/splash/` and console raw files in `_source/consoles/`.
+- [ ] `_config.yml` lists `_source/`, `tools/`, `node_modules/`, `package.json`, `package-lock.json`, `docs/` in `exclude:`, enables `jekyll-sitemap` and `jekyll-seo-tag` in `plugins:`, and sets `lang` `defaults:`.
 - [ ] `tools/package.json` exists with `"private": true`, `"type": "module"`, and `sharp` in `devDependencies` (zero runtime dependencies).
-- [ ] `docker compose run --rm jekyll bundle exec jekyll build --destination /tmp/_site` exits `0` with no plugin warnings; `ls /tmp/_site` shows `sitemap.xml`, `feed.xml`, and zero `_source`, `tools`, `docs`, `node_modules`, or `package.json` artifacts.
+- [ ] `docker compose run --rm jekyll bundle exec jekyll build --destination /tmp/_site` exits `0` with no plugin warnings; `ls /tmp/_site` shows `sitemap.xml` and zero `_source`, `tools`, `docs`, `node_modules`, or `package.json` artifacts.
 - [ ] `docker compose up` serves the existing site on `http://localhost:4000` without errors.
 
-**Fallback / a11y notes.** Not applicable to user-facing DOM; ensures `jekyll-sitemap` and `jekyll-feed` generate clean machine-readable feeds and prevents multi-megabyte `.kra`/`.mp4` source files from bloating GitHub Pages deploys.
+**Fallback / a11y notes.** Not applicable to user-facing DOM; ensures `jekyll-sitemap` generates clean machine-readable output and prevents multi-megabyte `.kra`/`.mp4` source files from bloating GitHub Pages deploys.
 
 **Out of scope.** Do not delete or move `assets/tamal-rosita-logo.png`, `assets/console-*.png`, or game covers used by existing pages (`TR-F2`/`TR-F6`/`TR-I7`). Do not write `optimize-images.mjs`, `make-og.mjs`, or QA scripts (`TR-F6`/`TR-D6`/`TR-I1`). Do not edit `_includes/head.html` to add `{% seo %}` (`TR-B6`).
 
-**Handoff.** Confirm `redesign/main` SHA, verify `assets/splash/` is empty/removed, and confirm the exact Docker build command so `TR-A2`, `TR-A3`, `TR-A4`, `TR-F2`, `TR-F6`, `TR-H2`, `TR-D1`, and `TR-I1` can branch directly from `redesign/main`.
+**Handoff.** Confirm `redesign` SHA, verify `assets/splash/` is empty/removed, and confirm the exact Docker build command so `TR-A2`, `TR-A3`, `TR-A4`, `TR-F2`, `TR-F6`, `TR-H2`, `TR-D1`, and `TR-I1` can branch directly from `redesign`.
 
 ---
 

@@ -9,7 +9,7 @@
 | G1 | **First 5 seconds communicate "retro arcade / Game Boy indie studio"** and give one obvious next action. | Title-screen hero with the tamal mascot, tagline, a blinking `▶ START` CTA. |
 | G2 | **Visitors stay a few more seconds, then a few more minutes.** | Game-select carousel (playful, tactile), jam timeline, console showcase, tiny toys. |
 | G3 | **Visitors return.** | "What's new" strip, local profile with trophies, welcome-back greeting, devlog + feed, a 30-second mini-game with a persistent high score. |
-| G4 | **Every game is findable, playable and shareable.** | Full 21-game catalog, filters, "Play now" CTA to itch.io, per-game OG images. |
+| G4 | **Every game is findable, playable and shareable.** | Full 15-game catalog, filters, "Play now" CTA to itch.io, per-game OG images. |
 | G5 | **Tell the custom-console story** (Raspberry Pi, EmulationStation theme). | Dedicated `/console/` page + home teaser. |
 | G6 | **Never exclude anyone.** The beautiful version must degrade to a fast, readable, accessible one. | Tiered rendering (`04-…`), DOM-first, effect settings, reduced motion. |
 
@@ -98,7 +98,7 @@ FOOTER                         tagline, © year, links, Options, privacy note
 
 - Wordmark: bitmap logo image (never retyped in a font — see `03-art-direction.md` §Typography).
 - Tagline: *Experimental Games for Weird Souls.* (already in i18n `footer.tagline` → promote to `home.tagline`).
-- Sub-line (new): "Arcade-style & Game Boy games made in Mexico. Now running on our own handheld." (EN; ES translated by H1). *(Owner to confirm claims — D-04.)*
+- Sub-line (confirmed, D-04): "Arcade-style & Game Boy games made in Mexico. Now running on our own consoles and handhelds." (EN; ES translated by H1).
 - CTAs: primary `▶ START` (smooth-scroll to S2, `#games`), secondary `Play on itch.io ↗`.
 - A "press any key" hint: any key / tap = skip the boot overlay and scroll to S2.
 
@@ -132,12 +132,13 @@ FOOTER                         tagline, © year, links, Options, privacy note
 
 ### 5.3 Console page (`/console/`) — NEW
 
-- Hero: photo/render of the Raspberry-Pi console running the EmulationStation theme (owner supplies; placeholder meanwhile — D-05).
+- Hero: photo of the custom Raspberry-Pi / Batocera console (`GamePi_Custom_BatoceraLinux.jpg`, provided in Wave 0 per D-05) running the EmulationStation theme.
 - "Boot sequence" scrubber: the splash video / frame sequence as a scroll-driven section.
-- Theme gallery: boot, loading, system select, game list screens (from `assets/splash` + new screenshots).
+- Hardware showcase & Shorts: 3 YouTube Shorts (`yt_video_list.txt` → `_data/console.yml`) embedded as privacy-enhanced click-to-load facades (`youtube-nocookie.com`) so zero third-party bytes load before click.
+- Theme gallery: boot, loading, system select, game list screens (from `assets/splash`).
 - Specs & status (hardware, firmware/theme name, roadmap "Coming soon / Prototype / Available").
-- CTA: follow for updates (itch/Instagram), optional email link (no newsletter backend assumed — D-08).
-- Download link for the EmulationStation theme **only if owner decides to release it** (D-06).
+- CTA: follow for updates (itch/Instagram), optional email link (no newsletter backend — D-08).
+- Theme download: **no download CTA** per D-06 ("Follow for updates" only).
 
 ### 5.4 About (`/about`)
 

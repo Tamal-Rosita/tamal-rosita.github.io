@@ -156,7 +156,7 @@ Desktop (1280×800)                          Mobile (360×740)
    home:
      hero:
        tagline: "Experimental Games for Weird Souls."
-       sub: "Arcade-style & Game Boy games made in Mexico. Now running on our own handheld." # D-04
+       sub: "Arcade-style & Game Boy games made in Mexico. Now running on our own consoles and handhelds." # D-04 confirmed
        cta_start: "▶ START"
        cta_itch: "Play on itch.io ↗"
        press_key: "PRESS ANY KEY TO CONTINUE"
@@ -356,7 +356,7 @@ Desktop (1280×800)                          Mobile (360×740)
 Desktop (1280×800)                          Mobile (360×740)
 +------------------------------------+      +----------------------+
 | FEATURED CARTRIDGES                |      | FEATURED CARTRIDGES  |
-| GAME SELECT         See all 21 ->  |      | GAME SELECT  All ->  |
+| GAME SELECT         See all 15 ->  |      | GAME SELECT  All ->  |
 |                                    |      |                      |
 | [<]  [Card0]  [[CARD 1]]  [Card2] [>]|    | [Card0][[CARD1]][C2] |
 |                 2 / 6              |      |  [<]   2 / 6   [>]   |
@@ -616,7 +616,7 @@ Desktop (1280×800)                          Mobile (360×740)
 
 **Goal.** Surface the studio's 2018–2026 game-jam history on the home page as an accessible horizontal "Save Files" level-map timeline backed by a new `_data/jams.yml` schema that resolves each jam entry against `_projects/` or links cleanly to itch.io.
 
-**Context.** Addresses the 4-vs-21 catalog visibility gap (`../01-audit.md` F-02) on the home page (`../02-ux-strategy-and-ia.md §4`) and tracks jam metadata uncertainties flagged in `../10-decisions.md` D-25.
+**Context.** Addresses the 4-vs-15 catalog visibility gap (`../01-audit.md` F-02, `D-11`) on the home page (`../02-ux-strategy-and-ia.md §4`) and tracks jam metadata confirmed in `../10-decisions.md` D-25.
 
 **Do.**
 1. Create `_data/jams.yml` and define the canonical schema (ordered chronologically oldest → newest):
@@ -702,7 +702,7 @@ Desktop (1280×800)                          Mobile (360×740)
 - Screen reader: chronological `<ol>` preserves reading order (`FILE 01 · 2018`, game title, jam name); connecting level-map lines and year pips are `aria-hidden="true"` so nothing is announced twice.
 
 **Out of scope.**
-- Authoring full `_projects/*.md` files for all 21 games (`TR-D1`).
+- Authoring full `_projects/*.md` files for all 15 games (`TR-D1`).
 - Final owner confirmation of exact jam years (`10-decisions.md` D-25 — seeded with defaults).
 
 **Handoff.**
@@ -736,7 +736,7 @@ Desktop (1280×800)                          Mobile (360×740)
      portrait_idle: /assets/img/team/caffeineworks-idle.png # optional 64x64 frame 2
      accent: "#E78889"
    ```
-   Populate all 4 existing members (`CaffeineWorks`, `D. Corona`, `Jaime Hdz`, `Seb Porthoz`). Register any placeholder silhouettes in `docs/redesign/placeholders.md` if `TR-F4` portraits await owner review (D-24).
+   Populate all 4 existing members (`CaffeineWorks`, `D. Corona`, `Jaime Hdz`, `Seb Porthoz`). Per `D-24`, the owner supplied `assets/team/character_portrait.png` (`64×64`) and `assets/team/character_spritesheet.png` (`288×240`, `6×5` grid of `48×48` frames — row 0 is idle) for their tile, while the other 3 members use palette-tinted silhouette placeholders from `TR-F4` (registered in `docs/redesign/placeholders.md` until references arrive; `D-24b` confirms `jaime-hdz` vs `d-corona`).
 2. Create `_includes/home/player-select.html`:
    - Section wrapper: `<section class="tr-section tr-player-select" id="team" aria-labelledby="team-heading" data-reveal>`.
    - Header: `{% include components/section-head.html id="team-heading" eyebrow=i18n.home.team.eyebrow title=i18n.home.team.heading action_label=i18n.home.team.about_cta action_url=about_url %}`.

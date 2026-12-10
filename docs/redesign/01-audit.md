@@ -23,7 +23,7 @@ Scope audited: repo at commit `cc85cd5` (+ remote `2a67770`, which only adds `as
 | ID | Finding | Evidence | Severity |
 |---|---|---|---|
 | F-01 | **Home gives no reason to engage.** Only a title, three engine icons and social links. No statement of what the studio makes, no featured game, no primary call-to-action. Icons link to `/projects/#anchor` with no label. | `_layouts/home.html`, `_includes/home_categories.html` | Critical |
-| F-02 | **Catalog gap.** Site shows 4 games; the itch.io profile lists **21** (game jams, Arduboy, GB Studio, Godot, VRM). A visitor sees a fraction of the studio's output. | itch.io scrape vs `_projects/` | Critical |
+| F-02 | **Catalog gap.** Site shows 4 games; the itch.io profile lists **21** *(owner clarified in D-11: top 15 are Tamal Rosita games; bottom 6 are external studio recommendations)*. A visitor sees a fraction of the studio's output. | itch.io scrape vs `_projects/` | Critical |
 | F-03 | **Organised by engine, not by player intent.** Projects are grouped GameBoy / Godot / VRM. Players care about platform feel, genre, "can I play it now in the browser", jam vs. full game. | `_data/categories.yml`, `_layouts/projects.html` | High |
 | F-04 | **No returning-visitor hook.** Nothing changes between visits: no news/devlog, no "new since last visit", no persistence of any kind except a theme flag. | whole site | Critical (stated business goal) |
 | F-05 | **Language switch is string-concatenation** (`/es` + current URL). It breaks if a translation is missing or slugs differ; translated games are separate files with no shared key. | `_includes/nav.html`, `_projects/es-*.md` | High |

@@ -164,7 +164,7 @@
        en: "Welcome to the Tamal Station"
        es: "Bienvenido a Tamal Station"
      text:
-       en: "New Night Arcade home, full 21-game catalog, and our custom Pi handheld."
+       en: "New Night Arcade home, full 15-game catalog, and our custom Pi consoles & handhelds."
        es: "Nuevo diseño Night Arcade, catálogo de 21 juegos y nuestra consola Pi."
      link:
        en: "/console/"

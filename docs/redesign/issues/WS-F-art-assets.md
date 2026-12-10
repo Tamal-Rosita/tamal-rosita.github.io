@@ -1,7 +1,7 @@
 # WS-F — Art & Assets
 
 > Lane(s): L6 (`TR-F1`–`TR-F7`, `TR-F9`), L7 (`TR-F8`) · Owns: `assets/img/**`, `assets/video/**`, `assets/audio/**`, `assets/js/core/sfx.js` (L7 via handoff with L2), `tools/palettes/**`, `tools/optimize-images.mjs`, `tools/assets.manifest.json`, `tools/contrast.mjs`, `tools/render-hero-static.mjs`, `tools/make-covers.mjs`, `_source/**`, `manifest.webmanifest` (shared with L1 `TR-B6`), `docs/redesign/placeholders.md`, `docs/redesign/approvals/**` · Reads: `../03-art-direction.md`, `../04-technical-architecture.md`, `../05-assets.md`, `../06-backlog.md`, `../07-agent-playbook.md`, `../10-decisions.md`
-> Workstream goal: Establish the Night Arcade palette, export and optimise the painterly mascot and splash assets, produce the retro pixel-art UI/cartridge/console/background sets, normalise all 21 game covers, and ship zero-weight WebAudio SFX — while keeping all masters in `_source/` and enforcing strict byte and palette budgets.
+> Workstream goal: Establish the Night Arcade palette, export and optimise the painterly mascot and splash assets, produce the retro pixel-art UI/cartridge/console/background sets, normalise all 15 game covers, and ship zero-weight WebAudio SFX — while keeping all masters in `_source/` and enforcing strict byte and palette budgets.
 > Shared rules for this workstream:
 > 1. **Never restyle, recolour, or pixelate the owner's painterly mascot or game covers** (`../03-art-direction.md §9.1`, `../07-agent-playbook.md §1.10`). Painterly assets scale smoothly; pixel-art assets scale by integers only (`image-rendering: pixelated` on `.tr-pixel`).
 > 2. **AI / generated art is proposal-only until owner sign-off** (`../03-art-direction.md §9.4`, `../07-agent-playbook.md §8`). Always deliver candidate contact sheets in `docs/redesign/approvals/` for owner approval before committing final sprites.
@@ -17,11 +17,11 @@
 
 **Goal.** Produce canonical 1 px-per-colour palette PNG strips (`night`, `dmg`, `day`, shared 16-colour extended), regenerate and verify the WCAG 2.1 contrast table across all three themes, and assemble an owner approval pack for coin-yellow (`D-02a`).
 
-**Context.** `03-art-direction.md §2` defines the Night, DMG, and Day palettes; `05-assets.md §3.4` requires `tools/palettes/*.png` for `+dither -remap` quantisation; `01-audit.md` F-23 flags unverified text/card contrast; `10-decisions.md` D-02 requires owner confirmation of `--tr-coin-400` (`#FFD36B`). `03 §2.2` only lists 4 hexes for Day, so Day surface/border/muted tones must also be validated and handed off to L1 (`TR-A2`).
+**Context.** `03-art-direction.md §2` defines the Night, DMG, and Day palettes; `05-assets.md §3.4` requires `tools/palettes/*.png` for `+dither -remap` quantisation; `01-audit.md` F-23 flags unverified text/card contrast; `10-decisions.md` D-02 approved a silver-platinum trophy/score accent (`#E2E6F3` proposed vs `#FFD36B` confirmation in `D-02a`). `03 §2.2` only lists 4 hexes for Day, so Day surface/border/muted tones must also be validated and handed off to L1 (`TR-A2`).
 
 **Do.**
 1. Create `tools/palettes/` with exact 1 px-high indexed/sRGB PNG strips (`-strip -depth 8`):
-   - `tools/palettes/night.png` (`14×1` px, exact order from `03 §2.1`): `#150E28`, `#1C0D2F`, `#27183A`, `#402563`, `#7B3FBF`, `#FEFEFC`, `#B8A9E0`, `#A89BC4`, `#E78889`, `#BF6C6A`, `#D19574`, `#AEB4E8`, `#FFD36B`, `#8BAC0F`.
+   - `tools/palettes/night.png` (`14×1` px, exact order from `03 §2.1`): `#150E28`, `#1C0D2F`, `#27183A`, `#402563`, `#7B3FBF`, `#FEFEFC`, `#B8A9E0`, `#A89BC4`, `#E78889`, `#BF6C6A`, `#D19574`, `#AEB4E8`, `#E2E6F3` (or `#FFD36B` if `D-02a` confirms gold), `#8BAC0F`.
    - `tools/palettes/dmg.png` (`4×1` px, `03 §2.2`): `#0F380F`, `#306230`, `#8BAC0F`, `#9BBC0F`.
    - `tools/palettes/day.png` (`9×1` px): `03 §2.2` core (`#F6EEE3` bg, `#EADFD0` surface, `#2A1A33` text, `#9A3F58` accent — never `#B4506A`) plus proposed AA-checked Day sub-tokens (`#DFD2C0` bg-deep, `#C7B49E` border, `#513A5E` text-2, `#634B70` text-3, `#7A2D43` accent-press).
    - `tools/palettes/extended-night.png` (`16×1` px): all 14 `night.png` colours plus 2 shared shading/bevel stops (`#F4B1B1` coral highlight bevel from `03 §5`; `#2A1245` plum sky gradient stop from `03 §2.3`), keeping every PNG-8 pixel-art export within 16 colours (`05 §3.3`).
@@ -66,7 +66,7 @@
    - Horizontal 1-line (`"TAMAL ROSITA"`): `assets/img/brand/logo-wordmark-horiz-light-{1x,2x,3x}.{png,webp}` (`#FEFEFC` glyphs for Night/DMG) and `...-dark-{1x,2x,3x}.{png,webp}` (`#2A1A33` glyphs for Day).
    - Stacked 2-line (`"TAMAL ROSITA"` / `"GAME STUDIO"`): `assets/img/brand/logo-wordmark-stacked-light-{1x,2x,3x}.{png,webp}` and `...-dark-{1x,2x,3x}.{png,webp}` (each ≤ 30 KB).
    - Optionally generate `logo-wordmark-{horiz,stacked}.svg` **only** by tracing exact integer pixel `<rect>` primitives (100% faithful to the bitmap glyphs; never retype in a substitute font).
-4. **D-07 Owner confirmation sheet:** Generate `docs/redesign/approvals/F2-wordmark-font-sheet.png` showing cropped glyph close-ups (`T A M A L R O S I T A`) alongside `boot-logo.png` and asking the owner to identify the splash wordmark font (`D-07`). Proceed on `D-07` default (ship wordmark as image; never retype).
+4. **D-07 wordmark lockup check:** `D-07` confirmed the splash wordmark uses **`Press Start 2P`**. Generate `docs/redesign/approvals/F2-wordmark-font-sheet.png` showing the exported bitmap lockups (`logo-wordmark*.webp`) alongside `boot-logo.png` to verify crisp integer alignment before Wave 2.
 5. Register all B-01/B-02 entries in `tools/assets.manifest.json` (or coordinate append with `TR-F6`).
 
 **Files (owns).** `assets/img/brand/mascot-tamal-{256,512,1024}.{webp,png}`, `assets/img/brand/logo-wordmark.{png,webp}`, `assets/img/brand/logo-wordmark-{horiz,stacked}-{light,dark}-{1x,2x,3x}.{png,webp}`, `docs/redesign/approvals/F2-wordmark-font-sheet.png`. *Reads:* `_source/splash/Chest_logo.png`, `_source/splash/boot-logo.png`, `_source/splash/TamalRosita Game Studio.png`.
@@ -187,8 +187,8 @@
    - Author pixel-art `assets/img/ui/badges/platform-{gb,browser,arduboy,arcade,jam}.png` (+ `.webp`), `32×32` PNG-8 quantised to `extended-night.png`, ≤ 4 KB each.
 8. **U-07 Trophy icons (`8 × 24×24` + locked state):** Export `assets/img/ui/trophies/trophy-{first-boot,theme-hopper,cart-collector,night-owl,konami,high-scorer,explorer,completionist}.png` (+ `.webp`) and `trophy-locked.png`, all `24×24` PNG-8 quantised to `extended-night.png` (using `#FFD36B` coin gold per `D-02a` default; ≤ 3 KB each).
 9. **T-01 Team portraits (`4 × 64×64`, 2-frame idle = separate `64×64` frame pair + optional `128×64` sheet):**
-   - **While waiting for owner references (`D-24`):** Do NOT reuse `assets/chayanne.png` or `wip-landing-page.jpg`. Generate 4 clearly marked placeholder pairs `assets/img/team/placeholder-<slug>.png` & `placeholder-<slug>-idle.png` (`64×64` PNG-8 each, retro RPG character silhouette + visor + diagonal `"PLACEHOLDER"` band, frame `0` still / frame `1` 1-px idle visor glint/nod) mapped to the 4 `_data/team.yml` slugs (`caffeineworks`, `d-corona`, `jaime-hdz`, `seb-porthoz`), and log in `docs/redesign/placeholders.md`.
-   - Once owner supplies photo references & approves draft contact sheet `docs/redesign/approvals/F4-portraits-sheet.png`, replace with `assets/img/team/<slug>.{png,webp}` (`64×64`) + `assets/img/team/<slug>-idle.{png,webp}` (`64×64`, `extended-night.png`).
+   - **Owner sprite (`D-24`):** Owner supplied `assets/team/character_portrait.png` (`64×64`) and `assets/team/character_spritesheet.png` (`288×240`, `6×5` grid of `48×48` frames — row 0 is idle). Move raw originals if needed or export cleanly into `assets/img/team/<owner-slug>.{png,webp}` (`64×64`) + `assets/img/team/<owner-slug>-idle.{png,webp}` (`64×64`, derived from row 0 or portrait blink/nod; confirm `jaime-hdz` vs `d-corona` per `D-24b`).
+   - **Remaining 3 team members (`D-24`):** Do NOT reuse `assets/chayanne.png` or `wip-landing-page.jpg`. Generate 3 palette-tinted retro RPG silhouette avatars (`assets/img/team/placeholder-<slug>.png` & `placeholder-<slug>-idle.png`, `64×64` PNG-8 each, `extended-night.png`), and log in `docs/redesign/placeholders.md` if owner plans custom portraits later.
 10. Post a complete UI kit contact sheet `docs/redesign/approvals/F4-uikit-contact-sheet.png` for owner visual review.
 
 **Generation brief (ready-to-paste for image-capable agents):**
@@ -264,7 +264,8 @@
 
 **Do.**
 1. **Audit & move masters (`F-17`, `F-18`):**
-   - Confirm `TR-A1` moved `assets/splash/` raw assets to `_source/splash/`; relocate any remaining master/raw originals (`tamal-rosita-logo.png`, `tamal-rosita_logo_nowords.png`, `console-gameboy.png`, `console-n64.png`, `godot-icon.png`, `vrm-icon.png`, `*.kra`) into `_source/legacy/` (`_source/` is excluded from Jekyll in `_config.yml`).
+   - Confirm `TR-A1` moved `assets/splash/` and `assets/consoles/` raw masters to `_source/splash/` and `_source/consoles/`; relocate any remaining master/raw originals (`tamal-rosita-logo.png`, `tamal-rosita_logo_nowords.png`, `console-gameboy.png`, `console-n64.png`, `godot-icon.png`, `vrm-icon.png`, `*.kra`) into `_source/legacy/` (`_source/` is excluded from Jekyll in `_config.yml`).
+   - Export the Wave 0 console hardware photo (`_source/consoles/GamePi_Custom_BatoceraLinux.jpg`, `6144×8160`, 686 KB) into `assets/img/console/gamepi-hardware-{1200,600,300}.{webp,avif}` (portrait orientation preserved, WebP q80 ≤ 90 KB for 1200 px, stripped EXIF) for `TR-H4`.
    - Delete duplicate folder `assets/logo/` (`tamal-rosita-logo.png`, `tamal-rosita_logo_nowords.png`).
    - Remove `assets/chayanne.png` (`30×30` celebrity placeholder) after verifying/updating `_layouts/about.html` in step 6.
 2. **Build `tools/assets.manifest.json` + `tools/optimize-images.mjs`:**
@@ -293,7 +294,7 @@
 
 **Fallback / a11y notes.** `station-boot` video consumers (`TR-C5`, `TR-H4`) must render `muted loop playsinline preload="none" poster="/assets/video/station-boot-poster.webp"` and show only the static poster under `prefers-reduced-motion`.
 
-**Out of scope.** Cropping all 21 game covers (`TR-F9`), regenerating favicons (`TR-F7`), or writing `tools/check-links.mjs` / `tools/check-assets.mjs` test suite (`TR-I1`).
+**Out of scope.** Cropping all 15 game covers (`TR-F9`), regenerating favicons (`TR-F7`), or writing `tools/check-links.mjs` / `tools/check-assets.mjs` test suite (`TR-I1`).
 
 **Handoff.** File Handoff requests to `TR-D1` (move 4 legacy covers to `_source/covers/` and migrate `_projects/*.md` `cover:` to `TR-F9`), `TR-H3` (`_layouts/about.html` portrait replacement), `TR-C5` & `TR-H4` (`assets/video/station-boot.*` + `assets/video/station-boot-poster.webp` — align `TR-H4` `console.yml` path from `img/console/` to `video/` — + `assets/img/console/*`), and `TR-I1` (`tools/assets.manifest.json` budgets).
 
@@ -385,14 +386,13 @@
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L6 | **Depends:** D1, F6 | **Closes:** F-02, F-16
 - **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
 
-**Goal.** Normalise all game covers (existing 4 + new itch.io catalog entries from `TR-D1`) from `_source/covers/` into `160×144` (1×) and `320×288` (2×) 10:9 label WebP exports obeying per-game `cover_focus`, plus a palette-matched placeholder cover, with zero `img.itch.zone` hot-linking.
+**Goal.** Normalise all 15 studio game covers (existing 4 + 11 itch.io catalog entries per `D-11`) from `_source/covers/` into `160×144` (1×) and `320×288` (2×) 10:9 label WebP exports obeying per-game `cover_focus`, plus a palette-matched placeholder cover, with zero `img.itch.zone` hot-linking.
 
-**Context.** `01-audit.md` F-02 & F-16 highlight the 4→21 catalog expansion and mixed-size/aspect covers (`naia.png` 160×144 vs `dani-cover.png` 630×500 at 443 KB). `03-art-direction.md §9.2` preserves each cover's native look (pixel vs painterly) with `cover_focus` focal crops; `05-assets.md §2.4` (C-04) & `§4` forbid hot-linking `img.itch.zone`.
+**Context.** `01-audit.md` F-02 & F-16 highlight the 4→15 catalog expansion (`D-11`) and mixed-size/aspect covers (`naia.png` 160×144 vs `dani-cover.png` 630×500 at 443 KB, plus Wave 0's `Manitas.jpg` at 2.3 MB). `03-art-direction.md §9.2` preserves each cover's native look (pixel vs painterly) with `cover_focus` focal crops; `05-assets.md §2.4` (C-04) & `§4` forbid hot-linking `img.itch.zone`.
 
 **Do.**
-1. **Collect cover sources in `_source/covers/`:**
-   - Move/copy the 4 existing repo covers into `_source/covers/` (`naia.png`, `el-tesoro-de-boturini.png` from `boturini.png`, `super-penguin-rescue-64.png` from `spr64.png`, `dani-mi-verdad-e0.png` from `dani-cover.png`).
-   - Collect owner-exported covers for the remaining itch.io games from `05 §4` (`_source/covers/<slug>.{png,jpg,webp}`). **Never** reference `https://img.itch.zone/...` in templates, data, or build scripts.
+1. **Audit cover sources in `_source/covers/`:**
+   - Wave 0 already staged 14 covers in `_source/covers/` (`BOOM.png`, `ChickenFlu.png`, `DaniMiVerdad.png`, `DopeMeLaugh.png`, `DyeMyRootsHEX.png`, `ElTesoroDeBoturini.png`, `FlappyBACON-A-TOR.png`, `FrutigerESC.png`, `GodotVRMViewer.png`, `Lighter.png`, `LostInTheDeep.png`, `Manitas.jpg`, `SuperPenguinRescue64.png`, `SupermassiveWhitehole.png`). Copy `assets/naia.png` (`160×144`) into `_source/covers/naia.png` (and keep a slug mapping in `tools/make-covers.mjs` or rename/symlink cleanly so all 15 covers resolve without breaking `TR-D1`). Note `Manitas.jpg` is `2752×1536` (`2.3 MB`) and needs resizing to `320×288` / `160×144` WebP; several 315×250 itch thumbnails are approved interim covers until originals replace them. **Never** reference `https://img.itch.zone/...` in templates, data, or build scripts.
 2. **Create fallback placeholder covers:**
    - `assets/img/covers/placeholder-cover.webp` (`320×288`) & `assets/img/covers/placeholder-cover-160.webp` (`160×144`): Night Arcade `#27183A` panel, `#402563` inner frame, muted cartridge glyph + subtle diagonal `"PLACEHOLDER"` band (`≤ 10 KB`), registered in `docs/redesign/placeholders.md`.
 3. **Write `tools/make-covers.mjs` (Node ESM) & register entries in `tools/assets.manifest.json`:**
@@ -401,7 +401,7 @@
      - `assets/img/covers/<slug>.webp` (`320×288` 2× canonical — **lossless WebP + nearest-neighbour upscale** when `cover_pixel: true`; Lanczos + WebP q82 when painterly/3D; **≤ 30 KB**).
      - `assets/img/covers/<slug>-160.webp` (`160×144` 1× — **≤ 12 KB**).
    - For any game in `TR-D1` missing `_source/covers/<slug>.*`, map to `/assets/img/covers/placeholder-cover.webp` (do NOT crash pipeline) and warn + list in `docs/redesign/placeholders.md`.
-4. **Visual verification sheet:** Output `docs/redesign/approvals/F9-covers-sheet.png` compositing all 21 `320×288` 10:9 crops in a labelled grid (highlighting games using `placeholder-cover.webp` and games flagged under `D-11` such as *The Beatles Help!*) so the owner & L3 can spot-check framing (`cover_focus`).
+4. **Visual verification sheet:** Output `docs/redesign/approvals/F9-covers-sheet.png` compositing all 15 `320×288` 10:9 crops in a labelled grid so the owner & L3 can spot-check framing (`cover_focus`).
 5. Provide exact `cover:` + `cover_1x:` + suggested `cover_focus:` mapping table to L3 (`TR-D1` / `TR-D4`) so `_projects/*.md` points to `/assets/img/covers/<slug>.webp` and legacy `assets/{naia,boturini,spr64,dani-cover}.png` can be retired.
 
 **Files (owns).** `tools/make-covers.mjs`, `tools/assets.manifest.json` (append cover entries), `assets/img/covers/<slug>.webp`, `assets/img/covers/<slug>-160.webp`, `assets/img/covers/placeholder-cover.webp`, `assets/img/covers/placeholder-cover-160.webp`, `docs/redesign/approvals/F9-covers-sheet.png`, `docs/redesign/placeholders.md` (update). *Reads:* `_source/covers/*`, `_projects/*.md`.

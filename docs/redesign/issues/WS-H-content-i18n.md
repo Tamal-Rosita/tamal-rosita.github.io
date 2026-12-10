@@ -179,7 +179,7 @@
      - Each tile renders a pixel icon from TR-F4 (`U-03`, mask-tinted via `.tr-icon` — use `controller`, `star`, `sound`, and `jam` or request dedicated `palette`/`book` icons via Handoff to TR-F4), title, short description, and a decorative 8-segment RPG pixel stat bar (`aria-hidden="true"`, CSS stepped blocks in `--tr-coral-400` / `--tr-ok-400`, clean borders in `forced-colors`).
    - **Team ("Player Select")**:
      - Render `_data/team.yml` using the shared Player Select tile pattern from `TR-C7` (create or invoke a shared component e.g. `_includes/components/team-tile.html` coordinated with L4 so About and Home S6 stay visually identical!).
-     - Until owner supplies real 64×64 portraits (`T-01`, decision D-24), render palette-tinted silhouette/initial avatars (registered in `docs/redesign/placeholders.md` if raster placeholder files are used, or pure CSS geometric pixel avatar). Hover/focus animates 2-frame idle (`T-01` or subtle `steps(2)` lift when motion allowed).
+     - Per `D-24`, render the owner's `character_portrait.png` / idle frame (from `TR-F4`) on their tile and palette-tinted silhouette avatars on the other 3 members (registered in `docs/redesign/placeholders.md` if raster placeholder files are used). Hover/focus animates 2-frame idle (`T-01` or subtle `steps(2)` lift when motion allowed).
    - **Collaborations**:
      - Render `_data/collaborations.yml` cleanly as `.tr-collab-list` using `.tr-btn--secondary` / `.tr-panel` items (remove dependency on legacy inline-styled `_includes/collaborations.html` — F-15).
    - **Connect**:
@@ -215,18 +215,19 @@
 - **Priority:** P0 | **Size:** L | **Wave:** 2 | **Lane:** L7 | **Depends:** A7, F6, E1 (soft) | **Closes:** F-06
 - **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
 
-**Goal.** Build `/console/` and `/es/console/` showcasing the studio's custom Raspberry Pi / EmulationStation handheld project, with `_data/console.yml` specs/roadmap, boot-video showcase, theme gallery using `../05-assets.md §5` placeholders until owner photos arrive, gated theme download, and an optional WebGL scene mount point.
+**Goal.** Build `/console/` and `/es/console/` showcasing the studio's custom Raspberry Pi / Batocera / EmulationStation project (`D-05`), with `_data/console.yml` specs/roadmap, boot-video showcase, real hardware photo (`GamePi_Custom_BatoceraLinux.jpg`), 3 click-to-load YouTube Shorts facades, theme gallery, gated theme download (`D-06`), and an optional WebGL scene mount point.
 
 **Context.** The custom Raspberry Pi console / EmulationStation theme is the studio's most distinctive story yet has zero presence on the live site (`../01-audit.md` F-06). See `../02-ux-strategy-and-ia.md §5.3`, `../05-assets.md §1.2, §2.6, §5`, and `../10-decisions.md` (D-03, D-05, D-06, D-10).
 
 **Do.**
 1. **Create `_data/console.yml`** holding structural/non-translatable hardware & gallery config (all visible text lives in `_data/i18n/{en,es}.yml` `console.*` via keys):
    - `status`: `"prototype"` (localized via `console.statuses.prototype`)
-   - `download_enabled`: `false` (D-06 default; flipping to `true` + setting `download_url` enables the download CTA later without layout edits)
+   - `download_enabled`: `false` (D-06 confirmed: no download CTA; flipping to `true` + setting `download_url` enables it later without layout edits)
    - `download_url`: `""`
-   - `video`: `{ webm: "/assets/video/station-boot.webm", mp4: "/assets/video/station-boot.mp4", poster: "/assets/img/console/station-boot-poster.webp" }` (produced by TR-F6, `H-03`)
-   - `hero_image`: `{ src: "/assets/img/console/placeholder-hardware.webp", placeholder: true, width: 1200, height: 900 }` (until owner supplies `H-01`)
-   - `gallery`: 4 entries (`boot`, `loading`, `system-select`, `game-list`) — `boot` and `loading` use the optimized splash assets from TR-F6 (`boot-logo` / `loading-splash` WebP), while `system-select` and `game-list` (`H-02`) use clearly marked placeholder WebPs (`assets/img/console/placeholder-es-*.webp`, `placeholder: true`) until owner provides real ES screenshots!
+   - `video`: `{ webm: "/assets/video/station-boot.webm", mp4: "/assets/video/station-boot.mp4", poster: "/assets/video/station-boot-poster.webp" }` (produced by TR-F6, `H-03`)
+   - `shorts`: the 3 YouTube Shorts from `_source/consoles/yt_video_list.txt` (`-mheG5NC858`, `zRC3Atb3B_M`, `EDvfkwfdEa0`) with `{ id, title_key, url }` — rendered as **click-to-load `youtube-nocookie.com` facades** (static poster/thumbnail + play button + fallback `<a>` link; zero third-party requests until user clicks!)
+   - `hero_image`: `{ src: "/assets/img/console/gamepi-hardware-1200.webp", srcset_600: "/assets/img/console/gamepi-hardware-600.webp", placeholder: false, width: 903, height: 1200 }` (optimised from `GamePi_Custom_BatoceraLinux.jpg` by `TR-F6`, `H-01`)
+   - `gallery`: entries for `boot`, `loading`, and splash/theme previews using the optimized splash assets from `TR-F6` (`theme-boot`, `theme-logo`, `splash-loading` WebP); only use clearly marked placeholder WebPs (`placeholder-es-*.webp`, `placeholder: true`) if extra menu screens (`system-select`, `game-list`) are desired before additional captures arrive!
    - `specs`: ordered list of `{ key, value_key_or_literal }` (Hardware platform e.g. `"Raspberry Pi"` — verify exact board if owner updates, Display/Output, Frontend `"EmulationStation"`, Theme, Audio, Status).
    - `roadmap`: ordered list of `{ id, state: "done"|"wip"|"planned" }` matching `i18n.console.roadmap.*`.
 2. **Enforce Placeholder Policy (`../05-assets.md §5`)**:
@@ -241,7 +242,7 @@
         - Lazy-loads and plays/pauses via `IntersectionObserver` ONLY when motion is `full` (no autoplay under `html[data-motion="reduced"]` or `prefers-reduced-motion: reduce`, which displays the poster + manual play/scrub control!).
         - Optional non-jacking scrub preview: an accessible `<input type="range" min="0" max="100" value="0">` scrubber (`.js-only`) + gentle passive scroll-progress sync when scrolled through the section (never hijacks native scroll per `02 §6`; user drag overrides).
         - Tier 0 fallback: `<video controls muted loop playsinline preload="none" poster="...">` works natively without JS.
-     4. **Theme gallery**: 2×2 responsive grid of the 4 ES screens from `_data/console.yml`, showing `<figure>` + `<figcaption>` (each with `loading="lazy"`, explicit `width`/`height`, and optional `[data-lightbox-trigger]` hook reusing TR-D5 lightbox!).
+     4. **Hardware Shorts & Theme gallery**: 3 click-to-load YouTube Shorts facades from `_data/console.yml` (`shorts`) + responsive grid of the ES theme screens (`gallery`), showing `<figure>` + `<figcaption>` (each with `loading="lazy"`, explicit `width`/`height`, and optional `[data-lightbox-trigger]` hook reusing TR-D5 lightbox!). At Tier 0 (no JS), each Short facade renders as a clean link card to YouTube.
      5. **Specs & Roadmap status**: `<dl class="tr-console-specs">` + stepped milestone checklist (Prototype / ES Theme / Release status).
      6. **CTA & Gated Download**:
         - `"Follow for updates"` panel linking to itch.io, Instagram, TikTok (`_data/socials.yml`) + `mailto:` (`D-08`).

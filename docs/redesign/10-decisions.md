@@ -6,7 +6,16 @@
 
 | ID | Decision | Rationale | Date |
 |---|---|---|---|
-| D-01 | All work on branch `redesign/main`; per-issue branches `redesign/<ID>-<slug>`; no partial merges to `main`; single cutover (TR-I7). | Live site must never be half-redesigned. | 2026-12-09 |
+| D-01 | All work integrates onto branch `redesign`; per-issue branches use `tr/<ID>-<slug>` (changed from `redesign/main` + `redesign/<ID>` because Git cannot hold both `refs/heads/redesign` and `refs/heads/redesign/*`); no partial merges to `main`; single cutover (TR-I7). | Live site must never be half-redesigned; matches existing `redesign` branch. | 2026-12-10 |
+| D-02b | Pixel-art mascot sprite (`TR-F2b`, 32/64 px) remains deferred/P2 for now; trophies use the approved silver-platinum accent (hex confirmation tracked in `D-02a`). | Keeps Wave 1–2 focused on core brand + trophy accent. | 2026-12-10 |
+| D-04 | Hero sub-line confirmed: `"Arcade-style & Game Boy games made in Mexico. Now running on our own consoles and handhelds."` | Confirmed by owner in Wave 0 (`home.hero.sub`). | 2026-12-10 |
+| D-05 | Console hardware photo (`assets/consoles/GamePi_Custom_BatoceraLinux.jpg`) and 3 YouTube Shorts (`assets/consoles/yt_video_list.txt`) provided for `/console/` and home teaser. Embed Shorts via click-to-load `youtube-nocookie.com` facades so zero third-party bytes load on first paint. | Owner supplied hardware media in Wave 0. | 2026-12-10 |
+| D-06 | EmulationStation theme is **not** downloadable/open-source yet; Console page uses `"Follow for updates"` CTAs only. | Confirmed by owner in Wave 0. | 2026-12-10 |
+| D-07 | Splash wordmark font is **`Press Start 2P`** (already self-hosted in TR-A3). Ship wordmark lockups/bitmap exports where exact lockup spacing with the mascot is needed. | Confirmed by owner in Wave 0. | 2026-12-10 |
+| D-08 | No newsletter or contact form; use `mailto:` + studio social links. | Confirmed by owner in Wave 0. | 2026-12-10 |
+| D-09 | Keep **GA4** with an in-brand **consent/acknowledge banner**. Implement non-blocking after `load` (Consent Mode v2 denied by default until user acknowledges) so first paint stays at 0 third-party requests (`TR-I6`). | Owner decided on full analytics with user acknowledgement. | 2026-12-10 |
+| D-10 | Console page is silent by default (no background chiptune loop). | Confirmed by owner in Wave 0. | 2026-12-10 |
+| D-11 | Catalog scope is strictly the **top 15 games** on `tamalrosita.itch.io` (bottom 6 are external studio recommendations, excluded). Add missing entries among those 15 and update platform/engine metadata per `05-assets.md §4` (`mobile` and `console` platforms included). Covers already staged in `_source/covers/` (+ `assets/naia.png`). | Owner clarified studio authorship in Wave 0. | 2026-12-10 |
 | D-13 | **No build step in v1**: plain modern CSS with native `@layer` + native ES modules; dev-only Node tools in `tools/`. | GitHub Pages classic deploy has no Node/CI; simplicity for maintainers. | 2026-12-09 |
 | D-14 | Keep all existing URLs; add `/console/`, `/news/`, `/press/`(opt), `/404.html`. Nav label "Games" for `/projects/`. | Preserve SEO/links. | 2026-12-09 |
 | D-15 | Default theme **Night**; honour `prefers-color-scheme: light` → **Day**; **DMG** is a user choice. Resolved pre-paint. | Brand consistency with itch.io + accessibility. | 2026-12-09 |
@@ -18,28 +27,20 @@
 | D-21 | Hosting stays GitHub Pages branch-deploy (no GitHub Actions deployment). | No infra change needed. | 2026-12-09 |
 | D-22 | Painted mascot is preserved as-is, placed in a pixel world (as in the splash art). | It is the signature contrast. | 2026-12-09 |
 | D-23 | Engagement systems are local-only, cosmetic, and clearable; no accounts, no dark patterns. | Ethics + privacy. | 2026-12-09 |
-
+| D-24a | Use owner-provided sprite (`assets/team/character_portrait.png` 64×64 + `character_spritesheet.png` 288×240) for the owner's team card, and palette-tinted silhouette avatars for the other 3 members. | Owner supplied sprite assets in Wave 0. | 2026-12-10 |
+| D-25 | Jam timeline derived from itch descriptions (2018, 2019, 2021, 2023, 2024, MGWJ 2025/2026, 1-BIT JAM 14). | Confirmed by owner in Wave 0. | 2026-12-10 |
+| D-26 | Boot overlay is silent (no first-visit boot jingle). | Confirmed by owner in Wave 0. | 2026-12-10 |
 | D-27 | News feed is a Liquid-rendered Atom file over `_data/news.yml` (not `jekyll-feed`). | `jekyll-feed` cannot read data files; keeps one source of truth with the home strip. | 2026-12-09 |
 | D-28 | Contract amendments A-01…A-20 (`04 §12`) adopted after issue-spec review. | Removes ambiguities found by the seven spec writers. | 2026-12-09 |
-| D-29 | Analytics deferral (TR-I6) is P0 for cutover; the consent/provider choice (D-09) stays open with a default. | Zero third-party requests on first paint is a budget item. | 2026-12-09 |
+| D-29 | Analytics deferral (TR-I6) is P0 for cutover; GA4 with consent banner per D-09. | Zero third-party requests on first paint is a budget item. | 2026-12-10 |
 
-## Open questions for the owner (with defaults)
+## Open questions for the owner (with defaults — non-blocking)
 
 | ID | Question | Default agents use meanwhile | Blocks | Needed by |
 |---|---|---|---|---|
-| D-02 | Approve (a) the new **silver-platinum** `#FFD36B` accent for trophies/scores and (b) a **pixel-art mascot sprite** (32/64 px) for tiny UI uses? | (a) yes, trophies only; | F1, F4, G1 polish | Wave 2 review |
-| D-03 | Name of the custom console/theme: "Tamal Station" is a **working name**. Real name? | Use "Tamal Station" in i18n keys-values only (one place: `console.name`) so it can be swapped globally | H4, C5 | Before launch |
-| D-04 | Confirm hero sub-line claims: "Arcade-style & Game Boy games made in Mexico. Now running on our own consoles and handhelds." | Use it; flagged in `home.hero.sub` | C2 | Before launch |
-| D-05 | Provide photos/renders of the Raspberry-Pi console + EmulationStation theme screenshots (H-01/H-02). | Photos placed in assets/consoles/ and youtube short videos are inside the yt_video_list.txt file | H4 final | Before launch |
-| D-06 | Will the ES theme be **downloadable/open-source**? | No download CTA; "Follow for updates" only | H4 | Before launch |
-| D-07 | Which font is used in the splash wordmark ("Tamal Rosita / Game studio")? | Font is Press Start 2P | F2, A3 | Wave 1 |
-| D-08 | Newsletter or contact form? | None; mailto + social links | G6, H5 | – |
-| D-09 | **Analytics:** keep GA4 (deferred + consent banner) or switch to privacy-friendly (GoatCounter/Plausible)? | Keep GA4, load on site load, add consent banner | I6 | Before launch |
-| D-10 | Provide a chiptune loop (≤ 300 KB) for the Console page? Who composes/licenses? | None; silent | F8/H4 | – |
-| D-11 | Which of the 21 itch.io games appear on the main site (`featured`, `hidden`)? Any rights concerns (e.g. *The Beatles Help!* demo, third-party assets)? Missing metadata (year, engine, platform) for 14 games. | There should only be the 15 top games on itch.io, bottom 6 are studio recommendations for players, not own. Please add entry for missing games (from those 15) and update metadata | D1, D2, C3 | Wave 2 |
-| D-24 | Team portraits: provide references/permission for 64×64 pixel portraits of the 4 members. | Added assets/team/character_portrait.png sprite for myself, Use generic silhouette avatars for the rest | C7, H3 | Before launch |
-| D-25 | Jam list accuracy for the "Save Files" timeline (years, jam names). | Derived from itch descriptions (2018, 2019, 2021, 2023, 2024, MGWJ 2025/2026, 1-BIT JAM 14) | C6 | Wave 2 |
-| D-26 | Is the studio comfortable with sound-on opt-in "boot" jingle at first visit? | No (silent boot) | C1 | – |
+| D-02a | Confirm hex for trophy/score accent (`--tr-coin-400`): owner changed name to **silver-platinum** while keeping `#FFD36B` (yellow/gold). Use `#E2E6F3` (silver-platinum, 14.8:1 contrast on `#1C0D2F`) or keep `#FFD36B` (gold)? | `#E2E6F3` (silver-platinum) - Great! | TR-F1, TR-A2 | Wave 1 / TR-F1 |
+| D-03 | Final brand name of the custom console/theme: keep `"Tamal Station"` or replace? | Use `"Tamal Station"` in i18n (`console.name`) so it can be swapped globally - Alright! | H4, C5 | Before launch |
+| D-24b | Which `_data/team.yml` member receives `assets/team/character_portrait.png` + `character_spritesheet.png` (`jaime-hdz` or `d-corona`)? | Map to `jaime-hdz` as default and flag for one-line swap in `_data/team.yml` - Good! | TR-F4, TR-C7 | Wave 2 |
 
 ## Change log of this plan
 
@@ -47,3 +48,6 @@
 |---|---|---|
 | 2026-12-09 | Initial plan, audit, architecture and backlog created | Planning agent |
 | 2026-12-10 | Added decisions by owner on some of the open questions, others set to default. | Owner |
+| 2026-12-10 | Synced Wave 0 completion, branch convention (`redesign` + `tr/*`), and owner decisions across redesign docs. | Orchestrator |
+
+| 2026-12-10 | Synced Wave 0 completion, branch convention (`redesign` + `tr/*`), and owner decisions across redesign docs. | Orchestrator |

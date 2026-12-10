@@ -8,7 +8,7 @@
 - Therefore: **plain modern CSS** (custom properties, `@layer`, nesting-free for safety) and **native ES modules**. No Sass, no bundler required for v1.
 - Local dev: Docker (`docker compose up`) → `http://localhost:4000`. Node is allowed for *dev tooling only* (image scripts, optional bundle build).
 - Bilingual (EN/ES) via `_data/i18n/*.yml`. Keep it.
-- The live site must never be left half-redesigned: all work happens on branch `redesign/main`; merge only after Wave 3 sign-off (see `07-agent-playbook.md`).
+- The live site must never be left half-redesigned: all work happens on branch `redesign` (per-issue branches `tr/<ID>-<slug>`); merge only after Wave 3 sign-off (see `07-agent-playbook.md`).
 
 ## 2. Rendering tiers (the fallback strategy)
 
@@ -83,7 +83,7 @@ else:
 │   │            util/ renderer.js lowres-target.js palette.js textures.js
 │   ├─ vendor/three/  three.module.min.js  (pinned, see VERSION.md)  [optional later: three.fx.min.js tree-shaken]
 │   ├─ fonts/   *.woff2  LICENSES.md
-│   ├─ img/     brand/ bg/ hero/ cartridges/ consoles/ ui/ team/ covers/ screenshots/ og/ icons/ (all optimised; exact names pinned in WS-F)
+│   ├─ img/     brand/ bg/ hero/ cartridges/ consoles/ ui/ team/ covers/ screenshots/ og/ icons/ (all optimised; `consoles/` and `team/` seeded in Wave 0; exact names pinned in WS-F)
 │   ├─ video/   station-boot.webm  station-boot.mp4  station-boot-poster.webp
 │   └─ audio/   (optional, empty by default)
 ├─ _source/         .kra .aseprite .psd masters, original large PNG/MP4   ← excluded from Jekyll
@@ -247,7 +247,7 @@ Optional overlay canvas on internal link navigation: 120 ms in → `location.ass
 
 ## 11. Analytics & privacy hooks
 
-- Keep GA4 (decision D-09), but load it **after consent or idle**, never before first paint; add events: `itch_click`, `fx_tier`, `theme_change`, `trophy`, `game_select`. Region/consent handling decided by owner; implementation in TR-I6.
+- Keep GA4 (decision D-09): load non-blocking after `load` behind an in-brand consent/acknowledge banner (Consent Mode v2 denied by default until acknowledged, so first paint = 0 third-party requests); add events: `itch_click`, `fx_tier`, `theme_change`, `trophy`, `game_select`. Implemented in TR-I6.
 - No third-party fonts/CDNs. Local storage keys documented in Options → "What's stored".
 
 ## 12. Amendments after issue-spec review (binding; supersede earlier text)

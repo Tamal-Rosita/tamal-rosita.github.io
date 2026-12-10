@@ -31,7 +31,7 @@ Sampled from the owner's itch.io theme CSS (exact) and splash art (approximate, 
 | `--tr-coral-600` | `#BF6C6A` | Pressed state, shadows of coral | tamal filling ≈ | — |
 | `--tr-husk-400` | `#D19574` | **Secondary accent**: badges, highlights, "warm light" | tamal corn husk ≈ | 7.2 ✓ |
 | `--tr-plate-300` | `#AEB4E8` | Info / tertiary accent | tamal plate ≈ | 9.1 ✓ |
-| `--tr-coin-400` | `#FFD36B` | Trophies, scores, "coin" highlights (**new**, needs owner OK — D-02) | new | ≈ 12 ✓ |
+| `--tr-coin-400` | `#E2E6F3` *(proposed silver-platinum; D-02a confirms vs `#FFD36B`)* | Trophies, scores, badge highlights (D-02) | new | 14.8 ✓ |
 | `--tr-ok-400` | `#8BAC0F` | Success; also DMG mid-light | Game Boy | 7.0 ✓ |
 
 Button text on coral: `--tr-night-800` on `--tr-coral-400` = **7.2:1** ✓.
@@ -65,7 +65,7 @@ Theme switching rules:
 
 | Role | Family | Why | Sizes | Usage rules |
 |---|---|---|---|---|
-| **Wordmark** | Bitmap logo (image: `logo-wordmark.webp/svg`) | The splash wordmark is a custom bold pixel face; we ship it as an image to keep it exact. | height 48–160 px | Never retype it. Ask the owner which font it is (D-07). |
+| **Wordmark** | **`Press Start 2P`** / bitmap lockup (`logo-wordmark.webp/svg`) | Confirmed by owner (D-07): the splash wordmark uses `Press Start 2P`; ship bitmap/SVG lockups where exact lockup geometry with the mascot is needed. | height 48–160 px | Use crisp pixel rendering or bitmap lockup. |
 | **Display / headings / UI** | **Jersey 15** (OFL, Google Fonts) | Matches the owner's itch.io profile (`--itchio_font_family: 'Jersey 15'`), readable at small sizes, full Latin incl. `ñ¿¡áéíóúü` (verify, A3). | `--tr-text-h1` 3.5–5 rem, `h2` 2–2.75 rem, `h3` 1.5 rem | Headings and nav. Uppercase optional for eyebrow labels. |
 | **Pixel label** | **Press Start 2P** (OFL) | Existing brand equity; best for tiny HUD labels and numbers. | multiples of 8 px: 8, 16, 24, 32 | **Labels only** (≤ 3 words): button hints, badges, scores, years. Never paragraphs (fixes F-09). |
 | **Body / long-form** | **Atkinson Hyperlegible** (OFL) | Designed for legibility; contrasts nicely with pixel faces; full Latin. | 1–1.25 rem, `line-height 1.6`, `max-width 65ch` | Game descriptions, About, news. |
