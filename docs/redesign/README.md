@@ -1,6 +1,6 @@
 # Tamal Rosita — Website Redesign Plan ("Boot into the Tamal Station")
 
-> **Status:** Wave 1 Foundation complete & frozen (2026-12-10) · ready for Wave 2 · created 2026-12-09
+> **Status:** Wave 1 Foundation complete & frozen (2026-12-10) · Wave 2 Priority Slice in progress (19 done, 5 review, 44 todo — 2026-12-11) · created 2026-12-09
 > This folder is the single place where the redesign is planned, delegated, documented and later maintained. Jekyll ignores it (`docs/` is excluded in `_config.yml`).
 
 ## 1. The idea in 60 seconds
@@ -54,13 +54,13 @@ flowchart TB
 
 ## 5. Current status board
 
-Maintained in [06-backlog.md](06-backlog.md#2-master-issue-table) (single source of truth). Wave 1 Foundation complete and contracts frozen; ready for Wave 2.
+Maintained in [06-backlog.md](06-backlog.md#2-master-issue-table) (single source of truth). Wave 1 Foundation complete (`11/11` done); Wave 2 Priority Slice (`M1`–`M9`) integrated (`8` done, `5` review; remaining Wave 2 & Wave 3 issues `todo`).
 
 | Wave | Status |
 |---|---|
 | 0 — Owner prerequisites | ☑ done (2026-12-10) |
 | 1 — Foundation | ☑ done (2026-12-10) |
-| 2 — Build-out | ☐ ready to start |
+| 2 — Build-out | ◐ in progress (8 done, 5 review in priority slice) |
 | 3 — Integrate & cutover | ☐ not started |
 
 ## 6. Things worth knowing up front

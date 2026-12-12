@@ -5,7 +5,7 @@ lang: en
 title: "NAIA"
 tagline: "A prehistoric adventure in the Yucatan peninsula"
 description: "A prehistoric adventure in the Yucatan peninsula made in GB Studio."
-cover: /assets/naia.png
+cover: /assets/img/covers/naia.webp
 cover_focus: "50% 50%"
 cover_pixel: true
 screenshots: []

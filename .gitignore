@@ -9,3 +9,4 @@ Gemfile.lock
 # Node / Dev tools
 node_modules/
 tools/node_modules/
+tools/reports/

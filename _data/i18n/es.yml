@@ -7,6 +7,14 @@ common:
   external_hint: "(abre en pestaña nueva)"
   sound_on: "Sonido: Activado"
   sound_off: "Sonido: Desactivado"
+  footer:
+    insert_coin: "Inserta moneda"
+    socials_label: "Redes sociales"
+    play_minigame: "Jugar Tamal Catch"
+    tagline: "Juegos Experimentales para Almas Raras."
+    aria_links: "Navegación del pie"
+    feed: "Feed Atom"
+    privacy_note: "Tus preferencias, trofeos y puntajes se guardan solo en tu navegador y puedes borrarlos cuando quieras en Opciones."
   storage_blocked: "Tu navegador bloquea guardado local; tus opciones aplican solo en esta visita."
   back_to_top: "Volver arriba"
   close: "Cerrar"
@@ -28,6 +36,14 @@ nav:
   aria_mobile: "Navegación móvil"
   sound_on: "Sonido: Activado"
   sound_off: "Sonido: Desactivado"
+  footer:
+    insert_coin: "Inserta moneda"
+    socials_label: "Redes sociales"
+    play_minigame: "Jugar Tamal Catch"
+    tagline: "Juegos Experimentales para Almas Raras."
+    aria_links: "Navegación del pie"
+    feed: "Feed Atom"
+    privacy_note: "Tus preferencias, trofeos y puntajes se guardan solo en tu navegador y puedes borrarlos cuando quieras en Opciones."
 
 home:
   title: "Tamal Rosita"
@@ -63,6 +79,8 @@ home:
     sub: "Explora la secuencia de arranque, el prototipo de hardware y las pantallas del tema."
     cta: "Ver {name}"
     video_alt: "Vista previa del arranque de {name}"
+    pause: "Pausar clip"
+    play: "Reproducir clip"
   jams:
     eyebrow: "Partidas guardadas"
     heading: "Historial de Game Jams"
@@ -102,6 +120,7 @@ lib:
 game:
   back_to_library: "← Volver a Juegos"
   play_cta: "Jugar en itch.io"
+  play_short: "Jugar"
   source_cta: "Ver código"
   itch_only_note: "Este cartucho vive directamente en itch.io."
   specs_heading: "Ficha técnica"
@@ -156,11 +175,79 @@ console:
   name: "Tamal Station"
   title: "Tamal Station"
   description: "Consola portátil en Raspberry Pi y tema de EmulationStation creados por Tamal Rosita."
+  eyebrow: "Hardware Propio"
+  intro: "Nuestra consola portátil en Raspberry Pi con Batocera Linux y un tema propio de EmulationStation pensado para llevar nuestras aventuras indie a donde vayas."
+  cta_boot: "Ver secuencia de arranque"
+  cta_shorts: "Clips de hardware"
+  hero_image_alt: "Prototipo portátil de Tamal Station en Raspberry Pi corriendo Batocera Linux"
+  hero_image_caption: "Prototipo portátil de Tamal Station en Raspberry Pi corriendo Batocera Linux"
   follow_cta: "Sigue las novedades"
+  follow_sub: "Sigue nuestros avances de hardware, pruebas del tema y nuevas versiones."
   statuses:
     prototype: "Prototipo"
     wip: "En progreso"
     done: "Listo"
+    planned: "Planeado"
+  boot:
+    eyebrow: "Secuencia de arranque"
+    title: "Del encendido al juego"
+    sub: "Pantalla de inicio animada hecha a la medida para el arranque en Batocera."
+    video_aria: "Del encendido al juego"
+    play_btn: "Reproducir arranque"
+    pause_btn: "Pausar arranque"
+    scrub_label: "Línea de tiempo del video de arranque"
+  shorts:
+    eyebrow: "En acción"
+    title: "Shorts de hardware"
+    sub: "Clips verticales del prototipo real en movimiento. Se cargan solo al hacer clic."
+    badge: "YouTube Short"
+    load_btn: "Reproducir clip"
+    watch_link: "Ver Short en YouTube"
+    items:
+      short_1_title: "Clip de hardware #1"
+      short_2_title: "Clip de hardware #2"
+      short_3_title: "Clip de hardware #3"
+  gallery:
+    eyebrow: "Tema de EmulationStation"
+    title: "Pantallas del tema y arranque"
+    sub: "Arte de arranque, logotipo del tema y pantalla de carga diseñados para el portátil."
+    items:
+      theme_boot:
+        title: "Splash de arranque"
+        caption: "Pantalla inicial al encender la consola con el logotipo de Tamal Rosita."
+        alt: "Pantalla de arranque de Tamal Station"
+      theme_logo:
+        title: "Logotipo del tema"
+        caption: "Marca principal para el selector de sistemas en EmulationStation."
+        alt: "Logotipo del tema de EmulationStation de Tamal Station"
+      splash_loading:
+        title: "Pantalla de carga"
+        caption: "Ilustración de transición entre los menús de EmulationStation y cada juego."
+        alt: "Pantalla de carga de Tamal Station"
+  specs:
+    eyebrow: "Ficha técnica"
+    title: "Especificaciones"
+    theme_value: "Tema propio de Tamal Rosita para EmulationStation"
+    display_value: "Portátil vertical + salida HDMI"
+    labels:
+      platform: "Plataforma"
+      os: "Sistema"
+      frontend: "Interfaz"
+      theme: "Tema"
+      display: "Pantalla"
+      status: "Estado"
+  roadmap:
+    eyebrow: "Estado del proyecto"
+    title: "Hoja de ruta"
+    items:
+      hardware: "Prototipo portátil en Raspberry Pi con Batocera Linux"
+      boot_splash: "Video de arranque y pantallas splash personalizadas"
+      es_theme: "Vistas completas del tema para EmulationStation"
+      public_release: "Paquete descargable del tema para la comunidad"
+  download:
+    eyebrow: "Descarga del tema"
+    title: "Instala el tema de EmulationStation"
+    cta: "Descargar paquete del tema"
 
 options:
   title: "Opciones"
@@ -171,12 +258,32 @@ options:
   theme_dmg: "Game Boy (DMG)"
   theme_day: "Día"
   fx_label: "Efectos"
+  fx_auto: "Auto"
+  fx_0: "0 — Apagado"
+  fx_1: "1 — 2D Retro"
+  fx_2: "2 — Arcade 3D"
+  fx_3: "3 — CRT + Brillo"
   motion_label: "Movimiento"
+  motion_auto: "Auto"
+  motion_full: "Completo"
+  motion_reduced: "Reducido"
   sound_label: "Sonido"
+  sound_on: "Activado"
+  sound_off: "Desactivado"
+  volume_label: "Volumen"
   crt_label: "Líneas CRT"
   text_label: "Texto legible"
+  text_pixel: "Pixel (Arcade)"
+  text_readable: "Legible (Atkinson)"
+  stored_summary: "Qué se guarda"
+  stored_note: "Solo almacenamiento local del navegador; nunca se transmite."
+  stored_settings_desc: "Preferencias de tema, efectos, movimiento, sonido y CRT."
+  stored_profile_desc: "Progreso local: trofeos desbloqueados, visitas y puntajes."
+  stored_boot_desc: "Recuerda si ya viste la pantalla de arranque en esta sesión."
   reset_btn: "Borrar datos locales"
   reset_confirm: "¿Borrar preferencias, trofeos y puntajes guardados?"
+  reset_confirm_btn: "Confirmar borrado"
+  reset_cancel: "Cancelar"
 
 fx:
   downgraded: "Bajamos los efectos para que corra fluido. Puedes ajustarlo en Opciones."
@@ -196,9 +303,18 @@ toast:
   data_reset: "Datos locales borrados."
 
 news:
+  eyebrow: "Bitácora"
   title: "Novedades"
   description: "Novedades, devlog y lanzamientos de Tamal Rosita."
+  feed_cta: "Feed Atom"
+  read_more: "Ver más"
   empty: "Todavía no hay notas. ¡Vuelve pronto!"
+  tags:
+    release: "LANZAMIENTO"
+    devlog: "BITÁCORA"
+    console: "CONSOLA"
+    jam: "JAM"
+    event: "EVENTO"
 
 press:
   title: "Kit de Prensa"
@@ -207,11 +323,19 @@ press:
   download_zip: "Descargar Kit de Prensa"
 
 error404:
+  title: "GAME OVER"
+  description: "Esta ranura de cartucho está vacía — vuelve a Tamal Rosita."
+  code_label: "ERROR 404"
   heading: "GAME OVER — ¿Continuar?"
   countdown: "Volviendo a la pantalla de título en {seconds}…"
   continue_btn: "Continuar"
   insert_coin: "Inserta moneda"
   message: "Esta ranura de cartucho está vacía."
+  pause_btn: "Pausar"
+  resume_btn: "Reanudar"
+  paused_status: "Cuenta regresiva en pausa"
+  coming_soon: "¡El minijuego Tamal Catch llegará pronto!"
+  es_hint: "Looking for the English version? Go to Home"
 
 # legacy (drop at TR-I7)
 projects:

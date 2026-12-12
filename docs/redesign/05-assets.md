@@ -4,32 +4,33 @@
 
 ## 1. Existing assets — verdicts
 
-### 1.1 In the repo today (`assets/`)
+### 1.1 Legacy & root assets (`assets/` → `_source/legacy/` & clean exports)
 
-| File | Size / dims | Verdict | Action |
+| File | Size / dims | Verdict | Action / Wave 1 Status |
 |---|---|---|---|
-| `tamal-rosita-logo.png` (+ copy in `assets/logo/`) | 790 KB, 1024² | Painterly mascot on transparent bg. Keep art. Far too heavy; duplicated. | Re-export as `mascot-tamal.webp` at 256/512/1024 (+PNG fallback), delete duplicate (TR-F6). |
-| `tamal-rosita_logo_nowords.png` (+ copy) | 599 KB, 1024² | Same, no words. | Fold into mascot set; remove duplicate. |
-| `console-gameboy.png` | 398 KB, 1024², pixel art with white bg | Pixel art quality OK but shown 220–320 px. Will be superseded by the cartridge/console sprites. | Keep as source in `_source/`; produce 128 px crisp sprite (TR-F3). |
-| `console-n64.png` | 368 KB, 1024² | Same. | Same. |
-| `godot-icon.png`, `vrm-icon.png` | ~790–814 KB each, 1024² | Icons for engine categories. Engine grouping is being removed (F-03). | Re-use as small platform badges (32 px). |
-| `naia.png` 160×144 (4 KB), `boturini.png` 347×312, `spr64.png` 626×470, `dani-cover.png` 630×500 | 4–443 KB | Real covers, mixed sizes/aspect. | Normalise to label crops (10:9 + `cover_focus`), WebP, 1×/2× (TR-F9). |
-| `chayanne.png` | 30×30 | Placeholder team portrait. | Replace by team tiles (TR-F4/H3). |
-| `android-chrome-*`, `apple-touch-icon.png`, `favicon.ico` | – | Current icon set. | Regenerate from final mascot, add maskable + 32/16 PNG (TR-F7). |
+| `tamal-rosita-logo.png` (+ copy in `assets/logo/`) | 790 KB, 1024² | Painterly mascot on transparent bg. Keep art. Far too heavy; duplicated. | **Wave 1 (`TR-F2`, `TR-F6` done):** Re-exported as `assets/img/brand/mascot-tamal-{256,512,1024}.{webp,png}`; original moved to `_source/legacy/`, duplicate `assets/logo/` deleted (optimised interim PNG kept until `TR-I7`). |
+| `tamal-rosita_logo_nowords.png` (+ copy) | 599 KB, 1024² | Same, no words. | **Wave 1 (`TR-F6` done):** Moved to `_source/legacy/`, duplicate deleted from `assets/`. |
+| `console-gameboy.png` | 398 KB, 1024², pixel art with white bg | Pixel art quality OK but shown 220–320 px. Will be superseded by the cartridge/console sprites. | **Wave 1 (`TR-F6` done):** Moved original to `_source/legacy/`; produce 128 px crisp sprite (`TR-F3`). |
+| `console-n64.png` | 368 KB, 1024² | Same. | **Wave 1 (`TR-F6` done):** Moved to `_source/legacy/` and deleted from `assets/`. |
+| `godot-icon.png`, `vrm-icon.png` | ~790–814 KB each, 1024² | Icons for engine categories. Engine grouping is being removed (F-03). | **Wave 1 (`TR-F6` done):** Moved originals to `_source/legacy/` (optimised interim PNGs kept until `TR-I7`); re-use as small platform badges (32 px, `TR-F4`). |
+| `naia.png` 160×144 (4 KB), `boturini.png` 347×312, `spr64.png` 626×470, `dani-cover.png` 630×500 | 4–443 KB | Real covers, mixed sizes/aspect. | Normalise to label crops (10:9 + `cover_focus`), WebP, 1×/2× (`TR-F9`). |
+| `chayanne.png` | 30×30 | Placeholder team portrait. | **Wave 1 (`TR-F6` done):** Deleted `assets/chayanne.png`; `_layouts/about.html` updated (full team tiles in `TR-F4`/`TR-H3`). |
+| `android-chrome-*`, `apple-touch-icon.png`, `favicon.ico` | – | Current icon set. | Regenerate from final mascot, add maskable + 32/16 PNG (`TR-F7`). |
 | `docs/concept/wip-landing-page.jpg` | 1024×512 | Old concept; contains photos of a real person (a celebrity photo is used as a placeholder frame). | **Do not ship or reuse.** Keep as historical reference only. |
 
-### 1.2 Splash assets (`assets/splash/`, merged on branch `redesign`; `.kra` masters already moved to `_source/`)
+### 1.2 Splash & console masters (moved to `_source/splash/` and `_source/consoles/` in Wave 1 `TR-A1` & `TR-F6`)
 
 | File | Dims / size | What it is | Use on site |
 |---|---|---|---|
-| `Gemini_Generated_TamalRosita-boot-splash.jpg` | 2752×1536, 1.9 MB | Boot splash: night sky, grid, painted tamal, "Tamal Rosita / Game studio / tamalrosita.com" | Reference for hero look; **cropped crops** for OG image. Not shipped raw. |
-| `Gemini_Generated_TamalRosita-loading-splash.jpg` | 2752×1536, 1.9 MB | Loading splash (same without "Game studio") | Hero background source (Tier 0 static), Console page. |
-| `boot-logo.png`, `logo.png` | 1920×1080 RGBA, ~2.4 MB | ES theme boot/logo frames (RGBA, solid dark bg) | Source for Tier 0 hero image + console page theme gallery (convert to WebP ≤ 150 KB). |
-| `Chest_logo.png` | 1772×1477 RGBA (transparent) | **Mascot alone, transparent** — the cleanest asset for the 3D/billboard | Hero billboard texture, favicon/mascot set (best source). |
-| `Back_logo.png` | 3544×4371 RGBA | Portrait splash with wordmark + url | Mobile/portrait source (OG vertical/story). |
-| `TamalRosita Game Studio.png` | 640×480 | Low-res stacked logo on plum bg (`≈#2B1630`) | Reference for the small-screen/Game Boy-style version. |
-| `TamalRositaSplashVideo.mp4` | 1280×720, 10 s, 24 fps, H.264 + AAC (2.1 MB) | CRT glitch → mascot → typed "Tamal Rosita" → "Game studio" → glow | Beats for boot overlay; Console page clip (re-encode, mute). |
-| `*.kra` ×2 | ~6.9 MB each | Krita masters | Move to `_source/` — **must not be published** (F-18). |
+| `Gemini_Generated_TamalRosita-boot-splash.jpg` | 2752×1536, 1.9 MB | Boot splash: night sky, grid, painted tamal, "Tamal Rosita / Game studio / tamalrosita.com" | Reference for hero look; **cropped crops** for OG image. Kept in `_source/splash/` only (not shipped raw). |
+| `Gemini_Generated_TamalRosita-loading-splash.jpg` | 2752×1536, 1.9 MB | Loading splash (same without "Game studio") | **Wave 1 (`TR-F6` done):** Master moved to `_source/splash/`; exported to `assets/img/console/splash-loading-{1280,640}.webp` for Console page. |
+| `boot-logo.png`, `logo.png` | 1920×1080 RGBA, ~2.4 MB | ES theme boot/logo frames (RGBA, solid dark bg) | **Wave 1 (`TR-F6` done):** Masters moved to `_source/splash/`; exported to `assets/img/console/theme-{boot,logo}.{webp,avif}` & `-640.webp` (and `TR-F2` wordmarks). |
+| `Chest_logo.png` | 1772×1477 RGBA (transparent) | **Mascot alone, transparent** — the cleanest asset for the 3D/billboard | **Wave 1 (`TR-A1`, `TR-F2` done):** Master moved to `_source/splash/`; exported to `assets/img/brand/mascot-tamal-{256,512,1024}.{webp,png}`. |
+| `Back_logo.png` | 3544×4371 RGBA | Portrait splash with wordmark + url | Master moved to `_source/splash/` (`TR-A1`); mobile/portrait source (OG vertical/story). |
+| `TamalRosita Game Studio.png` | 640×480 | Low-res stacked logo on plum bg (`≈#2B1630`) | Master moved to `_source/splash/` (`TR-A1`); used by `TR-F2` wordmark exports. |
+| `TamalRositaSplashVideo.mp4` | 1280×720, 10 s, 24 fps, H.264 + AAC (2.1 MB) | CRT glitch → mascot → typed "Tamal Rosita" → "Game studio" → glow | **Wave 1 (`TR-F6` done):** Master moved to `_source/splash/`; re-encoded muted loop to `assets/video/station-boot.{webm,mp4}` + `station-boot-poster.webp`. |
+| `*.kra` ×2 | ~6.9 MB each | Krita masters | Moved to `_source/` in Wave 0 (`_source/_editables/`) — **must not be published** (F-18). |
+| `GamePi_Custom_BatoceraLinux.jpg`, `yt_video_list.txt` | 6144×8160, 686 KB | Hardware photo & YouTube Shorts IDs | **Wave 1 (`TR-A1`, `TR-F6` done):** Masters moved to `_source/consoles/`; photo exported to `assets/img/console/gamepi-hardware-{1200,600,300}.{webp,avif}`. |
 
 ### 1.3 itch.io profile (reference, not copied)
 

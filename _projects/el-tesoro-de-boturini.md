@@ -5,8 +5,8 @@ lang: en
 title: "El Tesoro de Boturini"
 tagline: "A Game Boy adventure about preserving documentary heritage"
 description: "A graphic adventure made in GB Studio for the Mini Game Work Jam 2025: Conservation of Documentary Heritage."
-cover: /assets/boturini.png
-cover_focus: "50% 50%"
+cover: /assets/img/covers/el-tesoro-de-boturini.webp
+cover_focus: "45% 50%"
 cover_pixel: true
 screenshots: []
 platform:

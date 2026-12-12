@@ -5,8 +5,8 @@ lang: es
 title: "Mañitas (Early Access)"
 tagline: "TBD-owner"
 description: "Mañitas: cazador de fantasmas."
-cover: /assets/img/covers/placeholder-cover.webp
-cover_focus: "50% 50%"
+cover: /assets/img/covers/manitas.webp
+cover_focus: "12% 50%"
 cover_pixel: false
 screenshots: []
 platform:

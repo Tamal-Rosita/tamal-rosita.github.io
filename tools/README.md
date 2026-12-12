@@ -4,21 +4,46 @@ Dev-only scripts and dependencies live in `tools/`. This directory is excluded f
 
 ## 1. Node Tooling Setup
 
-Install dev-only dependencies (`sharp`, `js-yaml`) inside `tools/`:
+Core verification dependencies (`sharp`, `js-yaml`) are tracked in `tools/package.json`:
 
 ```bash
 npm --prefix tools install
 ```
 
-Available verification scripts (populated by Wave 1+ issues):
+Zero-dependency / offline-safe scripts (`serve-site.mjs`, `check-links.mjs`, `check-assets.mjs`, `backlog-stats.mjs`, `check-i18n.mjs`, `validate-games.mjs`, `contrast.mjs`, `test-core.mjs`) require only Node stdlib (`>= 20`) and the already-installed `js-yaml` + `sharp`.
+
+### Optional Browser QA Dependencies (`test:a11y`, `test:lh`, `test:visual`)
+
+`test-a11y.mjs`, `test-lh.mjs`, and `test-visual.mjs` dynamically detect `playwright`, `@axe-core/playwright`, and `lighthouse` (and use `sharp` for pixel diffing so `pixelmatch`/`pngjs` are not needed). If missing, they print install instructions and exit cleanly without breaking the rest of the suite.
 
 ```bash
-npm --prefix tools run check:i18n     # TR-H2: validate _data/i18n/{en,es}.yml parity
-npm --prefix tools run check:games    # TR-D1: validate _projects/*.md schema & covers
-npm --prefix tools run check:images   # TR-F6: verify asset manifest & byte budgets
+# Offline-friendly if cached in ~/.npm/_cacache:
+npm --prefix tools install --no-save --prefer-offline playwright @axe-core/playwright lighthouse
 ```
 
-## 2. Native Jekyll Build & Live Preview (Ruby 3.4+)
+Playwright Chromium binary cache is expected under `~/.cache/ms-playwright/`.
+
+## 2. Verification Scripts & CLI Flags
+
+Run via `npm --prefix tools run <script>` or directly from repo root with `node tools/<script>.mjs`:
+
+| Script | Command | Key Flags | Pass Criteria / Thresholds |
+|---|---|---|---|
+| **Build site** | `npm --prefix tools run build:site` | – | Jekyll build exits `0` with 0 Liquid/build errors |
+| **Static server** | `node tools/serve-site.mjs` | `--dir <path>` (`_site`), `--port <n>` (`4173`), `--host <h>`, `--no-gzip` | Serves built site with gzip + HTTP Range + `404.html` handling |
+| **Link checker** | `node tools/check-links.mjs` | `--dir <path>` (`_site`), `--external`, `--strict-external` | 0 broken internal `<a>`/`<link>`/`<img>`/`<script>`/`<video>` targets, 0 broken `#id` anchors, 0 missing `/assets/` or `canonical`/`hreflang` targets (strips `https://tamalrosita.com` & `http://tamalrosita.com`) |
+| **Asset hygiene** | `node tools/check-assets.mjs` | `--site-dir <path>` (optional) | 0 `.kra`/`.psd`/`.aseprite` in `assets/` or `<site-dir>/assets/`; `assets/video/*` `<= 600 KB`; `assets/downloads/tamal-rosita-press-kit.zip` `<= 5 MB`; `assets/vendor/three/*` allowlisted (`<= 200 KB` gz); all other files `<= 250 KB` |
+| **Backlog stats** | `node tools/backlog-stats.mjs` | `--file <path>` | Parses `docs/redesign/06-backlog.md §2`, verifies `P0=44, P1=18, P2=6, total=68`, status breakdown, and summary line parity |
+| **i18n parity** | `node tools/check-i18n.mjs` | – | 14 namespaces EN/ES parity, matching `{tokens}`, and `ref` page pairing |
+| **Game catalog** | `node tools/validate-games.mjs` | – | 30 `_projects/*.md` schema, `description <= 140` chars, 15 EN/ES `ref` pairs, cover existence |
+| **Image manifest** | `node tools/optimize-images.mjs --check` | `--check` | All `tools/assets.manifest.json` outputs exist with expected dimensions and byte budgets |
+| **Palette contrast** | `node tools/contrast.mjs` | – | WCAG AA contrast across `night`, `dmg`, `day` palettes |
+| **Core JS unit tests** | `node tools/test-core.mjs` | – | Boot script, settings store, capabilities, and FX loader unit tests pass |
+| **Accessibility** | `node tools/test-a11y.mjs` | `--dir <path>` (`_site`), `--out <json>`, `--strict-routes` | `@axe-core/playwright` WCAG 2.2 AA across routes × `night|dmg|day` × EN/ES: 0 serious/critical violations; writes `tools/reports/a11y.{json,md}` |
+| **Lighthouse** | `node tools/test-lh.mjs` | `--dir <path>` (`_site`), `--runs <n>` (`3`), `--form-factor mobile\|desktop\|both` | `04 §9` budgets: Accessibility `>= 95`, Perf `>= 90`, LCP `<= 2.0 s`, CLS `<= 0.05`, Tier 0/1 transfer `<= 250 KB`, 0 third-party requests on first paint |
+| **Visual regression** | `node tools/test-visual.mjs` | `--dir <path>` (`_site`), `--update-baseline`, `--diff`, `--threshold <pct>` (`2`) | Chromium `--use-gl=swiftshader` at `360x740`, `768x1024`, `1280x800`, `1920x1080` × `night|dmg|day` × `?fx=0|1|2&debug=fx&t=0`; `sharp` pixel diff `<= 2%` |
+
+## 3. Native Jekyll Build & Live Preview (Ruby 3.4+)
 
 If Ruby and Bundler are installed natively on the host with gems vendored under `vendor/bundle`:
 
@@ -27,13 +52,13 @@ If Ruby and Bundler are installed natively on the host with gems vendored under 
 BUNDLE_PATH=vendor/bundle bundle install
 
 # Clean one-shot build check
-BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/_site
+BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/tr-verify-site
 
 # Local live-reload server (http://localhost:4000)
 BUNDLE_PATH=vendor/bundle bundle exec jekyll serve --livereload
 ```
 
-## 3. Docker Preview Workflow
+## 4. Docker Preview Workflow
 
 Alternatively, run Jekyll inside Docker (`Dockerfile` + `docker-compose.yml`):
 

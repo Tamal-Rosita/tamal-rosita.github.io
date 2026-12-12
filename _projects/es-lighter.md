@@ -5,7 +5,7 @@ lang: es
 title: "Lighter"
 tagline: "TBD-owner"
 description: "GGJ 2019 — El hogar está donde hay luz… ¡enciéndelo!"
-cover: /assets/img/covers/placeholder-cover.webp
+cover: /assets/img/covers/lighter.webp
 cover_focus: "50% 50%"
 cover_pixel: false
 screenshots: []

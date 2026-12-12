@@ -5,7 +5,7 @@ lang: en
 title: "BOOM! Destroy Planets"
 tagline: "TBD-owner"
 description: "Funny outer space musical memory game."
-cover: /assets/img/covers/placeholder-cover.webp
+cover: /assets/img/covers/boom-destroy-planets.webp
 cover_focus: "50% 50%"
 cover_pixel: false
 screenshots: []

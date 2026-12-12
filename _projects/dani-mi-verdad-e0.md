@@ -5,8 +5,8 @@ lang: en
 title: "Dani: Mi Verdad - Episodio 0 (Piloto)"
 tagline: "A 3D Visual Novel inspired by classic Mexican soap operas"
 description: "Episode 0 (Pilot): Behind the Curtain. A 3D visual novel with Día de Muertos and cemetery themes."
-cover: /assets/dani-cover.png
-cover_focus: "50% 50%"
+cover: /assets/img/covers/dani-mi-verdad-e0.webp
+cover_focus: "45% 45%"
 cover_pixel: false
 screenshots: []
 platform:

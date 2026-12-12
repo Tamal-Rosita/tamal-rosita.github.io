@@ -5,8 +5,8 @@ lang: es
 title: "Super Penguin Rescue 64"
 tagline: "¡Un minijuego pixel-perfect sobre salvar pingüinos bebés!"
 description: "¡Rescata a los pingüinos bebés arrojados por un acantilado! Hecho con Godot."
-cover: /assets/spr64.png
-cover_focus: "50% 50%"
+cover: /assets/img/covers/super-penguin-rescue-64.webp
+cover_focus: "50% 70%"
 cover_pixel: false
 screenshots: []
 platform:

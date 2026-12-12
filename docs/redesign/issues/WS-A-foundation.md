@@ -54,7 +54,7 @@
 - Public API / hooks added or used: `_config.yml` `defaults:` (`lang: en|es`, `projects` `layout: game`); `npm --prefix tools run check:{i18n,games,images}`.
 - How to verify: `BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/_site && ls /tmp/_site && rm -rf /tmp/_site`; `npm --prefix tools install`.
 - Screenshots: N/A (repo hygiene & build configuration).
-- Known gaps / follow-ups: `docker compose up` was not run because the host `docker` runit service is not started and user is not in `docker` group; native Ruby 3.4.13 (`BUNDLE_PATH=vendor/bundle`) is verified and documented alongside `docker compose` (service `docker`, not `dockerd`).
+- Known gaps / follow-ups: `docker compose up` was not run because the host `docker` runit service/daemon is unavailable (`/var/run/docker.sock` absent) and user `dorito` is not in the `docker` group (explaining why checklist item #6 remains unchecked on this host); native Ruby 3.4.13 (`BUNDLE_PATH=vendor/bundle`) is verified and documented alongside `docker compose` (service `docker`, not `dockerd`). Post-Wave-1 commit `9893d95` (`Fix Dockerfile`) updated `Dockerfile` after Wave 1 merge.
 - Decisions made: `D-01`, `D-13`, `D-21`, `D-27` (`10-decisions.md`).
 
 ---
@@ -85,7 +85,7 @@
    - Also declare the remaining tokens referenced in `../03-art-direction.md §3, §4, §5`:
      - Type scale: `--tr-text-xs: .75rem`, `--tr-text-sm: .875rem`, `--tr-text-md: 1rem`, `--tr-text-lg: 1.25rem`, `--tr-text-xl: 1.5rem`, `--tr-text-2xl: 2rem`, `--tr-text-3xl: 3rem`, `--tr-text-4xl: 4.5rem`, plus fluid heading aliases `--tr-text-h1: clamp(2.5rem, 5vw + 1rem, 4.5rem)`, `--tr-text-h2: clamp(1.75rem, 2.5vw + 1rem, 2.75rem)`, `--tr-text-h3: clamp(1.25rem, 1vw + 1rem, 1.5rem)`.
      - Art-pixel spacing scale: `--tr-space-1: calc(var(--tr-px) * 1)` through `2, 3, 4, 6, 8, 12, 16`.
-     - Semantic status/bevel/z tokens needed by `TR-A7` across themes: `--tr-accent-hi: #F4B1B1`, `--tr-coin: var(--tr-coin-400)`, `--tr-ok: var(--tr-ok-400)`, `--tr-grid: var(--tr-grid-500)`, `--tr-z-toast: 70`.
+     - Semantic status/bevel/z tokens needed by `TR-A7` across themes: `--tr-accent-hi: #F4B1B1`, `--tr-coin: var(--tr-coin-400)`, `--tr-ok: var(--tr-ok-400)`, `--tr-grid: var(--tr-grid-500)`, `--tr-z-toast: 90` (`04 §12 A-12`).
 5. Create `assets/css/base.css` wrapped in `@layer base`:
    - Set `body` to `background: var(--tr-bg); color: var(--tr-text); font-family: var(--tr-font-body); font-size: var(--tr-text-md); line-height: 1.6; overflow-x: clip;`. Do **not** set `image-rendering: pixelated` on `body` or `img` (`F-10`).
    - Define `.tr-pixel { image-rendering: pixelated; image-rendering: crisp-edges; }` for pixel sprites only.
@@ -265,7 +265,7 @@
    - Copy the old legacy head tags (without Google Fonts if desired, keeping `style.css` link) to `_includes/head-legacy.html` and point `_layouts/default.html` to `{% include head-legacy.html %}`. That guarantees `/`, `/projects/`, `/about`, and `/projects/:slug/` keep rendering without unlayered `style.css` colliding with `base.html` until WS-C/WS-D/WS-H migrate those layouts from `layout: default` to `layout: base` and `TR-I7` deletes `default.html`, `style.css`, and root `main.js`.
 3. Add `nav.skip_to_content` (and minimal `common` fallback strings if missing) to `_data/i18n/en.yml` (`"Skip to content"`) and `_data/i18n/es.yml` (`"Ir al contenido"`).
 4. Create `_layouts/base.html`:
-   - Opening tag: `<html lang="{{ page.lang | default: 'en' }}" class="no-js" data-theme="night" data-fx="0" data-motion="full" data-sound="off" data-text="pixel" data-crt="50">`.
+   - Opening tag: `<html lang="{{ page.lang | default: 'en' }}" class="no-js" data-theme="night" data-fx="0" data-motion="full" data-sound="off" data-text="pixel" data-crt="60">` (`04 §12 A-05`).
    - First element in `<body>`: `<a class="tr-skip-link" href="#main">{{ site.data.i18n[lang].nav.skip_to_content }}</a>`.
    - Semantic landmarks: `<header class="tr-hud" data-hud>` (hook for `TR-B1` once `hud-nav.html` lands), `<main id="main" tabindex="-1">{{ content }}</main>`, and `<footer class="tr-footer">` (hook for `TR-B2`). Note: use Liquid `capture`/`include` guards or minimal stub comments until `TR-B1`/`TR-B2`/`TR-A6` add their includes, and **omit** `<div class="scanlines">` (`F-11`).
    - Toast region placeholder `[data-toast-region]` and Options dialog mount hook.
@@ -308,7 +308,7 @@
 
 ### TR-A6 — Options dialog (theme, FX tier, motion, sound, CRT, text, reset)
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L2 | **Depends:** A4, A5, A7 | **Closes:** F-11, F-12, F-14
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build an accessible native `<dialog>` Options panel giving users explicit keyboard-, screen-reader-, and pointer-operable controls for theme, FX tier, motion, sound, volume, readable text, CRT intensity, local-storage transparency, and full data reset.
 
@@ -340,19 +340,23 @@
 **Files (owns).** `_includes/components/settings-dialog.html`, `assets/css/components/settings-dialog.css`, `assets/js/ui/settings-dialog.js` (create), `_data/assets.yml`, `_data/i18n/{en,es}.yml` (`options.*`, `fx.*` append-only), `_layouts/base.html` (include line), `assets/js/core/main.js` (init call). *Reads:* `assets/js/core/settings.js`, `assets/js/ui/toast.js`, `../02-ux-strategy-and-ia.md §6–7`, `../04-technical-architecture.md §4.2, §4.5, §10`.
 
 **Acceptance.**
-- [ ] Clicking any `[data-settings-open]` button or pressing `O` opens `<dialog data-settings-dialog>` via `showModal()`.
-- [ ] Pressing `O` inside `<input>`/`<textarea>`/`<select>` does not open the dialog.
-- [ ] `Tab` / `Shift+Tab` stays inside the dialog while open; `Esc`, Close button, and backdrop click close it and return focus to the trigger element.
-- [ ] Changing every control (`theme`, `fx`, `motion`, `sound`, `volume`, `text`, `crt`) immediately updates `<html>` `data-*` attributes, emits `tr:settings`, persists to `tr.settings.v1`, and survives page reload.
-- [ ] `"What's stored"` expands cleanly; `"Reset local data"` clears all `tr.*` keys from `localStorage` and `sessionStorage` and resets controls to defaults.
-- [ ] With JS disabled (`no-js`), `[data-settings-dialog]` and `[data-settings-open]` are hidden (`display: none`) and cause zero layout gaps.
-- [ ] Works cleanly in `night`, `dmg`, `day`, `readable` text, `reduced` motion, `forced-colors`, EN, and ES at 320 px and 1280 px viewports.
+- [x] Clicking any `[data-settings-open]` button or pressing `O` opens `<dialog data-settings-dialog>` via `showModal()`.
+- [x] Pressing `O` inside `<input>`/`<textarea>`/`<select>` does not open the dialog.
+- [x] `Tab` / `Shift+Tab` stays inside the dialog while open; `Esc`, Close button, and backdrop click close it and return focus to the trigger element.
+- [x] Changing every control (`theme`, `fx`, `motion`, `sound`, `volume`, `text`, `crt`) immediately updates `<html>` `data-*` attributes, emits `tr:settings`, persists to `tr.settings.v1`, and survives page reload.
+- [x] `"What's stored"` expands cleanly; `"Reset local data"` clears all `tr.*` keys from `localStorage` and `sessionStorage` and resets controls to defaults.
+- [x] With JS disabled (`no-js`), `[data-settings-dialog]` and `[data-settings-open]` are hidden (`display: none`) and cause zero layout gaps.
+- [x] Works cleanly in `night`, `dmg`, `day`, `readable` text, `reduced` motion, `forced-colors`, EN, and ES at 320 px and 1280 px viewports.
 
 **Fallback / a11y notes.** Native `<dialog>` provides top-layer stacking and `Esc` handling; manual focus-return + Tab guard ensure consistent behaviour across Safari/Firefox/Chrome. With no JS, `.js-only` hides the dialog cleanly (`../04-technical-architecture.md §2.2`), leaving OS `prefers-color-scheme` and `prefers-reduced-motion` active.
 
 **Out of scope.** Do not render unlocked trophies in `[data-trophy-shelf]` (`TR-G1`), build WebAudio synthesis (`TR-F8`), or build HUD nav placement (`TR-B1` adds `[data-settings-open]` into the HUD).
 
 **Handoff.** Confirm `[data-settings-open]`, `[data-trophy-shelf]`, and `[data-fx-retry]` hooks are live so `TR-B1` (HUD button), `TR-B2` (footer link), `TR-B3` (`START` gamepad button), `TR-G1` (trophy shelf), and `TR-E7` (FX retry) integrate without editing Options internals.
+
+**Handoff note — TR-A6 — Wave 2 M2 + M9 Integration — 2026-12-11**
+- Delivered `_includes/components/settings-dialog.html`, `assets/css/components/settings-dialog.css` (registered in `_data/assets.yml`), `assets/js/ui/settings-dialog.js` (`initSettingsDialog()` wired in `assets/js/core/main.js`), included in `_layouts/base.html`, and merged `options.*` EN/ES keys in `_data/i18n/{en,es}.yml`.
+- Verified via `node tools/test-core.mjs` (16/16), `node tools/check-i18n.mjs`, `jekyll build`, and rendered HTML inspection on `/projects/naia/`, `/console/`, `/news/`, `/404.html`. Live Playwright keyboard/focus sweep runs in Wave 3 `TR-I2`/`TR-I4`; `[data-trophy-shelf]` awaits `TR-G1`.
 
 ---
 

@@ -1,6 +1,6 @@
 # WS-I — Quality & Release
 
-> Lane(s): L8 (`TR-I1`–`TR-I5`, `TR-I7`–`TR-I8`) · L1 (`TR-I6`) · Owns: `tools/` test scripts (`lint-links`, `check-assets`, `check-i18n`, `check-games`, `test-a11y`, `test-lh`, `test-visual`, `backlog-stats.mjs`, `tools/README.md`), `docs/redesign/results/**`, `docs/redesign/screenshots/**`, `docs/redesign/09-maintenance.md`, `docs/redesign/placeholders.md` (audit), `_includes/analytics.html` (`TR-I6`), release cutover (`TR-I7`) · Reads: `docs/redesign/01-audit.md`, `02-ux-strategy-and-ia.md`, `03-art-direction.md`, `04-technical-architecture.md`, `05-assets.md`, `06-backlog.md`, `07-agent-playbook.md`, `08-qa-a11y-perf.md`, `10-decisions.md`
+> Lane(s): L8 (`TR-I1`–`TR-I5`, `TR-I7`–`TR-I8`) · L1 (`TR-I6`) · Owns: `tools/` test scripts (`lint-links`, `check-assets`, `check-i18n`, `validate-games`, `test-a11y`, `test-lh`, `test-visual`, `backlog-stats.mjs`, `tools/README.md`), `docs/redesign/results/**`, `docs/redesign/screenshots/**`, `docs/redesign/09-maintenance.md`, `docs/redesign/placeholders.md` (audit), `_includes/analytics.html` (`TR-I6`), release cutover (`TR-I7`) · Reads: `docs/redesign/01-audit.md`, `02-ux-strategy-and-ia.md`, `03-art-direction.md`, `04-technical-architecture.md`, `05-assets.md`, `06-backlog.md`, `07-agent-playbook.md`, `08-qa-a11y-perf.md`, `10-decisions.md`
 > Workstream goal: Build the dev-only automated quality harness, verify all fallback tiers, accessibility, performance budgets, and cross-browser/device compatibility, finalise documentation and analytics consent handling, and execute a clean single cutover to `main` plus a 2-week post-launch review.
 > Shared rules: All `tools/` dependencies stay `devDependencies` (never loaded in runtime HTML or shipped to `_site`). Reference `../08-qa-a11y-perf.md` and `../04-technical-architecture.md §9` instead of duplicating tables; store raw tool reports in `tools/reports/` (git-ignored) and human-readable summaries in `docs/redesign/results/`.
 
@@ -8,7 +8,7 @@
 
 ### TR-I1 — Test harness: Lighthouse, axe, Playwright matrix, link & asset checkers
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L8 | **Depends:** A1 | **Closes:** F-18, F-23
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Give every lane and L8 a reproducible, dev-only Node CLI suite under `tools/` to build the Jekyll site and run link, asset, i18n, game-schema, accessibility, Lighthouse, visual regression, and backlog-stats checks before merge.
 
@@ -22,7 +22,7 @@
    - `lint:links` (`tools/check-links.mjs`): crawls built `_site/**/*.html`; fails on broken internal `href`/`src`/`#fragment` targets, missing `/assets/` files, missing `<link rel="alternate" hreflang>` targets, or invalid external URLs (add optional `--external` flag for live HEAD checks).
    - `check:assets` (`tools/check-assets.mjs`): enforces `../05-assets.md §3.7` & `§3.3` — fails if `_site/assets/` or `assets/` contains `.kra`, `.psd`, `.aseprite`, `.mp4 > 1 MB`, or any file `> 250 KB` outside an explicit allowlist (`assets/vendor/three/three.module.min.js` checked via gzip budget `≤ 200 KB` when bundled, `assets/video/*.mp4|webm` `≤ 600 KB`). Warn/check hero images `> 80 KB` and standard raster images `> 60 KB` unless allowlisted.
    - `check:i18n` (`tools/check-i18n.mjs`): loads `_data/i18n/en.yml` and `_data/i18n/es.yml`; fails on missing keys in either locale, empty/placeholder values, or mismatched `ref` page pairs in `_site`.
-   - `check:games` (`tools/check-games.mjs`): validates every `_projects/*.md` front-matter entry against the `TR-D1` schema (`layout`, `title`, `lang`, `ref`, `console`, `link`, `description` `≤ 140` chars, `cover`, `cover_focus`), verifies EN/ES `ref` symmetry, and checks that each `cover` file exists.
+   - `check:games` (`tools/validate-games.mjs`, shipped in `TR-D1`): validates every `_projects/*.md` front-matter entry against the `TR-D1` schema (`layout`, `title`, `lang`, `ref`, `console`, `link`, `description` `≤ 140` chars, `cover`, `cover_focus`), verifies EN/ES `ref` symmetry, and checks that each `cover` file exists.
    - `test:a11y` (`tools/test-a11y.mjs`): starts `tools/serve-site.mjs`, runs `@axe-core/playwright` (`wcag2a`, `wcag2aa`, `wcag21aa`, `wcag22aa`) across the URL list in `../08-qa-a11y-perf.md §1` (`/` , `/projects/`, `/projects/naia/`, `/projects/supermassive-whitehole/` or available jam game, `/console/`, `/about`, `/404.html`, plus `/news/` and `/styleguide/` when present, and `/es/…` mirrors) × 3 themes (`?theme=night|dmg|day`) × EN/ES. Exits non-zero on any serious/critical violation; writes JSON + Markdown summary to `tools/reports/a11y.json`.
    - `test:lh` (`tools/test-lh.mjs`): runs Lighthouse programmatically against served `_site` on mobile (Moto G Power, 4× CPU, Slow 4G) and desktop over `/`, `/projects/`, `/projects/naia/`, `/console/`, `/about`, asserting budgets from `../04-technical-architecture.md §9` (Accessibility `≥ 95`, Perf `≥ 90` baseline target, LCP `≤ 2.0 s`, CLS `≤ 0.05`, first-load Tier 0/1 transfer `≤ 250 KB`, 0 third-party requests). Saves HTML/JSON reports under `tools/reports/` (git-ignored).
    - `test:visual` (`tools/test-visual.mjs`): captures Playwright screenshots (`--use-gl=swiftshader`) across pages × 4 viewports (`360×740`, `768×1024`, `1280×800`, `1920×1080`) × 3 themes (`night`, `dmg`, `day`) × tiers `0/1/2` (`?fx=0|1|2&theme=…&debug=fx&t=0` to freeze WebGL `uTime` per `../08-qa-a11y-perf.md §5`). Supports `--update-baseline` and `--diff` mode using `pixelmatch` (`≤ 2 %` diff tolerance).
@@ -30,21 +30,25 @@
 5. Also capture the pre-redesign `main` baseline if `../01-audit.md §4` still has unmeasured rows (`npx lighthouse` mobile on `/`, `/projects/`, `/projects/naia/`, `/about`) into `docs/redesign/results/baseline-main.md` for `TR-I3`/`TR-I8`.
 6. Document exact commands, flags, prerequisites (Docker/Ruby, Playwright Chromium), and expected pass/fail thresholds in `tools/README.md`.
 
-**Files (owns).** `tools/serve-site.mjs`, `tools/check-links.mjs`, `tools/check-assets.mjs`, `tools/check-i18n.mjs`, `tools/check-games.mjs`, `tools/test-a11y.mjs`, `tools/test-lh.mjs`, `tools/test-visual.mjs`, `tools/backlog-stats.mjs`, `tools/README.md`, `tools/reports/` (git-ignored runtime output), `docs/redesign/results/baseline-main.md` (create). *Reads:* `package.json`, `_config.yml`, `.gitignore`, `_data/i18n/*.yml`, `_projects/*.md`, `../04-technical-architecture.md`, `../05-assets.md`, `../06-backlog.md`, `../08-qa-a11y-perf.md`.
+**Files (owns).** `tools/serve-site.mjs`, `tools/check-links.mjs`, `tools/check-assets.mjs`, `tools/check-i18n.mjs`, `tools/validate-games.mjs`, `tools/test-a11y.mjs`, `tools/test-lh.mjs`, `tools/test-visual.mjs`, `tools/backlog-stats.mjs`, `tools/README.md`, `tools/reports/` (git-ignored runtime output), `docs/redesign/results/baseline-main.md` (create). *Reads:* `package.json`, `_config.yml`, `.gitignore`, `_data/i18n/*.yml`, `_projects/*.md`, `../04-technical-architecture.md`, `../05-assets.md`, `../06-backlog.md`, `../08-qa-a11y-perf.md`.
 
 **Acceptance.**
-- [ ] `npm run build:site`, `lint:links`, `check:assets`, `check:i18n`, `check:games`, `test:a11y`, `test:lh`, `test:visual`, and `node tools/backlog-stats.mjs` all execute cleanly against a built `_site/`.
-- [ ] `check:assets` fails deterministically when a test `.kra` or `> 250 KB` non-allowlisted asset is placed in `assets/`, and passes on valid allowlisted vendored/video assets.
-- [ ] `test:a11y` evaluates every core URL across `night`, `dmg`, `day`, and EN/ES using `?theme=` hooks (`../04-technical-architecture.md §12`).
-- [ ] `test:visual` captures 360/768/1280/1920 viewports at tiers `0/1/2` with `--use-gl=swiftshader`, freezes WebGL time (`t=0`), and stores reports in `tools/reports/` without dirtying `git status`.
-- [ ] `tools/backlog-stats.mjs` outputs exact P0/P1/P2 counts parsed from `../06-backlog.md`.
-- [ ] `tools/README.md` lists commands, environment setup, and pass/fail thresholds.
+- [ ] `npm run build:site`, `lint:links`, `check:assets`, `check:i18n`, `check:games`, `test:a11y`, `test:lh`, `test:visual`, and `node tools/backlog-stats.mjs` all execute cleanly against a built `_site/`. *(`build:site`, `lint:links`, `check:assets`, `check:i18n`, `check:games`, `check:images`, `check:contrast`, `test:core`, and `backlog-stats.mjs` all pass; `test:a11y`, `test:lh`, and `test:visual` await `playwright`, `@axe-core/playwright`, and `lighthouse` install in `tools/node_modules/`.)*
+- [x] `check:assets` fails deterministically when a test `.kra` or `> 250 KB` non-allowlisted asset is placed in `assets/`, and passes on valid allowlisted vendored/video assets.
+- [ ] `test:a11y` evaluates every core URL across `night`, `dmg`, `day`, and EN/ES using `?theme=` hooks (`../04-technical-architecture.md §12`). *(Script implemented; pending `@axe-core/playwright` + `playwright` install.)*
+- [ ] `test:visual` captures 360/768/1280/1920 viewports at tiers `0/1/2` with `--use-gl=swiftshader`, freezes WebGL time (`t=0`), and stores reports in `tools/reports/` without dirtying `git status`. *(Script implemented using `sharp` pixel diffing; pending `playwright` install.)*
+- [x] `tools/backlog-stats.mjs` outputs exact P0/P1/P2 counts parsed from `../06-backlog.md`.
+- [x] `tools/README.md` lists commands, environment setup, and pass/fail thresholds.
 
 **Fallback / a11y notes.** `test:visual` explicitly exercises Tier 0 (`?fx=0`), Tier 1 (`?fx=1`), and Tier 2 (`?fx=2` under SwiftShader); `test:a11y` enforces WCAG 2.2 AA rules across all 3 themes (`night`, `dmg`, `day`) and both languages (`en`, `es`).
 
 **Out of scope.** Fixing product/code failures uncovered by the checks (log them in the owning workstream's `## Bugs` section per `../08-qa-a11y-perf.md §6`); modifying `_config.yml`, `.gitignore`, or `package.json` runtime dependencies outside L1 handoff.
 
 **Handoff.** Notify L5 (`TR-E1`/`TR-E2`) if `?debug=fx&t=0` needs explicit `uTime = 0` freeze support in `assets/js/fx/index.js` (`../04-technical-architecture.md §12` omits `t=0`). Provide working npm scripts and `tools/README.md` to all lanes (used in `../07-agent-playbook.md §2` PR checklist and Wave 3 `TR-I2`–`TR-I5`, `TR-I7`).
+
+**Handoff note — TR-I1 — Wave 2 M8 + M9 Integration — 2026-12-11**
+- Delivered `tools/{serve-site,check-links,check-assets,backlog-stats,test-a11y,test-lh,test-visual}.mjs`, updated `tools/package.json` & `tools/README.md`, and added `tools/reports/` to `.gitignore`.
+- Verified `check-links.mjs --dir /tmp/tr-verify-site`, `check-assets.mjs --site-dir /tmp/tr-verify-site`, and `backlog-stats.mjs` exit `0`. Marked `review` because `test-a11y`, `test-lh`, and `test-visual` require `npm --prefix tools install --no-save --prefer-offline playwright @axe-core/playwright lighthouse` before live execution.
 
 ---
 

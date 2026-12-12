@@ -1,6 +1,7 @@
 {
   "name": "Tamal Rosita",
   "short_name": "Tamal Rosita",
+  "start_url": "/",
   "icons": [
     {
       "src": "/assets/android-chrome-192x192.png",
@@ -13,7 +14,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#1C0D2F",
+  "background_color": "#1C0D2F",
   "display": "standalone"
 }

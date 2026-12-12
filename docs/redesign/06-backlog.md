@@ -37,22 +37,22 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-A3 | Self-hosted, subsetted fonts | P0 | S | 1 | A1 | L1 | done |
 | TR-A4 | Pre-paint boot script, settings store, theme system, capability detection | P0 | M | 1 | A1 | L2 | done |
 | TR-A5 | Base layout, head partials, skip link, JS entry, FX loader stub | P0 | M | 1 | A2, A3, A4 | L2 | done |
-| TR-A6 | Options dialog (theme, FX tier, motion, sound, CRT, text, reset) | P0 | M | 2 | A4, A5, A7 | L2 | todo |
+| TR-A6 | Options dialog (theme, FX tier, motion, sound, CRT, text, reset) | P0 | M | 2 | A4, A5, A7 | L2 | done |
 | TR-A7 | Component primitives: button, panel, badge, section head, toast, icon mask system | P0 | M | 1 | A2 | L1 | done |
 | TR-A8 | Living style guide page (`/styleguide/`, noindex) | P1 | S | 2 | A7 | L1 | todo |
 | **WS-B Layout & Navigation** (`issues/WS-B-layout-navigation.md`) |
-| TR-B1 | HUD nav + mobile bottom tabs + ref-based language switch | P0 | M | 2 | A5, A7, H2 | L4 | todo |
-| TR-B2 | Footer "Insert coin" + social links | P0 | S | 2 | A7 | L1 | todo |
+| TR-B1 | HUD nav + mobile bottom tabs + ref-based language switch | P0 | M | 2 | A5, A7, H2 | L4 | done |
+| TR-B2 | Footer "Insert coin" + social links | P0 | S | 2 | A7 | L1 | done |
 | TR-B3 | Button-hint bar + gamepad/keyboard navigation | P1 | M | 2 | B1, C3 | L7 | todo |
 | TR-B4 | Page transitions & scroll reveals (View Transitions + CSS) | P1 | S | 2 | A5 | L1 | todo |
-| TR-B5 | 404 "GAME OVER" page | P0 | S | 2 | A5, A7 | L7 | todo |
-| TR-B6 | SEO & meta: hreflang, OG/Twitter, sitemap, feed, manifest, robots | P0 | S | 2 | A5, H2 | L1 | todo |
+| TR-B5 | 404 "GAME OVER" page | P0 | S | 2 | A5, A7 | L7 | done |
+| TR-B6 | SEO & meta: hreflang, OG/Twitter, sitemap, feed, manifest, robots | P0 | S | 2 | A5, H2 | L1 | done |
 | **WS-C Home** (`issues/WS-C-home.md`) |
 | TR-C1 | Boot overlay (first visit per session) | P1 | M | 2 | A4, A5, F2 | L4 | todo |
 | TR-C2 | Hero / title screen (Tier 0–1 version) | P0 | M | 2 | A5, A7, F2, F5 | L4 | todo |
 | TR-C3 | Game Select carousel (DOM + JS, keyboard/touch/pad) | P0 | L | 2 | D1, D4, A5 | L4 | todo |
 | TR-C4 | "What's New" strip | P0 | S | 2 | A7, G4 (data) | L4 | todo |
-| TR-C5 | Tamal Station teaser section | P0 | S | 2 | A7, F6 | L4 | todo |
+| TR-C5 | Tamal Station teaser section | P0 | S | 2 | A7, F6 | L4 | review |
 | TR-C6 | "Save Files" jam timeline | P1 | M | 2 | A7, D1 | L4 | todo |
 | TR-C7 | "Player Select" team section | P1 | M | 2 | A7, F4 | L4 | todo |
 | TR-C8 | Home composition, rhythm & integration | P0 | S | 3 | C2–C7, B1, B2 | L4 | todo |
@@ -60,7 +60,7 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-D1 | Game data model, `ref` pairing, import 15-game catalog | P0 | L | 1 | A1, H2 | L3 | done |
 | TR-D2 | Library page: filters, search, sort | P0 | M | 2 | D1, D4 | L3 | todo |
 | TR-D3 | Game page template | P0 | M | 2 | D1, D4, A7 | L3 | todo |
-| TR-D4 | Cartridge & game-card components (all shells) | P0 | M | 2 | D1, A7 (soft F3) | L3 | todo |
+| TR-D4 | Cartridge & game-card components (all shells) | P0 | M | 2 | D1, A7 (soft F3) | L3 | review |
 | TR-D5 | Screenshot lightbox | P1 | S | 2 | D3 | L3 | todo |
 | TR-D6 | Per-game OG card generator | P1 | M | 3 | D1, F2 | L3 | todo |
 | **WS-E WebGL & Shaders** (`issues/WS-E-webgl.md`) |
@@ -74,33 +74,33 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-E8 | Channel-change transition overlay | P2 | S | 3 | E1, B4 | L5 | todo |
 | TR-E9 | Tier 3: bloom + higher render scale | P2 | S | 3 | E2, E7 | L5 | todo |
 | TR-E10 | Tree-shaken FX bundle build (local esbuild, committed output) | P2 | S | 3 | E1–E7 | L5 | todo |
-| TR-E11 | Tier 1 fallback: canvas-2D starfield + CSS steam/CRT overlay | P0 | M | 2 | A4, A5, F5 | L5 | todo |
+| TR-E11 | Tier 1 fallback: canvas-2D starfield + CSS steam/CRT overlay | P0 | M | 2 | A4, A5, F5 | L5 | review |
 | **WS-F Art & Assets** (`issues/WS-F-art-assets.md`) |
 | TR-F1 | Palette finalisation, palette PNGs, owner approval pack | P0 | S | 1 | – | L6 | done |
 | TR-F2 | Brand set: mascot + wordmark exports | P0 | S | 1 | A1 | L6 | done |
 | TR-F2b | Mascot pixel-art sprite (needs owner approval) | P2 | M | 3 | F1, F2 | L6 | todo |
 | TR-F3 | Cartridge shells + console sprites | P0 | L | 2 | F1 | L6 | todo |
 | TR-F4 | UI kit: icon set, glyphs, cursors, badges, trophies, CRT frame, portraits | P0 | L | 2 | F1 | L6 | todo |
-| TR-F5 | Backgrounds & hero static pre-render (Tier 0 fallback) | P0 | M | 2 | F1, F2 | L6 | todo |
+| TR-F5 | Backgrounds & hero static pre-render (Tier 0 fallback) | P0 | M | 2 | F1, F2 | L6 | done |
 | TR-F6 | Optimise existing assets, re-encode video, remove duplicates | P0 | M | 1 | A1 | L6 | done |
 | TR-F7 | Favicons, app icons, manifest | P1 | S | 2 | F2 | L6 | todo |
 | TR-F8 | Synth SFX module (WebAudio) | P1 | S | 2 | A4 | L7 | todo |
-| TR-F9 | Cover normalisation (10:9 labels, WebP, focus) | P0 | M | 2 | D1, F6 | L6 | todo |
+| TR-F9 | Cover normalisation (10:9 labels, WebP, focus) | P0 | M | 2 | D1, F6 | L6 | done |
 | **WS-G Engagement** (`issues/WS-G-engagement.md`) |
 | TR-G1 | Local profile + trophies engine + trophy shelf | P1 | M | 2 | A4, A6 | L2 | todo |
 | TR-G2 | Mini-game "Tamal Catch" | P1 | L | 2 | A5, F8, G1 | L7 | todo |
 | TR-G3 | Easter eggs: Konami, mascot click, cheat-code list | P1 | S | 3 | G1 | L2 | todo |
-| TR-G4 | News data + devlog page + Atom feed | P0 | M | 2 | A5, H2 | L3 | todo |
+| TR-G4 | News data + devlog page + Atom feed | P0 | M | 2 | A5, H2 | L3 | review |
 | TR-G5 | Welcome-back toast & NEW badges | P1 | S | 3 | G1, G4 | L2 | todo |
 | TR-G6 | Outbound-CTA component (itch/Instagram/TikTok) + click events | P1 | S | 2 | B2 | L1 | todo |
 | **WS-H Content & i18n** (`issues/WS-H-content-i18n.md`) |
 | TR-H1 | Voice guide + copy rewrite (EN/ES) | P0 | M | 2 | H2 | L3 | todo |
 | TR-H2 | i18n structure: namespaces, pairing, fallbacks | P0 | S | 1 | A1 | L3 | done |
 | TR-H3 | About page redesign | P0 | M | 2 | A7, H1 (soft C7, F4) | L3 | todo |
-| TR-H4 | Console page (`/console/`) | P0 | L | 2 | A7, F6, E1 (soft) | L7 | todo |
+| TR-H4 | Console page (`/console/`) | P0 | L | 2 | A7, F6, E1 (soft) | L7 | done |
 | TR-H5 | Press kit page | P2 | S | 3 | A7 | L3 | todo |
 | **WS-I Quality & Release** (`issues/WS-I-quality-release.md`) |
-| TR-I1 | Test harness: Lighthouse, axe, Playwright matrix, link & asset checkers | P0 | M | 2 | A1 | L8 | todo |
+| TR-I1 | Test harness: Lighthouse, axe, Playwright matrix, link & asset checkers | P0 | M | 2 | A1 | L8 | review |
 | TR-I2 | Fallback verification: no-JS, reduced-motion, no-WebGL, context loss | P0 | M | 3 | all Wave 2 P0 issues | L8 | todo |
 | TR-I3 | Performance budget verification & tuning | P0 | M | 3 | all Wave 2 P0 issues | L8 | todo |
 | TR-I4 | Cross-browser & device pass | P1 | M | 3 | all Wave 2 issues | L8 | todo |

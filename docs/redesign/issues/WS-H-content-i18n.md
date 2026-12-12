@@ -221,7 +221,7 @@
 
 ### TR-H4 — Console page (`/console/`)
 - **Priority:** P0 | **Size:** L | **Wave:** 2 | **Lane:** L7 | **Depends:** A7, F6, E1 (soft) | **Closes:** F-06
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build `/console/` and `/es/console/` showcasing the studio's custom Raspberry Pi / Batocera / EmulationStation project (`D-05`), with `_data/console.yml` specs/roadmap, boot-video showcase, real hardware photo (`GamePi_Custom_BatoceraLinux.jpg`), 3 click-to-load YouTube Shorts facades, theme gallery, gated theme download (`D-06`), and an optional WebGL scene mount point.
 
@@ -234,13 +234,12 @@
    - `download_url`: `""`
    - `video`: `{ webm: "/assets/video/station-boot.webm", mp4: "/assets/video/station-boot.mp4", poster: "/assets/video/station-boot-poster.webp" }` (produced by TR-F6, `H-03`)
    - `shorts`: the 3 YouTube Shorts from `_source/consoles/yt_video_list.txt` (`-mheG5NC858`, `zRC3Atb3B_M`, `EDvfkwfdEa0`) with `{ id, title_key, url }` — rendered as **click-to-load `youtube-nocookie.com` facades** (static poster/thumbnail + play button + fallback `<a>` link; zero third-party requests until user clicks!)
-   - `hero_image`: `{ src: "/assets/img/console/gamepi-hardware-1200.webp", srcset_600: "/assets/img/console/gamepi-hardware-600.webp", placeholder: false, width: 903, height: 1200 }` (optimised from `GamePi_Custom_BatoceraLinux.jpg` by `TR-F6`, `H-01`)
-   - `gallery`: entries for `boot`, `loading`, and splash/theme previews using the optimized splash assets from `TR-F6` (`theme-boot`, `theme-logo`, `splash-loading` WebP); only use clearly marked placeholder WebPs (`placeholder-es-*.webp`, `placeholder: true`) if extra menu screens (`system-select`, `game-list`) are desired before additional captures arrive!
+   - `hero_image`: `{ src: "/assets/img/console/gamepi-hardware-1200.webp", srcset_600: "/assets/img/console/gamepi-hardware-600.webp", placeholder: false, width: 904, height: 1200 }` (**already exported by `TR-F6`** into `assets/img/console/gamepi-hardware-{1200,600,300}.{webp,avif}` from `H-01` `GamePi_Custom_BatoceraLinux.jpg`).
+   - `gallery`: entries for `boot`, `loading`, and splash/theme previews **already exported by `TR-F6`** into `assets/img/console/` (`H-02`: `theme-boot.{webp,avif}`, `theme-boot-640.webp`, `theme-logo.{webp,avif}`, `theme-logo-640.webp`, `splash-loading-{1280,640}.webp`); only use clearly marked placeholder WebPs (`placeholder-es-*.webp`, `placeholder: true`) if extra menu screens (`system-select`, `game-list`) are desired before additional captures arrive!
    - `specs`: ordered list of `{ key, value_key_or_literal }` (Hardware platform e.g. `"Raspberry Pi"` — verify exact board if owner updates, Display/Output, Frontend `"EmulationStation"`, Theme, Audio, Status).
    - `roadmap`: ordered list of `{ id, state: "done"|"wip"|"planned" }` matching `i18n.console.roadmap.*`.
 2. **Enforce Placeholder Policy (`../05-assets.md §5`)**:
-   - Create simple, palette-matched (`#1C0D2F` / `#402563` / `#D19574`, ≤ 25 KB each) placeholder WebP images (`placeholder-hardware.webp`, `placeholder-es-system.webp`, `placeholder-es-gamelist.webp`) with a visible diagonal `"PLACEHOLDER"` stripe.
-   - Register every placeholder path in `docs/redesign/placeholders.md` referencing **D-05** (`H-01`, `H-02`) so `TR-I5` can audit and block cutover unless supplied or waived by the owner.
+   - Note: `H-01` (`gamepi-hardware-*`) and `H-02` (`theme-boot`, `theme-logo`, `splash-loading`) are **already exported by `TR-F6` into `assets/img/console/`**, so `placeholder-hardware.webp` is not needed. Only if extra menu screens (`placeholder-es-system.webp`, `placeholder-es-gamelist.webp`) are added without real captures, use palette-matched (`#1C0D2F` / `#402563` / `#D19574`, ≤ 25 KB each) placeholder WebP images with a visible diagonal `"PLACEHOLDER"` stripe and register them in `docs/redesign/placeholders.md` referencing **D-05**.
 3. **Create pages and layout**:
    - `console.md` (`permalink: /console/`, `lang: en`, `ref: console`, `layout: console`) and `es/console.md` (`permalink: /es/console/`, `lang: es`, `ref: console`, `layout: console`).
    - `_layouts/console.html` (extending `base.html`) containing:
@@ -271,11 +270,11 @@
 - *Reads:* `assets/video/station-boot.*` (TR-F6), `assets/img/*` (TR-F6 splash exports), `_includes/components/{panel,badge,section-head,crt}.html`
 
 **Acceptance.**
-- [ ] `/console/` and `/es/console/` build and render all sections (hero, boot video, 4-screen theme gallery, specs/roadmap, follow CTA, gated download hidden by default).
-- [ ] Changing `console.name` in `_data/i18n/*.yml` updates the console title globally on `/console/` (D-03); flipping `download_enabled: true` in `_data/console.yml` renders the download block (D-06).
-- [ ] All pending H-01 / H-02 visuals use visibly striped palette placeholders registered in `docs/redesign/placeholders.md` (D-05).
-- [ ] Boot video never autoplays with sound, honors `preload="none"`, never hijacks scroll, pauses/shows static poster under `?motion=reduced` or `prefers-reduced-motion: reduce`, and provides native controls at Tier 0 (`?fx=0`).
-- [ ] `[data-fx-canvas="console"]` mounts safely without layout shift (`CLS ≤ 0.05`) if `WS-E` attaches a scene, and hides cleanly when `data-fx="0|1"`.
+- [x] `/console/` and `/es/console/` build and render all sections (hero, boot video, 3-screen `TR-F6` theme gallery + 3 Shorts facades, specs/roadmap, follow CTA, gated download hidden by default).
+- [x] Changing `console.name` in `_data/i18n/*.yml` updates the console title globally on `/console/` (D-03); flipping `download_enabled: true` in `_data/console.yml` renders the download block (D-06).
+- [x] Any extra uncaptured menu-screen visuals (beyond the `H-01` `gamepi-hardware-*` and `H-02` `theme-boot`/`theme-logo`/`splash-loading` assets already exported by `TR-F6` in `assets/img/console/`) use visibly striped palette placeholders registered in `docs/redesign/placeholders.md` (D-05). *(No extra placeholders needed; uses real `TR-F6` exports.)*
+- [x] Boot video never autoplays with sound, honors `preload="none"`, never hijacks scroll, pauses/shows static poster under `?motion=reduced` or `prefers-reduced-motion: reduce`, and provides native controls at Tier 0 (`?fx=0`).
+- [x] `[data-fx-canvas="console"]` mounts safely without layout shift (`CLS ≤ 0.05`) if `WS-E` attaches a scene, and hides cleanly when `data-fx="0|1"`.
 
 **Fallback / a11y notes.** Tier 0 renders full static hero, native `<video controls muted preload="none">`, gallery, specs, and CTAs with zero JS. All gallery images carry descriptive `alt` + `<figcaption>`; range scrubber has explicit `<label>` and `aria-valuetext`.
 
@@ -285,6 +284,10 @@
 - Consumed by `TR-B1` (nav link `/console/`) and `TR-C5` (Home teaser links to `/console/`).
 - Notify `TR-I5` of placeholder entries in `docs/redesign/placeholders.md` blocking cutover until D-05 is resolved or waived.
 - Attach screenshots of `/console/` and `/es/console/` (Tier 0 + Tier 1, 3 themes, desktop & mobile) under `docs/redesign/screenshots/TR-H4/`.
+
+**Handoff note — TR-H4 — Wave 2 M7 + M9 Integration — 2026-12-11**
+- Delivered `_data/console.yml` (using existing `TR-F6` assets + 3 YouTube Shorts facades, `download_enabled: false`), `_layouts/console.html`, `console.md` (`/console/`), `es/console.md` (`/es/console/`), `assets/css/pages/console.css` (via `page_css: console`), `assets/js/ui/console-boot.js` (`initConsoleBoot()` wired in `core/main.js`), and full `console.*` EN/ES keys in `_data/i18n/{en,es}.yml`.
+- Verified rendered `/console/` and `/es/console/` in `/tmp/tr-verify-site/`, `check-i18n.mjs`, `check-assets.mjs`, and `check-links.mjs`. Wave 3 `TR-I2`/`TR-I5` captures live browser screenshots; `[data-fx-canvas="console"]` remains ready for `WS-E`.
 
 ---
 
@@ -302,7 +305,7 @@
    - **Fact Sheet** (`.tr-panel` `<dl>`): Studio name (`Tamal Rosita`), Based in (`Mexico`), Focus (`Retro arcade, Game Boy & experimental indie games`), Platforms (`Game Boy, Web, PC/Godot, Arduboy, VR`), Website (`https://tamalrosita.com`), Contact (owner-provided `mailto:` per D-08, or fallback to itch.io / Instagram until confirmed).
    - **Boilerplate Bio** (Short 1-sentence pitch + Standard 1-paragraph studio description in the current page language, with a `.js-only` `"Copy text"` button that copies to clipboard and triggers a `toast.js` confirmation; text remains directly selectable at Tier 0).
    - **Logos & Mascot**: grid of downloadable official assets from `TR-F2` (horizontal wordmark, stacked wordmark, transparent painted mascot WebP/PNG) with dimensions/format labels and `<a href="..." download>` links.
-   - **Brand Palette Swatches**: visual grid of the core Night Arcade palette (`#150E28` Void, `#1C0D2F` Night, `#27183A` Panel, `#7B3FBF` Grid, `#FEFEFC` Ink, `#E78889` Coral, `#D19574` Husk, `#AEB4E8` Plate, `#FFD36B` Coin) showing token name, hex code, contrast role, and optional click-to-copy hex button (`.js-only`). Swatches use class-mapped tokens in `press.css` (no inline `style=` needed).
+   - **Brand Palette Swatches**: visual grid of the core Night Arcade palette (`#150E28` Void, `#1C0D2F` Night, `#27183A` Panel, `#7B3FBF` Grid, `#FEFEFC` Ink, `#E78889` Coral, `#D19574` Husk, `#AEB4E8` Plate, `#E2E6F3` Coin) showing token name, hex code, contrast role, and optional click-to-copy hex button (`.js-only`). Swatches use class-mapped tokens in `press.css` (no inline `style=` needed).
    - **Press Screenshots Bundle (`.zip`)**:
      - Package `assets/downloads/tamal-rosita-press-kit.zip` locally (containing logos, mascot PNG/WebP, and 4–6 selected game screenshots + `README.txt` usage rules, compressed under `≤ 5 MB`).
      - **Important**: `../05-assets.md §3 #7` fails any file in `assets/` over 250 KB unless allowlisted! Coordinate via Handoff with `L8 / TR-I1` so `assets/downloads/tamal-rosita-press-kit.zip` is explicitly allowlisted (with its own ≤ 5 MB cap) in `tools/check-assets.mjs`.

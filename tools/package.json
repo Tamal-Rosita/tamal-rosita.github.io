@@ -3,9 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:site": "sh -c 'cd .. && if command -v bundle >/dev/null 2>&1; then BUNDLE_PATH=vendor/bundle bundle exec jekyll build; else docker compose run --rm --no-deps jekyll bundle exec jekyll build; fi'",
+    "serve": "node serve-site.mjs",
+    "lint:links": "node check-links.mjs",
+    "check:assets": "node check-assets.mjs",
     "check:i18n": "node check-i18n.mjs",
     "check:games": "node validate-games.mjs",
-    "check:images": "node optimize-images.mjs --check"
+    "check:images": "node optimize-images.mjs --check",
+    "check:contrast": "node contrast.mjs",
+    "backlog:stats": "node backlog-stats.mjs",
+    "test:core": "node test-core.mjs",
+    "test:a11y": "node test-a11y.mjs",
+    "test:lh": "node test-lh.mjs",
+    "test:visual": "node test-visual.mjs"
   },
   "devDependencies": {
     "js-yaml": "^4.1.0",

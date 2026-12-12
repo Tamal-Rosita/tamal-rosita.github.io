@@ -32,6 +32,18 @@ css:
     layer: components
   - href: /assets/css/components/icon.css
     layer: components
+  - href: /assets/css/components/hud-nav.css
+    layer: components
+  - href: /assets/css/components/bottom-tabs.css
+    layer: components
+  - href: /assets/css/components/footer.css
+    layer: components
+  - href: /assets/css/components/settings-dialog.css
+    layer: components
+  - href: /assets/css/components/cartridge.css
+    layer: components
+  - href: /assets/css/components/game-card.css
+    layer: components
 
   - href: /assets/css/themes/night.css
     layer: themes
@@ -43,6 +55,8 @@ css:
   # [slot: pages]
 
   # [slot: fx]
+  - href: /assets/css/fx.css
+    layer: fx
 
   - href: /assets/css/print.css
     layer: utilities

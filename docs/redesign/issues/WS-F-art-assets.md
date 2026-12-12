@@ -146,7 +146,7 @@
 **Do.**
 1. Author (or generate via brief below and get owner contact-sheet approval first) **6 cartridge shell front sprites (`80×96` art px)** + **6 matching side-thickness strips (`10×96` art px)**, transparent background, PNG-8 quantised to `tools/palettes/extended-night.png` (≤ 16 colours each):
    - `assets/img/cartridges/gameboy.{png,webp}` & `gameboy-side.{png,webp}` — grey/lilac shell, top-right notch, horizontal top grooves, bottom eject arrow, **transparent 60×54 (`10:9`) label window** at `x:10, y:26`.
-   - `assets/img/cartridges/arcade.{png,webp}` & `arcade-side.{png,webp}` — deep plum/obsidian MVS/PCB cart (`#27183A`/`#150E28`), marquee header band, exposed gold edge pins (`#FFD36B`/`#D19574`), transparent `60×54` (`10:9`) window.
+   - `assets/img/cartridges/arcade.{png,webp}` & `arcade-side.{png,webp}` — deep plum/obsidian MVS/PCB cart (`#27183A`/`#150E28`), marquee header band, exposed silver-platinum/warm edge pins (`#E2E6F3`/`#D19574`, `D-02a`), transparent `60×54` (`10:9`) window.
    - `assets/img/cartridges/n64.{png,webp}` & `n64-side.{png,webp}` — charcoal/indigo domed cartridge with side grip wings, transparent `60×54` (`10:9`) window.
    - `assets/img/cartridges/pc.{png,webp}` & `pc-side.{png,webp}` — retro 3.5" diskette / PC jewel-case cartridge in slate/plate blue (`#AEB4E8`/`#402563`) with shutter bar, transparent `60×54` (`10:9`) window.
    - `assets/img/cartridges/vr.{png,webp}` & `vr-side.{png,webp}` — sleek visor-style holo card with coral/plate neon seam trim, transparent `60×54` (`10:9`) window.
@@ -184,7 +184,7 @@
 
 **Goal.** Create the full Night Arcade 1× pixel-art UI kit: `16×16` mono mask icons (replacing emoji `F-21`), button-hint glyphs, pixel hand cursors, `32×32` platform badges (shrinking `godot`/`vrm` 800 KB icons `F-16`), badge ribbons, 8 trophy icons (`24×24`), `24×24` 9-slice panel frame, `48×48` 9-slice CRT bezel, and 4 animated `64×64` team portraits (with placeholders until `D-24` references arrive).
 
-**Context.** `01-audit.md` F-21 flags emoji on About; F-16 flags 800 KB engine icons. `05-assets.md §2.2` (E-05), `§2.3` (U-01–U-07), `§2.4` (C-03), `§2.5` (T-01) specify the exact components. `10-decisions.md` D-02a (`#FFD36B` trophies) and D-24 (team portrait references) apply.
+**Context.** `01-audit.md` F-21 flags emoji on About; F-16 flags 800 KB engine icons. `05-assets.md §2.2` (E-05), `§2.3` (U-01–U-07), `§2.4` (C-03), `§2.5` (T-01) specify the exact components. `10-decisions.md` D-02a (`#E2E6F3` silver-platinum trophies) and D-24 (team portrait references) apply.
 
 **Do.**
 1. **U-01 Panel 9-slice (`24×24`, corner `6`):** Export `assets/img/ui/panel-9slice-mask.png` (single-file alpha mask for CSS `border-image` / `mask` tinting via `var(--tr-border)`) **plus** pre-quantised 2-art-px stepped bevel frames `assets/img/ui/panel-9slice-{night,dmg,day}.png` (`24×24` PNG-8, transparent center, stepped corner, ≤ 2 KB each).
@@ -201,14 +201,14 @@
 7. **C-03 Platform badges (`32×32`):**
    - Cleanly downscale legacy `_source/legacy/godot-icon.png` → `assets/img/ui/badges/platform-pc.png` and `_source/legacy/vrm-icon.png` → `assets/img/ui/badges/platform-vr.png` (`32×32`, transparent background, PNG-8 ≤ 16 colours, ≤ 4 KB each).
    - Author pixel-art `assets/img/ui/badges/platform-{gb,browser,arduboy,arcade,jam}.png` (+ `.webp`), `32×32` PNG-8 quantised to `extended-night.png`, ≤ 4 KB each.
-8. **U-07 Trophy icons (`8 × 24×24` + locked state):** Export `assets/img/ui/trophies/trophy-{first-boot,theme-hopper,cart-collector,night-owl,konami,high-scorer,explorer,completionist}.png` (+ `.webp`) and `trophy-locked.png`, all `24×24` PNG-8 quantised to `extended-night.png` (using `#FFD36B` coin gold per `D-02a` default; ≤ 3 KB each).
+8. **U-07 Trophy icons (`8 × 24×24` + locked state):** Export `assets/img/ui/trophies/trophy-{first-boot,theme-hopper,cart-collector,night-owl,konami,high-scorer,explorer,completionist}.png` (+ `.webp`) and `trophy-locked.png`, all `24×24` PNG-8 quantised to `extended-night.png` (using `#E2E6F3` silver-platinum coin accent per confirmed `D-02a`; ≤ 3 KB each).
 9. **T-01 Team portraits (`4 × 64×64`, 2-frame idle = separate `64×64` frame pair + optional `128×64` sheet):**
    - **Owner sprite (`D-24`):** Owner supplied `assets/team/character_portrait.png` (`64×64`) and `assets/team/character_spritesheet.png` (`288×240`, `6×5` grid of `48×48` frames — row 0 is idle). Move raw originals if needed or export cleanly into `assets/img/team/<owner-slug>.{png,webp}` (`64×64`) + `assets/img/team/<owner-slug>-idle.{png,webp}` (`64×64`, derived from row 0 or portrait blink/nod; confirm `jaime-hdz` vs `d-corona` per `D-24b`).
    - **Remaining 3 team members (`D-24`):** Do NOT reuse `assets/chayanne.png` or `wip-landing-page.jpg`. Generate 3 palette-tinted retro RPG silhouette avatars (`assets/img/team/placeholder-<slug>.png` & `placeholder-<slug>-idle.png`, `64×64` PNG-8 each, `extended-night.png`), and log in `docs/redesign/placeholders.md` if owner plans custom portraits later.
 10. Post a complete UI kit contact sheet `docs/redesign/approvals/F4-uikit-contact-sheet.png` for owner visual review.
 
 **Generation brief (ready-to-paste for image-capable agents):**
-> Author 1× native pixel-art UI assets strictly on the Night Arcade palette (`tools/palettes/extended-night.png`): zero anti-aliasing, integer grid only, hard 1-px `#150E28` outlines on coloured assets (badges, trophies, CRT frame, cursors, team portraits), and 1-colour crisp silhouettes on `16×16` mono `.svg`/`.png` masks (`icons/`). Keep shading to 2–3 tones per colour. Trophies (`24×24`) feature coin-gold `#FFD36B` highlights with `#D19574` shadow. Team portraits (`64×64` × 2 idle frames = `128×64`) require owner photo references (`D-24`) before finalisation — generate clearly labelled silhouette placeholders meanwhile, never real-person lookalikes. Post all candidates to `docs/redesign/approvals/F4-uikit-contact-sheet.png` for owner approval, and quantise all PNG-8 outputs with `magick <in.png> +dither -remap tools/palettes/extended-night.png PNG8:<out.png>`.
+> Author 1× native pixel-art UI assets strictly on the Night Arcade palette (`tools/palettes/extended-night.png`): zero anti-aliasing, integer grid only, hard 1-px `#150E28` outlines on coloured assets (badges, trophies, CRT frame, cursors, team portraits), and 1-colour crisp silhouettes on `16×16` mono `.svg`/`.png` masks (`icons/`). Keep shading to 2–3 tones per colour. Trophies (`24×24`) feature silver-platinum `#E2E6F3` (`D-02a`) highlights with `#AEB4E8`/`#D19574` shading. Team portraits (`64×64` × 2 idle frames = `128×64`) require owner photo references (`D-24`) before finalisation — generate clearly labelled silhouette placeholders meanwhile, never real-person lookalikes. Post all candidates to `docs/redesign/approvals/F4-uikit-contact-sheet.png` for owner approval, and quantise all PNG-8 outputs with `magick <in.png> +dither -remap tools/palettes/extended-night.png PNG8:<out.png>`.
 
 **Files (owns).** `assets/img/ui/panel-9slice-*.png`, `assets/img/ui/crt-frame-9slice.{png,webp}`, `assets/img/ui/icons/*.svg`, `assets/img/ui/icons/png/*.png`, `assets/img/ui/glyphs/*.{svg,png}`, `assets/img/ui/cursor-hand*.png`, `assets/img/ui/ribbons/ribbon-*.png`, `assets/img/ui/badges/platform-*.{png,webp}`, `assets/img/ui/trophies/trophy-*.{png,webp}`, `assets/img/team/{placeholder-,}<slug>{,-idle}.{png,webp}`, `docs/redesign/approvals/F4-uikit-contact-sheet.png`, `docs/redesign/placeholders.md` (update). *Reads:* `tools/palettes/extended-night.png`, `_data/team.yml`, `_source/legacy/{godot,vrm}-icon.png`.
 
@@ -228,7 +228,7 @@
 
 ### TR-F5 — Backgrounds & hero static pre-render (Tier 0 fallback)
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L6 | **Depends:** F1, F2 | **Closes:** F-08, F-14, F-16
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build a reproducible generator for the Tier 0 / reduced-motion static hero background composition (`1920×1080`, `960×540`, `480×270`, and `540×960` portrait, WebP ≤ 80 KB + AVIF), plus tileable starfield, grid horizon strip, and 4×4 Bayer ordered-dither PNG tiles for each theme.
 
@@ -258,15 +258,19 @@
 **Files (owns).** `tools/render-hero-static.mjs`, `assets/img/hero/hero-static-{1920,960,480,540x960}.{webp,avif}`, `assets/img/hero/parallax-*.png`, `assets/img/bg/starfield-tile*.png`, `assets/img/bg/grid-horizon.{webp,png}`, `assets/img/bg/dither-{night,dmg,day}.png`, `tools/palettes/dither-datauris.json`. *Reads:* `tools/palettes/*.png`, `assets/img/brand/mascot-tamal-1024.png`.
 
 **Acceptance.**
-- [ ] `node tools/render-hero-static.mjs` runs deterministically and generates all 8 `hero-static-*` files; `stat -c%s assets/img/hero/hero-static-1920.webp` ≤ `81920` (80 KB); `960` ≤ 45 KB; `480` ≤ 20 KB; `540x960` ≤ 60 KB.
-- [ ] `magick montage` 2×2 seam test on `starfield-tile.png`, `dither-*.png`, and `parallax-*.png` shows zero visible seams; `magick identify` confirms PNG-8 indexed colour counts ≤ 6.
-- [ ] `hero-static-*` contains zero baked-in wordmark or UI text (verified visually against `04 §8.1`).
+- [x] `node tools/render-hero-static.mjs` runs deterministically and generates all 8 `hero-static-*` files; `stat -c%s assets/img/hero/hero-static-1920.webp` ≤ `81920` (80 KB); `960` ≤ 45 KB; `480` ≤ 20 KB; `540x960` ≤ 60 KB (`65,732` / `32,128` / `12,690` / `25,654` B).
+- [x] `magick montage` 2×2 seam test on `starfield-tile.png`, `dither-*.png`, and `parallax-*.png` shows zero visible seams; `magick identify` confirms PNG-8 indexed colour counts ≤ 6 (`2–4` colours).
+- [x] `hero-static-*` contains zero baked-in wordmark or UI text (verified visually against `04 §8.1`).
 
 **Fallback / a11y notes.** Directly powers Tier 0 (`?fx=0`, no JS), `Save-Data`, and `prefers-reduced-motion` (`FB-1`–`FB-4` in `08 §2`). `<img data-fx-fallback>` in `TR-C2` uses `fetchpriority="high"`, explicit `width`/`height`, and decorative `alt=""` (since hero `<h1>`/wordmark & copy live in DOM).
 
 **Out of scope.** Hero HTML/CSS (`TR-C2`), Tier 1 canvas-2D starfield JS (`TR-E11`), or Three.js shaders (`TR-E2`, `TR-E6`).
 
 **Handoff.** Provide exact `<picture>` `srcset` URLs, dimensions, and `dither-datauris.json` to `TR-C2` (L4), `TR-A2` (themes), `TR-E2`/`TR-E6`/`TR-E11` (L5), and `TR-H4` (L7).
+
+**Handoff note — TR-F5 — Wave 2 M6 — 2026-12-11**
+- Delivered `tools/render-hero-static.mjs`, `assets/img/hero/hero-static-{1920,960,480,540x960}.{webp,avif}`, `assets/img/hero/parallax-{far-stars,mid-sparkles,near-dust}.png`, `assets/img/bg/{starfield-tile,starfield-tile-f2,grid-horizon,dither-night,dither-dmg,dither-day}.png`, `assets/img/bg/grid-horizon.webp`, `tools/palettes/dither-datauris.json`, and `checkOnly: true` entries in `tools/assets.manifest.json`.
+- Verified via `node tools/optimize-images.mjs --check`, `node tools/check-assets.mjs`, and `magick identify` (`hero-static-1920.webp` `65,732` B, `960` `32,128` B, `480` `12,690` B, `540x960` `25,654` B; all PNG-8 tiles `2–4` colours). Ready for `TR-C2`/`TR-C8`.
 
 ---
 
@@ -408,7 +412,7 @@
 
 ### TR-F9 — Cover normalisation (10:9 labels, WebP, focus)
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L6 | **Depends:** D1, F6 | **Closes:** F-02, F-16
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Normalise all 15 studio game covers (existing 4 + 11 itch.io catalog entries per `D-11`) from `_source/covers/` into `160×144` (1×) and `320×288` (2×) 10:9 label WebP exports obeying per-game `cover_focus`, plus a palette-matched placeholder cover, with zero `img.itch.zone` hot-linking.
 
@@ -431,13 +435,18 @@
 **Files (owns).** `tools/make-covers.mjs`, `tools/assets.manifest.json` (append cover entries), `assets/img/covers/<slug>.webp`, `assets/img/covers/<slug>-160.webp`, `assets/img/covers/placeholder-cover.webp`, `assets/img/covers/placeholder-cover-160.webp`, `docs/redesign/approvals/F9-covers-sheet.png`, `docs/redesign/placeholders.md` (update). *Reads:* `_source/covers/*`, `_projects/*.md`.
 
 **Acceptance.**
-- [ ] `magick identify assets/img/covers/*.webp` confirms every 2× file is `320x288` (exact `10:9`) and every `-160.webp` is `160x144`; pixel-art covers (`naia`, `el-tesoro-de-boturini`) show zero bilinear blur.
-- [ ] Every cover WebP passes byte budgets: `320×288` ≤ 30 KB, `160×144` ≤ 12 KB, stripped metadata.
-- [ ] `grep -rn "itch.zone" _projects/ _data/ _includes/ _layouts/ tools/` returns `0` image hot-links.
-- [ ] `F9-covers-sheet.png` visually confirms titles/focal subjects aren't clipped by the 10:9 crop; any un-supplied covers use `placeholder-cover.webp` and are recorded in `docs/redesign/placeholders.md`.
+- [x] `magick identify assets/img/covers/*.webp` confirms every 2× file is `320x288` (exact `10:9`) and every `-160.webp` is `160x144`; pixel-art covers (`naia`, `el-tesoro-de-boturini`, `supermassive-whitehole`) show zero bilinear blur.
+- [x] Every cover WebP passes byte budgets: `320×288` ≤ 30 KB, `160×144` ≤ 12 KB, stripped metadata.
+- [x] `grep -rn "itch.zone" _projects/ _data/ _includes/ _layouts/ tools/` returns `0` image hot-links.
+- [x] `F9-covers-sheet.png` visually confirms titles/focal subjects aren't clipped by the 10:9 crop; any un-supplied covers use `placeholder-cover.webp` and are recorded in `docs/redesign/placeholders.md`.
 
 **Fallback / a11y notes.** Cartridge labels (`TR-D4`) use `width="320" height="288"`, `srcset` (`160w`, `320w`), `loading="lazy"` below the fold, and meaningful game `alt` text (`F-22`) with `object-position` matching `cover_focus`; pixel covers carry `.tr-pixel` while painterly covers do not (`F-10`).
 
 **Out of scope.** Generating `1200×630` social OG cards (`TR-D6`), editing `_projects/*.md` directly (`TR-D1` L3 owns `_projects/**`), or deciding `D-11` game inclusion/copyright waivers.
 
 **Handoff.** Deliver the slug → `/assets/img/covers/<slug>.webp` (`160`/`320`) + `cover_focus` + `cover_pixel` mapping table to `TR-D1`, `TR-D4`, `TR-C3`, `TR-D6`, and `TR-E5`.
+
+**Handoff note — TR-F9 — Wave 2 M6 + M9 Integration — 2026-12-11**
+- Delivered `tools/make-covers.mjs`, `tools/covers-map.json`, 15× `{slug}.webp` (`320×288`, max `30,460` B) + `{slug}-160.webp` (`160×144`, max `11,870` B), `placeholder-cover-160.webp`, `docs/redesign/approvals/F9-covers-sheet.png`, and `checkOnly: true` manifest entries in `tools/assets.manifest.json`.
+- M9 wired `cover:`, `cover_focus:`, and `cover_pixel:` across all 30 `_projects/*.md` files (15 EN/ES pairs) and marked `placeholder-cover.webp` resolved in `docs/redesign/placeholders.md` (retaining placeholder files on disk for fallback).
+- Verified via `node tools/validate-games.mjs`, `node tools/optimize-images.mjs --check`, `magick identify`, and `grep` (`0` `itch.zone` image hot-links). Legacy `assets/{naia,boturini,spr64,dani-cover}.png` remain untouched until `TR-I7`.

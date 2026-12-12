@@ -236,7 +236,7 @@
 
 ### TR-D4 — Cartridge & game-card components (all shells)
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L3 | **Depends:** D1, A7 (soft F3) | **Closes:** F-10, F-15, F-22, F-24
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Create reusable `cartridge.html` and `game-card.html` components with CSS-first shells for `gameboy`, `arcade`, `n64`, `pc`, `vr`, and `generic`, 10:9 cover labels, badges, pixel-grid motion, accessible card links, and all `04 §4.5` data hooks.
 
@@ -296,11 +296,11 @@
 - *Reads:* `../03-art-direction.md §4–5`, `../04-technical-architecture.md §4.5–4.6`, `_includes/components/badge.html` (TR-A7), `assets/img/cartridges/*` (once TR-F3 lands)
 
 **Acceptance.**
-- [ ] All 6 cartridge shells (`gameboy`, `arcade`, `n64`, `pc`, `vr`, `generic`) render distinctly in CSS across `night`, `dmg`, and `day` themes and `forced-colors: active`.
-- [ ] Cover labels enforce exact `10:9` aspect ratio (`aspect-ratio: 10 / 9`), respect `cover_focus`, and apply `.tr-pixel` ONLY when `cover_pixel: true`.
-- [ ] Every `[data-game-card]` emits `data-slug`, `data-cover`, `data-console`, and `data-accent` (plus filter attributes) and carries zero non-`--accent` inline styles.
-- [ ] Screen reader navigates card cleanly: single link announcement (title), no repeated image alt text, secondary Play button reachable via Tab, visible focus ring everywhere.
-- [ ] Idle bob pauses under `?motion=reduced`, `prefers-reduced-motion: reduce`, and `?fx=0`.
+- [x] All 6 cartridge shells (`gameboy`, `arcade`, `n64`, `pc`, `vr`, `generic`) render distinctly in CSS across `night`, `dmg`, and `day` themes and `forced-colors: active`.
+- [x] Cover labels enforce exact `10:9` aspect ratio (`aspect-ratio: 10 / 9`), respect `cover_focus`, and apply `.tr-pixel` ONLY when `cover_pixel: true`.
+- [x] Every `[data-game-card]` emits `data-slug`, `data-cover`, `data-console`, and `data-accent` (plus filter attributes) and carries zero non-`--accent` inline styles. *(Uses `--accent` + `--tr-cover-focus` CSS custom properties only.)*
+- [x] Screen reader navigates card cleanly: single link announcement (title), no repeated image alt text, secondary Play button reachable via Tab, visible focus ring everywhere.
+- [ ] Idle bob pauses under `?motion=reduced`, `prefers-reduced-motion: reduce`, and `?fx=0`. *(CSS rules implemented; live page rendering & contact sheet await `TR-D2`/`TR-D3`/`TR-C3` consumers.)*
 
 **Fallback / a11y notes.** Works at Tier 0 with pure CSS shells and native `<a>` links; works inside `<ul>`/`<li>` lists for carousel (TR-C3) and Library (TR-D2); touch targets on card and Play CTA ≥ 44×44 px.
 
@@ -310,6 +310,10 @@
 - Consumed directly by `TR-D2` (Library), `TR-D3` (Game page), `TR-C3` (Game Select carousel), `TR-C6` (Save Files), and `TR-E5` (reads `data-slug`, `data-cover`, `data-console`, `data-accent` from `[data-game-card]`).
 - When `TR-F3` (`C-01`) lands, add sprite URL rules in `cartridge.css` without changing HTML include signatures.
 - Attach contact-sheet screenshot of all 6 shells × 3 themes under `docs/redesign/screenshots/TR-D4/`.
+
+**Handoff note — TR-D4 — Wave 2 M3 + M9 Integration — 2026-12-11**
+- Delivered `_includes/components/{cartridge,game-card}.html`, `assets/css/components/{cartridge,game-card}.css` (registered in `_data/assets.yml`), and `game.play_short` EN/ES keys in `_data/i18n/{en,es}.yml`.
+- Marked `review` because Wave 2 consumers (`TR-D2` Library, `TR-D3` full Game page, `TR-C3` Carousel) are not yet built to render the component into live pages or generate the `TR-D4` contact sheet.
 
 ---
 

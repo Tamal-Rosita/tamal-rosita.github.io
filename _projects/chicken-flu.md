@@ -5,7 +5,7 @@ lang: en
 title: "Chicken Flu!"
 tagline: "TBD-owner"
 description: "Global Game Jam 2018 entry — Transmission."
-cover: /assets/img/covers/placeholder-cover.webp
+cover: /assets/img/covers/chicken-flu.webp
 cover_focus: "50% 50%"
 cover_pixel: false
 screenshots: []

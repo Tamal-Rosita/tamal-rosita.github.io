@@ -5,7 +5,7 @@ lang: es
 title: "Lost in the Deep"
 tagline: "TBD-owner"
 description: "GGJ 2021 — De vuelta a la superficie… si puedes."
-cover: /assets/img/covers/placeholder-cover.webp
+cover: /assets/img/covers/lost-in-the-deep.webp
 cover_focus: "50% 50%"
 cover_pixel: false
 screenshots: []

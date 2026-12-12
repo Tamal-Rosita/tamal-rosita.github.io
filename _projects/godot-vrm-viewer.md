@@ -5,8 +5,8 @@ lang: en
 title: "Godot VRM Viewer"
 tagline: "TBD-owner"
 description: "A VRM model viewer based on the V-Sekai plugin for Godot game engine."
-cover: /assets/img/covers/placeholder-cover.webp
-cover_focus: "50% 50%"
+cover: /assets/img/covers/godot-vrm-viewer.webp
+cover_focus: "48% 45%"
 cover_pixel: false
 screenshots: []
 platform:

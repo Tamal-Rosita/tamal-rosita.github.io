@@ -5,8 +5,8 @@ lang: es
 title: "Supermassive Whitehole"
 tagline: "TBD-owner"
 description: "¡Atrapa capital espacial antes de que el agujero blanco supermasivo te alcance! Juego de Arduboy para 1-BIT JAM 14."
-cover: /assets/img/covers/placeholder-cover.webp
-cover_focus: "50% 50%"
+cover: /assets/img/covers/supermassive-whitehole.webp
+cover_focus: "42% 50%"
 cover_pixel: true
 screenshots: []
 platform:

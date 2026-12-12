@@ -62,7 +62,8 @@ else:
 ├─ _layouts/        base.html (was default.html), home.html, library.html (was projects.html), game.html (was project.html),
 │                   about.html, console.html, 404 uses base.html
 ├─ _includes/
-│   ├─ head.html  head-boot.html (inline pre-paint script)  seo.html
+│   ├─ head.html  head-boot.html (inline pre-paint script)  head-legacy.html  assets-css.html  seo.html
+│   ├─ helpers/      lang-pair.html
 │   ├─ components/   hud-nav.html bottom-tabs.html button-hints.html cartridge.html game-card.html
 │   │                badge.html panel.html section-head.html settings-dialog.html toast.html fx-canvas.html footer.html
 │   └─ home/         hero.html game-select.html whats-new.html station.html save-files.html player-select.html insert-coin.html
@@ -81,13 +82,13 @@ else:
 │   │            scenes/ hero.js carousel3d.js bg-dither.js transition.js
 │   │            shaders/ grid.glsl.js stars.glsl.js crt.glsl.js dither.glsl.js foil.glsl.js static.glsl.js sprite.glsl.js
 │   │            util/ renderer.js lowres-target.js palette.js textures.js
-│   ├─ vendor/three/  three.module.min.js  (pinned, see VERSION.md)  [optional later: three.fx.min.js tree-shaken]
+│   ├─ vendor/three/  three.module.min.js  (pinned, see VERSION.md)  [optional tree-shaken bundle via TR-E10 → assets/js/fx/fx.bundle.js]
 │   ├─ fonts/   *.woff2  LICENSES.md
 │   ├─ img/     brand/ bg/ hero/ cartridges/ consoles/ ui/ team/ covers/ screenshots/ og/ icons/ (all optimised; `consoles/` and `team/` seeded in Wave 0; exact names pinned in WS-F)
 │   ├─ video/   station-boot.webm  station-boot.mp4  station-boot-poster.webp
 │   └─ audio/   (optional, empty by default)
 ├─ _source/         .kra .aseprite .psd masters, original large PNG/MP4   ← excluded from Jekyll
-├─ tools/           optimize-images.mjs  make-og.mjs  check-links.mjs  (dev tooling; not deployed → add to `exclude`)
+├─ tools/           contrast.mjs  test-core.mjs  check-i18n.mjs  validate-games.mjs  optimize-images.mjs  make-og.mjs  check-links.mjs  (dev tooling; not deployed → add to `exclude`)
 ├─ docs/redesign/   (this documentation)
 ├─ style.css main.js   ← legacy; deleted at cutover (TR-I7)
 ```
@@ -176,7 +177,7 @@ export function play(name)  // 'move'|'select'|'back'|'coin'|'error'|'boot' — 
 
 - **Version:** pin the latest stable three.js at start of TR-E1 (record in `assets/vendor/three/VERSION.md` with checksum and upgrade policy). Use the ES module build.
 - **Loading:** never in the critical path. `main.js` → after `load` + `requestIdleCallback` (timeout 2 s) → `import('/assets/js/fx/index.js')` which statically imports vendored three. Import map not needed (relative paths); if used, declare in `head.html`.
-- **Size budget:** FX chunk ≤ **200 KB gzip** (three core ≈ 150–180 KB gz untree-shaken). TR-E9 (optional) produces a tree-shaken bundle with `esbuild` run locally (`tools/build-fx.mjs`, committed output `assets/js/fx/fx.bundle.js`) aiming ≤ **120 KB gz**. Decision D-12.
+- **Size budget:** FX chunk ≤ **200 KB gzip** (three core ≈ 150–180 KB gz untree-shaken). TR-E10 produces a tree-shaken bundle with `esbuild` run locally (`tools/build-fx.mjs`, committed output `assets/js/fx/fx.bundle.js`) aiming ≤ **120 KB gz**. Decision D-12.
 - **Use only:** `WebGLRenderer`, `Scene`, `OrthographicCamera`/`PerspectiveCamera`, `PlaneGeometry`, `BoxGeometry`, `Points`/`BufferGeometry`, `ShaderMaterial`, `WebGLRenderTarget`, `Texture`/`TextureLoader`, `Clock`. **No** loaders for GLTF/FBX, no physics, no `OrbitControls`, no lights/PBR (all look is hand-written shaders → small, deterministic, theme-able).
 - **Renderer config:** `antialias:false`, `alpha:true`, `powerPreference:'low-power'` (Tier 2) / `'high-performance'` (Tier 3), `setPixelRatio(1)` (we manage resolution ourselves), `preserveDrawingBuffer:false`, sRGB output set explicitly. One shared renderer/canvas per page where possible (hero + carousel use the same canvas, different scenes by scroll position) to avoid multiple contexts.
 - **Pixel look:** render each scene into a `WebGLRenderTarget` of size `(cssW/--tr-px, cssH/--tr-px)` with `NearestFilter`, then draw a full-screen quad (CRT shader) to the canvas. Tier 3 uses `--tr-px/2`.

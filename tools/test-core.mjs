@@ -109,27 +109,80 @@ function createMatchMediaMock(initialMatches = {}) {
   return matchMedia;
 }
 
+function createStyleMock() {
+  const props = new Map();
+  return {
+    setProperty(k, v) {
+      props.set(String(k), String(v));
+    },
+    removeProperty(k) {
+      props.delete(String(k));
+    },
+    getPropertyValue(k) {
+      return props.get(String(k)) ?? '';
+    }
+  };
+}
+
 function createDocMock({ initialClasses = ['no-js'], webgl2 = true } = {}) {
   const emitter = new EventTarget();
   const rootEl = {
     classList: createClassList(initialClasses),
-    dataset: {}
+    dataset: {},
+    style: createStyleMock()
+  };
+  const bodyChildren = [];
+  const bodyEl = {
+    children: bodyChildren,
+    appendChild(el) {
+      el.parentNode = bodyEl;
+      bodyChildren.push(el);
+      return el;
+    },
+    removeChild(el) {
+      const idx = bodyChildren.indexOf(el);
+      if (idx >= 0) bodyChildren.splice(idx, 1);
+      el.parentNode = null;
+      return el;
+    },
+    querySelector(selector) {
+      if (selector.startsWith('.')) {
+        const cls = selector.slice(1);
+        return bodyChildren.find((c) => String(c.className || '').split(/\s+/).includes(cls)) ?? null;
+      }
+      return null;
+    }
   };
   return {
     documentElement: rootEl,
+    body: bodyEl,
     hidden: false,
     addEventListener: emitter.addEventListener.bind(emitter),
     removeEventListener: emitter.removeEventListener.bind(emitter),
     dispatchEvent: emitter.dispatchEvent.bind(emitter),
     createElement(tag) {
-      if (tag === 'canvas') {
-        return {
-          getContext(kind) {
-            return kind === 'webgl2' && webgl2 ? { isMockWebGL2: true } : null;
+      const attrs = new Map();
+      const el = {
+        tagName: String(tag).toUpperCase(),
+        className: '',
+        style: createStyleMock(),
+        parentNode: null,
+        setAttribute(k, v) {
+          attrs.set(String(k), String(v));
+        },
+        getAttribute(k) {
+          return attrs.has(String(k)) ? attrs.get(String(k)) : null;
+        },
+        remove() {
+          if (this.parentNode?.removeChild) {
+            this.parentNode.removeChild(this);
           }
-        };
+        }
+      };
+      if (tag === 'canvas') {
+        el.getContext = (kind) => (kind === 'webgl2' && webgl2 ? { isMockWebGL2: true } : null);
       }
-      return {};
+      return el;
     }
   };
 }
@@ -668,10 +721,10 @@ test('settings.js degrades gracefully when storage is completely blocked', async
 });
 
 // ---------------------------------------------------------------------------
-// 5. fx-loader.js (Wave 1 tier < 2 zero-fetch & tier >= 2 graceful fallback)
+// 5. fx-loader.js (tier 0 teardown, tier 1 fallback2d mount & tier >= 2 fallback)
 // ---------------------------------------------------------------------------
 
-test('fx-loader.js returns early for tier < 2 and falls back gracefully on missing fx/index.js', async () => {
+test('fx-loader.js returns null for tier 0, mounts Tier 1 for tier 1, and falls back to Tier 1 on missing fx/index.js', async () => {
   const ctx = await loadSettingsInBrowserMock({ search: '' });
   let removedHidden = false;
   ctx.doc.querySelector = () => null;
@@ -690,14 +743,34 @@ test('fx-loader.js returns early for tier < 2 and falls back gracefully on missi
     const { maybeLoadFX } = await import(fxLoaderUrl);
 
     assert.equal(await maybeLoadFX({ tier: 0 }), null);
-    assert.equal(await maybeLoadFX({ tier: 1 }), null);
+    assert.equal(ctx.doc.body.querySelector('.tr-crt-overlay'), null);
     assert.equal(fxEvents.length, 0);
 
+    const tier1Handle = await maybeLoadFX({ tier: 1 });
+    assert.ok(tier1Handle && typeof tier1Handle.destroy === 'function');
+    assert.ok(ctx.doc.body.querySelector('.tr-crt-overlay'));
+    assert.equal(ctx.doc.documentElement.style.getPropertyValue('--tr-crt-strength'), '0.6');
+    assert.equal(fxEvents.length, 0);
+
+    assert.equal(await maybeLoadFX({ tier: 0 }), null);
+    assert.equal(ctx.doc.body.querySelector('.tr-crt-overlay'), null);
+    assert.equal(ctx.doc.documentElement.style.getPropertyValue('--tr-crt-strength'), '');
+
     const res = await maybeLoadFX({ tier: 2 });
-    assert.equal(res, null);
+    assert.ok(res && typeof res.destroy === 'function');
     assert.equal(ctx.doc.documentElement.dataset.fx, '1');
     assert.equal(removedHidden, true);
     assert.deepEqual(fxEvents, [{ reason: 'load-failed' }]);
+    assert.ok(ctx.doc.body.querySelector('.tr-crt-overlay'));
+
+    // Unrelated settings updates after fallback must keep data-fx="1", update Tier 1, and NOT re-emit tr:fxfail
+    ctx.mod.set({ crt: 40 });
+    await Promise.resolve();
+    assert.equal(ctx.doc.documentElement.dataset.fx, '1');
+    assert.equal(fxEvents.length, 1);
+    assert.equal(ctx.doc.documentElement.style.getPropertyValue('--tr-crt-strength'), '0.4');
+
+    assert.equal(await maybeLoadFX({ tier: 0 }), null);
   } finally {
     ctx.restore();
   }

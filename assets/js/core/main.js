@@ -10,6 +10,11 @@ import * as settings from './settings.js';
 import * as capabilities from './capabilities.js';
 import { maybeLoadFX } from './fx-loader.js';
 import { showToast } from '../ui/toast.js';
+import { initNav } from '../ui/nav.js';
+import { initSettingsDialog } from '../ui/settings-dialog.js';
+import { initLazyVideos } from '../ui/lazy-video.js';
+import { initGameOver404 } from '../ui/gameover-404.js';
+import { initConsoleBoot } from '../ui/console-boot.js';
 
 const UNTRANSLATED_COPY = {
   en: "That page isn't in English yet — landed on Home.",
@@ -94,6 +99,11 @@ function boot() {
 
   applyResolvedAttributes(resolved);
   handleUntranslatedParam();
+  initNav();
+  initSettingsDialog();
+  initLazyVideos();
+  initGameOver404();
+  initConsoleBoot();
   scheduleFX();
 }
 

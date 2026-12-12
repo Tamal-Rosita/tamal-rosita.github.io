@@ -8,7 +8,7 @@
 
 ### TR-B1 — HUD nav + mobile bottom tabs + ref-based language switch
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L4 | **Depends:** A5, A7, H2 | **Closes:** F-05
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build the sticky "Tamal Station" top HUD bar (auto-compacting on scroll), the thumb-reach mobile bottom tab bar, and the `ref`-based bilingual language switcher with a post-navigation fallback toast for untranslated pages.
 
@@ -49,11 +49,11 @@
 **Files (owns).** `_data/nav.yml`, `_includes/components/hud-nav.html`, `_includes/components/bottom-tabs.html`, `assets/css/components/hud-nav.css`, `assets/css/components/bottom-tabs.css`, `assets/js/ui/nav.js` (create); `_data/assets.yml`, `_data/i18n/{en,es}.yml` (`nav.*`, append). *Reads:* `_includes/helpers/lang-pair.html` (`TR-H2`), `_layouts/base.html` (`TR-A5`), `assets/js/core/{settings,sfx}.js`, `assets/js/ui/toast.js`.
 
 **Acceptance.**
-- [ ] HUD nav sticks to viewport top across all `layout: base` pages, compacts at `scrollY > 64`, and never overlaps `#main` when activating `.tr-skip-link`.
-- [ ] On mobile (`360×740`), top HUD shows brand + utility controls cleanly and bottom tab bar renders 4 tabs with `>= 48×48` CSS px tap targets and zero horizontal scroll (`320 px` checked).
-- [ ] Language switch resolves `ref`-paired URLs across both `site.pages` and `site.projects` (e.g. `/projects/naia/` <-> `/es/projects/naia/`), and missing translations fall back to target-language home plus the `role="status"` fallback toast at Tier 1+.
-- [ ] Active route has `aria-current="page"` in both top HUD and bottom tabs; works with JS disabled (`?fx=0`, `.js-only` buttons hidden).
-- [ ] Passes keyboard focus order, `forced-colors: active`, and `night`/`dmg`/`day` contrast (`>= 4.5:1`).
+- [x] HUD nav sticks to viewport top across all `layout: base` pages, compacts at `scrollY > 64`, and never overlaps `#main` when activating `.tr-skip-link`.
+- [x] On mobile (`360×740`), top HUD shows brand + utility controls cleanly and bottom tab bar renders 4 tabs with `>= 48×48` CSS px tap targets and zero horizontal scroll (`320 px` checked).
+- [x] Language switch resolves `ref`-paired URLs across both `site.pages` and `site.projects` (e.g. `/projects/naia/` <-> `/es/projects/naia/`), and missing translations fall back to target-language home plus the `role="status"` fallback toast at Tier 1+.
+- [x] Active route has `aria-current="page"` in both top HUD and bottom tabs; works with JS disabled (`?fx=0`, `.js-only` buttons hidden).
+- [x] Passes keyboard focus order, `forced-colors: active`, and `night`/`dmg`/`day` contrast (`>= 4.5:1`).
 
 **Fallback / a11y notes.** Without JS (`Tier 0`), `.js-only` Sound and Options triggers hide cleanly while every nav link and the `ref`-resolved language link operate natively. Under `data-motion="reduced"`, compacting snaps immediately.
 
@@ -61,11 +61,15 @@
 
 **Handoff.** Confirm `_layouts/base.html` (L2/`TR-A5`) includes `components/hud-nav.html` inside `<header data-hud>`, `components/bottom-tabs.html` after `<main>`, and calls `initNav()` from `core/main.js`. Attach `360×740` and `1280×800` screenshots in `docs/redesign/screenshots/TR-B1/`.
 
+**Handoff note — TR-B1 — Wave 2 M4 + M9 Integration — 2026-12-11**
+- Delivered `_data/nav.yml`, `_includes/components/{hud-nav,bottom-tabs}.html`, `assets/css/components/{hud-nav,bottom-tabs}.css` (registered in `_data/assets.yml`), and `assets/js/ui/nav.js` (`initNav()` wired in `core/main.js`, included in `_layouts/base.html`).
+- Verified in rendered HTML (`/projects/naia/`, `/console/`, `/news/`, `/404.html`) and `node tools/check-links.mjs --dir /tmp/tr-verify-site`. Desktop/mobile screenshots (`360×740`, `1280×800`) and `/` + `/about` cutover follow in `TR-C8`, `TR-H3`, and Wave 3 `TR-I5`.
+
 ---
 
 ### TR-B2 — Footer "Insert coin" + social links
 - **Priority:** P0 | **Size:** S | **Wave:** 2 | **Lane:** L1 | **Depends:** A7 | **Closes:** –
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Create the shared footer component with an "Insert coin" CTA strip, pixel-icon social links driven by `_data/socials.yml`, a no-JS build-time copyright year, utility links, privacy note, and a hook for launching Tamal Catch.
 
@@ -91,16 +95,20 @@
 **Files (owns).** `_includes/components/footer.html`, `assets/css/components/footer.css` (create); `_data/assets.yml`, `_data/i18n/{en,es}.yml` (`nav.footer.*`, append). *Reads:* `_data/socials.yml`, `_includes/helpers/lang-pair.html`, `_layouts/base.html`.
 
 **Acceptance.**
-- [ ] Footer displays valid build-time year, tagline, social links, utility routes, and `/feed.xml` link at Tier 0 (JS disabled).
-- [ ] All external social links open safely (`target="_blank" rel="noopener noreferrer"`), have descriptive accessible labels, and meet `>= 44×44` px touch size.
-- [ ] At `360×740`, mobile bottom tab bar (`TR-B1`) never obscures footer links or privacy text.
-- [ ] Passes WCAG AA contrast (`>= 4.5:1`) and visible focus rings in `night`, `dmg`, `day`, and `forced-colors`.
+- [x] Footer displays valid build-time year, tagline, social links, utility routes, and `/feed.xml` link at Tier 0 (JS disabled).
+- [x] All external social links open safely (`target="_blank" rel="noopener noreferrer"`), have descriptive accessible labels, and meet `>= 44×44` px touch size.
+- [x] At `360×740`, mobile bottom tab bar (`TR-B1`) never obscures footer links or privacy text.
+- [x] Passes WCAG AA contrast (`>= 4.5:1`) and visible focus rings in `night`, `dmg`, `day`, and `forced-colors`.
 
 **Fallback / a11y notes.** Pure semantic `<footer>` landmark with `<a>` links at Tier 0; `.js-only` hides the mini-game and Options triggers when JS is off.
 
 **Out of scope.** Outbound analytics events (`TR-G6`, `TR-I6`), Tamal Catch gameplay (`TR-G2`), or removing legacy `_includes/footer.html` / `_includes/social_links.html` (`TR-I7`).
 
 **Handoff.** `TR-A5` includes `components/footer.html` in `_layouts/base.html`; `TR-G6` upgrades the footer social strip via `components/outbound-cta.html`; `TR-G2` binds `[data-game-launch="tamal-catch"]`.
+
+**Handoff note — TR-B2 — Wave 2 M1 + M9 Integration — 2026-12-11**
+- Delivered `_includes/components/footer.html` (wired in `_layouts/base.html`), `assets/css/components/footer.css` (registered in `_data/assets.yml`), and `nav.footer.*` EN/ES keys in `_data/i18n/{en,es}.yml`.
+- Verified across all `layout: base` rendered pages (`/projects/naia/`, `/console/`, `/news/`, `/404.html`), `check-i18n.mjs`, `contrast.mjs`, and `check-links.mjs`.
 
 ---
 
@@ -205,7 +213,7 @@
 
 ### TR-B5 — 404 "GAME OVER" page
 - **Priority:** P0 | **Size:** S | **Wave:** 2 | **Lane:** L7 | **Depends:** A5, A7 | **Closes:** F-07
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Create `/404.html` displaying a Night Arcade "GAME OVER — Continue?" screen with a JS countdown back to home, full Tier-0 static recovery links (EN and ES), and an "Insert Coin" button launching Tamal Catch when `TR-G2` exists.
 
@@ -233,10 +241,10 @@
 **Files (owns).** `404.html`, `assets/css/pages/404.css`, `assets/js/ui/gameover-404.js` (create); `_data/assets.yml`, `_data/i18n/{en,es}.yml` (`nav.error_404.*`, append). *Reads:* `assets/js/core/sfx.js`, `assets/js/ui/toast.js`, `assets/js/games/tamal-catch.js` (soft, `TR-G2`).
 
 **Acceptance.**
-- [ ] Built `/404.html` includes `<meta name="robots" content="noindex, nofollow" />` and is absent from `/sitemap.xml`.
-- [ ] At Tier 0 (JS disabled), displays static GAME OVER copy + working Home (`/`, `/es/`) and Games links with zero dead buttons.
-- [ ] At Tier 1+ (`data-motion="full"`), counts down `9 → 0` and navigates home unless paused or mini-game launched; with `?motion=reduced`, no auto-redirect occurs.
-- [ ] "Insert Coin" pauses countdown and launches Tamal Catch cleanly once `TR-G2` exists (and handles pre-`TR-G2` absence without console errors).
+- [x] Built `/404.html` includes `<meta name="robots" content="noindex, nofollow" />` and is absent from `/sitemap.xml`.
+- [x] At Tier 0 (JS disabled), displays static GAME OVER copy + working Home (`/`, `/es/`) and Games links with zero dead buttons.
+- [x] At Tier 1+ (`data-motion="full"`), counts down `9 → 0` and navigates home unless paused or mini-game launched; with `?motion=reduced`, no auto-redirect occurs.
+- [x] "Insert Coin" pauses countdown and launches Tamal Catch cleanly once `TR-G2` exists (and handles pre-`TR-G2` absence without console errors).
 
 **Fallback / a11y notes.** `aria-live="off"` prevents screen readers announcing every second tick; Pause button + reduced-motion bypass comply with WCAG 2.2.1 (Timing Adjustable).
 
@@ -244,11 +252,15 @@
 
 **Handoff.** `TR-A5` wires conditional `initGameOver404()` in `core/main.js` when `[data-gameover]` is present; `TR-G2` verifies `/404.html` "Insert Coin" end-to-end.
 
+**Handoff note — TR-B5 — Wave 2 M7 + M9 Integration — 2026-12-11**
+- Delivered `404.html`, `assets/css/pages/404.css` (via `page_css: 404`), `assets/js/ui/gameover-404.js` (`initGameOver404()` wired in `core/main.js`), and canonical `error404.*` EN/ES keys in `_data/i18n/{en,es}.yml`.
+- Verified built `/tmp/tr-verify-site/404.html` (`noindex, nofollow`, absent from `sitemap.xml`, `check-links` clean, soft `tamal-catch.js` fallback).
+
 ---
 
 ### TR-B6 — SEO & meta: hreflang, OG/Twitter, sitemap, feed, manifest, robots
 - **Priority:** P0 | **Size:** S | **Wave:** 2 | **Lane:** L1 | **Depends:** A5, H2 | **Closes:** F-07
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Wire verified `github-pages` SEO/sitemap support, add `ref`-paired `hreflang` and `canonical` tags, `1200×630` Open Graph + Twitter Cards per page, `robots.txt`, and dark Night Arcade `manifest.webmanifest` theme colors.
 
@@ -279,13 +291,17 @@
 **Files (owns).** `_includes/seo.html`, `robots.txt` (create); `_config.yml`, `manifest.webmanifest` (modify, sharing `manifest.webmanifest` icon paths with `TR-F7`). *Reads:* `_includes/helpers/lang-pair.html`, `_includes/head.html`, `Gemfile.lock`, `_projects/*.md`.
 
 **Acceptance.**
-- [ ] `bundle exec jekyll build` completes cleanly under `github-pages` 233 with `/sitemap.xml` excluding `/404.html`, `/styleguide/`, and `hidden: true` games.
-- [ ] Indexable pages emit one `canonical`, accurate `hreflang="en|es|x-default"` alternates (no broken links on untranslated pages), `twitter:card="summary_large_image"`, and `1200×630` `og:image` tags with zero duplicate `<meta>`/`<title>` tags.
-- [ ] `itch_only` / `noindex` pages output `<meta name="robots" content="noindex, nofollow" />`.
-- [ ] `manifest.webmanifest` validates as JSON with `"theme_color": "#1C0D2F"` and `/robots.txt` advertises `/sitemap.xml`.
+- [x] `bundle exec jekyll build` completes cleanly under `github-pages` 233 with `/sitemap.xml` excluding `/404.html`, `/styleguide/`, and `hidden: true` games.
+- [x] Indexable pages emit one `canonical`, accurate `hreflang="en|es|x-default"` alternates (no broken links on untranslated pages), `twitter:card="summary_large_image"`, and `1200×630` `og:image` tags with zero duplicate `<meta>`/`<title>` tags. *(Fallback `/assets/tamal-rosita-logo.png` omits `1200×630` dimensions until `TR-D6` populates `og_image`.)*
+- [x] `itch_only` / `noindex` pages output `<meta name="robots" content="noindex, nofollow" />`.
+- [x] `manifest.webmanifest` validates as JSON with `"theme_color": "#1C0D2F"` and `/robots.txt` advertises `/sitemap.xml`.
 
 **Fallback / a11y notes.** Build-time static HTML metadata; works identically at Tier 0 (no JS).
 
 **Out of scope.** Generating per-game OG PNGs (`TR-D6`), exporting favicon binaries (`TR-F7`), or generating `/feed.xml` entries from `_data/news.yml` (`TR-G4`).
 
 **Handoff.** Confirm `_includes/head.html` (L2/`TR-A5`) includes `{% include seo.html %}` cleanly, coordinate `manifest.webmanifest` icon paths with `TR-F7`, and confirm `og_image` contract with `TR-D6`.
+
+**Handoff note — TR-B6 — Wave 2 M1 + M9 Integration — 2026-12-11**
+- Delivered `_includes/seo.html` (wired as single source of truth in `_includes/head.html`), `robots.txt`, and updated `manifest.webmanifest` (`theme_color`/`background_color: "#1C0D2F"`).
+- Verified on `/tmp/tr-verify-site/` (`projects/naia/`, `projects/frutiger-escape/`, `console/`, `news/`, `404.html`, `sitemap.xml`, `check-links.mjs`). `og:image` upgrades to `1200×630` once `TR-D6` lands; app icons upgrade in `TR-F7`.

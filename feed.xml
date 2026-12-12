@@ -1,0 +1,48 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+{%- assign news_items = site.data.news | sort: 'date' | reverse | slice: 0, 20 -%}
+{%- assign latest_item = news_items | first -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>{{ site.title | xml_escape }}</title>
+  <subtitle>{{ site.data.i18n.en.news.description | default: site.description | xml_escape }}</subtitle>
+  <link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ '/news/' | absolute_url }}" rel="alternate" type="text/html"/>
+  <id>{{ '/news/' | absolute_url }}</id>
+  <updated>{% if latest_item %}{{ latest_item.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
+  <author>
+    <name>{{ site.title | xml_escape }}</name>
+    <uri>{{ '/' | absolute_url }}</uri>
+  </author>
+  {%- for item in news_items -%}
+    {%- assign item_title = item.title.en | default: item.title.es -%}
+    {%- assign item_text = item.text.en | default: item.text.es -%}
+    {%- assign item_link = '/news/' -%}
+    {%- if item.link -%}
+      {%- if item.link.en -%}
+        {%- assign item_link = item.link.en -%}
+      {%- elsif item.link.es -%}
+        {%- assign item_link = item.link.es -%}
+      {%- elsif item.link contains '/' or item.link contains 'http' -%}
+        {%- assign item_link = item.link -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if item_link contains '://' -%}
+      {%- assign entry_href = item_link -%}
+    {%- else -%}
+      {%- assign entry_href = item_link | absolute_url -%}
+    {%- endif -%}
+  <entry>
+    <title>{{ item_title | xml_escape }}</title>
+    <link href="{{ entry_href | xml_escape }}" rel="alternate" type="text/html"/>
+    <id>tag:tamalrosita.com,{{ item.date }}:{{ item.id | xml_escape }}</id>
+    <published>{{ item.date | date_to_xmlschema }}</published>
+    <updated>{{ item.date | date_to_xmlschema }}</updated>
+    <category term="{{ item.tag | default: 'devlog' | xml_escape }}"/>
+    <summary type="text">{{ item_text | xml_escape }}</summary>
+  </entry>
+  {%- endfor -%}
+</feed>

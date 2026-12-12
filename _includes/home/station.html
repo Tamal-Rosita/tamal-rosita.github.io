@@ -1,0 +1,82 @@
+{%- assign station_lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[station_lang] | default: site.data.i18n.en -%}
+{%- assign console_name = i18n.console.name | default: 'Tamal Station' -%}
+{%- if station_lang == 'es' -%}
+  {%- assign console_url = '/es/console/' -%}
+  {%- assign default_pause = 'Pausar clip' -%}
+  {%- assign default_play = 'Reproducir clip' -%}
+{%- else -%}
+  {%- assign console_url = '/console/' -%}
+  {%- assign default_pause = 'Pause clip' -%}
+  {%- assign default_play = 'Play clip' -%}
+{%- endif -%}
+{%- assign pause_label = i18n.home.station.pause | default: default_pause -%}
+{%- assign play_label = i18n.home.station.play | default: default_play -%}
+{%- assign station_heading = i18n.home.station.heading | default: console_name | replace: '{name}', console_name -%}
+{%- assign station_lead = i18n.home.station.lead | replace: '{name}', console_name -%}
+{%- assign station_sub = i18n.home.station.sub | replace: '{name}', console_name -%}
+{%- assign station_cta = i18n.home.station.cta | default: 'See {name}' | replace: '{name}', console_name -%}
+{%- assign station_alt = i18n.home.station.video_alt | default: '{name} boot sequence preview' | replace: '{name}', console_name -%}
+<section class="tr-section tr-station" id="station" aria-labelledby="station-heading" data-reveal>
+  {% include components/section-head.html
+     id="station-heading"
+     eyebrow=i18n.home.station.eyebrow
+     title=station_heading
+     action_label=station_cta
+     action_href=console_url %}
+
+  <div class="tr-station__layout">
+    <div class="tr-station__media">
+      <div class="tr-crt-frame" data-lazy-video-frame>
+        <video class="tr-station__video"
+               width="960"
+               height="540"
+               poster="{{ '/assets/video/station-boot-poster.webp' | relative_url }}"
+               muted
+               loop
+               playsinline
+               preload="none"
+               aria-label="{{ station_alt | escape }}"
+               data-lazy-video>
+          <source data-src="{{ '/assets/video/station-boot.webm' | relative_url }}" type="video/webm" />
+          <source data-src="{{ '/assets/video/station-boot.mp4' | relative_url }}" type="video/mp4" />
+        </video>
+        <img class="tr-station__poster"
+             src="{{ '/assets/video/station-boot-poster.webp' | relative_url }}"
+             alt="{{ station_alt | escape }}"
+             width="960"
+             height="540"
+             loading="lazy"
+             decoding="async" />
+        <div class="tr-crt-frame__vignette" aria-hidden="true"></div>
+      </div>
+
+      <div class="tr-station__controls js-only">
+        <button type="button"
+                class="tr-btn tr-btn--secondary tr-btn--sm tr-station__toggle js-only"
+                data-video-toggle
+                aria-pressed="false"
+                data-label-pause="{{ pause_label | escape }}"
+                data-label-play="{{ play_label | escape }}">
+          <span data-video-toggle-label>{{ pause_label }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="tr-station__copy">
+      <p class="tr-station__lead">{{ station_lead }}</p>
+      <p class="tr-station__sub">{{ station_sub }}</p>
+
+      <div class="tr-station__badges">
+        {% include components/badge.html text="Raspberry Pi" variant="platform" %}
+        {% include components/badge.html text="EmulationStation" variant="platform" %}
+      </div>
+
+      <a href="{{ console_url | relative_url }}"
+         class="tr-btn tr-btn--primary tr-station__cta"
+         data-sfx="select">
+        {{ station_cta }}
+      </a>
+    </div>
+  </div>
+</section>

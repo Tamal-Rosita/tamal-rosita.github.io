@@ -1,0 +1,187 @@
+@layer components {
+  .tr-game-card {
+    --tr-card-accent: var(--accent, var(--tr-accent-2));
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-3);
+    height: 100%;
+    padding: var(--tr-space-4);
+    background: var(--tr-surface);
+    color: var(--tr-text);
+    border: 2px solid var(--tr-border);
+    box-shadow: var(--tr-px) var(--tr-px) 0 var(--tr-bg-deep);
+    transition:
+      border-color var(--tr-dur-fast) var(--tr-ease-step),
+      box-shadow var(--tr-dur-fast) var(--tr-ease-step);
+  }
+
+  .tr-game-card__media {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--tr-space-1);
+  }
+
+  .tr-game-card__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--tr-space-2);
+  }
+
+  .tr-game-card__title {
+    margin: 0;
+    font-family: var(--tr-font-ui);
+    font-size: var(--tr-text-h3);
+    line-height: 1.1;
+    color: var(--tr-text);
+  }
+
+  .tr-game-card__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Stretched-link overlay over the whole card */
+  .tr-game-card__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .tr-game-card__link:focus-visible {
+    outline: none;
+  }
+
+  .tr-game-card:has(.tr-game-card__link:focus-visible) {
+    outline: max(2px, calc(var(--tr-px) * 0.5)) solid var(--tr-focus);
+    outline-offset: 2px;
+  }
+
+  @supports not selector(:has(*)) {
+    .tr-game-card__link:focus-visible {
+      outline: max(2px, calc(var(--tr-px) * 0.5)) solid var(--tr-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .tr-game-card__desc {
+    margin: 0;
+    font-family: var(--tr-font-body);
+    font-size: var(--tr-text-sm);
+    line-height: 1.5;
+    color: var(--tr-text-2);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .tr-game-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tr-space-1);
+    margin-top: auto;
+    padding-top: var(--tr-space-1);
+  }
+
+  .tr-game-card__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: var(--tr-space-1);
+  }
+
+  /* Secondary action sits above stretched link */
+  .tr-game-card__play {
+    position: relative;
+    z-index: 2;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tr-game-card__play {
+      opacity: 0;
+      transition: opacity var(--tr-dur-fast) var(--tr-ease-step);
+    }
+
+    .tr-game-card:hover .tr-game-card__play,
+    .tr-game-card:focus-within .tr-game-card__play {
+      opacity: 1;
+    }
+  }
+
+  .tr-game-card:hover,
+  .tr-game-card:focus-within {
+    border-color: var(--tr-card-accent);
+    box-shadow:
+      var(--tr-px) var(--tr-px) 0 var(--tr-bg-deep),
+      0 0 0 1px var(--tr-card-accent);
+  }
+
+  .tr-game-card:hover .tr-cart,
+  .tr-game-card:focus-within .tr-cart {
+    transform: translateY(calc(var(--tr-px) * -2));
+  }
+
+  .tr-game-card:hover .tr-game-card__link,
+  .tr-game-card:focus-within .tr-game-card__link {
+    color: var(--tr-accent);
+  }
+
+  /* ── Variant: Compact (related games) ──────────────────────────────── */
+  .tr-game-card--compact {
+    padding: var(--tr-space-3);
+    gap: var(--tr-space-2);
+  }
+
+  .tr-game-card--compact .tr-game-card__desc {
+    -webkit-line-clamp: 2;
+  }
+
+  /* ── Variant: Carousel ─────────────────────────────────────────────── */
+  .tr-game-card--carousel {
+    align-items: center;
+    text-align: center;
+  }
+
+  .tr-game-card--carousel .tr-game-card__badges,
+  .tr-game-card--carousel .tr-game-card__actions {
+    justify-content: center;
+  }
+
+  /* ── Reduced motion & Tier 0 ───────────────────────────────────────── */
+  html[data-motion="reduced"] .tr-game-card:hover .tr-cart,
+  html[data-motion="reduced"] .tr-game-card:focus-within .tr-cart {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tr-game-card:hover .tr-cart,
+    .tr-game-card:focus-within .tr-cart {
+      transform: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tr-game-card {
+      border: 2px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .tr-game-card:hover,
+    .tr-game-card:focus-within {
+      border-color: Highlight;
+      box-shadow: none;
+    }
+
+    .tr-game-card:has(.tr-game-card__link:focus-visible) {
+      outline: 2px solid Highlight;
+    }
+  }
+}

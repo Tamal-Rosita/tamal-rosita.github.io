@@ -5,7 +5,7 @@ lang: en
 title: "Flappy BACON-A-TOR"
 tagline: "TBD-owner"
 description: "Flappy bird but with an eggy baconator."
-cover: /assets/img/covers/placeholder-cover.webp
+cover: /assets/img/covers/flappy-bacon-a-tor.webp
 cover_focus: "50% 50%"
 cover_pixel: false
 screenshots: []

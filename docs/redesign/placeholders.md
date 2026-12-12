@@ -14,4 +14,4 @@
 
 | Path | Purpose | Replacing Issue / Decision | Status |
 |---|---|---|---|
-| `assets/img/covers/placeholder-cover.webp` | 10:9 Night Arcade placeholder cover (`320×288`, 5.4 KB) for the 11 `itch_only: true` catalog stubs in `_projects/` | `TR-F9` (cover normalisation from `_source/covers/`) / `D-11` | Active (Wave 1) |
+| `assets/img/covers/placeholder-cover.webp` (`+ -160.webp`) | 10:9 Night Arcade fallback cover (`320×288`, 5.4 KB; `160×144`, 2.2 KB) originally used by the 11 `itch_only: true` catalog stubs in `_projects/` | `TR-F9` (cover normalisation from `_source/covers/` + `assets/naia.png`) / `D-11` | **Resolved (Wave 2 `TR-F9`)** — all 15 games now point to `/assets/img/covers/<ref>.webp`; placeholder files retained on disk as fallback for future entries |

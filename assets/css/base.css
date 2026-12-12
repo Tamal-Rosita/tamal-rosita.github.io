@@ -8,6 +8,11 @@
     overflow-x: clip;
   }
 
+  main {
+    position: relative;
+    z-index: var(--tr-z-content);
+  }
+
   .tr-pixel {
     image-rendering: pixelated;
     image-rendering: crisp-edges;

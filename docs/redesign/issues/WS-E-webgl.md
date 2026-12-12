@@ -249,7 +249,7 @@
      ```
 2. **Integrate into `assets/js/fx/util/lowres-target.js` and `assets/js/fx/index.js`**:
    - Construct the CRT `RawShaderMaterial` via `createShaderMaterial` and bind it via `pipeline.setPostMaterial(crtMat)` on Hero/Carousel scenes (never applied over DOM text).
-   - Listen to `tr:settings`: update `uStrength = clamp((settings.crt ?? 65) / 100, 0, 1)` and `uReducedMotion = settings.motion === 'reduced' ? 1 : 0`.
+   - Listen to `tr:settings`: update `uStrength = clamp((settings.crt ?? 60) / 100, 0, 1)` and `uReducedMotion = settings.motion === 'reduced' ? 1 : 0` (`04 §12 A-05`).
    - When `uStrength === 0` or governor disables CRT (`crt === false`), pass `null` to `pipeline.setPostMaterial(null)` so the low-res target uses the zero-cost passthrough copy instead of 3-fetch barrel sampling.
    - Dispose `crtMat` cleanly in `fx/index.js` `destroy()`.
 
@@ -540,7 +540,7 @@
 
 **Goal.** Produce a committed, tree-shaken ES module FX bundle via a local `esbuild` script so Tier 2+ downloads stay well below the ≤ 120 KB gzipped target without adding a CI build step.
 
-**Context.** `../04-technical-architecture.md §5, §9` and `../10-decisions.md` (`D-13`, `D-19`). Note that `../04-technical-architecture.md §5` mistakenly references `TR-E9` and `three.fx.min.js`; this issue (`TR-E10`) is the authoritative build outputting `assets/js/fx/fx.bundle.js`.
+**Context.** `../04-technical-architecture.md §5, §9` and `../10-decisions.md` (`D-13`, `D-19`). Aligned with `../04-technical-architecture.md §5` (synced in M0): `TR-E10` is the authoritative build outputting `assets/js/fx/fx.bundle.js`.
 
 **Do.**
 1. **Add dev-only `esbuild` script (`tools/build-fx.mjs`)**:
@@ -572,7 +572,7 @@
 
 ### TR-E11 — Tier 1 fallback: canvas-2D starfield + CSS steam/CRT overlay
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-A4, TR-A5, TR-F5 | **Closes:** F-08, F-11, F-14
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Deliver the zero-WebGL Tier 1 experience—a lightweight 4 fps pixel-snapped Canvas-2D starfield, CSS `steps()` steam sprite, and user-controllable behind-text CSS CRT vignette/scanlines—that pauses when hidden and simplifies cleanly under reduced motion.
 
@@ -587,7 +587,7 @@
      - Step twinkle strictly at **4 fps** (`250 ms` timer/accumulator, updating brightness steps `0.35 / 0.7 / 1.0` on ~25% of stars per tick).
      - **Pause when hidden/off-screen**: pause timer immediately on `document.hidden` (`visibilitychange`) and when `[data-fx-canvas="hero"]` exits viewport (`IntersectionObserver`).
      - **Reduced-motion static variant**: when `motion === 'reduced'`, draw **one** static starfield frame on mount, resize, and `tr:settings` theme change with zero active `setInterval`/`rAF`.
-   - Subscribe to `tr:settings`: re-read theme colours on theme change, toggle static/animated mode on `motion` change, update `--tr-crt-strength` (`(crt ?? 65) / 100`).
+   - Subscribe to `tr:settings`: re-read theme colours on theme change, toggle static/animated mode on `motion` change, update `--tr-crt-strength` (`(crt ?? 60) / 100` per `04 §12 A-05`).
 2. **Add Tier 1 CSS Steam Sprite & Behind-Text CRT Vignette (`assets/css/fx.css`)**:
    - **CSS Steam Sprite (`.tr-hero__steam` / `.tr-steam`)**: style steam puffs inside `TR-C2`'s `<div class="tr-hero__steam">` (or injected fallback slot if absent) positioned over the Tier 1 hero mascot only under `html[data-fx="1"]`. Animate rise + fade via `@keyframes tr-steam-rise` using `animation-timing-function: steps(4, end)` (`2.4 s` loop). Use sprite sheet from `TR-F5`/`TR-F2` if supplied, else pure CSS `--tr-px`-sized stepped pixel puffs in `--tr-text-2` (zero broken-image risk). Pause on `.is-paused` (`animation-play-state: paused`); freeze/hide animated steam under `html[data-motion="reduced"]`, `html[data-fx="0"]`, or `html.is-hero-fx-ready` / `html[data-fx-ready="true"]`.
    - **CSS CRT Vignette & Scanlines (`.tr-crt-overlay`)**: fixed full-viewport decorative layer (`position: fixed; inset: 0; pointer-events: none; z-index: 0;`) strictly **behind** `--tr-z-content: 1` and **above** `--tr-z-bg: -1` (never over text, closing `F-11`!). Combine `radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.45) 100%)` + subtle `repeating-linear-gradient(to bottom, transparent 0, transparent 2px, rgba(0,0,0,0.22) 2px, rgba(0,0,0,0.22) 4px)`.
@@ -597,14 +597,19 @@
 *Reads:* `assets/js/core/settings.js`, `assets/js/core/fx-loader.js`, `assets/css/tokens.css`, `_includes/home/hero.html`.
 
 **Acceptance.**
-- [ ] At `?fx=1` or under `--disable-webgl`, Network tab makes **0 requests** to `assets/vendor/three/*` or WebGL scenes (`FB-2`).
-- [ ] Canvas-2D starfield renders `--tr-px`-snapped stars in theme colours, updates at ~4 fps (`250 ms` steps), and pauses completely when tab is hidden or hero scrolls off-screen (`FB-12`).
-- [ ] CSS steam animates smoothly with `steps(4, end)` in Tier 1 full motion and stops/hides in `motion=reduced` (`FB-3`).
-- [ ] `.tr-crt-overlay` sits strictly behind all content (`z-index < --tr-z-content`), scales smoothly with `data-crt` `0..100`, and hides cleanly at `data-crt="0"`, `data-fx="0"`, print (`FB-9`), and `forced-colors` (`FB-10`).
-- [ ] **Test recipe (manual + Playwright):** Run Playwright Chromium with `--disable-webgl` (and separately `/?fx=1`): assert zero `three` network requests, zero console errors, `.tr-fx-stars2d` has non-transparent star pixels in upper 55%, computed `z-index` of `.tr-crt-overlay` `<` computed `z-index` of `main`, setting `data-crt="0"` sets `display: none` on `.tr-crt-overlay`, and `?fx=1&motion=reduced` executes zero star-redraw ticks over 1 s.
+- [x] At `?fx=1` or under `--disable-webgl`, Network tab makes **0 requests** to `assets/vendor/three/*` or WebGL scenes (`FB-2`).
+- [x] Canvas-2D starfield renders `--tr-px`-snapped stars in theme colours, updates at ~4 fps (`250 ms` steps), and pauses completely when tab is hidden or hero scrolls off-screen (`FB-12`).
+- [x] CSS steam animates smoothly with `steps(4, end)` in Tier 1 full motion and stops/hides in `motion=reduced` (`FB-3`).
+- [x] `.tr-crt-overlay` sits strictly behind all content (`z-index < --tr-z-content`), scales smoothly with `data-crt` `0..100`, and hides cleanly at `data-crt="0"`, `data-fx="0"`, print (`FB-9`), and `forced-colors` (`FB-10`).
+- [ ] **Test recipe (manual + Playwright):** Run Playwright Chromium with `--disable-webgl` (and separately `/?fx=1`): assert zero `three` network requests, zero console errors, `.tr-fx-stars2d` has non-transparent star pixels in upper 55%, computed `z-index` of `.tr-crt-overlay` `<` computed `z-index` of `main`, setting `data-crt="0"` sets `display: none` on `.tr-crt-overlay`, and `?fx=1&motion=reduced` executes zero star-redraw ticks over 1 s. *(Pending `TR-C2`/`TR-C8` hero `[data-fx-canvas="hero"]` wiring + Wave 3 Playwright run.)*
 
 **Fallback / a11y notes.** Tier 0 (`data-fx="0"` / no JS) hides `.tr-fx-stars2d`, `.tr-steam`, and `.tr-crt-overlay`, showing static Hero `E-01` cleanly. Closes `F-11` and `F-14`.
 
 **Out of scope.** `core/fx-loader.js` loading hook (L2—flag in Contract Gaps), Tier 0 static pre-render art (`TR-F5`).
 
 **Handoff.** Ready for L2 (`core/fx-loader.js`) to invoke `mountTier1` on `tier === 1` and on `tr:fxfail`, and for L4 (`TR-C2`) to ensure Hero `[data-fx-fallback]` / background layering lets `.tr-fx-stars2d` remain visible behind the mascot in Tier 1.
+
+**Handoff note — TR-E11 — Wave 2 M5 + M9 Integration — 2026-12-11**
+- Delivered `assets/js/fx/fallback2d.js` (`mountTier1`), `assets/css/fx.css` (registered in `_data/assets.yml` `[slot: fx]`), and wired dynamic Tier 1 + `tr:fxfail` fallback in `assets/js/core/fx-loader.js` (`04 §12 A-01`).
+- Verified via `node tools/test-core.mjs` (test #14 asserts `tier === 0` returns `null`, `tier === 1` mounts `.tr-crt-overlay` & `--tr-crt-strength`, and `tier >= 2` failure fires `tr:fxfail`, sets `data-fx="1"`, and mounts Tier 1).
+- Marked `review` awaiting `[data-fx-canvas="hero"]` (`TR-C2`/`TR-C8`) and Playwright Chromium `--disable-webgl` verification in Wave 3 `TR-I2`. Note: `TR-E1` (`three.js` vendoring) remains deferred (`todo`) due to offline npm registry constraints in the sandbox.

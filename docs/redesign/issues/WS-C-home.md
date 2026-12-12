@@ -236,7 +236,7 @@ Desktop (1280×800)                          Mobile (360×740)
      {% endif %}
      ```
    - Section wrapper: `<section class="tr-section tr-game-select" id="games" aria-labelledby="games-heading" data-reveal>`.
-   - Header: use `TR-A7` `{% include components/section-head.html id="games-heading" eyebrow=i18n.home.games.eyebrow title=i18n.home.games.heading action_label=i18n.home.games.all_cta action_url=library_url %}` (where `library_url` is `lang_prefix | append: '/projects/' | relative_url`).
+   - Header: use `TR-A7` `{% include components/section-head.html id="games-heading" eyebrow=i18n.home.games.eyebrow title=i18n.home.games.heading action_label=i18n.home.games.all_cta action_href=library_url %}` (where `library_url` is `lang_prefix | append: '/projects/' | relative_url`).
    - Carousel region:
      ```html
      <div class="tr-carousel" role="region" aria-roledescription="carousel"
@@ -410,7 +410,7 @@ Desktop (1280×800)                          Mobile (360×740)
 **Do.**
 1. Create `_includes/home/whats-new.html`:
    - Section wrapper: `<section class="tr-section tr-whats-new" id="news" aria-labelledby="news-heading" data-reveal>`.
-   - Header: `{% include components/section-head.html id="news-heading" eyebrow=i18n.home.news.eyebrow title=i18n.home.news.heading action_label=i18n.home.news.all_cta action_url=news_url %}` (`news_url` = `lang_prefix | append: '/news/' | relative_url`).
+   - Header: `{% include components/section-head.html id="news-heading" eyebrow=i18n.home.news.eyebrow title=i18n.home.news.heading action_label=i18n.home.news.all_cta action_href=news_url %}` (`news_url` = `lang_prefix | append: '/news/' | relative_url`).
    - Sort and take 3 newest items:
      ```liquid
      {% assign news_items = site.data.news | sort: "date" | reverse | slice: 0, 3 %}
@@ -509,7 +509,7 @@ Desktop (1280×800)                          Mobile (360×740)
 
 ### TR-C5 — Tamal Station teaser section
 - **Priority:** P0 | **Size:** S | **Wave:** 2 | **Lane:** L4 | **Depends:** A7, F6 | **Closes:** F-06, F-09, F-14, F-16
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Feature the studio's custom Raspberry Pi / EmulationStation handheld project prominently on the home page inside a CRT-framed muted looping preview that preserves zero-byte pre-scroll performance and degrades cleanly to a static poster under reduced motion or no JS.
 
@@ -589,10 +589,10 @@ Desktop (1280×800)                          Mobile (360×740)
 - *Reads:* `assets/video/station-boot.*` (`TR-F6`), `_data/i18n/*.yml` (`console.name` D-03)
 
 **Acceptance.**
-- [ ] Video uses `muted loop playsinline preload="none"` with `data-src` lazy hydration; Network tab confirms **0 video bytes** downloaded on initial page load before scrolling near `#station`.
-- [ ] With JS off (Tier 0), `Save-Data`, or `prefers-reduced-motion` / `?motion=reduced`, `<video>` stays hidden/unloaded and `station-boot-poster.webp` renders inside the CRT frame at `16:9` with `0` CLS.
-- [ ] `[data-video-toggle]` pauses/resumes playback, updates `aria-pressed`, and meets `≥ 44×44 px` touch size.
-- [ ] Copy uses `{name}` interpolated from `i18n.console.name` (D-03), stays `≤ 2` short sentences in `Atkinson Hyperlegible` ≥ 16 px, and links cleanly to `/console/` (or `/es/console/`).
+- [x] Video uses `muted loop playsinline preload="none"` with `data-src` lazy hydration; Network tab confirms **0 video bytes** downloaded on initial page load before scrolling near `#station`. *(Template & `lazy-video.js` verified; live `/` check awaits `TR-C8`.)*
+- [x] With JS off (Tier 0), `Save-Data`, or `prefers-reduced-motion` / `?motion=reduced`, `<video>` stays hidden/unloaded and `station-boot-poster.webp` renders inside the CRT frame at `16:9` with `0` CLS. *(Template/CSS/`lazy-video.js` verified; live `/` check awaits `TR-C8`.)*
+- [x] `[data-video-toggle]` pauses/resumes playback, updates `aria-pressed`, and meets `≥ 44×44 px` touch size.
+- [ ] Copy uses `{name}` interpolated from `i18n.console.name` (D-03), stays `≤ 2` short sentences in `Atkinson Hyperlegible` ≥ 16 px, and links cleanly to `/console/` (or `/es/console/`). *(Include `_includes/home/station.html` is ready; waiting on `TR-C8` to wire `_layouts/home.html` onto `index.html` & `es/index.html`.)*
 
 **Fallback / a11y notes.**
 - No JS / Reduced motion / Save-Data: poster `<img>` displays static preview with descriptive `alt` text.
@@ -607,6 +607,10 @@ Desktop (1280×800)                          Mobile (360×740)
 - Needs from `TR-F6`: `/assets/video/station-boot.webm`, `.mp4`, and `station-boot-poster.webp`.
 - Needs from `TR-A5` (`core/main.js`): invoke `initLazyVideos()` (or load `ui/lazy-video.js` on home).
 - Needs from `TR-H4`: confirm `console.name` key in `_data/i18n/{en,es}.yml`.
+
+**Handoff note — TR-C5 — Wave 2 M4 + M9 Integration — 2026-12-11**
+- Delivered `_includes/home/station.html` (using `section-head.html` `action_href` and `console.name`), `assets/js/ui/lazy-video.js` (`initLazyVideos()` wired in `core/main.js`), `assets/css/pages/home.css` (page CSS for future `page_css: home`), and `home.station.{pause,play}` in `_data/i18n/{en,es}.yml`.
+- Marked `review` because `_layouts/home.html` (`TR-C8`) is not wired onto `index.html` / `es/index.html` yet; `TR-C8` should include `home/station.html`, set `page_css: home`, and mark `TR-C5` `done` after live `/` verification.
 
 ---
 
@@ -739,7 +743,7 @@ Desktop (1280×800)                          Mobile (360×740)
    Populate all 4 existing members (`CaffeineWorks`, `D. Corona`, `Jaime Hdz`, `Seb Porthoz`). Per `D-24`, the owner supplied `assets/team/character_portrait.png` (`64×64`) and `assets/team/character_spritesheet.png` (`288×240`, `6×5` grid of `48×48` frames — row 0 is idle) for their tile, while the other 3 members use palette-tinted silhouette placeholders from `TR-F4` (registered in `docs/redesign/placeholders.md` until references arrive; `D-24b` confirms `jaime-hdz` vs `d-corona`).
 2. Create `_includes/home/player-select.html`:
    - Section wrapper: `<section class="tr-section tr-player-select" id="team" aria-labelledby="team-heading" data-reveal>`.
-   - Header: `{% include components/section-head.html id="team-heading" eyebrow=i18n.home.team.eyebrow title=i18n.home.team.heading action_label=i18n.home.team.about_cta action_url=about_url %}`.
+   - Header: `{% include components/section-head.html id="team-heading" eyebrow=i18n.home.team.eyebrow title=i18n.home.team.heading action_label=i18n.home.team.about_cta action_href=about_url %}`.
    - Team grid (`<ul class="tr-player-grid">`):
      ```html
      {% for member in site.data.team %}

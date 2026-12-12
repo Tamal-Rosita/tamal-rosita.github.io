@@ -7,6 +7,14 @@ common:
   external_hint: "(opens in new tab)"
   sound_on: "Sound: On"
   sound_off: "Sound: Off"
+  footer:
+    insert_coin: "Insert Coin"
+    socials_label: "Social links"
+    play_minigame: "Play Tamal Catch"
+    tagline: "Experimental Games for Weird Souls."
+    aria_links: "Footer navigation"
+    feed: "Atom Feed"
+    privacy_note: "Preferences, trophies, and high scores stay in your browser storage and can be cleared anytime in Options."
   storage_blocked: "Local saves blocked by browser settings; options apply to this visit only."
   back_to_top: "Back to top"
   close: "Close"
@@ -28,6 +36,14 @@ nav:
   aria_mobile: "Mobile navigation"
   sound_on: "Sound: On"
   sound_off: "Sound: Off"
+  footer:
+    insert_coin: "Insert Coin"
+    socials_label: "Social links"
+    play_minigame: "Play Tamal Catch"
+    tagline: "Experimental Games for Weird Souls."
+    aria_links: "Footer navigation"
+    feed: "Atom Feed"
+    privacy_note: "Preferences, trophies, and high scores stay in your browser storage and can be cleared anytime in Options."
 
 home:
   title: "Tamal Rosita"
@@ -63,6 +79,8 @@ home:
     sub: "Explore the boot sequence, hardware prototype, and theme screens."
     cta: "See {name}"
     video_alt: "{name} boot sequence preview"
+    pause: "Pause clip"
+    play: "Play clip"
   jams:
     eyebrow: "Save Files"
     heading: "Game Jam Timeline"
@@ -102,6 +120,7 @@ lib:
 game:
   back_to_library: "← Back to Games"
   play_cta: "Play on itch.io"
+  play_short: "Play"
   source_cta: "View source"
   itch_only_note: "This cartridge is hosted directly on itch.io."
   specs_heading: "Spec Sheet"
@@ -156,11 +175,79 @@ console:
   name: "Tamal Station"
   title: "Tamal Station"
   description: "Custom Raspberry Pi handheld and EmulationStation theme built by Tamal Rosita."
+  eyebrow: "Custom Hardware"
+  intro: "Our custom Raspberry Pi handheld running Batocera Linux and a bespoke EmulationStation theme built to showcase our indie adventures anywhere."
+  cta_boot: "Watch boot sequence"
+  cta_shorts: "Hardware clips"
+  hero_image_alt: "Tamal Station Raspberry Pi handheld prototype running Batocera Linux"
+  hero_image_caption: "Tamal Station Raspberry Pi handheld prototype running Batocera Linux"
   follow_cta: "Follow for updates"
+  follow_sub: "Follow along as we refine the handheld build, theme screens, and cartridge lineup."
   statuses:
     prototype: "Prototype"
     wip: "In progress"
     done: "Ready"
+    planned: "Planned"
+  boot:
+    eyebrow: "Boot Sequence"
+    title: "Power On to Play"
+    sub: "Custom animated boot splash designed specifically for our Batocera startup flow."
+    video_aria: "Power On to Play"
+    play_btn: "Play boot video"
+    pause_btn: "Pause boot video"
+    scrub_label: "Boot video timeline scrubber"
+  shorts:
+    eyebrow: "In Motion"
+    title: "Hardware Shorts"
+    sub: "Vertical clips of the physical prototype in action. Click to load privacy-enhanced embeds."
+    badge: "YouTube Short"
+    load_btn: "Load Short"
+    watch_link: "Watch Short on YouTube"
+    items:
+      short_1_title: "Hardware Clip #1"
+      short_2_title: "Hardware Clip #2"
+      short_3_title: "Hardware Clip #3"
+  gallery:
+    eyebrow: "EmulationStation Theme"
+    title: "Splash & Theme Screens"
+    sub: "Custom boot splash, theme logo, and loading artwork tailored for the handheld display."
+    items:
+      theme_boot:
+        title: "Boot Splash"
+        caption: "Startup emblem displayed when powering on the handheld."
+        alt: "Tamal Station boot splash screen"
+      theme_logo:
+        title: "Theme Logo"
+        caption: "Primary studio branding inside the EmulationStation system selector."
+        alt: "Tamal Station EmulationStation theme logo"
+      splash_loading:
+        title: "Loading Splash"
+        caption: "Transition screen displayed while launching cartridges from EmulationStation."
+        alt: "Tamal Station cartridge loading screen"
+  specs:
+    eyebrow: "Hardware Sheet"
+    title: "Specifications"
+    theme_value: "Custom Tamal Rosita EmulationStation theme"
+    display_value: "Vertical handheld LCD + HDMI output"
+    labels:
+      platform: "Platform"
+      os: "System"
+      frontend: "Frontend"
+      theme: "Theme"
+      display: "Display"
+      status: "Status"
+  roadmap:
+    eyebrow: "Build Progress"
+    title: "Roadmap"
+    items:
+      hardware: "Raspberry Pi handheld prototype running Batocera Linux"
+      boot_splash: "Custom boot splash video and loading artwork"
+      es_theme: "Full EmulationStation system and game-list theme views"
+      public_release: "Downloadable community theme release"
+  download:
+    eyebrow: "Theme Release"
+    title: "Get the EmulationStation Theme"
+    cta: "Download Theme Package"
 
 options:
   title: "Options"
@@ -171,12 +258,32 @@ options:
   theme_dmg: "Game Boy (DMG)"
   theme_day: "Daylight"
   fx_label: "Effects"
+  fx_auto: "Auto"
+  fx_0: "0 — Off"
+  fx_1: "1 — Retro 2D"
+  fx_2: "2 — Arcade 3D"
+  fx_3: "3 — Full CRT + Bloom"
   motion_label: "Motion"
+  motion_auto: "Auto"
+  motion_full: "Full"
+  motion_reduced: "Reduced"
   sound_label: "Sound"
+  sound_on: "On"
+  sound_off: "Off"
+  volume_label: "Volume"
   crt_label: "CRT Scanlines"
   text_label: "Readable text"
+  text_pixel: "Pixel (Arcade)"
+  text_readable: "Readable (Atkinson)"
+  stored_summary: "What's stored"
+  stored_note: "Local browser storage only; never transmitted."
+  stored_settings_desc: "Your theme, effects, motion, sound, and CRT preferences."
+  stored_profile_desc: "Local progress: unlocked trophies, visits, and high scores."
+  stored_boot_desc: "Remembers whether the studio boot screen already played this session."
   reset_btn: "Reset local data"
   reset_confirm: "Reset all saved preferences, trophies, and high scores?"
+  reset_confirm_btn: "Confirm reset"
+  reset_cancel: "Cancel"
 
 fx:
   downgraded: "Effects lowered for smoother play. Change in Options."
@@ -196,9 +303,18 @@ toast:
   data_reset: "Local data cleared."
 
 news:
+  eyebrow: "Devlog"
   title: "What's New"
   description: "Devlog updates and releases from Tamal Rosita."
+  feed_cta: "Atom Feed"
+  read_more: "Read more"
   empty: "No devlog entries yet. Check back soon!"
+  tags:
+    release: "RELEASE"
+    devlog: "DEVLOG"
+    console: "CONSOLE"
+    jam: "JAM"
+    event: "EVENT"
 
 press:
   title: "Press Kit"
@@ -207,11 +323,19 @@ press:
   download_zip: "Download Press Kit"
 
 error404:
+  title: "GAME OVER"
+  description: "This cartridge slot is empty — continue back to Tamal Rosita."
+  code_label: "ERROR 404"
   heading: "GAME OVER — Continue?"
   countdown: "Returning to Title Screen in {seconds}…"
   continue_btn: "Continue"
   insert_coin: "Insert Coin"
   message: "This cartridge slot is empty."
+  pause_btn: "Pause"
+  resume_btn: "Resume"
+  paused_status: "Countdown paused"
+  coming_soon: "Tamal Catch mini-game coming soon!"
+  es_hint: "¿Buscabas la versión en español? Ir al inicio"
 
 # legacy (drop at TR-I7)
 projects:

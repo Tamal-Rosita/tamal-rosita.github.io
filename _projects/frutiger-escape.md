@@ -5,8 +5,8 @@ lang: en
 title: "Frutiger Escape"
 tagline: "TBD-owner"
 description: "Escape from the Frutiger Aero horrors in this 2000s corporate combat simulator."
-cover: /assets/img/covers/placeholder-cover.webp
-cover_focus: "50% 50%"
+cover: /assets/img/covers/frutiger-escape.webp
+cover_focus: "50% 45%"
 cover_pixel: false
 screenshots: []
 platform:

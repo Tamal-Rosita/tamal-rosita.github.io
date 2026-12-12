@@ -148,7 +148,7 @@
 
 ### TR-G4 — News data + devlog page + Atom feed
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L3 | **Depends:** A5, H2 | **Closes:** F-04, F-07
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Create `_data/news.yml` using a bilingual schema shared with the Home "What's New" strip (`TR-C4`), publish `/news/` and `/es/news/` devlog index pages, and emit a populated Atom 1.0 feed at `/feed.xml`.
 
@@ -165,7 +165,7 @@
        es: "Bienvenido a Tamal Station"
      text:
        en: "New Night Arcade home, full 15-game catalog, and our custom Pi consoles & handhelds."
-       es: "Nuevo diseño Night Arcade, catálogo de 21 juegos y nuestra consola Pi."
+       es: "Nuevo diseño Night Arcade, catálogo de 15 juegos y nuestra consola Pi."
      link:
        en: "/console/"
        es: "/es/console/"
@@ -176,23 +176,27 @@
    - Resolves `item.title[page.lang] | default: item.title.en`, `item.text[page.lang] | default: item.text.en`, and `item.link[page.lang] | default: item.link` (when string).
    - Renders `.tr-news-list` where every item includes `data-news-item data-news-id="{{ item.id }}" data-news-date="{{ item.date }}"` and `<span class="tr-badge tr-badge--coin" data-news-badge hidden>` matching `TR-C4`/`TR-G5` hooks verbatim.
    - Body copy in `Atkinson Hyperlegible` (`>= 16px`, `max-width: 65ch`); header includes an Atom feed subscribe link (`/feed.xml`).
-3. Create `news/index.html` (`layout: news`, `permalink: /news/`, `lang: en`, `ref: news`, `i18n_key: news`) and `es/news/index.html` (`layout: news`, `permalink: /es/news/`, `lang: es`, `ref: news`, `i18n_key: news`).
+3. Create `news.html` (`layout: news`, `permalink: /news/`, `lang: en`, `ref: news`, `i18n_key: news`, `page_css: news`) and `es/news.html` (`layout: news`, `permalink: /es/news/`, `lang: es`, `ref: news`, `i18n_key: news`, `page_css: news`).
 4. Create `feed.xml` (`layout: null`, `permalink: /feed.xml`, `sitemap: false`) rendering valid W3C Atom 1.0 XML (`xmlns="http://www.w3.org/2005/Atom"`) over `site.data.news | sort: 'date' | reverse | slice: 0, 20` (using `xml_escape`, `date_to_xmlschema`, and `absolute_url`, coordinated with `TR-B6` so `jekyll-feed` does not overwrite `/feed.xml` with an empty feed).
 5. Ensure `news.*` keys exist in `_data/i18n/{en,es}.yml` (`TR-H2` reserves `news.*`; add page title, description, Atom feed label, tag labels, empty fallback).
 
-**Files (owns).** `_data/news.yml`, `_layouts/news.html`, `news/index.html`, `es/news/index.html`, `feed.xml`, `assets/css/pages/news.css` (create); `_data/assets.yml`, `_data/i18n/{en,es}.yml` (`news.*`, append). *Reads:* `../02-ux-strategy-and-ia.md §3–4`, `_includes/home/whats-new.html` (`TR-C4`).
+**Files (owns).** `_data/news.yml`, `_layouts/news.html`, `news.html`, `es/news.html`, `feed.xml`, `assets/css/pages/news.css` (create); `_data/assets.yml`, `_data/i18n/{en,es}.yml` (`news.*`, append). *Reads:* `../02-ux-strategy-and-ia.md §3–4`, `_includes/home/whats-new.html` (`TR-C4`).
 
 **Acceptance.**
-- [ ] `/news/` and `/es/news/` render all entries reverse-chronologically at Tier 0 (no JS), cross-link via `ref: news` in HUD nav (`TR-B1`) and `hreflang` (`TR-B6`).
-- [ ] `/feed.xml` renders valid Atom 1.0 XML with populated `<entry>` nodes matching `_data/news.yml` (verified via XML parse + zero empty-feed bugs).
-- [ ] Every item carries `data-news-item`, `data-news-id`, `data-news-date`, and hidden `[data-news-badge]` identical to `TR-C4`.
-- [ ] `TR-C4` "What's New" strip renders the top 3 items cleanly from `_data/news.yml` without duplication.
+- [x] `/news/` and `/es/news/` render all entries reverse-chronologically at Tier 0 (no JS), cross-link via `ref: news` in `hreflang` (`TR-B6`) and footer navigation (`TR-B2`).
+- [x] `/feed.xml` renders valid Atom 1.0 XML with populated `<entry>` nodes matching `_data/news.yml` (4 entries verified).
+- [x] Every item carries `data-news-item`, `data-news-id`, `data-news-date`, and hidden `[data-news-badge]` identical to `TR-C4`.
+- [ ] `TR-C4` "What's New" strip renders the top 3 items cleanly from `_data/news.yml` without duplication. *(Pending `TR-C4` implementation in `WS-C`.)*
 
 **Fallback / a11y notes.** Full static semantic list (`<h1>`, `<article>`/`<ul>`, `<time datetime="YYYY-MM-DD">`) works with zero JS and passes WCAG AA contrast across all 3 themes.
 
 **Out of scope.** Home strip CSS/HTML (`TR-C4`), runtime `NEW` badge reveal (`TR-G5`), or `_config.yml` edits (`TR-B6` L1).
 
 **Handoff.** Notify `TR-C4` (L4) that `_data/news.yml` matches its expected `title[lang]` / `text[lang]` / `link` schema, `TR-G5` (L2) of `[data-news-badge]` hooks, and `TR-B6` (L1) to keep `jekyll-feed` disabled so `/feed.xml` is preserved.
+
+**Handoff note — TR-G4 — Wave 2 M3 + M9 Integration — 2026-12-11**
+- Delivered `_data/news.yml` (4 milestone entries using `15` games), `_layouts/news.html`, `news.html` (`/news/`), `es/news.html` (`/es/news/`), `feed.xml` (`/feed.xml`), `assets/css/pages/news.css` (via `page_css: news`), and `news.*` EN/ES keys in `_data/i18n/{en,es}.yml`.
+- Verified rendered `/news/`, `/es/news/`, `/feed.xml` (4 `<entry>` items), `check-i18n.mjs`, and `check-links.mjs`. Marked `review` pending `TR-C4` ("What's New" home strip) integration.
 
 ---
 

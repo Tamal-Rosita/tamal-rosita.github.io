@@ -5,7 +5,7 @@ lang: es
 title: "Dope Me Laugh"
 tagline: "TBD-owner"
 description: "Juego de la Global Game Jam 2024 creado bajo el tema 'Hazme reír'."
-cover: /assets/img/covers/placeholder-cover.webp
+cover: /assets/img/covers/dope-me-laugh.webp
 cover_focus: "50% 50%"
 cover_pixel: false
 screenshots: []

@@ -1,0 +1,77 @@
+# Structural hardware & media configuration for /console/ and /es/console/ (TR-H4).
+# All visible copy lives in _data/i18n/{en,es}.yml under `console.*` (D-03).
+
+status: prototype
+download_enabled: false
+download_url: ""
+
+hero_image:
+  webp_1200: /assets/img/console/gamepi-hardware-1200.webp
+  avif_1200: /assets/img/console/gamepi-hardware-1200.avif
+  webp_600: /assets/img/console/gamepi-hardware-600.webp
+  avif_600: /assets/img/console/gamepi-hardware-600.avif
+  webp_300: /assets/img/console/gamepi-hardware-300.webp
+  avif_300: /assets/img/console/gamepi-hardware-300.avif
+  width: 904
+  height: 1200
+
+video:
+  webm: /assets/video/station-boot.webm
+  mp4: /assets/video/station-boot.mp4
+  poster: /assets/video/station-boot-poster.webp
+  width: 960
+  height: 540
+
+shorts:
+  - id: "-mheG5NC858"
+    title_key: short_1_title
+    url: "https://youtube.com/shorts/-mheG5NC858"
+  - id: "zRC3Atb3B_M"
+    title_key: short_2_title
+    url: "https://youtube.com/shorts/zRC3Atb3B_M"
+  - id: "EDvfkwfdEa0"
+    title_key: short_3_title
+    url: "https://youtube.com/shorts/EDvfkwfdEa0"
+
+gallery:
+  - id: theme_boot
+    webp: /assets/img/console/theme-boot.webp
+    avif: /assets/img/console/theme-boot.avif
+    webp_640: /assets/img/console/theme-boot-640.webp
+    width: 1280
+    height: 720
+  - id: theme_logo
+    webp: /assets/img/console/theme-logo.webp
+    avif: /assets/img/console/theme-logo.avif
+    webp_640: /assets/img/console/theme-logo-640.webp
+    width: 1280
+    height: 720
+  - id: splash_loading
+    webp: /assets/img/console/splash-loading-1280.webp
+    webp_640: /assets/img/console/splash-loading-640.webp
+    width: 1280
+    height: 714
+
+specs:
+  - key: platform
+    value_literal: "Raspberry Pi"
+  - key: os
+    value_literal: "Batocera Linux"
+  - key: frontend
+    value_literal: "EmulationStation"
+  - key: theme
+    value_key: spec_theme_value
+  - key: display
+    value_key: spec_display_value
+  - key: status
+    value_key: statuses.prototype
+
+roadmap:
+  - id: hardware
+    state: done
+  - id: boot_splash
+    state: done
+  - id: es_theme
+    state: wip
+  - id: public_release
+    state: planned

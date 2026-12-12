@@ -5,7 +5,7 @@ lang: en
 title: "Dye my Roots HEX"
 tagline: "TBD-owner"
 description: "GGJ 2023 — Help Ms Kelly fade non-dyed hair roots."
-cover: /assets/img/covers/placeholder-cover.webp
+cover: /assets/img/covers/dye-my-roots-hex.webp
 cover_focus: "50% 50%"
 cover_pixel: false
 screenshots: []

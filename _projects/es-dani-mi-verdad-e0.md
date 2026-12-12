@@ -5,8 +5,8 @@ lang: es
 title: "Dani: Mi Verdad - Episodio 0 (Piloto)"
 tagline: "Una novela visual 3D inspirada en las telenovelas clásicas mexicanas"
 description: "Episodio 0 (Piloto): Detrás del Telón. Novela visual 3D con temática de Día de Muertos y Panteones."
-cover: /assets/dani-cover.png
-cover_focus: "50% 50%"
+cover: /assets/img/covers/dani-mi-verdad-e0.webp
+cover_focus: "45% 45%"
 cover_pixel: false
 screenshots: []
 platform:

@@ -141,6 +141,216 @@
       "outputs": [
         { "path": "assets/video/station-boot-poster.webp", "width": 960, "height": 540, "format": "webp", "maxBytes": 46080 }
       ]
+    },
+    {
+      "id": "hero-static",
+      "source": "assets/img/brand/mascot-tamal-1024.png",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/hero/hero-static-1920.webp", "width": 1920, "height": 1080, "format": "webp", "maxBytes": 81920 },
+        { "path": "assets/img/hero/hero-static-1920.avif", "width": 1920, "height": 1080, "format": "avif", "maxBytes": 61440 },
+        { "path": "assets/img/hero/hero-static-960.webp", "width": 960, "height": 540, "format": "webp", "maxBytes": 46080 },
+        { "path": "assets/img/hero/hero-static-960.avif", "width": 960, "height": 540, "format": "avif", "maxBytes": 35840 },
+        { "path": "assets/img/hero/hero-static-480.webp", "width": 480, "height": 270, "format": "webp", "maxBytes": 20480 },
+        { "path": "assets/img/hero/hero-static-480.avif", "width": 480, "height": 270, "format": "avif", "maxBytes": 16384 },
+        { "path": "assets/img/hero/hero-static-540x960.webp", "width": 540, "height": 960, "format": "webp", "maxBytes": 61440 },
+        { "path": "assets/img/hero/hero-static-540x960.avif", "width": 540, "height": 960, "format": "avif", "maxBytes": 46080 }
+      ]
+    },
+    {
+      "id": "bg-starfield-and-grid",
+      "source": "tools/palettes/night.png",
+      "kind": "pixel",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/bg/starfield-tile.png", "width": 256, "height": 256, "format": "png8", "maxBytes": 4096 },
+        { "path": "assets/img/bg/starfield-tile-f2.png", "width": 256, "height": 256, "format": "png8", "maxBytes": 4096 },
+        { "path": "assets/img/bg/grid-horizon.webp", "width": 1920, "height": 360, "format": "webp", "maxBytes": 25600 },
+        { "path": "assets/img/bg/grid-horizon.png", "width": 1920, "height": 360, "format": "png8", "maxBytes": 25600 }
+      ]
+    },
+    {
+      "id": "bg-dither-tiles",
+      "source": "tools/render-hero-static.mjs",
+      "kind": "pixel",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/bg/dither-night.png", "width": 8, "height": 8, "format": "png8", "maxBytes": 400 },
+        { "path": "assets/img/bg/dither-dmg.png", "width": 8, "height": 8, "format": "png8", "maxBytes": 400 },
+        { "path": "assets/img/bg/dither-day.png", "width": 8, "height": 8, "format": "png8", "maxBytes": 400 }
+      ]
+    },
+    {
+      "id": "hero-parallax-layers",
+      "source": "tools/palettes/night.png",
+      "kind": "pixel",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/hero/parallax-far-stars.png", "width": 256, "height": 256, "format": "png8", "maxBytes": 4096 },
+        { "path": "assets/img/hero/parallax-mid-sparkles.png", "width": 256, "height": 256, "format": "png8", "maxBytes": 4096 },
+        { "path": "assets/img/hero/parallax-near-dust.png", "width": 256, "height": 256, "format": "png8", "maxBytes": 4096 }
+      ]
+    },
+    {
+      "id": "cover-placeholder",
+      "source": "assets/img/covers/placeholder-cover.webp",
+      "kind": "pixel",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/placeholder-cover.webp", "width": 320, "height": 288, "format": "webp", "maxBytes": 10240 },
+        { "path": "assets/img/covers/placeholder-cover-160.webp", "width": 160, "height": 144, "format": "webp", "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-boom-destroy-planets",
+      "source": "_source/covers/BOOM.png",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/boom-destroy-planets.webp", "width": 320, "height": 288, "format": "webp", "quality": 82, "maxBytes": 30720 },
+        { "path": "assets/img/covers/boom-destroy-planets-160.webp", "width": 160, "height": 144, "format": "webp", "quality": 82, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-chicken-flu",
+      "source": "_source/covers/ChickenFlu.png",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/chicken-flu.webp", "width": 320, "height": 288, "format": "webp", "quality": 82, "maxBytes": 30720 },
+        { "path": "assets/img/covers/chicken-flu-160.webp", "width": 160, "height": 144, "format": "webp", "quality": 82, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-dani-mi-verdad-e0",
+      "source": "_source/covers/DaniMiVerdad.png",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/dani-mi-verdad-e0.webp", "width": 320, "height": 288, "format": "webp", "quality": 82, "maxBytes": 30720 },
+        { "path": "assets/img/covers/dani-mi-verdad-e0-160.webp", "width": 160, "height": 144, "format": "webp", "quality": 82, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-dope-me-laugh",
+      "source": "_source/covers/DopeMeLaugh.png",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/dope-me-laugh.webp", "width": 320, "height": 288, "format": "webp", "quality": 82, "maxBytes": 30720 },
+        { "path": "assets/img/covers/dope-me-laugh-160.webp", "width": 160, "height": 144, "format": "webp", "quality": 82, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-dye-my-roots-hex",
+      "source": "_source/covers/DyeMyRootsHEX.png",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/dye-my-roots-hex.webp", "width": 320, "height": 288, "format": "webp", "quality": 82, "maxBytes": 30720 },
+        { "path": "assets/img/covers/dye-my-roots-hex-160.webp", "width": 160, "height": 144, "format": "webp", "quality": 82, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-el-tesoro-de-boturini",
+      "source": "_source/covers/ElTesoroDeBoturini.png",
+      "kind": "pixel",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/el-tesoro-de-boturini.webp", "width": 320, "height": 288, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/covers/el-tesoro-de-boturini-160.webp", "width": 160, "height": 144, "format": "webp", "lossless": true, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-flappy-bacon-a-tor",
+      "source": "_source/covers/FlappyBACON-A-TOR.png",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/flappy-bacon-a-tor.webp", "width": 320, "height": 288, "format": "webp", "quality": 82, "maxBytes": 30720 },
+        { "path": "assets/img/covers/flappy-bacon-a-tor-160.webp", "width": 160, "height": 144, "format": "webp", "quality": 82, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-frutiger-escape",
+      "source": "_source/covers/FrutigerESC.png",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/frutiger-escape.webp", "width": 320, "height": 288, "format": "webp", "quality": 82, "maxBytes": 30720 },
+        { "path": "assets/img/covers/frutiger-escape-160.webp", "width": 160, "height": 144, "format": "webp", "quality": 82, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-godot-vrm-viewer",
+      "source": "_source/covers/GodotVRMViewer.png",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/godot-vrm-viewer.webp", "width": 320, "height": 288, "format": "webp", "quality": 82, "maxBytes": 30720 },
+        { "path": "assets/img/covers/godot-vrm-viewer-160.webp", "width": 160, "height": 144, "format": "webp", "quality": 82, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-lighter",
+      "source": "_source/covers/Lighter.png",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/lighter.webp", "width": 320, "height": 288, "format": "webp", "quality": 82, "maxBytes": 30720 },
+        { "path": "assets/img/covers/lighter-160.webp", "width": 160, "height": 144, "format": "webp", "quality": 82, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-lost-in-the-deep",
+      "source": "_source/covers/LostInTheDeep.png",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/lost-in-the-deep.webp", "width": 320, "height": 288, "format": "webp", "quality": 82, "maxBytes": 30720 },
+        { "path": "assets/img/covers/lost-in-the-deep-160.webp", "width": 160, "height": 144, "format": "webp", "quality": 82, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-manitas",
+      "source": "_source/covers/Manitas.jpg",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/manitas.webp", "width": 320, "height": 288, "format": "webp", "quality": 82, "maxBytes": 30720 },
+        { "path": "assets/img/covers/manitas-160.webp", "width": 160, "height": 144, "format": "webp", "quality": 82, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-naia",
+      "source": "assets/naia.png",
+      "kind": "pixel",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/naia.webp", "width": 320, "height": 288, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/covers/naia-160.webp", "width": 160, "height": 144, "format": "webp", "lossless": true, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-super-penguin-rescue-64",
+      "source": "_source/covers/SuperPenguinRescue64.png",
+      "kind": "painterly",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/super-penguin-rescue-64.webp", "width": 320, "height": 288, "format": "webp", "quality": 82, "maxBytes": 30720 },
+        { "path": "assets/img/covers/super-penguin-rescue-64-160.webp", "width": 160, "height": 144, "format": "webp", "quality": 82, "maxBytes": 12288 }
+      ]
+    },
+    {
+      "id": "cover-supermassive-whitehole",
+      "source": "_source/covers/SupermassiveWhitehole.png",
+      "kind": "pixel",
+      "checkOnly": true,
+      "outputs": [
+        { "path": "assets/img/covers/supermassive-whitehole.webp", "width": 320, "height": 288, "format": "webp", "lossless": true, "maxBytes": 30720 },
+        { "path": "assets/img/covers/supermassive-whitehole-160.webp", "width": 160, "height": 144, "format": "webp", "lossless": true, "maxBytes": 12288 }
+      ]
     }
   ]
 }
