@@ -1,0 +1,306 @@
+@layer components {
+  .tr-carousel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-4);
+  }
+
+  .tr-carousel__stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--tr-space-3);
+    align-items: center;
+  }
+
+  .tr-carousel__fx {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .tr-carousel__track {
+    position: relative;
+    z-index: 1;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: flex;
+    align-items: stretch;
+    gap: var(--tr-space-4);
+    margin: 0;
+    padding-block: var(--tr-space-6);
+    padding-inline: var(--tr-gutter, 1rem);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--tr-gutter, 1rem);
+    scrollbar-width: thin;
+    scrollbar-color: var(--tr-border) var(--tr-bg-deep);
+  }
+
+  .tr-carousel__item {
+    flex: 0 0 clamp(180px, 58vw, 240px);
+    scroll-snap-align: center;
+    display: flex;
+  }
+
+  .tr-carousel__item > .tr-game-card {
+    width: 100%;
+  }
+
+  .tr-carousel__nav {
+    position: relative;
+    z-index: 2;
+    min-width: 48px;
+    min-height: 48px;
+    padding: var(--tr-space-2) var(--tr-space-3);
+  }
+
+  .tr-carousel__nav--prev {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .tr-carousel__nav--next {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+
+  @media (min-width: 768px) {
+    .tr-carousel__stage {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .tr-carousel__nav--prev {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: auto;
+    }
+
+    .tr-carousel__track {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .tr-carousel__nav--next {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: auto;
+    }
+  }
+
+  .tr-carousel__nav:focus-visible,
+  .tr-carousel__info-actions .tr-btn:focus-visible {
+    outline: 2px solid var(--tr-focus);
+    outline-offset: 2px;
+  }
+
+  .tr-carousel .tr-game-card:has(.tr-game-card__link:focus-visible) {
+    outline: 2px solid var(--tr-focus);
+    outline-offset: 2px;
+  }
+
+  @supports not selector(:has(*)) {
+    .tr-carousel .tr-game-card__link:focus-visible {
+      outline: 2px solid var(--tr-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  /* ── Tier 1: JS-enhanced centering & scale ──────────────────── */
+  .tr-carousel.is-enhanced .tr-carousel__track,
+  .tr-carousel__track.is-enhanced {
+    padding-inline: calc(50% - clamp(90px, 29vw, 120px));
+    padding-block: var(--tr-space-8);
+    scroll-padding-inline: 0;
+  }
+
+  .tr-carousel.is-enhanced .tr-carousel__item {
+    transform: scale(0.88);
+    opacity: 0.78;
+    transition:
+      transform var(--tr-dur-med) var(--tr-ease-step),
+      opacity var(--tr-dur-med) var(--tr-ease-step);
+  }
+
+  .tr-carousel.is-enhanced .tr-carousel__item.is-selected {
+    position: relative;
+    z-index: 2;
+    transform: scale(1.08);
+    opacity: 1;
+  }
+
+  @media (min-width: 768px) {
+    .tr-carousel.is-enhanced .tr-carousel__item.is-selected {
+      transform: scale(1.12);
+    }
+  }
+
+  .tr-carousel.is-enhanced .tr-carousel__item.is-selected .tr-game-card {
+    border-color: var(--tr-card-accent, var(--tr-accent));
+    box-shadow:
+      var(--tr-px) var(--tr-px) 0 var(--tr-bg-deep),
+      0 0 0 2px var(--tr-card-accent, var(--tr-accent));
+  }
+
+  /* ── Counter & Info Panel ──────────────────────────────────── */
+  .tr-carousel__counter {
+    margin: 0;
+    text-align: center;
+    font-family: var(--tr-font-label);
+    font-size: var(--tr-text-xs);
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    color: var(--tr-text-2);
+  }
+
+  .tr-carousel__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-3);
+    padding: var(--tr-space-4);
+  }
+
+  .tr-carousel__info-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tr-space-2);
+  }
+
+  .tr-carousel__info-title {
+    margin: 0;
+    font-family: var(--tr-font-ui);
+    font-size: var(--tr-text-h3);
+    line-height: 1.15;
+    color: var(--tr-text);
+  }
+
+  .tr-carousel__info-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tr-space-1);
+  }
+
+  .tr-carousel__info-hook {
+    margin: 0;
+    font-family: var(--tr-font-body);
+    font-size: max(1rem, var(--tr-text-md));
+    line-height: 1.5;
+    color: var(--tr-text-2);
+    max-width: 65ch;
+  }
+
+  .tr-carousel__info-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--tr-space-3);
+  }
+
+  .tr-carousel__info-actions .tr-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .tr-carousel__info-actions [hidden] {
+    display: none;
+  }
+
+  /* ── Tier 2: WebGL 3D cartridges active ──────────────────── */
+  html.is-carousel-fx-ready .tr-carousel .tr-game-card,
+  html.is-carousel-fx-ready .tr-carousel.is-enhanced .tr-carousel__item.is-selected .tr-game-card {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  html.is-carousel-fx-ready .tr-carousel .tr-cart,
+  html.is-carousel-fx-ready .tr-carousel .tr-game-card__desc,
+  html.is-carousel-fx-ready .tr-carousel .tr-game-card__badges,
+  html.is-carousel-fx-ready .tr-carousel .tr-game-card__actions {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  html.is-carousel-fx-ready .tr-carousel .tr-game-card__link {
+    color: transparent;
+    text-shadow: none;
+  }
+
+  /* ── Reduced motion ────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .tr-carousel__track {
+      scroll-behavior: auto;
+    }
+
+    .tr-carousel.is-enhanced .tr-carousel__item,
+    .tr-carousel.is-enhanced .tr-carousel__item.is-selected {
+      transform: none;
+      transition: none;
+      opacity: 1;
+    }
+
+    .tr-carousel.is-enhanced .tr-carousel__item:not(.is-selected) {
+      opacity: 0.82;
+    }
+
+    .tr-carousel.is-enhanced .tr-carousel__item.is-selected .tr-game-card {
+      border-color: var(--tr-card-accent, var(--tr-accent));
+      box-shadow: 0 0 0 2px var(--tr-card-accent, var(--tr-accent));
+    }
+  }
+
+  html[data-motion="reduced"] .tr-carousel__track {
+    scroll-behavior: auto;
+  }
+
+  html[data-motion="reduced"] .tr-carousel.is-enhanced .tr-carousel__item,
+  html[data-motion="reduced"] .tr-carousel.is-enhanced .tr-carousel__item.is-selected {
+    transform: none;
+    transition: none;
+    opacity: 1;
+  }
+
+  html[data-motion="reduced"] .tr-carousel.is-enhanced .tr-carousel__item:not(.is-selected) {
+    opacity: 0.82;
+  }
+
+  html[data-motion="reduced"] .tr-carousel.is-enhanced .tr-carousel__item.is-selected .tr-game-card {
+    border-color: var(--tr-card-accent, var(--tr-accent));
+    box-shadow: 0 0 0 2px var(--tr-card-accent, var(--tr-accent));
+  }
+
+  @media (forced-colors: active) {
+    .tr-carousel.is-enhanced .tr-carousel__item.is-selected .tr-game-card {
+      border-color: Highlight;
+      box-shadow: none;
+      outline: 2px solid Highlight;
+    }
+  }
+
+  @media print {
+    .tr-carousel__nav,
+    .tr-carousel__counter,
+    .tr-carousel__fx {
+      display: none !important;
+    }
+
+    .tr-carousel__track {
+      overflow: visible;
+      flex-wrap: wrap;
+      padding-inline: 0;
+    }
+
+    .tr-carousel.is-enhanced .tr-carousel__item,
+    .tr-carousel.is-enhanced .tr-carousel__item.is-selected {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}
