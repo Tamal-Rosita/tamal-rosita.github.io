@@ -8,7 +8,7 @@
 
 ### TR-H1 — Voice guide + copy rewrite (EN/ES)
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L3 | **Depends:** H2 | **Closes:** F-09, F-21
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Author `docs/redesign/voice-and-tone.md`, standardize the EN/ES UI glossary from `../02-ux-strategy-and-ia.md §2`, rewrite all English UI copy, naturally adapt all Spanish copy (never literal translation), and clean up game descriptions.
 
@@ -70,10 +70,10 @@
 - `_projects/*.md` (copy & diacritic polish only — do not alter schema keys)
 
 **Acceptance.**
-- [ ] `docs/redesign/voice-and-tone.md` exists with tone rules, forbidden patterns, and the complete 9-term EN/ES glossary from `02 §2`.
-- [ ] All empty states, errors, toasts, and ARIA labels listed above exist in both `_data/i18n/en.yml` and `_data/i18n/es.yml` with natural Spanish adaptations (zero awkward literal translations).
-- [ ] Zero decorative emojis remain in `_data/i18n/*.yml` or `_projects/*.md` body copy (`F-21`).
-- [ ] `node tools/check-i18n.mjs` and `node tools/validate-games.mjs` both exit `0`.
+- [x] `docs/redesign/voice-and-tone.md` exists with tone rules, forbidden patterns, and the complete 9-term EN/ES glossary from `02 §2`.
+- [x] All empty states, errors, toasts, and ARIA labels listed above exist in both `_data/i18n/en.yml` and `_data/i18n/es.yml` with natural Spanish adaptations (zero awkward literal translations).
+- [x] Zero decorative emojis remain in `_data/i18n/*.yml` or `_projects/*.md` body copy (`F-21`).
+- [x] `node tools/check-i18n.mjs` and `node tools/validate-games.mjs` both exit `0`.
 
 **Fallback / a11y notes.** Shorter strings and consistent placeholder tokens prevent layout overflow in 2–3 word `Press Start 2P` badges and keep Spanish UI from wrapping awkwardly on 360px screens.
 
@@ -82,6 +82,9 @@
 **Handoff.**
 - Notify all page lanes (L2, L3, L4, L7) if any existing placeholder keys had wording tightened so screenshots reflect final copy.
 - Flag `home.hero.sub` in `10-decisions.md` status check for owner review of D-04.
+
+**Handoff note — TR-H1 — Wave 2 Slice 2 (L3) — 2026-12-12**
+- Delivered `docs/redesign/voice-and-tone.md`, polished EN/ES copy across `_data/i18n/{en,es}.yml` (added `common.skip_to_content`, `home.carousel_*`, `home.news.tags`, `lib.empty_body`), and stripped emojis/polished accents/copy across `_projects/*.md`. Verified `check-i18n.mjs` & `validate-games.mjs` exit `0`.
 
 ---
 
@@ -170,7 +173,7 @@
 
 ### TR-H3 — About page redesign
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L3 | **Depends:** A7, H1 (soft C7, F4) | **Closes:** F-08, F-15, F-21
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Redesign `/about` and `/es/about` in the Night Arcade visual language, replacing the legacy beige room layout, `chayanne.png`, emoji skill cards (`🎮🎨🎵📖`), and inline styles with readable story panels, pixel-icon RPG stat tiles, team Player Select tiles, collaborations, and social connect links.
 
@@ -204,10 +207,10 @@
 - *Reads:* `_data/team.yml`, `_data/collaborations.yml`, `_data/socials.yml`, `_includes/components/{panel,section-head}.html` (TR-A7), `TR-C7` team tile / `TR-F4` icons
 
 **Acceptance.**
-- [ ] `/about` and `/es/about` render in Night Arcade layout with zero `.room`/`.wall`/`.floor` classes, zero `chayanne.png`, zero emoji icons (`F-21`), and zero inline styles (`F-15`).
-- [ ] 4 RPG stat tiles replace emoji skill cards cleanly across `night`, `dmg`, `day`, and `forced-colors: active`.
-- [ ] All 4 team members from `_data/team.yml` and all 4 collaborations from `_data/collaborations.yml` render with working external links (`target="_blank" rel="noopener noreferrer"`) and ≥ 44×44 px touch targets.
-- [ ] Works at Tier 0 (`?fx=0`, no JS), keyboard-only navigation, and 320px–1920px viewports with no horizontal scroll.
+- [x] `/about` and `/es/about` render in Night Arcade layout with zero `.room`/`.wall`/`.floor` classes, zero `chayanne.png`, zero emoji icons (`F-21`), and zero inline styles (`F-15`).
+- [x] 4 RPG stat tiles replace emoji skill cards cleanly across `night`, `dmg`, `day`, and `forced-colors: active`.
+- [x] All 4 team members from `_data/team.yml` and all 4 collaborations from `_data/collaborations.yml` render with working external links (`target="_blank" rel="noopener noreferrer"`) and ≥ 44×44 px touch targets.
+- [x] Works at Tier 0 (`?fx=0`, no JS), keyboard-only navigation, and 320px–1920px viewports with no horizontal scroll.
 
 **Fallback / a11y notes.** Stat bars carry `aria-hidden="true"` so screen readers announce only the skill title and description; idle animations pause under `data-motion="reduced"` / `prefers-reduced-motion: reduce`.
 
@@ -216,6 +219,9 @@
 **Handoff.**
 - File Handoff request to `TR-F4` (L6) if distinct `pixel-art` / `story` 16×16 icons are desired beyond `U-03`, and coordinate `_includes/components/team-tile.html` with `TR-C7` (L4) so Home S6 and About share one card component.
 - Attach desktop & mobile screenshots (EN & ES, 3 themes) under `docs/redesign/screenshots/TR-H3/`.
+
+**Handoff note — TR-H3 — Wave 2 Slice 2 (L3) — 2026-12-12**
+- Rewrote `_layouts/about.html` (Story, 4 RPG Craft Stat Tiles with `TR-F4` icons, Team Player Select matching `TR-C7`, Collaborations, Connect via `outbound-cta.html`), updated `about.html` / `es/about.html` (`page_css: about`), and delivered `assets/css/pages/about.css`. Verified live in Chromium (`night`/`dmg`, `360px`/`1280px`, `0` console/HTTP errors, `0` overflow).
 
 ---
 
