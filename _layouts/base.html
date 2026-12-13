@@ -11,6 +11,7 @@
     {% include components/hud-nav.html %}
   </header>
 
+  {% unless page.layout == 'home' %}<div class="tr-fx-bg" data-fx-canvas="bg" aria-hidden="true"></div>{% endunless %}
   <main id="main" tabindex="-1">
     {{ content }}
   </main>

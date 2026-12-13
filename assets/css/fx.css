@@ -144,6 +144,13 @@
   }
 
   /* Tier 2/3 shared WebGL canvas & debug overlay (TR-E1) */
+  .tr-fx-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+
   .tr-fx-canvas {
     position: fixed;
     inset: 0;

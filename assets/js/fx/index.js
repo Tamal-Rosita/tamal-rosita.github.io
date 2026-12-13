@@ -1,5 +1,5 @@
 /**
- * index.js — Lazy-loaded Tier 2/3 WebGL2 FX orchestrator (TR-E1, E2, E3, E4, E7).
+ * index.js — Lazy-loaded Tier 2/3 WebGL2 FX orchestrator (TR-E1..E7).
  */
 
 import * as THREE from '../../vendor/three/three.module.min.js';
@@ -11,6 +11,7 @@ import {
 import { createLowResPipeline, readArtPixelSize } from './util/lowres-target.js';
 import { createPaletteBridge } from './util/palette.js';
 import { create as createHeroScene } from './scenes/hero.js';
+import { create as createBgDitherScene } from './scenes/bg-dither.js';
 import { createGovernor } from './governor.js';
 import crtShader from './shaders/crt.glsl.js';
 import * as settingsStore from '../core/settings.js';
@@ -66,8 +67,10 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
   }
 
   const heroContainer = doc.querySelector('[data-fx-canvas="hero"]');
-  if (!heroContainer) {
-    // Sub-pages without hero mount cleanly once bg-dither (TR-E6) lands.
+  const bgContainer = doc.querySelector('[data-fx-canvas="bg"]');
+  // Carousel extension point (TR-E5 / M2): [data-carousel] / [data-fx-canvas="carousel"]
+
+  if (!heroContainer && !bgContainer) {
     renderer.dispose?.();
     canvas.remove();
     return {
@@ -78,6 +81,8 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     };
   }
 
+  const isBgMode = Boolean(!heroContainer && bgContainer);
+
   // Append canvas only after WebGL2 context succeeds.
   doc.body.appendChild(canvas);
 
@@ -87,10 +92,100 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
   let rafId = null;
   let lastFrameMs = 0;
   let startTimeMs = typeof performance !== 'undefined' ? performance.now() : 0;
-  let heroVisible = true;
+  let heroVisible = Boolean(heroContainer);
+  let bgVisible = Boolean(bgContainer);
   let tabHidden = Boolean(doc.hidden);
   let hasDrawnFirstFrame = false;
   let crtEnabledByGov = true;
+
+  let observer = null;
+  let paletteBridge = null;
+  let heroScene = null;
+  let bgScene = null;
+  let crtMaterial = null;
+  let governor = null;
+  let debugEl = null;
+
+  const anyVisible = () => heroVisible || bgVisible;
+
+  function getActiveSceneNames() {
+    const names = [];
+    if (heroScene) names.push('hero');
+    if (bgScene) names.push('bg');
+    return names;
+  }
+
+  function updateDebugOverlay(pausedReason = '') {
+    if (!debugEl) return;
+    const sz = pipeline.getSize();
+    const ema = governor?.getEma?.() ?? null;
+    const info = renderer.info;
+    const sceneText = getActiveSceneNames().join('+') || (isBgMode ? 'bg' : 'hero');
+    const stateLabel =
+      pausedReason ||
+      (currentSettings?.motion === 'reduced'
+        ? 'static-reduced'
+        : debugCfg.frozenTime !== null
+          ? 'frozen'
+          : 'running');
+    debugEl.textContent = [
+      `Tier: ${governor?.getConfig?.().tier ?? tier} (Gov L${governor?.getLevel?.() ?? 0})`,
+      `EMA: ${ema === null ? 'warmup' : `${ema.toFixed(1)} ms (${Math.round(1000 / Math.max(ema, 1))} fps)`}`,
+      `Internal: ${sz.width}x${sz.height} @ ${sz.trPx}px`,
+      `Calls: ${info.render.calls} | Geo: ${info.memory.geometries} | Tex: ${info.memory.textures}`,
+      `Scene: ${sceneText} | State: ${stateLabel}`
+    ].join('\n');
+  }
+
+  function stopLoop(reason = 'paused') {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    updateDebugOverlay(reason);
+  }
+
+  const pipeline = createLowResPipeline(renderer);
+
+  let detachShaderErr = () => {};
+  let onVisibilityChange = () => {};
+  let onResize = () => {};
+  let onSettings = () => {};
+  let onContextLost = () => {};
+  let onContextRestored = () => {};
+  let onPageHide = () => {};
+  let onPageShow = () => {};
+
+  function destroy() {
+    if (destroyed) return;
+    destroyed = true;
+    stopLoop('destroyed');
+    observer?.disconnect();
+    doc.removeEventListener('visibilitychange', onVisibilityChange);
+    doc.removeEventListener('tr:settings', onSettings);
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('pagehide', onPageHide);
+    window.removeEventListener('pageshow', onPageShow);
+    canvas.removeEventListener('webglcontextlost', onContextLost);
+    canvas.removeEventListener('webglcontextrestored', onContextRestored);
+    detachShaderErr();
+    heroScene?.dispose?.();
+    bgScene?.dispose?.();
+    crtMaterial?.dispose?.();
+    pipeline?.dispose?.();
+    paletteBridge?.dispose?.();
+    renderer?.dispose?.();
+    canvas.remove();
+    debugEl?.remove();
+    doc.documentElement.removeAttribute('data-fx-ready');
+    doc.documentElement.classList.remove('is-hero-fx-ready', 'is-carousel-fx-ready');
+    for (const el of doc.querySelectorAll('[data-fx-fallback]')) {
+      el.removeAttribute('hidden');
+    }
+    if (typeof window !== 'undefined' && window.TR?.fx) {
+      delete window.TR.fx;
+    }
+  }
 
   function failToTier1(reason) {
     if (destroyed) return;
@@ -105,21 +200,21 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     }
   }
 
-  const detachShaderErr = attachShaderErrorHandler(renderer, ({ reason }) => {
+  detachShaderErr = attachShaderErrorHandler(renderer, ({ reason }) => {
     failToTier1(reason);
   });
-
-  const pipeline = createLowResPipeline(renderer);
-  let paletteBridge;
-  let heroScene;
-  let crtMaterial;
-  let governor;
-  let debugEl = null;
 
   function syncCanvasSize() {
     if (destroyed || !doc) return;
     const cssW = Math.max(1, window.innerWidth || doc.documentElement.clientWidth || 1280);
     const cssH = Math.max(1, window.innerHeight || doc.documentElement.clientHeight || 720);
+    if (isBgMode) {
+      // Sub-page dither backdrop locks to 1/4 CSS resolution (trPx = 4, scale = 1).
+      const internal = pipeline.resize(cssW, cssH, 1, 4);
+      renderer.setSize(internal.width, internal.height, false);
+      bgScene?.resize?.(internal.width, internal.height);
+      return;
+    }
     const cfg = governor?.getConfig?.() || { scale: 1 };
     const trPx = readArtPixelSize(doc.documentElement);
     const internal = pipeline.resize(cssW, cssH, cfg.scale || 1, trPx);
@@ -129,6 +224,7 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
 
   paletteBridge = createPaletteBridge((tokens) => {
     heroScene?.setTheme?.(tokens);
+    bgScene?.setTheme?.(tokens);
     syncCanvasSize();
     if (currentSettings?.motion === 'reduced' || tokens.forcedColors) {
       drawOnce();
@@ -150,17 +246,23 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     uReducedMotion: { value: currentSettings?.motion === 'reduced' ? 1.0 : 0.0 }
   };
 
-  crtMaterial = createShaderMaterial({
-    name: crtShader.name,
-    vert: crtShader.vert,
-    frag: crtShader.frag,
-    uniforms: crtUniforms,
-    transparent: false,
-    depthTest: false,
-    depthWrite: false
-  });
+  if (!isBgMode) {
+    crtMaterial = createShaderMaterial({
+      name: crtShader.name,
+      vert: crtShader.vert,
+      frag: crtShader.frag,
+      uniforms: crtUniforms,
+      transparent: false,
+      depthTest: false,
+      depthWrite: false
+    });
+  }
 
   function syncPostPass() {
+    if (isBgMode) {
+      pipeline.setPostMaterial(null);
+      return;
+    }
     const strength = Math.max(0, Math.min(1, (currentSettings?.crt ?? 60) / 100));
     crtUniforms.uStrength.value = strength;
     crtUniforms.uReducedMotion.value = currentSettings?.motion === 'reduced' ? 1.0 : 0.0;
@@ -202,28 +304,52 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
   syncCanvasSize();
   syncPostPass();
 
-  heroScene = createHeroScene({
-    renderer,
-    size: pipeline.getSize(),
-    theme: paletteBridge.tokens,
-    data: {
-      tier: govCfg.tier ?? tier,
-      particlesScale: govCfg.particlesScale ?? 1,
-      motion: currentSettings?.motion || 'full',
-      mascotSrc: heroContainer.getAttribute('data-mascot-src') || undefined
-    }
-  });
+  if (heroContainer) {
+    heroScene = createHeroScene({
+      renderer,
+      size: pipeline.getSize(),
+      theme: paletteBridge.tokens,
+      data: {
+        tier: govCfg.tier ?? tier,
+        particlesScale: govCfg.particlesScale ?? 1,
+        motion: currentSettings?.motion || 'full',
+        mascotSrc: heroContainer.getAttribute('data-mascot-src') || undefined
+      }
+    });
 
-  try {
-    await heroScene.ready;
-  } catch {
-    failToTier1('asset:mascot');
-    return {
-      destroy() {},
-      setTier() {},
-      setTheme() {},
-      resize() {}
-    };
+    try {
+      await heroScene.ready;
+    } catch {
+      failToTier1('asset:mascot');
+      return {
+        destroy() {},
+        setTier() {},
+        setTheme() {},
+        resize() {}
+      };
+    }
+  } else if (bgContainer) {
+    bgScene = createBgDitherScene({
+      renderer,
+      size: pipeline.getSize(),
+      theme: paletteBridge.tokens,
+      data: {
+        tier: govCfg.tier ?? tier,
+        motion: currentSettings?.motion || 'full'
+      }
+    });
+
+    try {
+      await bgScene.ready;
+    } catch {
+      failToTier1('scene:bg');
+      return {
+        destroy() {},
+        setTier() {},
+        setTheme() {},
+        resize() {}
+      };
+    }
   }
 
   if (destroyed) {
@@ -242,51 +368,60 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     doc.body.appendChild(debugEl);
   }
 
-  function updateDebugOverlay(pausedReason = '') {
-    if (!debugEl) return;
-    const sz = pipeline.getSize();
-    const ema = governor.getEma();
-    const info = renderer.info;
-    debugEl.textContent = [
-      `Tier: ${governor.getConfig().tier} (Gov L${governor.getLevel()})`,
-      `EMA: ${ema === null ? 'warmup' : `${ema.toFixed(1)} ms (${Math.round(1000 / Math.max(ema, 1))} fps)`}`,
-      `Internal: ${sz.width}x${sz.height} @ ${sz.trPx}px`,
-      `Calls: ${info.render.calls} | Geo: ${info.memory.geometries} | Tex: ${info.memory.textures}`,
-      `Scene: hero | State: ${pausedReason || (currentSettings?.motion === 'reduced' ? 'static-reduced' : 'running')}`
-    ].join('\n');
-  }
-
   function drawOnce(tSec = 0, dtSec = 0) {
-    if (destroyed || !heroScene) return;
+    if (destroyed || (!heroScene && !bgScene)) return;
     const effectiveT = debugCfg.frozenTime !== null ? debugCfg.frozenTime : tSec;
     crtUniforms.uTime.value = effectiveT;
-    heroScene.update(effectiveT, dtSec, heroContainer);
+
+    if (heroScene) {
+      heroScene.update(effectiveT, dtSec, heroContainer);
+    }
+    if (bgScene) {
+      bgScene.update(effectiveT, dtSec);
+    }
 
     pipeline.renderToScreen((_rt, targetSize) => {
-      // Scissor/viewport hero inside its DOM rect so it never bleeds past #title-screen
-      const rect = heroContainer.getBoundingClientRect();
-      const vw = Math.max(1, window.innerWidth || targetSize.width);
-      const vh = Math.max(1, window.innerHeight || targetSize.height);
-      const sx = Math.max(0, Math.floor((rect.left / vw) * targetSize.width));
-      const sw = Math.max(1, Math.min(targetSize.width - sx, Math.ceil((rect.width / vw) * targetSize.width)));
-      const bottomCss = vh - rect.bottom;
-      const sy = Math.max(0, Math.floor((bottomCss / vh) * targetSize.height));
-      const sh = Math.max(1, Math.min(targetSize.height - sy, Math.ceil((rect.height / vh) * targetSize.height)));
+      if (heroScene) {
+        // Scissor/viewport hero inside its DOM rect so it never bleeds past #title-screen
+        const rect = heroContainer.getBoundingClientRect();
+        const vw = Math.max(1, window.innerWidth || targetSize.width);
+        const vh = Math.max(1, window.innerHeight || targetSize.height);
+        const sx = Math.max(0, Math.floor((rect.left / vw) * targetSize.width));
+        const sw = Math.max(1, Math.min(targetSize.width - sx, Math.ceil((rect.width / vw) * targetSize.width)));
+        const bottomCss = vh - rect.bottom;
+        const sy = Math.max(0, Math.floor((bottomCss / vh) * targetSize.height));
+        const sh = Math.max(1, Math.min(targetSize.height - sy, Math.ceil((rect.height / vh) * targetSize.height)));
 
-      renderer.setViewport(sx, sy, sw, sh);
-      renderer.setScissor(sx, sy, sw, sh);
-      renderer.setScissorTest(true);
-      heroScene.render(targetSize);
-      renderer.setScissorTest(false);
+        renderer.setViewport(sx, sy, sw, sh);
+        renderer.setScissor(sx, sy, sw, sh);
+        renderer.setScissorTest(true);
+        heroScene.render(targetSize);
+        renderer.setScissorTest(false);
+      }
+
+      if (bgScene) {
+        renderer.setViewport(0, 0, targetSize.width, targetSize.height);
+        renderer.setScissorTest(false);
+        bgScene.render(targetSize);
+      }
     });
 
     if (!hasDrawnFirstFrame) {
       hasDrawnFirstFrame = true;
       doc.documentElement.setAttribute('data-fx-ready', 'true');
-      doc.documentElement.classList.add('is-hero-fx-ready');
-      const fallbackEl = heroContainer.parentElement?.querySelector('[data-fx-fallback]') || doc.querySelector('.tr-hero [data-fx-fallback]');
-      fallbackEl?.setAttribute('hidden', '');
-      doc.dispatchEvent(new CustomEvent('tr:fxready', { detail: { tier: governor.getConfig().tier, scene: 'hero' } }));
+      if (heroScene) {
+        doc.documentElement.classList.add('is-hero-fx-ready');
+        const fallbackEl =
+          heroContainer.parentElement?.querySelector('[data-fx-fallback]') ||
+          doc.querySelector('.tr-hero [data-fx-fallback]');
+        fallbackEl?.setAttribute('hidden', '');
+      }
+      const sceneLabel = getActiveSceneNames().join('+') || 'bg';
+      doc.dispatchEvent(
+        new CustomEvent('tr:fxready', {
+          detail: { tier: governor.getConfig().tier, scene: sceneLabel }
+        })
+      );
     }
 
     updateDebugOverlay();
@@ -296,25 +431,17 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     return (
       !destroyed &&
       !tabHidden &&
-      heroVisible &&
+      anyVisible() &&
       currentSettings?.motion !== 'reduced' &&
       !paletteBridge.tokens.forcedColors &&
       debugCfg.frozenTime === null
     );
   }
 
-  function stopLoop(reason = 'paused') {
-    if (rafId !== null) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-    updateDebugOverlay(reason);
-  }
-
   function loop(nowMs) {
     if (destroyed) return;
     if (!shouldAnimate()) {
-      stopLoop(tabHidden ? 'tab-hidden' : !heroVisible ? 'off-screen' : 'static');
+      stopLoop(tabHidden ? 'tab-hidden' : !anyVisible() ? 'off-screen' : 'static');
       return;
     }
 
@@ -342,7 +469,7 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     }
   }
 
-  const onVisibilityChange = () => {
+  onVisibilityChange = () => {
     tabHidden = Boolean(doc.hidden);
     if (tabHidden) {
       stopLoop('tab-hidden');
@@ -351,14 +478,15 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     }
   };
 
-  const onResize = () => {
+  onResize = () => {
     syncCanvasSize();
     drawOnce(0, 0);
   };
 
-  const onSettings = (e) => {
+  onSettings = (e) => {
     currentSettings = e?.detail || settingsStore.get();
-    heroScene.setMotion(currentSettings.motion);
+    heroScene?.setMotion?.(currentSettings.motion);
+    bgScene?.setMotion?.(currentSettings.motion);
     syncPostPass();
     if (!shouldAnimate()) {
       stopLoop('static');
@@ -368,35 +496,40 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     }
   };
 
-  const onContextLost = (e) => {
+  onContextLost = (e) => {
     e.preventDefault?.();
     failToTier1('contextlost');
   };
 
-  const onContextRestored = () => {
+  onContextRestored = () => {
     // Allow Options -> Retry or tier change to remount cleanly.
   };
 
-  const onPageHide = () => stopLoop('pagehide');
-  const onPageShow = (e) => {
+  onPageHide = () => stopLoop('pagehide');
+  onPageShow = (e) => {
     if (e?.persisted && !destroyed) {
       syncCanvasSize();
       ensureRunning();
     }
   };
 
-  let observer = null;
   if (typeof IntersectionObserver === 'function') {
     observer = new IntersectionObserver((entries) => {
-      const entry = entries[0];
-      heroVisible = Boolean(entry?.isIntersecting);
-      if (heroVisible) {
+      for (const entry of entries) {
+        if (entry.target === heroContainer) {
+          heroVisible = Boolean(entry.isIntersecting);
+        } else if (entry.target === bgContainer) {
+          bgVisible = Boolean(entry.isIntersecting);
+        }
+      }
+      if (anyVisible()) {
         ensureRunning();
       } else {
         stopLoop('off-screen');
       }
     });
-    observer.observe(heroContainer);
+    if (heroContainer) observer.observe(heroContainer);
+    if (bgContainer) observer.observe(bgContainer);
   }
 
   doc.addEventListener('visibilitychange', onVisibilityChange);
@@ -408,35 +541,7 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
   canvas.addEventListener('webglcontextrestored', onContextRestored);
 
   const api = {
-    destroy() {
-      if (destroyed) return;
-      destroyed = true;
-      stopLoop('destroyed');
-      observer?.disconnect();
-      doc.removeEventListener('visibilitychange', onVisibilityChange);
-      doc.removeEventListener('tr:settings', onSettings);
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('pagehide', onPageHide);
-      window.removeEventListener('pageshow', onPageShow);
-      canvas.removeEventListener('webglcontextlost', onContextLost);
-      canvas.removeEventListener('webglcontextrestored', onContextRestored);
-      detachShaderErr();
-      heroScene?.dispose?.();
-      crtMaterial?.dispose?.();
-      pipeline?.dispose?.();
-      paletteBridge?.dispose?.();
-      renderer?.dispose?.();
-      canvas.remove();
-      debugEl?.remove();
-      doc.documentElement.removeAttribute('data-fx-ready');
-      doc.documentElement.classList.remove('is-hero-fx-ready', 'is-carousel-fx-ready');
-      for (const el of doc.querySelectorAll('[data-fx-fallback]')) {
-        el.removeAttribute('hidden');
-      }
-      if (typeof window !== 'undefined' && window.TR?.fx) {
-        delete window.TR.fx;
-      }
-    },
+    destroy,
 
     setTier(nextTier) {
       heroScene?.setParticlesScale?.(nextTier >= 3 ? 1 : 1, nextTier);
@@ -446,6 +551,7 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     setTheme() {
       paletteBridge.refresh();
       heroScene?.setTheme?.(paletteBridge.tokens);
+      bgScene?.setTheme?.(paletteBridge.tokens);
       drawOnce(0, 0);
     },
 
@@ -464,7 +570,8 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
           governorLevel: governor.getLevel(),
           ema: governor.getEma(),
           internalSize: pipeline.getSize(),
-          paused: rafId === null
+          paused: rafId === null,
+          scene: getActiveSceneNames().join('+') || 'none'
         }),
         setTier: (n) => api.setTier(n),
         forceDowngrade: () => governor.forceDowngrade(),

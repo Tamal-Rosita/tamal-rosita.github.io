@@ -82,7 +82,7 @@ test('palette cssColorToLinearVec3 converts sRGB hex & rgb() into linear RGB acc
 });
 
 test('all GLSL3 shader modules export { name, vert, frag } with #version 300 es and zero hex literals', async () => {
-  const files = ['grid.glsl.js', 'stars.glsl.js', 'sprite.glsl.js', 'crt.glsl.js'];
+  const files = ['grid.glsl.js', 'stars.glsl.js', 'sprite.glsl.js', 'crt.glsl.js', 'dither.glsl.js'];
   for (const file of files) {
     const mod = await import(`../assets/js/fx/shaders/${file}`);
     const shader = mod.default || mod;
@@ -176,4 +176,137 @@ test('governor locks downgrade when overridden and ignores blocked storage', asy
     startTimeMs: 0
   });
   assert.equal(govUp.getLevel(), 3); // capped at maxLevel 3 for tier 2
+});
+
+test('dither.glsl.js satisfies TR-E6 ALU-only GLSL3 contract and uniforms', async () => {
+  const mod = await import('../assets/js/fx/shaders/dither.glsl.js');
+  const shader = mod.default || mod;
+  assert.equal(shader.name, 'dither');
+  assert.match(shader.vert, /^#version 300 es/m);
+  assert.match(shader.frag, /^#version 300 es/m);
+  assert.match(shader.frag, /precision\s+mediump\s+float;/);
+  assert.doesNotMatch(shader.frag, /#[0-9a-fA-F]{3,6}/);
+  assert.doesNotMatch(shader.frag, /\bdiscard\b/);
+  assert.doesNotMatch(shader.frag, /\btexture\s*\(/);
+  assert.doesNotMatch(shader.frag, /\b(for|while)\s*\(/);
+
+  for (const uniformDecl of [
+    /uniform\s+float\s+uTime\s*;/,
+    /uniform\s+float\s+uScroll\s*;/,
+    /uniform\s+float\s+uLevels\s*;/,
+    /uniform\s+vec2\s+uResolution\s*;/,
+    /uniform\s+vec3\s+uPalette\s*\[\s*6\s*\]\s*;/
+  ]) {
+    assert.match(shader.frag, uniformDecl, `Missing uniform ${uniformDecl}`);
+  }
+  assert.match(shader.frag, /BAYER\s*\[\s*16\s*\]/);
+  assert.match(shader.frag, /\bvnoise\s*\(/);
+});
+
+test('palette.js builds exact ditherPalette and ditherLevels across night, dmg, and day', async () => {
+  const { createPaletteBridge, cssColorToLinearVec3 } = await import('../assets/js/fx/util/palette.js');
+
+  const root = { dataset: { theme: 'dmg' } };
+  const bridge = createPaletteBridge(null, root);
+  try {
+    assert.equal(bridge.tokens.ditherLevels, 4);
+    assert.equal(bridge.tokens.ditherPalette.length, 6);
+    const expectedDmg = ['#0F380F', '#306230', '#8BAC0F', '#9BBC0F'].map((hex) =>
+      cssColorToLinearVec3(hex)
+    );
+    for (let i = 0; i < 4; i += 1) {
+      assert.ok(bridge.tokens.ditherPalette[i].distanceTo(expectedDmg[i]) < 1e-6);
+    }
+
+    root.dataset.theme = 'night';
+    const night = bridge.refresh();
+    assert.equal(night.ditherLevels, 5);
+    assert.equal(night.ditherPalette.length, 6);
+
+    root.dataset.theme = 'day';
+    const day = bridge.refresh();
+    assert.equal(day.ditherLevels, 4);
+    assert.equal(day.ditherPalette.length, 6);
+  } finally {
+    bridge.dispose();
+  }
+});
+
+test('bg-dither.js updates uniforms in-place, tracks scroll/reduced-motion, and disposes cleanly', async () => {
+  const { createPaletteBridge } = await import('../assets/js/fx/util/palette.js');
+  const { create: createBgDither } = await import('../assets/js/fx/scenes/bg-dither.js');
+
+  const prevWindow = globalThis.window;
+  const listeners = new Map();
+  const mockWindow = {
+    scrollY: 400,
+    addEventListener(type, fn) {
+      if (!listeners.has(type)) listeners.set(type, new Set());
+      listeners.get(type).add(fn);
+    },
+    removeEventListener(type, fn) {
+      listeners.get(type)?.delete(fn);
+    },
+    dispatch(type) {
+      for (const fn of listeners.get(type) || []) fn();
+    }
+  };
+  globalThis.window = mockWindow;
+
+  const root = { dataset: { theme: 'night' } };
+  const bridge = createPaletteBridge(null, root);
+
+  try {
+    const bg = createBgDither({
+      renderer: null,
+      size: { width: 320, height: 200 },
+      theme: bridge.tokens,
+      data: { motion: 'full' }
+    });
+    await bg.ready;
+
+    assert.equal(bg.camera.isOrthographicCamera, true);
+    assert.equal(bg.scene.children.length, 1);
+
+    const uniforms = bg.scene.children[0].material.uniforms;
+    const paletteRefs = uniforms.uPalette.value.slice();
+    assert.equal(uniforms.uLevels.value, 5);
+    assert.ok(Math.abs(uniforms.uScroll.value - 400 * 0.0005) < 1e-9);
+    assert.equal(uniforms.uResolution.value.x, 320);
+    assert.equal(uniforms.uResolution.value.y, 200);
+
+    mockWindow.scrollY = 1200;
+    mockWindow.dispatch('scroll');
+    bg.update(3.25, 0.016);
+    assert.equal(uniforms.uTime.value, 3.25);
+    assert.ok(Math.abs(uniforms.uScroll.value - 1200 * 0.0005) < 1e-9);
+
+    bg.resize(90, 185);
+    assert.equal(uniforms.uResolution.value.x, 90);
+    assert.equal(uniforms.uResolution.value.y, 185);
+
+    root.dataset.theme = 'dmg';
+    bridge.refresh();
+    bg.setTheme(bridge.tokens);
+    assert.equal(uniforms.uLevels.value, 4);
+    for (let i = 0; i < 6; i += 1) {
+      assert.equal(uniforms.uPalette.value[i], paletteRefs[i], 'uPalette vectors must be mutated in-place');
+      assert.ok(uniforms.uPalette.value[i].distanceTo(bridge.tokens.ditherPalette[i]) < 1e-6);
+    }
+
+    bg.setMotion('reduced');
+    mockWindow.scrollY = 2400;
+    mockWindow.dispatch('scroll');
+    bg.update(5.0, 0.016);
+    assert.equal(uniforms.uTime.value, 0);
+    assert.equal(uniforms.uScroll.value, 0);
+
+    assert.equal(listeners.get('scroll')?.size || 0, 1);
+    bg.dispose();
+    assert.equal(listeners.get('scroll')?.size || 0, 0);
+    assert.equal(bg.scene.children.length, 0);
+  } finally {
+    bridge.dispose();
+    globalThis.window = prevWindow;
+  }
 });
