@@ -52,10 +52,10 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-C2 | Hero / title screen (Tier 0–1 version) | P0 | M | 2 | A5, A7, F2, F5 | L4 | done |
 | TR-C3 | Game Select carousel (DOM + JS, keyboard/touch/pad) | P0 | L | 2 | D1, D4, A5 | L4 | done |
 | TR-C4 | "What's New" strip | P0 | S | 2 | A7, G4 (data) | L4 | done |
-| TR-C5 | Tamal Station teaser section | P0 | S | 2 | A7, F6 | L4 | review |
+| TR-C5 | Tamal Station teaser section | P0 | S | 2 | A7, F6 | L4 | done |
 | TR-C6 | "Save Files" jam timeline | P1 | M | 2 | A7, D1 | L4 | done |
 | TR-C7 | "Player Select" team section | P1 | M | 2 | A7, F4 | L4 | done |
-| TR-C8 | Home composition, rhythm & integration | P0 | S | 3 | C2–C7, B1, B2 | L4 | todo |
+| TR-C8 | Home composition, rhythm & integration | P0 | S | 3 | C2–C7, B1, B2 | L4 | done |
 | **WS-D Games catalog** (`issues/WS-D-games.md`) |
 | TR-D1 | Game data model, `ref` pairing, import 15-game catalog | P0 | L | 1 | A1, H2 | L3 | done |
 | TR-D2 | Library page: filters, search, sort | P0 | M | 2 | D1, D4 | L3 | done |

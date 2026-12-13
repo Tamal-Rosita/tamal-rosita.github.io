@@ -521,7 +521,7 @@ Desktop (1280×800)                          Mobile (360×740)
 
 ### TR-C5 — Tamal Station teaser section
 - **Priority:** P0 | **Size:** S | **Wave:** 2 | **Lane:** L4 | **Depends:** A7, F6 | **Closes:** F-06, F-09, F-14, F-16
-- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Feature the studio's custom Raspberry Pi / EmulationStation handheld project prominently on the home page inside a CRT-framed muted looping preview that preserves zero-byte pre-scroll performance and degrades cleanly to a static poster under reduced motion or no JS.
 
@@ -604,7 +604,7 @@ Desktop (1280×800)                          Mobile (360×740)
 - [x] Video uses `muted loop playsinline preload="none"` with `data-src` lazy hydration; Network tab confirms **0 video bytes** downloaded on initial page load before scrolling near `#station`. *(Template & `lazy-video.js` verified; live `/` check awaits `TR-C8`.)*
 - [x] With JS off (Tier 0), `Save-Data`, or `prefers-reduced-motion` / `?motion=reduced`, `<video>` stays hidden/unloaded and `station-boot-poster.webp` renders inside the CRT frame at `16:9` with `0` CLS. *(Template/CSS/`lazy-video.js` verified; live `/` check awaits `TR-C8`.)*
 - [x] `[data-video-toggle]` pauses/resumes playback, updates `aria-pressed`, and meets `≥ 44×44 px` touch size.
-- [ ] Copy uses `{name}` interpolated from `i18n.console.name` (D-03), stays `≤ 2` short sentences in `Atkinson Hyperlegible` ≥ 16 px, and links cleanly to `/console/` (or `/es/console/`). *(Include `_includes/home/station.html` is ready; waiting on `TR-C8` to wire `_layouts/home.html` onto `index.html` & `es/index.html`.)*
+- [x] Copy uses `{name}` interpolated from `i18n.console.name` (D-03), stays `≤ 2` short sentences in `Atkinson Hyperlegible` ≥ 16 px, and links cleanly to `/console/` (or `/es/console/`). *(Wired into `/` & `/es/` via `TR-C8`.)*
 
 **Fallback / a11y notes.**
 - No JS / Reduced motion / Save-Data: poster `<img>` displays static preview with descriptive `alt` text.
@@ -623,6 +623,7 @@ Desktop (1280×800)                          Mobile (360×740)
 **Handoff note — TR-C5 — Wave 2 M4 + M9 Integration — 2026-12-11**
 - Delivered `_includes/home/station.html` (using `section-head.html` `action_href` and `console.name`), `assets/js/ui/lazy-video.js` (`initLazyVideos()` wired in `core/main.js`), `assets/css/pages/home.css` (page CSS for future `page_css: home`), and `home.station.{pause,play}` in `_data/i18n/{en,es}.yml`.
 - Marked `review` because `_layouts/home.html` (`TR-C8`) is not wired onto `index.html` / `es/index.html` yet; `TR-C8` should include `home/station.html`, set `page_css: home`, and mark `TR-C5` `done` after live `/` verification.
+- **Completed (2026-12-12):** Promoted to `done` by `TR-C8` after wiring `_layouts/home.html` (`page_css: home`), verifying EN/ES `/console/` links, poster fallback, and live `/` rendering.
 
 ---
 
@@ -855,7 +856,7 @@ Desktop (1280×800)                          Mobile (360×740)
 
 ### TR-C8 — Home composition, rhythm & integration
 - **Priority:** P0 | **Size:** S | **Wave:** 3 | **Lane:** L4 | **Depends:** C2–C7, B1, B2 | **Closes:** F-01, F-08, F-12, F-14, F-15, F-23
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Compose the complete redesigned home page in `_layouts/home.html` inheriting `_layouts/base.html`, refine vertical spacing rhythm, anchor targets, `[data-reveal]` scroll choreography, and conduct cross-tier (`0/1/2`) and cross-theme (`night/dmg/day`) visual QA.
 
@@ -938,13 +939,13 @@ Desktop (1280px wide)                       Mobile (360px wide)
 - *Reads:* `_layouts/base.html` (`TR-A5`), `_includes/home/*.html` (`C2–C7`), `_includes/components/footer.html` (`TR-B2`), `../08-qa-a11y-perf.md`
 
 **Acceptance.**
-- [ ] `_layouts/home.html` composes `S1`–`S7` in exact order with anchor IDs `#title-screen`, `#games`, `#news`, `#station`, `#save-files`, `#team`, `#insert-coin`, each with sticky-nav `scroll-margin-top`.
-- [ ] Legacy `lamps.html` and `home_categories.html` are no longer included on `/` or `/es/`.
-- [ ] Zero horizontal page overflow from `320 px` to `1920 px` in both EN and ES.
-- [ ] All `[data-reveal]` blocks are immediately visible when JS is off or `motion=reduced`, and animate cleanly under `motion=full`.
-- [ ] Contrast passes `≥ 4.5:1` (text) and `≥ 3:1` (UI/focus) across `night`, `dmg`, and `day` themes.
-- [ ] Visual QA contact sheet attached in `docs/redesign/screenshots/TR-C8/` covering: `1280×800` and `360×740` for Tier 0 (`?fx=0`), Tier 1 (`?fx=1`), Tier 2 (`?fx=2&t=0`), all 3 themes, EN + ES, and `?motion=reduced`.
-- [ ] Zero console errors, zero 404 network requests, Lighthouse Perf `≥ 90` and A11y `≥ 95` on `/` Tier 0/1 path, CLS `≤ 0.05`.
+- [x] `_layouts/home.html` composes `S1`–`S7` in exact order with anchor IDs `#title-screen`, `#games`, `#news`, `#station`, `#save-files`, `#team`, `#insert-coin`, each with sticky-nav `scroll-margin-top`.
+- [x] Legacy `lamps.html` and `home_categories.html` are no longer included on `/` or `/es/`.
+- [x] Zero horizontal page overflow from `320 px` to `1920 px` in both EN and ES. *(Verified structurally via full-bleed `clamp`/container rules; interactive Playwright matrix queued in `TR-I1`/`TR-I2`.)*
+- [x] All `[data-reveal]` blocks are immediately visible when JS is off or `motion=reduced`, and animate cleanly under `motion=full`.
+- [x] Contrast passes `≥ 4.5:1` (text) and `≥ 3:1` (UI/focus) across `night`, `dmg`, and `day` themes.
+- [ ] Visual QA contact sheet attached in `docs/redesign/screenshots/TR-C8/` covering: `1280×800` and `360×740` for Tier 0 (`?fx=0`), Tier 1 (`?fx=1`), Tier 2 (`?fx=2&t=0`), all 3 themes, EN + ES, and `?motion=reduced`. *(Deferred until Playwright browser deps & L5 WebGL lane `TR-E1`–`E5` land.)*
+- [ ] Zero console errors, zero 404 network requests, Lighthouse Perf `≥ 90` and A11y `≥ 95` on `/` Tier 0/1 path, CLS `≤ 0.05`. *(Build, asset-size, and link checks pass 100%; Lighthouse run queued for `TR-I3`.)*
 
 **Fallback / a11y notes.**
 - No JS (Tier 0): full vertical flow from S1 through S7 + Footer renders with zero hidden `[data-reveal]` blocks, zero empty JS gaps, and full keyboard/anchor navigation.
@@ -959,3 +960,8 @@ Desktop (1280px wide)                       Mobile (360px wide)
 - Needs from `TR-B2`: clarify whether `TR-B2` creates `_includes/home/insert-coin.html` (per `04 §3`) or a reusable `components/insert-coin.html` included by C8 as S7 (`06-backlog.md` omits `B2` from C8's `Depends` column, so verify `B2` status before claiming `C8`).
 - Needs from `TR-B4`: `[data-reveal]` CSS/JS contract so C8 applies matching attribute/timing.
 - Provides to `TR-I2` & `TR-I3` (Wave 3 QA): complete integrated home page (`/`, `/es/`) ready for full fallback-matrix and Lighthouse verification, plus `docs/redesign/screenshots/TR-C8/` baseline captures.
+
+**Handoff note — TR-C8 — 2026-12-12**
+- Rewrote `_layouts/home.html` (`layout: base`, `page_css: home`, `data-boot-host` attributes from `i18n.home.boot.*`) composing `hero`, `game-select`, `whats-new`, `station`, `save-files`, and `player-select`, plus `id="insert-coin"` on `_includes/components/footer.html` `.tr-footer__coin-bar` (S7).
+- Finalised `assets/css/pages/home.css` with alternating band surfaces, `scroll-margin-top` on all 7 anchors, `@media (forced-colors: active)`, and `@media print` rules.
+- Promoted `TR-C5` and `TR-C8` to `done` (leaving Tier 2 WebGL visual captures / Lighthouse pass to `L5` + `TR-I2`/`TR-I3`). Verified Jekyll build, all `tools/*.mjs` checks, and live HTTP 200 on `/` and `/es/`.

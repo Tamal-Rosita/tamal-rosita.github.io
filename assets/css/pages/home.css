@@ -868,7 +868,43 @@
     transform: none;
   }
 
+  /* ── TR-C8: Home composition, band rhythm, anchors, print & forced-colors ── */
+  .tr-home > .tr-section {
+    max-width: none;
+    padding-inline: max(var(--tr-gutter), calc((100% - var(--tr-max)) / 2));
+    padding-block: clamp(2.5rem, 7vh, 5rem);
+    border-top: var(--tr-px) solid var(--tr-border);
+  }
+
+  .tr-home > .tr-section:nth-of-type(even) {
+    background: color-mix(in srgb, var(--tr-surface) 38%, var(--tr-bg));
+  }
+
+  #title-screen,
+  #games,
+  #news,
+  #station,
+  #save-files,
+  #team,
+  #insert-coin {
+    scroll-margin-top: calc(var(--tr-nav-h) + var(--tr-space-4));
+  }
+
   @media (forced-colors: active) {
+    .tr-home > .tr-section:nth-of-type(even) {
+      background: Canvas;
+    }
+
+    .tr-home > .tr-section {
+      border-top-color: CanvasText;
+    }
+
+    .tr-hero__canvas,
+    .tr-hero__steam,
+    .tr-hero::before {
+      display: none !important;
+    }
+
     .tr-save-files__pin::before {
       background: CanvasText;
     }
@@ -902,6 +938,18 @@
   }
 
   @media print {
+    .tr-home > .tr-section {
+      background: transparent !important;
+      border-top: 1px solid #000;
+      padding-block: 1.5rem;
+    }
+
+    .tr-hero__canvas,
+    .tr-hero__steam,
+    .tr-hero__hint {
+      display: none !important;
+    }
+
     .tr-save-files__controls {
       display: none !important;
     }

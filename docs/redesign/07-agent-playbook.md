@@ -21,7 +21,7 @@
 branch:  tr/<ID>-<slug>              (from redesign)         e.g. tr/TR-A2-css-architecture
 commits: <ID>: <imperative summary>                           e.g. "TR-A2: add tokens.css and theme layers"
 PR:      into redesign, title "<ID> — <title>", body = checklist below
-merge:   squash (or --no-ff); the issue's Status → done; 06 table row → done
+merge:   ff-only if single commit on branch (keeps linear history); squash/--no-ff for multi-commit lane merges; update Status → done in both places
 ```
 
 > **Branch note (D-01):** Because the integration branch is named `redesign`, Git cannot create `redesign/*` sub-branches (`refs/heads/redesign` is a file). Always branch per-issue work as `tr/<ID>-<slug>`.
