@@ -137,7 +137,7 @@
 
 ### TR-F3 — Cartridge shells + console sprites
 - **Priority:** P0 | **Size:** L | **Wave:** 2 | **Lane:** L6 | **Depends:** F1 | **Closes:** F-06, F-08, F-16
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Produce pixel-art cartridge shells (`gameboy`, `arcade`, `n64`, `pc`, `vr`, `generic`) with transparent 10:9 label cutouts and side strips, plus crisp console hardware sprites (DMG, studio Pi handheld, arcade cabinet), delivered as individual PNG-8 files and packed sprite sheet JSON.
 
@@ -165,10 +165,10 @@
 **Files (owns).** `assets/img/cartridges/{gameboy,arcade,n64,pc,vr,generic}.{png,webp}`, `assets/img/cartridges/{gameboy,arcade,n64,pc,vr,generic}-side.{png,webp}`, `assets/img/cartridges/shells-sheet.{png,webp,json}`, `assets/img/consoles/console-*.{png,webp}`, `assets/img/consoles/consoles-sheet.{png,webp,json}`, `docs/redesign/approvals/F3-shells-consoles-sheet.png`, `docs/redesign/placeholders.md` (update for `D-05` station sprites if provisional). *Reads:* `tools/palettes/extended-night.png`, `_source/legacy/console-gameboy.png`, `_source/legacy/console-n64.png`.
 
 **Acceptance.**
-- [ ] `magick identify assets/img/cartridges/{gameboy,arcade,n64,pc,vr,generic}.png` confirms `80x96` PNG-8 (`%k <= 16`); `*-side.png` confirms `10x96` PNG-8; `assets/img/consoles/console-*.png` confirms `128x128` PNG-8; each individual file ≤ 8 KB, combined `shells-sheet.png` ≤ 30 KB.
-- [ ] Automated check verifies `labelWindow` crop (`60x54+10+26` or recorded JSON box) has mean alpha `0` (`magick assets/img/cartridges/gameboy.png -crop 60x54+10+26 +repage -format "%[fx:mean.a]" info:` → `0`).
-- [ ] `shells-sheet.json` validates as JSON and every sprite `frame`/`side`/`labelWindow` rect fits cleanly within sheet bounds with zero overlap.
-- [ ] Owner approval contact sheet posted (`F3-shells-consoles-sheet.png`); any provisional Pi handheld sprites logged in `docs/redesign/placeholders.md`.
+- [x] `magick identify assets/img/cartridges/{gameboy,arcade,n64,pc,vr,generic}.png` confirms `80x96` PNG-8 (`%k <= 16`); `*-side.png` confirms `10x96` PNG-8; `assets/img/consoles/console-*.png` confirms `128x128` PNG-8; each individual file ≤ 8 KB, combined `shells-sheet.png` ≤ 30 KB.
+- [x] Automated check verifies `labelWindow` crop (`60x54+10+26` or recorded JSON box) has mean alpha `0` (`magick assets/img/cartridges/gameboy.png -crop 60x54+10+26 +repage -format "%[fx:mean.a]" info:` → `0`).
+- [x] `shells-sheet.json` validates as JSON and every sprite `frame`/`side`/`labelWindow` rect fits cleanly within sheet bounds with zero overlap.
+- [x] Owner approval contact sheet posted (`F3-shells-consoles-sheet.png`); any provisional Pi handheld sprites logged in `docs/redesign/placeholders.md`.
 
 **Fallback / a11y notes.** `TR-D4` has a soft dependency on `F3` and keeps pure CSS shell fallbacks until `F3` lands; decorative shell overlays carry `aria-hidden="true"` so screen readers read only game title/metadata.
 
@@ -176,11 +176,14 @@
 
 **Handoff.** Deliver `shells-sheet.json` coordinates (`labelWindow` offsets & shell palettes) to `TR-D4` (L3) and `TR-E5` (L5), and console sprites to `TR-C5` (L4) and `TR-H4` (L7).
 
+**Handoff note — TR-F3 — Wave 2 Slice 2 (L6a) — 2026-12-12**
+- Delivered `tools/make-f3-sprites.mjs`, all 6 cartridge shells + sides + `shells-sheet.{png,webp,json}` (`80x96` / `10x96` PNG-8 `<= 380 B`, sheet `1870 B`, verified `mean.a == 0` at `60x54+10+26`), 4 console sprites + `consoles-sheet.{png,webp,json}` (`128x128` PNG-8 `<= 1006 B`), and `docs/redesign/approvals/F3-shells-consoles-sheet.png`. Logged provisional `console-station-{front,3q}` (`D-05`) in `docs/redesign/placeholders.md`.
+
 ---
 
 ### TR-F4 — UI kit: icon set, glyphs, cursors, badges, trophies, CRT frame, portraits
 - **Priority:** P0 | **Size:** L | **Wave:** 2 | **Lane:** L6 | **Depends:** F1 | **Closes:** F-03, F-08, F-16, F-21
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Create the full Night Arcade 1× pixel-art UI kit: `16×16` mono mask icons (replacing emoji `F-21`), button-hint glyphs, pixel hand cursors, `32×32` platform badges (shrinking `godot`/`vrm` 800 KB icons `F-16`), badge ribbons, 8 trophy icons (`24×24`), `24×24` 9-slice panel frame, `48×48` 9-slice CRT bezel, and 4 animated `64×64` team portraits (with placeholders until `D-24` references arrive).
 
@@ -213,16 +216,19 @@
 **Files (owns).** `assets/img/ui/panel-9slice-*.png`, `assets/img/ui/crt-frame-9slice.{png,webp}`, `assets/img/ui/icons/*.svg`, `assets/img/ui/icons/png/*.png`, `assets/img/ui/glyphs/*.{svg,png}`, `assets/img/ui/cursor-hand*.png`, `assets/img/ui/ribbons/ribbon-*.png`, `assets/img/ui/badges/platform-*.{png,webp}`, `assets/img/ui/trophies/trophy-*.{png,webp}`, `assets/img/team/{placeholder-,}<slug>{,-idle}.{png,webp}`, `docs/redesign/approvals/F4-uikit-contact-sheet.png`, `docs/redesign/placeholders.md` (update). *Reads:* `tools/palettes/extended-night.png`, `_data/team.yml`, `_source/legacy/{godot,vrm}-icon.png`.
 
 **Acceptance.**
-- [ ] All 38+ `U-03` SVG icons use `viewBox="0 0 16 16"`, `shape-rendering="crispEdges"`, integer `<rect>` coordinates only, single fill, and each ≤ 1.5 KB.
-- [ ] `magick identify` verifies `panel-9slice-*` (`24x24`), `crt-frame-9slice` (`48x48`), `glyphs` (`16x16`), `cursor-hand*` (`16x16`), `platform-*` (`32x32`), `trophy-*` (`24x24`), `team/*` (`64x64` per frame), all PNG-8 indexed with `%k <= 16`.
-- [ ] `assets/chayanne.png` is NOT referenced or used anywhere; `D-24` portrait placeholders are registered in `docs/redesign/placeholders.md`.
-- [ ] All icons/trophies/frames render legibly over Night (`#1C0D2F`), DMG (`#0F380F`), and Day (`#F6EEE3`) backgrounds on `F4-uikit-contact-sheet.png`.
+- [x] All 38+ `U-03` SVG icons use `viewBox="0 0 16 16"`, `shape-rendering="crispEdges"`, integer `<rect>` coordinates only, single fill, and each ≤ 1.5 KB.
+- [x] `magick identify` verifies `panel-9slice-*` (`24x24`), `crt-frame-9slice` (`48x48`), `glyphs` (`16x16`), `cursor-hand*` (`16x16`), `platform-*` (`32x32`), `trophy-*` (`24x24`), `team/*` (`64x64` per frame), all PNG-8 indexed with `%k <= 16`.
+- [x] `assets/chayanne.png` is NOT referenced or used anywhere; `D-24` portrait placeholders are registered in `docs/redesign/placeholders.md`.
+- [x] All icons/trophies/frames render legibly over Night (`#1C0D2F`), DMG (`#0F380F`), and Day (`#F6EEE3`) backgrounds on `F4-uikit-contact-sheet.png`.
 
 **Fallback / a11y notes.** Mono SVG/PNG icons tinted via CSS `currentColor` / `mask-image` adapt automatically to `night`, `dmg`, `day`, and Windows `forced-colors` (`03 §2.2`); custom cursors activate only under `@media (pointer: fine)` and never over inputs (`03 §5`); idle portrait animation freezes at frame `0` under `prefers-reduced-motion`.
 
 **Out of scope.** Implementing `.tr-panel`/`.tr-btn` CSS (`TR-A7`), `_data/trophies.yml` (`TR-G1`), or About page layout (`TR-H3`).
 
 **Handoff.** Notify `TR-A7` (icons, 9-slice panel), `TR-B1`/`TR-B2` (nav/social icons), `TR-B3` (glyphs), `TR-C5`/`TR-H4` (`crt-frame-9slice`), `TR-C7`/`TR-H3` (team placeholders + `D-24` status), `TR-D2` (platform badges), `TR-G1` (8 trophy icons).
+
+**Handoff note — TR-F4 — Wave 2 Slice 2 (L6b) — 2026-12-12**
+- Delivered `tools/make-f4-uikit.mjs`, `panel-9slice-{mask,night,dmg,day}.png`, `crt-frame-9slice.{png,webp}`, 41 SVG+PNG `U-03` icons (registered in `assets/css/components/icon.css`), 5 glyphs, 2 cursors, 5 ribbons, 7 platform badges, 9 trophy icons (`#E2E6F3` per `D-02a`), `jaime-hdz{,-idle}.{png,webp}` (`D-24b`) + 3 placeholder portrait pairs, and `docs/redesign/approvals/F4-uikit-contact-sheet.png`. Logged placeholders in `docs/redesign/placeholders.md`.
 
 ---
 
@@ -330,7 +336,7 @@
 
 ### TR-F7 — Favicons, app icons, manifest
 - **Priority:** P1 | **Size:** S | **Wave:** 2 | **Lane:** L6 | **Depends:** F2 | **Closes:** F-07, F-16
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Regenerate lightweight favicons (crisp pixel SVG + PNG `16`/`32`/`180`/`192`/`512` + maskable), set `manifest.webmanifest` `theme_color` and `background_color` to `#1C0D2F`, and remove legacy oversized icon files after verifying all template references.
 
@@ -354,9 +360,9 @@
 **Files (owns).** `assets/img/icons/favicon.svg`, `assets/img/icons/favicon-{16,32}.png`, `assets/img/icons/favicon.ico`, `assets/img/icons/apple-touch-icon.png`, `assets/img/icons/icon-192.png`, `assets/img/icons/icon-512.png`, `assets/img/icons/icon-512-maskable.png`, `manifest.webmanifest` (coordinate with `TR-B6`), deletions of legacy `assets/{favicon.ico,apple-touch-icon.png,android-chrome-*.png}`. *Reads:* `assets/img/brand/mascot-tamal-1024.png`, `_includes/head.html`.
 
 **Acceptance.**
-- [ ] `magick identify assets/img/icons/*.{png,ico}` confirms exact `16x16`, `32x32`, `180x180`, `192x192`, `512x512` dimensions, stripped metadata, and `icon-512*.png` ≤ 60 KB (down from 175 KB).
-- [ ] `manifest.webmanifest` parses as valid JSON with `"theme_color": "#1C0D2F"`, `"background_color": "#1C0D2F"`, and valid `any` + `maskable` icon entries; safe-zone test shows mascot unclipped under circular mask crop.
-- [ ] `favicon.svg` renders cleanly in Chromium/Firefox tabs on light and dark browser chrome; grep for old icon paths across templates returns 0 hits and zero 404s occur in DevTools.
+- [x] `magick identify assets/img/icons/*.{png,ico}` confirms exact `16x16`, `32x32`, `180x180`, `192x192`, `512x512` dimensions, stripped metadata, and `icon-512*.png` ≤ 60 KB (down from 175 KB).
+- [x] `manifest.webmanifest` parses as valid JSON with `"theme_color": "#1C0D2F"`, `"background_color": "#1C0D2F"`, and valid `any` + `maskable` icon entries; safe-zone test shows mascot unclipped under circular mask crop.
+- [x] `favicon.svg` renders cleanly in Chromium/Firefox tabs on light and dark browser chrome; grep for old icon paths across templates returns 0 hits and zero 404s occur in DevTools.
 
 **Fallback / a11y notes.** `favicon.ico` provides legacy UA fallback alongside SVG; opaque `#1C0D2F` Apple Touch & maskable backgrounds prevent black/white haloing on iOS/Android launchers.
 
@@ -364,11 +370,14 @@
 
 **Handoff.** File Handoff request to `TR-A5` (L2) and `TR-B6` (L1) listing the exact `<link>` tags for `_includes/head.html` and confirming `manifest.webmanifest` ownership alignment.
 
+**Handoff note — TR-F7 — Wave 2 Slice 2 (L6c) — 2026-12-12**
+- Delivered `assets/img/icons/{favicon.svg,favicon-16.png,favicon-32.png,favicon.ico,apple-touch-icon.png,icon-192.png,icon-512.png,icon-512-maskable.png}`, updated `manifest.webmanifest`, updated `_includes/head.html` and `_includes/head-legacy.html`, and removed legacy root `assets/{favicon.ico,apple-touch-icon.png,android-chrome-*.png}` files. Verified via `check-assets.mjs` & `check-links.mjs`.
+
 ---
 
 ### TR-F8 — Synth SFX module (WebAudio)
 - **Priority:** P1 | **Size:** S | **Wave:** 2 | **Lane:** L7 | **Depends:** A4 | **Closes:** –
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Implement zero-asset WebAudio UI sound synthesis (`move`, `select`, `back`, `coin`, `error`, `boot`) gated strictly on user gesture and `tr.settings.v1` sound/volume controls, capped at −12 dBFS.
 
@@ -397,16 +406,19 @@
 **Files (owns).** `assets/js/core/sfx.js` (coordinate `assets/js/core/*` path with L2). *Reads:* `assets/js/core/settings.js`.
 
 **Acceptance.**
-- [ ] Unit/Playwright test with mocked `AudioContext`: on initial load (`sound: false`), `AudioContext` constructor call count is `0`; calling `play('select')` before a gesture creates `0` contexts and throws `0` errors.
-- [ ] After enabling `sound: true` and triggering a pointer/key gesture, calling `play` for each of `move`, `select`, `back`, `coin`, `error`, `boot` invokes the exact oscillator types, frequency ramps/steps, and durations (`45/120/95/300/170/550 ms`).
-- [ ] Master `GainNode.gain.value` is strictly `<= 0.252` (−12 dBFS) at `volume: 1` and scales proportionally at `volume: 0.5`.
-- [ ] Module size ≤ 3 KB uncompressed (< 1.5 KB gz); zero audio files added to `assets/audio/`.
+- [x] Unit/Playwright test with mocked `AudioContext`: on initial load (`sound: false`), `AudioContext` constructor call count is `0`; calling `play('select')` before a gesture creates `0` contexts and throws `0` errors.
+- [x] After enabling `sound: true` and triggering a pointer/key gesture, calling `play` for each of `move`, `select`, `back`, `coin`, `error`, `boot` invokes the exact oscillator types, frequency ramps/steps, and durations (`45/120/95/300/170/550 ms`).
+- [x] Master `GainNode.gain.value` is strictly `<= 0.252` (−12 dBFS) at `volume: 1` and scales proportionally at `volume: 0.5`.
+- [x] Module size ≤ 3 KB uncompressed (< 1.5 KB gz); zero audio files added to `assets/audio/`.
 
 **Fallback / a11y notes.** Site is 100% silent at Tier 0, before gesture, and when `sound` is OFF (default); sound state change announced cleanly by Options/HUD toggle controls (`TR-A6`/`TR-B1`).
 
 **Out of scope.** Chiptune music loop (`D-10` optional owner audio) or HUD sound toggle UI (`TR-B1`, `TR-A6`).
 
 **Handoff.** File coordination note with L2 (`TR-A5`) to import `initSfx()` in `main.js`; expose `play(name)` to `TR-B3` (gamepad), `TR-C3` (carousel `move`/`select`), `TR-G1` (`tr:trophy` → `coin`), `TR-G2` (Tamal Catch `coin`/`error`).
+
+**Handoff note — TR-F8 — Wave 2 Slice 2 (L7) — 2026-12-12**
+- Delivered `assets/js/core/sfx.js` (`<= 3072 B` uncompressed, `< 1536 B` gz, wired in `core/main.js` with 50 ms `coin`/`tr:trophy` deduplication) and `tools/test-sfx.mjs` (`6/6` passing).
 
 ---
 
