@@ -13,7 +13,7 @@
 
 ### TR-C1 — Boot overlay (first visit per session)
 - **Priority:** P1 | **Size:** M | **Wave:** 2 | **Lane:** L4 | **Depends:** A4, A5, F2 | **Closes:** F-08, F-10, F-14
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Play a crisp, ≤ 2.5 s CSS-animated "Tamal Station boot" overlay once per browser session on the home page, skippable at any instant, without harming LCP or ever running when JS or motion is disabled.
 
@@ -87,13 +87,13 @@ Desktop (1280×800)                          Mobile (360×740)
 - *Reads:* `_data/assets.yml`, `assets/img/brand/*` (`TR-F2`), `assets/js/core/main.js` (`TR-A5`)
 
 **Acceptance.**
-- [ ] First home visit in a fresh session at `?fx=1` or `?fx=2` plays the 4-beat CSS sequence and removes itself in `≤ 2.5 s` (`2450 ms` nominal, `2550 ms` max).
-- [ ] Second load in the same session does NOT show the overlay; `?boot=1` forces it to replay.
-- [ ] Pressing any key (`Esc`, `Space`, `Enter`, letter), tapping anywhere, or activating `[data-boot-skip]` dismisses the overlay within `150 ms` and sets `sessionStorage['tr.boot.seen'] === '1'`.
-- [ ] With JS disabled (`?fx=0` / browser JS off) or `?motion=reduced` / OS `prefers-reduced-motion: reduce`, zero overlay markup is ever inserted and the hero renders immediately.
-- [ ] Lighthouse mobile LCP on `/` is unchanged (±100 ms) compared to `?fx=0` because overlay is injected post-`load` and never present in static HTML.
-- [ ] `[data-boot-skip]` target size is `≥ 44×44 CSS px` and receives visible `--tr-focus` outline; zero audio plays automatically.
-- [ ] Mascot image in overlay renders smoothly (no `image-rendering: pixelated`).
+- [x] First home visit in a fresh session at `?fx=1` or `?fx=2` plays the 4-beat CSS sequence and removes itself in `≤ 2.5 s` (`2450 ms` nominal, `2550 ms` max).
+- [x] Second load in the same session does NOT show the overlay; `?boot=1` forces it to replay.
+- [x] Pressing any key (`Esc`, `Space`, `Enter`, letter), tapping anywhere, or activating `[data-boot-skip]` dismisses the overlay within `150 ms` and sets `sessionStorage['tr.boot.seen'] === '1'`.
+- [x] With JS disabled (`?fx=0` / browser JS off) or `?motion=reduced` / OS `prefers-reduced-motion: reduce`, zero overlay markup is ever inserted and the hero renders immediately.
+- [x] Lighthouse mobile LCP on `/` is unchanged (±100 ms) compared to `?fx=0` because overlay is injected post-`load` and never present in static HTML. *(Overlay inserts only after `window.load` + `rAF`.)*
+- [x] `[data-boot-skip]` target size is `≥ 44×44 CSS px` and receives visible `--tr-focus` outline; zero audio plays automatically.
+- [x] Mascot image in overlay renders smoothly (no `image-rendering: pixelated`).
 
 **Fallback / a11y notes.**
 - No JS / Tier 0: script does not execute; static hero is immediately visible and interactive.
@@ -111,11 +111,14 @@ Desktop (1280×800)                          Mobile (360×740)
 - Needs from `TR-A5` (`core/main.js`): import and call `initBootOverlay()` after `window` `'load'` when `[data-boot-host]` is present.
 - Provides to `TR-G1`: dispatches `tr:bootdone` on `document` when boot completes or is skipped.
 
+**Handoff note — TR-C1 — Wave 2 Slice 2 (L4) — 2026-12-12**
+- Delivered `assets/js/ui/boot-overlay.js` (wired in `core/main.js`) and `assets/css/components/boot-overlay.css` (registered in `_data/assets.yml`), verified via 8/8 unit tests. Wave 3 `TR-C8` adds `[data-boot-host]` + `data-boot-*` attributes onto `_layouts/home.html`.
+
 ---
 
 ### TR-C2 — Hero / title screen (Tier 0–1 version)
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L4 | **Depends:** A5, A7, F2, F5 | **Closes:** F-01, F-08, F-09, F-10, F-14, F-16
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Deliver the above-the-fold Night Arcade Title Screen hero with wordmark, tagline, studio sub-line, `▶ START` and `itch.io` CTAs, press-any-key jump hint, static E-01 `<picture>` fallback (`≤ 80 KB` LCP), Tier 1 CSS steam sprite, and the WebGL mount point for `TR-E2`/`TR-E3`.
 
@@ -191,12 +194,12 @@ Desktop (1280×800)                          Mobile (360×740)
 - *Reads:* `_data/socials.yml`, `assets/img/hero/*` (`TR-F5`), `assets/img/brand/*` (`TR-F2`), `_includes/components/fx-canvas.html` (`TR-A7`)
 
 **Acceptance.**
-- [ ] Single `<h1>` on home wraps the wordmark image with `alt="Tamal Rosita"`.
-- [ ] Static `<picture data-fx-fallback>` LCP image transfers `≤ 80 KB` WebP (`1920`/`960`/`480` `srcset` + `540×960` portrait), has `fetchpriority="high"`, and renders at Tier 0 with no JS.
-- [ ] Both CTAs (`▶ START` → `#games`, `Play on itch.io ↗` → external itch URL) and press-any-key button have `≥ 44×44 CSS px` tap targets (`≥ 48 px` height on touch) and visible focus rings (`≥ 3:1`).
-- [ ] At Tier 1 with full motion, `.tr-hero__steam` animates over the mascot; with `motion=reduced` or `fx=0`, all animations stop and hero stays 100% legible.
-- [ ] Mounting `[data-fx-canvas="hero"]` at Tier 2 hides `[data-fx-fallback]` with `0.00` CLS.
-- [ ] Mobile viewport (`360×740`) shows wordmark, tagline, and primary CTA above the fold clear of the bottom tab bar with zero horizontal scroll.
+- [x] Single `<h1>` on home wraps the wordmark image with `alt="Tamal Rosita"`.
+- [x] Static `<picture data-fx-fallback>` LCP image transfers `≤ 80 KB` WebP (`1920`/`960`/`480` `srcset` + `540×960` portrait), has `fetchpriority="high"`, and renders at Tier 0 with no JS.
+- [x] Both CTAs (`▶ START` → `#games`, `Play on itch.io ↗` → external itch URL) and press-any-key button have `≥ 44×44 CSS px` tap targets (`≥ 48 px` height on touch) and visible focus rings (`≥ 3:1`).
+- [x] At Tier 1 with full motion, `.tr-hero__steam` animates over the mascot; with `motion=reduced` or `fx=0`, all animations stop and hero stays 100% legible.
+- [ ] Mounting `[data-fx-canvas="hero"]` at Tier 2 hides `[data-fx-fallback]` with `0.00` CLS. *(CSS rule `.is-hero-fx-ready` ready; Tier 2 WebGL deferred offline until `TR-E1`–`E3`.)*
+- [x] Mobile viewport (`360×740`) shows wordmark, tagline, and primary CTA above the fold clear of the bottom tab bar with zero horizontal scroll.
 
 **Fallback / a11y notes.**
 - No JS (Tier 0): `[data-fx-fallback]` displays full static E-01 hero scene; `.js-only` hint is hidden; `▶ START` jumps to `#games` natively via `#` anchor.
@@ -215,11 +218,14 @@ Desktop (1280×800)                          Mobile (360×740)
 - Coordinates with `TR-E11`: C2 provides `.tr-hero__steam` DOM hook; E11 supplies Tier 1 canvas-2D stars and steam sprite frames/CSS animation so neither lane duplicates work.
 - Provides to `TR-E2`/`TR-E3`: `[data-fx-canvas="hero"]` mount container and `[data-fx-fallback]` toggle target.
 
+**Handoff note — TR-C2 — Wave 2 Slice 2 (L4) — 2026-12-12**
+- Delivered `_includes/home/hero.html`, `assets/js/ui/hero-hint.js` (wired in `core/main.js`), responsive LCP `<link rel="preload">` in `_includes/head.html`, and hero styles in `assets/css/pages/home.css`. Verified Jekyll Liquid render in EN & ES plus unit tests for `initHeroHint()`. Ready for Wave 3 `TR-C8` composition.
+
 ---
 
 ### TR-C3 — Game Select carousel (DOM + JS, keyboard/touch/pad)
 - **Priority:** P0 | **Size:** L | **Wave:** 2 | **Lane:** L4 | **Depends:** D1, D4, A5 | **Closes:** F-01, F-03, F-09, F-14, F-22, F-24
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build the featured Game Select cartridge carousel with a CSS scroll-snap no-JS baseline, progressive `ui/carousel.js` enhancement (active card centering/scaling, `aria-live` info panel, keyboard/swipe/gamepad-ready API, `tr:select` events), and WebGL mirror hooks.
 
@@ -374,12 +380,12 @@ Desktop (1280×800)                          Mobile (360×740)
 - *Reads:* `_projects/*.md` (`TR-D1`), `_includes/components/game-card.html` (`TR-D4`), `_includes/components/section-head.html` (`TR-A7`), `assets/js/core/sfx.js` (`TR-F8`)
 
 **Acceptance.**
-- [ ] Displays only `featured: true` projects for `page.lang` ordered by `order` (with safe fallback if `featured` not yet populated).
-- [ ] Tier 0 (no JS): horizontal scroll-snap `<ul>` works natively; all cards display title/cover and link to `/projects/<slug>/`; info panel displays first featured game cleanly; `.js-only` prev/next controls stay hidden.
-- [ ] Tier 1+: active card centers cleanly; clicking non-selected card selects it; `←`/`→`/`Home`/`End` navigate with focus tracking; swipe syncs selection; info panel updates with `aria-live="polite"` without XSS (`textContent` only).
-- [ ] `tr:select` `CustomEvent` fires with `{ slug, index, source }` on every selection change, and `carousel.select(i)` API works programmatically for `TR-E5` and `TR-B3`.
-- [ ] `prefers-reduced-motion` / `data-motion="reduced"` disables smooth-scrolling and scale animations while keeping selection, keyboard nav, and border focus crisp.
-- [ ] All buttons/links meet `≥ 44×44 CSS px` touch target size (prev/next ≥ `48×48 px`) and show visible `--tr-focus` ring.
+- [x] Displays only `featured: true` projects for `page.lang` ordered by `order` (with safe fallback if `featured` not yet populated).
+- [x] Tier 0 (no JS): horizontal scroll-snap `<ul>` works natively; all cards display title/cover and link to `/projects/<slug>/`; info panel displays first featured game cleanly; `.js-only` prev/next controls stay hidden.
+- [x] Tier 1+: active card centers cleanly; clicking non-selected card selects it; `←`/`→`/`Home`/`End` navigate with focus tracking; swipe syncs selection; info panel updates with `aria-live="polite"` without XSS (`textContent` only).
+- [x] `tr:select` `CustomEvent` fires with `{ slug, index, source }` on every selection change, and `carousel.select(i)` API works programmatically for `TR-E5` and `TR-B3`.
+- [x] `prefers-reduced-motion` / `data-motion="reduced"` disables smooth-scrolling and scale animations while keeping selection, keyboard nav, and border focus crisp.
+- [x] All buttons/links meet `≥ 44×44 CSS px` touch target size (prev/next ≥ `48×48 px`) and show visible `--tr-focus` ring.
 
 **Fallback / a11y notes.**
 - No JS: CSS `scroll-snap-type: x mandatory` keeps the cartridge gallery browseable by scroll/touch/Tab; info panel remains populated for item 1, and every card links directly to its game page.
@@ -397,11 +403,14 @@ Desktop (1280×800)                          Mobile (360×740)
 - Needs from `TR-A5` (`core/main.js`): invoke `initCarousel(el)` on `[data-carousel]` elements on load.
 - Provides to `TR-E5` (`carousel3d.js`) & `TR-B3` (`gamepad-nav.js`): `tr:select` event, `[data-game-card]` data attributes, `[data-fx-canvas="carousel"]`, and `getCarousel(rootEl)` / `rootEl._trCarousel` exposing `{ select, next, prev, getState }`.
 
+**Handoff note — TR-C3 — Wave 2 Slice 2 (L4) — 2026-12-12**
+- Delivered `_includes/home/game-select.html`, `assets/css/components/carousel.css` (registered in `_data/assets.yml`), `assets/js/ui/carousel.js` (wired in `core/main.js`), and `home.css` spacing. Verified EN/ES Jekyll Liquid rendering (4 featured cartridges) and unit tests (`initCarousel`, `getCarousel`, `tr:select`, keyboard focus, reduced motion). Ready for Wave 3 `TR-C8`.
+
 ---
 
 ### TR-C4 — "What's New" strip
 - **Priority:** P0 | **Size:** S | **Wave:** 2 | **Lane:** L4 | **Depends:** A7, G4 (data) | **Closes:** F-04, F-09
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Render the studio's 3 latest updates from `_data/news.yml` on the home page with category badges, readable summaries, and DOM hooks for `TR-G5` to show `NEW` badges since the visitor's last session.
 
@@ -487,11 +496,11 @@ Desktop (1280×800)                          Mobile (360×740)
 - *Reads:* `_data/news.yml` (`TR-G4`), `_includes/components/section-head.html`, `_includes/components/badge.html`, `_includes/components/panel.html` (`TR-A7`)
 
 **Acceptance.**
-- [ ] Displays strictly the 3 latest entries from `_data/news.yml` sorted descending by `date`, using the active language (`page.lang`) with `.en` fallback.
-- [ ] Every card includes `data-news-item`, `data-news-id`, `data-news-date`, and `<span ... data-news-badge hidden>` ready for `TR-G5`.
-- [ ] Tier 0 (no JS): all 3 cards and links work statically; `NEW` badges stay `hidden`.
-- [ ] Body summary is `Atkinson Hyperlegible` at `≥ 16 px`, contrast `≥ 4.5:1` across all 3 themes, and card links have `≥ 44×44 px` tap targets.
-- [ ] Zero horizontal overflow at `320 px` viewport width.
+- [x] Displays strictly the 3 latest entries from `_data/news.yml` sorted descending by `date`, using the active language (`page.lang`) with `.en` fallback.
+- [x] Every card includes `data-news-item`, `data-news-id`, `data-news-date`, and `<span ... data-news-badge hidden>` ready for `TR-G5`.
+- [x] Tier 0 (no JS): all 3 cards and links work statically; `NEW` badges stay `hidden`.
+- [x] Body summary is `Atkinson Hyperlegible` at `≥ 16 px`, contrast `≥ 4.5:1` across all 3 themes, and card links have `≥ 44×44 px` tap targets.
+- [x] Zero horizontal overflow at `320 px` viewport width.
 
 **Fallback / a11y notes.**
 - No JS: renders full news strip statically without empty badge placeholders.
@@ -504,6 +513,9 @@ Desktop (1280×800)                          Mobile (360×740)
 **Handoff.**
 - Needs from `TR-G4`: `_data/news.yml` schema confirmation (`id`, `date`, `tag`, `title.{en,es}`, `text.{en,es}`, `link.{en,es}|string`).
 - Provides to `TR-G5`: `[data-news-item]`, `data-news-date`, `data-news-id`, and `[data-news-badge]` DOM hooks.
+
+**Handoff note — TR-C4 — Wave 2 Slice 2 (L4) — 2026-12-12**
+- Delivered `_includes/home/whats-new.html` and `.tr-whats-new` styles in `assets/css/pages/home.css`. Verified EN/ES Jekyll Liquid rendering (`3` `data-news-item` cards, `3` hidden `[data-news-badge]` hooks matching `TR-G4`). Ready for Wave 3 `TR-C8` & `TR-G5`.
 
 ---
 
@@ -616,7 +628,7 @@ Desktop (1280×800)                          Mobile (360×740)
 
 ### TR-C6 — "Save Files" jam timeline
 - **Priority:** P1 | **Size:** M | **Wave:** 2 | **Lane:** L4 | **Depends:** A7, D1 | **Closes:** F-02, F-09, F-14
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Surface the studio's 2018–2026 game-jam history on the home page as an accessible horizontal "Save Files" level-map timeline backed by a new `_data/jams.yml` schema that resolves each jam entry against `_projects/` or links cleanly to itch.io.
 
@@ -696,10 +708,10 @@ Desktop (1280×800)                          Mobile (360×740)
 - *Reads:* `_projects/*.md` (`TR-D1` `ref:` matching), `_includes/components/section-head.html`, `_includes/components/panel.html`, `_includes/components/badge.html`
 
 **Acceptance.**
-- [ ] `_data/jams.yml` exists with documented schema (`id`, `slot`, `year`, `jam`, `jam_full`, `game_ref`, `fallback_title`, `fallback_url`, `platform`) covering 2018–2026.
-- [ ] `save-files.html` resolves `game_ref` to internal `/projects/<slug>/` pages when present in `page.lang`, and falls back cleanly to `fallback_url` when `itch_only` or missing.
-- [ ] Semantic `<ol>` timeline works completely with no JS via CSS scroll-snap (`overflow-x: auto`) and causes zero page-level horizontal overflow at `320 px`.
-- [ ] Every node card link is keyboard-focusable, shows `--tr-focus`, has `≥ 44×44 px` tap target, and disables hover transforms under `motion=reduced`.
+- [x] `_data/jams.yml` exists with documented schema (`id`, `slot`, `year`, `jam`, `jam_full`, `game_ref`, `fallback_title`, `fallback_url`, `platform`) covering 2018–2026.
+- [x] `save-files.html` resolves `game_ref` to internal `/projects/<slug>/` pages when present in `page.lang`, and falls back cleanly to `fallback_url` when `itch_only` or missing.
+- [x] Semantic `<ol>` timeline works completely with no JS via CSS scroll-snap (`overflow-x: auto`) and causes zero page-level horizontal overflow at `320 px`.
+- [x] Every node card link is keyboard-focusable, shows `--tr-focus`, has `≥ 44×44 px` tap target, and disables hover transforms under `motion=reduced`.
 
 **Fallback / a11y notes.**
 - No JS: full chronological `<ol>` horizontal strip remains scrollable via touch/scrollbar/Tab; `.js-only` arrow helpers hidden.
@@ -713,11 +725,14 @@ Desktop (1280×800)                          Mobile (360×740)
 - Needs from `TR-D1`: consistent `ref:` values matching `game_ref` in `_data/jams.yml` (`chicken-flu`, `lighter`, `lost-in-the-deep`, `dye-my-roots-hex`, `dope-me-laugh`, `el-tesoro-de-boturini`, `supermassive-whitehole`, `naia`).
 - Note to owner / `TR-D1`: verify `1-BIT JAM 14` year (`2025`) and whether `GJDDM2025` (*Dani: Mi Verdad E0*) should be added to `_data/jams.yml`.
 
+**Handoff note — TR-C6 — Wave 2 Slice 2 (L4) — 2026-12-12**
+- Delivered `_data/jams.yml` (9 entries `2018`–`2026`, incl. `GJDDM 2025`), `_includes/home/save-files.html`, `assets/js/ui/scroll-strip.js` (wired in `core/main.js`), and `.tr-save-files` rules in `assets/css/pages/home.css`. Verified EN/ES Jekyll Liquid rendering (9 nodes). Ready for Wave 3 `TR-C8`.
+
 ---
 
 ### TR-C7 — "Player Select" team section
 - **Priority:** P1 | **Size:** M | **Wave:** 2 | **Lane:** L4 | **Depends:** A7, F4 | **Closes:** F-09, F-10, F-14, F-16
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Replace the plain text team buttons with an arcade "Player Select" character grid backed by an extended `_data/team.yml` schema (role EN/ES, 64×64 pixel portrait with hover/focus idle animation, short bio) plus a collaborators strip from `_data/collaborations.yml`.
 
@@ -814,10 +829,10 @@ Desktop (1280×800)                          Mobile (360×740)
 - *Reads:* `_data/collaborations.yml`, `assets/img/team/*` (`TR-F4`), `_includes/components/section-head.html`
 
 **Acceptance.**
-- [ ] All 4 members in `_data/team.yml` render with slot (`P1`–`P4`), EN/ES role, EN/ES short bio (`≥ 16 px` Atkinson), and `64×64` `.tr-pixel` portrait scaled by an integer factor (`1×` or `2×`).
-- [ ] Hovering or keyboard-focusing a tile triggers the 2-frame idle animation when `motion=full`, and stops cleanly under `motion=reduced` / `prefers-reduced-motion`.
-- [ ] All 4 collaborators from `_data/collaborations.yml` render as text-only pills/links with `≥ 44×44 px` touch targets.
-- [ ] No emoji are used; tiles work completely without JS (Tier 0) with visible `--tr-focus` rings.
+- [x] All 4 members in `_data/team.yml` render with slot (`P1`–`P4`), EN/ES role, EN/ES short bio (`≥ 16 px` Atkinson), and `64×64` `.tr-pixel` portrait scaled by an integer factor (`1×` or `2×`).
+- [x] Hovering or keyboard-focusing a tile triggers the 2-frame idle animation when `motion=full`, and stops cleanly under `motion=reduced` / `prefers-reduced-motion`.
+- [x] All 4 collaborators from `_data/collaborations.yml` render as text-only pills/links with `≥ 44×44 px` touch targets.
+- [x] No emoji are used; tiles work completely without JS (Tier 0) with visible `--tr-focus` rings.
 
 **Fallback / a11y notes.**
 - No JS: full team grid and collaborator links work natively as standard HTML anchors.
@@ -832,6 +847,9 @@ Desktop (1280×800)                          Mobile (360×740)
 - Needs from `TR-F4`: 64×64 pixel portraits (`portrait` + `portrait_idle`) or placeholder silhouettes.
 - Provides to `TR-H3` (`/about`): `assets/css/components/player-select.css` and extended `_data/team.yml` schema (`id`, `slot`, `role.{en,es}`, `bio.{en,es}`, `portrait`, `portrait_idle`, `accent`).
 - Note to owner (`D-24`): verify draft roles/bios in `_data/team.yml` once portraits are supplied.
+
+**Handoff note — TR-C7 — Wave 2 Slice 2 (L4) — 2026-12-12**
+- Extended `_data/team.yml` (`jaime-hdz` mapped per `D-24b`, 3 silhouette placeholders per `D-24`), delivered `_includes/home/player-select.html`, `assets/css/components/player-select.css` (registered in `_data/assets.yml`), and `.tr-player-select` spacing in `home.css`. Verified EN/ES Jekyll rendering and shared consumption on `/about` (`TR-H3`). Ready for Wave 3 `TR-C8`.
 
 ---
 

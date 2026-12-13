@@ -1,8 +1,55 @@
-- name: CaffeineWorks
+- id: caffeineworks
+  slot: "P1"
+  name: CaffeineWorks
   url: https://caffeineworks.itch.io/
-- name: D. Corona
+  role:
+    en: "Game Design & Code" # draft; confirm with owner per D-24
+    es: "Diseño y Código"
+  bio:
+    en: "Arcade mechanics, prototypes, and custom hardware."
+    es: "Mecánicas arcade, prototipos y hardware propio."
+  portrait: /assets/img/team/placeholder-caffeineworks.png
+  portrait_idle: /assets/img/team/placeholder-caffeineworks-idle.png
+  accent: "#E78889"
+
+- id: d-corona
+  slot: "P2"
+  name: D. Corona
   url: https://dori.science/
-- name: Jaime Hdz
+  role:
+    en: "Code & Systems" # draft; confirm with owner per D-24
+    es: "Código y Sistemas"
+  bio:
+    en: "Interactive systems, game feel, and offbeat experiments."
+    es: "Sistemas interactivos, ritmo de juego y experimentos raros."
+  portrait: /assets/img/team/placeholder-d-corona.png
+  portrait_idle: /assets/img/team/placeholder-d-corona-idle.png
+  accent: "#AEB4E8"
+
+- id: jaime-hdz
+  slot: "P3"
+  name: Jaime Hdz
   url: https://oxido.dev
-- name: Seb Porthoz
+  role:
+    en: "Game Dev & Hardware" # draft; confirm with owner per D-24
+    es: "Desarrollo y Hardware"
+  bio:
+    en: "Retro cartridges, pixel craft, and Tamal Station builds."
+    es: "Cartuchos retro, pixel art y armado de Tamal Station."
+  portrait: /assets/img/team/jaime-hdz.png
+  portrait_idle: /assets/img/team/jaime-hdz-idle.png
+  accent: "#D19574"
+
+- id: seb-porthoz
+  slot: "P4"
+  name: Seb Porthoz
   url: https://portafolio-sebporthoz.my.canva.site/2026
+  role:
+    en: "Visual Art & Story" # draft; confirm with owner per D-24
+    es: "Arte Visual y Narrativa"
+  bio:
+    en: "Worlds, character silhouettes, and atmospheric storytelling."
+    es: "Mundos, siluetas de personajes y narrativa con carácter."
+  portrait: /assets/img/team/placeholder-seb-porthoz.png
+  portrait_idle: /assets/img/team/placeholder-seb-porthoz-idle.png
+  accent: "#E2E6F3"

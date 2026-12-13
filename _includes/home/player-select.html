@@ -1,0 +1,91 @@
+{%- assign team_lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[team_lang] | default: site.data.i18n.en -%}
+{%- if team_lang == 'es' -%}
+  {%- assign about_url = '/es/about' -%}
+{%- else -%}
+  {%- assign about_url = '/about' -%}
+{%- endif -%}
+{%- assign ext_hint = i18n.common.external_hint | default: '(opens in new tab)' -%}
+<section class="tr-section tr-player-select" id="team" aria-labelledby="team-heading" data-reveal>
+  {% include components/section-head.html
+     id="team-heading"
+     eyebrow=i18n.home.team.eyebrow
+     title=i18n.home.team.heading
+     action_label=i18n.home.team.about_cta
+     action_href=about_url %}
+
+  <ul class="tr-player-grid">
+    {%- for member in site.data.team -%}
+      {%- assign m_role = member.role[team_lang] | default: member.role.en -%}
+      {%- assign m_bio = member.bio[team_lang] | default: member.bio.en -%}
+      {%- assign m_slot = member.slot | default: 'P1' -%}
+      {%- assign m_accent = member.accent | default: 'var(--tr-accent)' -%}
+      <li class="tr-player-tile" style="--player-accent: {{ m_accent }};">
+        <a href="{{ member.url }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="tr-player-tile__card tr-panel"
+           data-sfx="select">
+          <div class="tr-player-tile__top">
+            <span class="tr-player-tile__slot">{{ m_slot }}</span>
+            <span class="tr-player-tile__ext" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="tr-player-tile__avatar" aria-hidden="true">
+            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--base"
+                 src="{{ member.portrait | relative_url }}"
+                 width="64"
+                 height="64"
+                 alt=""
+                 loading="lazy"
+                 decoding="async" />
+            {%- if member.portrait_idle and member.portrait_idle != '' -%}
+              <img class="tr-pixel tr-player-tile__img tr-player-tile__img--idle"
+                   src="{{ member.portrait_idle | relative_url }}"
+                   width="64"
+                   height="64"
+                   alt=""
+                   loading="lazy"
+                   decoding="async" />
+            {%- endif -%}
+          </div>
+
+          <h3 class="tr-player-tile__name">{{ member.name }}</h3>
+          {%- if m_role and m_role != '' -%}
+            <p class="tr-player-tile__role">{{ m_role }}</p>
+          {%- endif -%}
+          {%- if m_bio and m_bio != '' -%}
+            <p class="tr-player-tile__bio">{{ m_bio }}</p>
+          {%- endif -%}
+          <span class="tr-sr-only"> {{ ext_hint }}</span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+
+  {%- if site.data.collaborations and site.data.collaborations.size > 0 -%}
+    <div class="tr-collabs">
+      <h3 class="tr-collabs__heading">{{ i18n.home.team.collabs_heading }}</h3>
+      <ul class="tr-collabs__list">
+        {%- for collab in site.data.collaborations -%}
+          {%- assign collab_url = collab.url | default: '' | strip -%}
+          <li class="tr-collabs__item">
+            {%- if collab_url != '' -%}
+              <a href="{{ collab_url }}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="tr-collab-pill"
+                 data-sfx="select">
+                <span>{{ collab.name }}</span>
+                <span class="tr-collab-pill__ext" aria-hidden="true">↗</span>
+                <span class="tr-sr-only"> {{ ext_hint }}</span>
+              </a>
+            {%- else -%}
+              <span class="tr-collab-pill">{{ collab.name }}</span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</section>
