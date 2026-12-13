@@ -1,0 +1,254 @@
+@layer pages {
+  .tr-about-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-8);
+    padding-block: var(--tr-space-6) var(--tr-space-12);
+  }
+
+  @media (min-width: 768px) {
+    .tr-about-page {
+      gap: var(--tr-space-12);
+      padding-block: var(--tr-space-8) var(--tr-space-16);
+    }
+  }
+
+  .tr-about-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-4);
+  }
+
+  .tr-about-section .tr-section-head {
+    margin-bottom: 0;
+  }
+
+  /* ── 1. Story showcase ────────────────────────────────────── */
+  .tr-about-story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--tr-space-4);
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .tr-about-story__grid {
+      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+      gap: var(--tr-space-6);
+    }
+  }
+
+  .tr-about-mascot {
+    margin: 0;
+    padding: var(--tr-space-4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--tr-space-3);
+    text-align: center;
+  }
+
+  .tr-about-mascot__frame {
+    width: 100%;
+    padding: var(--tr-space-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--tr-grid) 35%, transparent), transparent 70%),
+      var(--tr-bg-deep);
+    border: 2px solid var(--tr-border);
+  }
+
+  .tr-about-mascot__img {
+    display: block;
+    width: min(100%, 256px);
+    height: auto;
+  }
+
+  .tr-about-mascot__caption {
+    margin: 0;
+    font-family: var(--tr-font-ui);
+    font-size: var(--tr-text-lg);
+    line-height: 1.2;
+    color: var(--tr-text-2);
+  }
+
+  .tr-about-story__panels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-4);
+  }
+
+  .tr-about-prose {
+    margin: 0;
+    font-family: var(--tr-font-body);
+    font-size: max(1rem, var(--tr-text-md));
+    line-height: 1.65;
+    color: var(--tr-text);
+    max-width: 65ch;
+  }
+
+  /* ── 2. Craft Stat Tiles ──────────────────────────────────── */
+  .tr-about-stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--tr-space-4);
+  }
+
+  @media (min-width: 560px) {
+    .tr-about-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tr-about-stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .tr-stat-tile {
+    padding: var(--tr-space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-3);
+    min-width: 0;
+  }
+
+  .tr-stat-tile__head {
+    display: flex;
+    align-items: center;
+    gap: var(--tr-space-3);
+  }
+
+  .tr-stat-tile__icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: var(--tr-bg-deep);
+    border: 2px solid var(--tr-border);
+    color: var(--tr-accent);
+  }
+
+  .tr-stat-tile__icon {
+    --tr-icon-size: 20px;
+  }
+
+  .tr-stat-tile__title {
+    margin: 0;
+    font-family: var(--tr-font-ui);
+    font-size: var(--tr-text-h3);
+    line-height: 1.15;
+    color: var(--tr-text);
+  }
+
+  .tr-stat-tile__desc {
+    margin: 0;
+    font-family: var(--tr-font-body);
+    font-size: max(1rem, var(--tr-text-md));
+    line-height: 1.5;
+    color: var(--tr-text-2);
+    flex: 1 1 auto;
+  }
+
+  .tr-stat-bar {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 3px;
+    padding: 4px;
+    background: var(--tr-bg-deep);
+    border: 2px solid var(--tr-border);
+  }
+
+  .tr-stat-bar__seg {
+    display: block;
+    height: 10px;
+    background: var(--tr-surface);
+    border: 1px solid var(--tr-border);
+  }
+
+  .tr-stat-bar__seg.is-filled {
+    background: var(--tr-accent);
+    border-color: var(--tr-accent-press);
+  }
+
+  .tr-stat-bar__seg.is-filled.is-max {
+    background: var(--tr-ok);
+    border-color: var(--tr-ok);
+  }
+
+  /* ── 4. Collaborations ────────────────────────────────────── */
+  .tr-collab-list {
+    gap: var(--tr-space-3);
+  }
+
+  .tr-collab-list .tr-collab-pill {
+    min-width: 44px;
+    min-height: 44px;
+    text-transform: none;
+  }
+
+  /* ── 5. Connect ───────────────────────────────────────────── */
+  .tr-about-connect__body {
+    padding: var(--tr-space-4);
+  }
+
+  .tr-about-connect__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tr-space-3);
+  }
+
+  .tr-about-connect__list .tr-outbound-cta {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* TR-F4 social SVG masks until icon.css registers social icons */
+  .tr-about-connect .tr-icon--itchio {
+    --icon: url('../../img/ui/icons/itchio.svg');
+  }
+
+  .tr-about-connect .tr-icon--instagram {
+    --icon: url('../../img/ui/icons/instagram.svg');
+  }
+
+  .tr-about-connect .tr-icon--tiktok {
+    --icon: url('../../img/ui/icons/tiktok.svg');
+  }
+
+  .tr-about-connect .tr-icon--mail {
+    --icon: url('../../img/ui/icons/mail.svg');
+  }
+
+  /* ── Forced colors ────────────────────────────────────────── */
+  @media (forced-colors: active) {
+    .tr-about-mascot__frame,
+    .tr-stat-tile__icon-box,
+    .tr-stat-bar {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+
+    .tr-stat-bar__seg {
+      background: Canvas;
+      border: 1px solid CanvasText;
+    }
+
+    .tr-stat-bar__seg.is-filled,
+    .tr-stat-bar__seg.is-filled.is-max {
+      background: Highlight;
+      border-color: Highlight;
+    }
+  }
+}
