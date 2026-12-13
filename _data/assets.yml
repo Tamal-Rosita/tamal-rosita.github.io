@@ -44,6 +44,22 @@ css:
     layer: components
   - href: /assets/css/components/game-card.css
     layer: components
+  - href: /assets/css/components/outbound-cta.css
+    layer: components
+  - href: /assets/css/components/boot-overlay.css
+    layer: components
+  - href: /assets/css/components/carousel.css
+    layer: components
+  - href: /assets/css/components/player-select.css
+    layer: components
+  - href: /assets/css/components/button-hints.css
+    layer: components
+  - href: /assets/css/components/lightbox.css
+    layer: components
+  - href: /assets/css/components/trophy-shelf.css
+    layer: components
+  - href: /assets/css/components/tamal-catch.css
+    layer: components
 
   - href: /assets/css/themes/night.css
     layer: themes
@@ -56,6 +72,8 @@ css:
 
   # [slot: fx]
   - href: /assets/css/fx.css
+    layer: fx
+  - href: /assets/css/components/transitions.css
     layer: fx
 
   - href: /assets/css/print.css
