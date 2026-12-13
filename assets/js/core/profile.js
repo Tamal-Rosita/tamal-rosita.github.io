@@ -166,7 +166,6 @@ function readStoredProfileRaw() {
 let memoryProfile = createEmptyProfile(Date.now(), 1);
 let previousVisitSnapshot = null;
 let sessionInitialized = false;
-let persistedToLocalStorage = false;
 let isResetting = false;
 
 function writeProfileToStorage(profile) {
@@ -175,7 +174,6 @@ function writeProfileToStorage(profile) {
   if (!ls) return false;
   try {
     ls.setItem(STORAGE_KEY, JSON.stringify(memoryProfile));
-    persistedToLocalStorage = true;
     return true;
   } catch {
     // Storage blocked or quota exceeded; in-memory fallback retains session state.
@@ -242,7 +240,6 @@ function ensureInitialized() {
     if (memoryProfile.visits < 1) {
       memoryProfile.visits = 1;
     }
-    persistedToLocalStorage = true;
   } else {
     memoryProfile = createEmptyProfile(nowMs, 1);
     writeProfileToStorage(memoryProfile);
@@ -372,7 +369,6 @@ export function resetProfile() {
   try {
     sessionInitialized = true;
     previousVisitSnapshot = null;
-    persistedToLocalStorage = false;
     memoryProfile = createEmptyProfile(Date.now(), 0);
 
     const ls = getLocalStorage();
@@ -394,22 +390,8 @@ export function resetProfile() {
 function bindSettingsResetSync() {
   if (typeof document === 'undefined' || typeof document.addEventListener !== 'function') return;
   document.addEventListener('tr:settings-reset', (event) => {
-    if (isResetting || !event?.detail?.all) return;
+    if (isResetting || event?.detail?.all !== true) return;
     resetProfile();
-  });
-  document.addEventListener('tr:settings', () => {
-    if (isResetting || !persistedToLocalStorage) return;
-    const ls = getLocalStorage();
-    if (!ls) return;
-    try {
-      const profileGone = ls.getItem(STORAGE_KEY) === null;
-      const sessionActive = readSessionFlag(SESSION_ACTIVE_KEY);
-      if (profileGone && sessionActive === null) {
-        resetProfile();
-      }
-    } catch {
-      // Storage blocked; never treat as a wipe.
-    }
   });
 }
 
