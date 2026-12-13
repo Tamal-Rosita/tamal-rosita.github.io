@@ -4,24 +4,15 @@ Dev-only scripts and dependencies live in `tools/`. This directory is excluded f
 
 ## 1. Node Tooling Setup
 
-Core verification dependencies (`sharp`, `js-yaml`) are tracked in `tools/package.json`:
+All verification dependencies (`js-yaml`, `sharp`, `playwright`, `@axe-core/playwright`, and `lighthouse`) are tracked as `devDependencies` in `tools/package.json`:
 
 ```bash
 npm --prefix tools install
+npx --prefix tools playwright install chromium
 ```
 
-Zero-dependency / offline-safe scripts (`serve-site.mjs`, `check-links.mjs`, `check-assets.mjs`, `backlog-stats.mjs`, `check-i18n.mjs`, `validate-games.mjs`, `contrast.mjs`, `test-core.mjs`) require only Node stdlib (`>= 20`) and the already-installed `js-yaml` + `sharp`.
-
-### Optional Browser QA Dependencies (`test:a11y`, `test:lh`, `test:visual`)
-
-`test-a11y.mjs`, `test-lh.mjs`, and `test-visual.mjs` dynamically detect `playwright`, `@axe-core/playwright`, and `lighthouse` (and use `sharp` for pixel diffing so `pixelmatch`/`pngjs` are not needed). If missing, they print install instructions and exit cleanly without breaking the rest of the suite.
-
-```bash
-# Offline-friendly if cached in ~/.npm/_cacache:
-npm --prefix tools install --no-save --prefer-offline playwright @axe-core/playwright lighthouse
-```
-
-Playwright Chromium binary cache is expected under `~/.cache/ms-playwright/`.
+- Zero-dependency / offline-safe scripts (`serve-site.mjs`, `check-links.mjs`, `check-assets.mjs`, `backlog-stats.mjs`, `check-i18n.mjs`, `validate-games.mjs`, `contrast.mjs`, `test-core.mjs`, `test-fx.mjs`) require only Node stdlib (`>= 20`) plus `js-yaml` and `sharp`.
+- Browser QA scripts (`test-a11y.mjs`, `test-lh.mjs`, `test-visual.mjs`) use `playwright`, `@axe-core/playwright`, `lighthouse`, and `sharp` (for pixel diffing, so `pixelmatch`/`pngjs` are not needed) along with the Playwright Chromium binary cached under `~/.cache/ms-playwright/`. If any dependency is missing, they print install instructions and exit cleanly without breaking the rest of the suite.
 
 ## 2. Verification Scripts & CLI Flags
 

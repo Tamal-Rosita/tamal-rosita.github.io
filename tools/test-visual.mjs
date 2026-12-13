@@ -233,6 +233,13 @@ async function main() {
       const context = await browser.newContext({
         viewport: { width: vp.width, height: vp.height },
       });
+      await context.addInitScript(() => {
+        try {
+          window.sessionStorage.setItem('tr.boot.seen', '1');
+        } catch {
+          // Ignore storage errors.
+        }
+      });
       const page = await context.newPage();
 
       for (const route of activeRoutes) {
@@ -241,6 +248,23 @@ async function main() {
           for (const tier of opts.tiers) {
             const url = `${srv.url}${route}?fx=${tier}&theme=${theme}&debug=fx&t=0`;
             await page.goto(url, { waitUntil: 'networkidle' });
+            if (route === '/' && (tier === '1' || tier === '2')) {
+              await page
+                .waitForSelector('[data-boot-overlay]', { state: 'detached', timeout: 3500 })
+                .catch(() => {});
+            }
+            if (tier === '2') {
+              const hasFxCanvas = await page
+                .evaluate(() => Boolean(document.querySelector('[data-fx-canvas]')))
+                .catch(() => false);
+              if (hasFxCanvas) {
+                await page
+                  .waitForFunction(() => document.documentElement.hasAttribute('data-fx-ready'), {
+                    timeout: 2500,
+                  })
+                  .catch(() => {});
+              }
+            }
             await page.waitForTimeout(150);
 
             const fileName = `${slug}__${vp.name}__${theme}__fx${tier}.png`;

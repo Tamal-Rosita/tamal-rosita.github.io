@@ -18,7 +18,10 @@
     "test:visual": "node test-visual.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
     "js-yaml": "^4.1.0",
+    "lighthouse": "^12.8.2",
+    "playwright": "^1.66.0",
     "sharp": "^0.33.0"
   }
 }

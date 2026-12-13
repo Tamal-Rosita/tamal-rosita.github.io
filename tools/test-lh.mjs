@@ -94,10 +94,10 @@ async function loadDeps() {
     chromeLauncher = null;
   }
 
-  if (!chromeLauncher) {
-    try {
-      playwright = await import('playwright');
-    } catch {
+  try {
+    playwright = await import('playwright');
+  } catch {
+    if (!chromeLauncher) {
       missing.push('playwright (or chrome-launcher)');
     }
   }
@@ -150,13 +150,33 @@ async function main() {
   let debugPort = null;
 
   try {
+    const chromium = playwright?.chromium || playwright?.default?.chromium;
+    const pwChromePath = chromium?.executablePath?.();
+    const resolvedChromePath = pwChromePath && fs.existsSync(pwChromePath) ? pwChromePath : undefined;
+
     if (chromeLauncher) {
-      chrome = await chromeLauncher.launch({
-        chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu'],
-      });
-      debugPort = chrome.port;
-    } else {
-      const chromium = playwright.chromium || playwright.default?.chromium;
+      try {
+        chrome = await chromeLauncher.launch({
+          chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu'],
+        });
+        debugPort = chrome.port;
+      } catch (err) {
+        if (resolvedChromePath) {
+          try {
+            chrome = await chromeLauncher.launch({
+              chromePath: resolvedChromePath,
+              chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu'],
+            });
+            debugPort = chrome.port;
+          } catch {
+            chrome = null;
+          }
+        } else if (!chromium) {
+          throw err;
+        }
+      }
+    }
+    if (!debugPort && chromium) {
       debugPort = 9222 + Math.floor(Math.random() * 500);
       browser = await chromium.launch({
         headless: true,
