@@ -23,7 +23,7 @@ uniform sampler2D uMap;
 void main() {
   vec4 col = texture(uMap, vUv);
   vec3 srgb = pow(max(col.rgb, vec3(0.0)), vec3(1.0 / 2.2));
-  fragColor = vec4(srgb, col.a);
+  fragColor = vec4(srgb * col.a, col.a);
 }
 `;
 

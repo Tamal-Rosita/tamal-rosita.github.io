@@ -50,15 +50,23 @@ void main() {
   float s = clamp(uStrength, 0.0, 1.0);
   vec2 cuv = barrel(vUv, uCurve * s);
   if (cuv.x < 0.0 || cuv.x > 1.0 || cuv.y < 0.0 || cuv.y > 1.0) {
-    fragColor = vec4(0.0, 0.0, 0.0, 1.0);
+    fragColor = vec4(0.0);
     return;
   }
 
   float ab = uAberr * s;
+  vec4 sG = texture(uMap, cuv);
+  if (sG.a <= 0.001) {
+    fragColor = vec4(0.0);
+    return;
+  }
+  vec4 sR = texture(uMap, vec2(cuv.x + ab, cuv.y));
+  vec4 sB = texture(uMap, vec2(cuv.x - ab, cuv.y));
+  float alpha = sG.a;
   vec3 col = vec3(
-    texture(uMap, vec2(cuv.x + ab, cuv.y)).r,
-    texture(uMap, cuv).g,
-    texture(uMap, vec2(cuv.x - ab, cuv.y)).b
+    sR.a > 0.001 ? sR.r : sG.r,
+    sG.g,
+    sB.a > 0.001 ? sB.b : sG.b
   );
 
   float scan = 0.5 + 0.5 * cos(cuv.y * uResolution.y * 6.2831853);
@@ -81,7 +89,7 @@ void main() {
   float noise = (hash12(gl_FragCoord.xy + anim * floor(uTime * 12.0)) - 0.5) * (uNoise * s * anim);
 
   col = pow(clamp(col * flk + noise, 0.0, 1.0), vec3(1.0 / 2.2));
-  fragColor = vec4(col, 1.0);
+  fragColor = vec4(col * alpha, alpha);
 }
 `;
 

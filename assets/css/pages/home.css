@@ -880,6 +880,11 @@
     background: color-mix(in srgb, var(--tr-surface) 38%, var(--tr-bg));
   }
 
+  /* Keep #games transparent when the shared WebGL carousel canvas (z-index: 0) is active */
+  html.is-carousel-fx-ready .tr-home > .tr-section#games {
+    background: transparent;
+  }
+
   #title-screen,
   #games,
   #news,

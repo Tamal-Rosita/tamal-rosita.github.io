@@ -121,6 +121,9 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
   }
 
   const isBgMode = Boolean(!heroContainer && !carouselEl && bgContainer);
+  if (isBgMode) {
+    canvas.classList.add('tr-fx-canvas--bg');
+  }
 
   // Append canvas only after WebGL2 context succeeds.
   doc.body.appendChild(canvas);

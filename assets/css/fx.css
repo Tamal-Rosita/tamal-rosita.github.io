@@ -163,6 +163,16 @@
     image-rendering: crisp-edges;
   }
 
+  /* Keep sub-page Bayer dither backdrop subtle so unboxed text maintains WCAG AA contrast */
+  .tr-fx-canvas--bg {
+    opacity: 0.42;
+  }
+
+  html[data-theme="dmg"] .tr-fx-canvas--bg,
+  html[data-theme="day"] .tr-fx-canvas--bg {
+    opacity: 0.14;
+  }
+
   html[data-fx="0"] .tr-fx-canvas,
   html[data-fx="1"] .tr-fx-canvas {
     display: none;
