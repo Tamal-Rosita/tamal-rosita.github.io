@@ -55,7 +55,7 @@
 
 **Handoff note — TR-G1 — Wave 2 Slice 2 (L2) — 2026-12-12**
 - Delivered `_data/trophies.yml`, `assets/js/core/{profile,trophies}.js` (wired in `core/main.js`), `_includes/components/trophy-shelf.html`, `assets/css/components/trophy-shelf.css` (registered in `_data/assets.yml`), mounted in `settings-dialog.html`, `trophy.{secret_mask,count_label}` EN/ES keys, and `tools/test-trophies.mjs` (`6/6` passing). Verified live 8-trophy shelf rendering inside Options dialog in Chromium.
-- Gate 1 fix (`2026-12-13`): Removed the redundant `tr:settings` wipe-detection listener (and unused `persistedToLocalStorage` flag) from `bindSettingsResetSync()` in `assets/js/core/profile.js`, retaining only the `tr:settings-reset` (`event?.detail?.all === true`) listener so `settings.reset({ all: true })` invokes `resetProfile()` and emits `tr:profile-reset` strictly once (including under `FB-8` blocked storage).
+- Gate 1/2 fixes (`2026-12-13`): Removed the redundant `tr:settings` wipe-detection listener (and unused `persistedToLocalStorage` flag) from `bindSettingsResetSync()` in `assets/js/core/profile.js`, retaining only the `tr:settings-reset` (`event?.detail?.all === true`) listener so `settings.reset({ all: true })` invokes `resetProfile()` and emits `tr:profile-reset` strictly once (including under `FB-8` blocked storage). Also fixed `tr:settings-reset` -> `tr:settings` event ordering in `assets/js/core/settings.js` (`reset({ all: true })`) and moved theme-suppression from `onProfileReset` to `onSettingsReset` in `assets/js/core/trophies.js` so reset never spuriously unlocks `theme-hopper` or drops a subsequent synchronous `settings.set({ theme })`.
 
 ---
 

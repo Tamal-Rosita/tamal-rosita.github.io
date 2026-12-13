@@ -948,7 +948,12 @@ test('profile.js and trophies.js operate cleanly with blocked localStorage & ses
     assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (8 / 8)');
 
     // settings.reset({ all: true }) still wipes in-memory profile & shelf under blocked storage
+    let blockedResetEvents = 0;
+    env.doc.addEventListener('tr:profile-reset', () => {
+      blockedResetEvents += 1;
+    });
     env.settings.reset({ all: true });
+    assert.equal(blockedResetEvents, 1);
     assert.equal(env.trophies.isUnlocked('completionist'), false);
     assert.equal(env.trophies.isUnlocked('first-boot'), false);
     assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 8)');
@@ -997,6 +1002,83 @@ test('resetProfile() and settings.reset({ all: true }) wipe tr.profile.v1, emit 
     assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (1 / 8)');
     env.profile.resetProfile();
     assert.equal(resetEvents, 2);
+    assert.equal(env.localStorage.getItem('tr.profile.v1'), null);
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 8)');
+  } finally {
+    env.restore();
+  }
+});
+
+// ---------------------------------------------------------------------------
+// 7. Reset ordering, theme-hopper guard, synchronous post-reset tracking, and 8/8 re-unlock
+// ---------------------------------------------------------------------------
+
+test('settings.reset({ all: true }) prevents spurious theme-hopper, keeps synchronous post-reset theme tracking, and allows full 8 / 8 re-unlock', async () => {
+  const env = await setupEnv({
+    withBootHost: false,
+    theme: 'dmg',
+    localInitial: { 'tr.settings.v1': JSON.stringify({ theme: 'dmg' }) }
+  });
+  try {
+    env.trophies.initTrophies({ now: new Date(2026, 11, 12, 10, 0, 0) });
+    env.settings.set({ theme: 'day' });
+    env.settings.set({ theme: 'dmg' });
+    assert.deepEqual(env.profile.getProfile().themes, { dmg: true, day: true });
+    assert.equal(env.trophies.isUnlocked('theme-hopper'), false);
+
+    let resetEvents = 0;
+    let trophyEvents = 0;
+    env.doc.addEventListener('tr:profile-reset', () => {
+      resetEvents += 1;
+    });
+    env.doc.addEventListener('tr:trophy', () => {
+      trophyEvents += 1;
+    });
+
+    // Resetting while current theme is dmg and 2 themes are recorded must NOT unlock theme-hopper via night default
+    env.settings.reset({ all: true });
+    assert.equal(resetEvents, 1);
+    assert.equal(trophyEvents, 0);
+    assert.equal(env.settings.get().theme, 'night');
+    assert.equal(env.trophies.isUnlocked('theme-hopper'), false);
+    assert.equal(env.localStorage.getItem('tr.profile.v1'), null);
+    assert.deepEqual(env.profile.getProfile().themes, {});
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 8)');
+
+    // Synchronous theme switch right after settings.reset({ all: true }) still records dmg
+    env.settings.set({ theme: 'dmg' });
+    assert.equal(env.profile.getProfile().themes.dmg, true);
+
+    // Synchronous theme switch right after direct profile.resetProfile() still records dmg
+    env.profile.resetProfile();
+    assert.equal(resetEvents, 2);
+    assert.deepEqual(env.profile.getProfile().themes, {});
+    env.settings.set({ theme: 'dmg' });
+    assert.equal(env.profile.getProfile().themes.dmg, true);
+
+    // Reset again, re-unlock all 7 base trophies -> cascades to completionist (8 / 8), then reset back to 0 / 8
+    env.settings.reset({ all: true });
+    assert.equal(resetEvents, 3);
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 8)');
+
+    for (const id of [
+      'first-boot',
+      'theme-hopper',
+      'cart-collector',
+      'night-owl',
+      'konami',
+      'high-scorer',
+      'explorer'
+    ]) {
+      env.trophies.unlock(id);
+    }
+    assert.equal(env.trophies.isUnlocked('completionist'), true);
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (8 / 8)');
+
+    const beforeFinalReset = resetEvents;
+    env.settings.reset({ all: true });
+    assert.equal(resetEvents - beforeFinalReset, 1);
+    assert.equal(env.trophies.isUnlocked('completionist'), false);
     assert.equal(env.localStorage.getItem('tr.profile.v1'), null);
     assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 8)');
   } finally {

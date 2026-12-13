@@ -394,7 +394,6 @@ export function reset({ all = false } = {}) {
 
   const resolved = get();
   applyToDocument(resolved);
-  dispatchSettings(resolved);
   if (all && typeof document !== 'undefined' && typeof document.dispatchEvent === 'function') {
     const EventCtor =
       typeof CustomEvent === 'function'
@@ -406,6 +405,7 @@ export function reset({ all = false } = {}) {
       document.dispatchEvent(new EventCtor('tr:settings-reset', { detail: { all: true } }));
     }
   }
+  dispatchSettings(resolved);
   return resolved;
 }
 
