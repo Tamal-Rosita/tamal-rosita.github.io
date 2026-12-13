@@ -114,7 +114,7 @@
 
 ### TR-B3 — Button-hint bar + gamepad/keyboard navigation
 - **Priority:** P1 | **Size:** M | **Wave:** 2 | **Lane:** L7 | **Depends:** B1, C3 | **Closes:** –
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build an EmulationStation-style desktop button-hint bar and `ui/gamepad-nav.js` Gamepad API navigation module with deadzone filtering, initial/repeat delays, dialog focus scoping, and WebAudio SFX integration.
 
@@ -146,10 +146,10 @@
 **Files (owns).** `_includes/components/button-hints.html`, `assets/css/components/button-hints.css`, `assets/js/ui/gamepad-nav.js` (create); `_data/assets.yml`, `_data/i18n/{en,es}.yml` (`nav.hints.*`, append). *Reads:* `assets/js/ui/carousel.js` (`TR-C3`), `assets/js/core/sfx.js` (`TR-F8`), `assets/js/ui/toast.js` (`TR-A7`), `_layouts/base.html`.
 
 **Acceptance.**
-- [ ] Button-hint bar never displays on touch devices (`pointer: coarse`), mobile viewports (`< 768 px`), print preview, or with JS disabled (`?fx=0`).
-- [ ] Focusing `[data-carousel]` on desktop shows the hint bar and blurring hides it (unless a gamepad is connected).
-- [ ] Mocked `navigator.getGamepads()` tests verify: stick magnitude `< 0.35` produces zero movement; holding D-pad fires once, waits `360 ms`, then repeats every `110 ms`; `A`/`B`/`Start` trigger strictly once per press and invoke `sfx.play('select'|'back')`.
-- [ ] When Options or Lightbox `<dialog>` is open, gamepad navigation stays confined inside the modal and `B` closes it cleanly.
+- [x] Button-hint bar never displays on touch devices (`pointer: coarse`), mobile viewports (`< 768 px`), print preview, or with JS disabled (`?fx=0`).
+- [x] Focusing `[data-carousel]` on desktop shows the hint bar and blurring hides it (unless a gamepad is connected).
+- [x] Mocked `navigator.getGamepads()` tests verify: stick magnitude `< 0.35` produces zero movement; holding D-pad fires once, waits `360 ms`, then repeats every `110 ms`; `A`/`B`/`Start` trigger strictly once per press and invoke `sfx.play('select'|'back')`.
+- [x] When Options or Lightbox `<dialog>` is open, gamepad navigation stays confined inside the modal and `B` closes it cleanly.
 
 **Fallback / a11y notes.** Browsers lacking `navigator.getGamepads` exit safely without throwing; hint bar carries `aria-hidden="true"` so screen readers aren't cluttered with duplicate shortcut badges.
 
@@ -157,11 +157,14 @@
 
 **Handoff.** `TR-A5` includes `components/button-hints.html` in `_layouts/base.html` and imports `initGamepadNav()` in `core/main.js`.
 
+**Handoff note — TR-B3 — Wave 2 Slice 2 (L7) — 2026-12-12**
+- Delivered `_includes/components/button-hints.html`, `assets/css/components/button-hints.css` (registered in `_data/assets.yml`), `assets/js/ui/gamepad-nav.js` (wired in `main.js` & `base.html`), `nav.hints.*` EN/ES keys, and `tools/test-gamepad.mjs` (9/9 passing).
+
 ---
 
 ### TR-B4 — Page transitions & scroll reveals (View Transitions + CSS)
 - **Priority:** P1 | **Size:** S | **Wave:** 2 | **Lane:** L1 | **Depends:** A5 | **Closes:** F-14
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Add progressive cross-document View Transitions (`@view-transition`) and `[data-reveal]` scroll-triggered stepped pixel mask reveals that never hide content without JS and respect `prefers-reduced-motion` / `data-motion="reduced"`.
 
@@ -198,16 +201,19 @@
 **Files (owns).** `assets/css/components/transitions.css`, `assets/js/ui/reveals.js` (create); `_data/assets.yml` (append). *Reads:* `assets/js/core/settings.js`, `../03-art-direction.md §6`.
 
 **Acceptance.**
-- [ ] With JS off (`?fx=0`) or `IntersectionObserver` absent, 100 % of `[data-reveal]` sections render visible (`opacity: 1`, `FB-1`).
-- [ ] With `?motion=reduced` or OS `prefers-reduced-motion: reduce`, `[data-reveal]` blocks show immediately with zero mask dissolve, `scroll-behavior` is `auto`, and View Transitions cap at `<= 100 ms` (`FB-3`).
-- [ ] On Chromium at `?fx=1`, internal navigation triggers `@view-transition` cleanly and scrolling reveals sections in `40 ms` stepped increments (`total <= 400 ms`).
-- [ ] Navigating Back (`bfcache`, `FB-11`) never leaves sections invisible.
+- [x] With JS off (`?fx=0`) or `IntersectionObserver` absent, 100 % of `[data-reveal]` sections render visible (`opacity: 1`, `FB-1`).
+- [x] With `?motion=reduced` or OS `prefers-reduced-motion: reduce`, `[data-reveal]` blocks show immediately with zero mask dissolve, `scroll-behavior` is `auto`, and View Transitions cap at `<= 100 ms` (`FB-3`).
+- [x] On Chromium at `?fx=1`, internal navigation triggers `@view-transition` cleanly and scrolling reveals sections in `40 ms` stepped increments (`total <= 400 ms`).
+- [x] Navigating Back (`bfcache`, `FB-11`) never leaves sections invisible.
 
 **Fallback / a11y notes.** Opt-in `pending` state ensures JS errors or slow scripts never trap content invisible; zero flashes `> 3 Hz`; `forced-colors` skips custom masks cleanly.
 
 **Out of scope.** WebGL static transition overlay (`TR-E8`, which should defer to CSS View Transitions when supported).
 
 **Handoff.** `TR-A5` invokes `initReveals()` in `core/main.js`; `TR-E8` checks `CSS.supports('selector(::view-transition)')` before mounting its fallback canvas.
+
+**Handoff note — TR-B4 — Wave 2 Slice 2 (L1) — 2026-12-12**
+- Delivered `assets/css/components/transitions.css` (registered in `_data/assets.yml` `[slot: fx]`) and `assets/js/ui/reveals.js` (`initReveals()` wired in `core/main.js`), verified via 6/6 unit tests and live Chromium build.
 
 ---
 
