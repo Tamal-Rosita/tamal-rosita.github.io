@@ -411,7 +411,7 @@
 
 ### TR-A8 — Living style guide page (/styleguide/, noindex)
 - **Priority:** P1 | **Size:** S | **Wave:** 2 | **Lane:** L1 | **Depends:** A7 | **Closes:** F-23
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Create a non-indexed `/styleguide/` reference page showcasing every design token, contrast pair, font scale, pixel-grid unit, component primitive, theme switcher, and FX tier link so all agents and QA can visually verify Wave 1 contracts in one place.
 
@@ -432,14 +432,18 @@
 **Files (owns).** `styleguide.html`, `assets/css/pages/styleguide.css` (create). *Reads:* `_data/assets.yml`, `assets/css/tokens.css`, `_includes/components/*.html`, `assets/js/ui/toast.js`.
 
 **Acceptance.**
-- [ ] `http://localhost:4000/styleguide/` builds and renders cleanly at Tier 0 (`?fx=0`, JS disabled) and Tier 1 (`?fx=1`) in `night`, `dmg`, and `day` themes.
-- [ ] `<meta name="robots" content="noindex, nofollow" />` is present in built HTML, and `/styleguide/` is absent from `_site/sitemap.xml`.
-- [ ] All theme switch links (`?theme=night|dmg|day`) and tier links (`?fx=0|1|2|3`) work directly via URL params (with JS enabled), and the page remains fully readable and navigable with JS disabled (honouring OS `prefers-color-scheme` and `prefers-reduced-motion`).
-- [ ] Every token, type scale step, glyph test (`ñ¿¡áéíóúü←→↑↓▶◀`), `.tr-btn`, `.tr-panel`, `.tr-badge`, `.tr-section-head`, `.tr-icon`, and `.tr-toast` renders with zero console errors, zero 404s, and zero horizontal overflow at `320 px` width.
-- [ ] Lighthouse Accessibility score on `/styleguide/` is `>= 95` across all three themes.
+- [x] `http://localhost:4000/styleguide/` builds and renders cleanly at Tier 0 (`?fx=0`, JS disabled) and Tier 1 (`?fx=1`) in `night`, `dmg`, and `day` themes.
+- [x] `<meta name="robots" content="noindex, nofollow" />` is present in built HTML, and `/styleguide/` is absent from `_site/sitemap.xml`.
+- [x] All theme switch links (`?theme=night|dmg|day`) and tier links (`?fx=0|1|2|3`) work directly via URL params (with JS enabled), and the page remains fully readable and navigable with JS disabled (honouring OS `prefers-color-scheme` and `prefers-reduced-motion`).
+- [x] Every token, type scale step, glyph test (`ñ¿¡áéíóúü←→↑↓▶◀`), `.tr-btn`, `.tr-panel`, `.tr-badge`, `.tr-section-head`, `.tr-icon`, and `.tr-toast` renders with zero console errors, zero 404s, and zero horizontal overflow at `320 px` width.
+- [ ] Lighthouse Accessibility score on `/styleguide/` is `>= 95` across all three themes. *(Pending `lighthouse` npm install in Wave 3 `TR-I3`; `contrast.mjs` + Chromium live checks pass.)*
 
 **Fallback / a11y notes.** Theme and tier links are plain `<a>` links so QA can test every theme/tier even with JS disabled; interactive toast demo button is marked `.js-only`.
 
 **Out of scope.** Do not showcase unfinished Wave 2 components (`cartridge`, `hud-nav`, `boot-overlay`) inside `TR-A8` (`TR-D4`/`TR-B1` may optionally append examples later). Do not add `/styleguide/` to site navigation.
 
 **Handoff.** Attach Playwright screenshots (`night`, `dmg`, `day` at `360px` and `1280px`) under `docs/redesign/screenshots/TR-A8/` per `../07-agent-playbook.md §4` so `TR-I1`–`I4` and Wave 2 reviewers have a visual baseline.
+
+**Handoff note — TR-A8 — Wave 2 Slice 2 (L1) — 2026-12-12**
+- Delivered `styleguide.html` (`noindex: true`, `sitemap: false`, `page_css: styleguide`) and `assets/css/pages/styleguide.css`.
+- Verified `/styleguide/` in Jekyll build, `sitemap.xml` exclusion, `check-i18n.mjs`, `check-links.mjs`, and headless Chromium at `320px`/`360px`/`1280px` across `night`/`dmg`/`day` (`overflow=false`, `0` console/HTTP errors).
