@@ -69,7 +69,7 @@ layout: base
 {% assign console_status_key = cdata.status | default: 'prototype' %}
 {% assign console_status_label = c.statuses[console_status_key] | default: console_status_key %}
 
-<div class="tr-console-page">
+<div class="tr-console-page" data-section="console">
   <section class="tr-console-hero" aria-labelledby="tr-console-title">
     <div class="tr-console-fx" data-fx-canvas="console" aria-hidden="true" role="presentation" tabindex="-1"></div>
     <div class="tr-console-fx-fallback" data-fx-fallback aria-hidden="true"></div>
