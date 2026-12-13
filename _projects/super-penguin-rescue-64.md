@@ -4,7 +4,7 @@ ref: super-penguin-rescue-64
 lang: en
 title: "Super Penguin Rescue 64"
 tagline: "A pixel-perfect mini-game about saving baby penguins!"
-description: "Rescue baby penguins thrown uncarefully from a cliff. Made with Godot."
+description: "Rescue baby penguins thrown carelessly from a cliff. Made with Godot."
 cover: /assets/img/covers/super-penguin-rescue-64.webp
 cover_focus: "50% 70%"
 cover_pixel: false
@@ -41,10 +41,10 @@ og_image: null
 permalink: /projects/super-penguin-rescue-64/
 ---
 
-**Super Penguin Rescue 64** — Evil Mario threw some slippery baby penguins off a cliff! Help our hero rescue those poor babies from falling.
+**Super Penguin Rescue 64** — Evil Mario threw slippery baby penguins off a cliff! Help our hero catch them before they fall.
 
 ### Instructions
 
 1. Use `A` and `D` or the Left / Right arrow keys to move and catch as many penguins as you can!
 
-*Tested on Firefox. Note: This game won't work on Safari browser.*
+*Tested on Firefox. Note: this game does not work in Safari.*

@@ -49,13 +49,13 @@ og_image: null
 permalink: /es/projects/dani-mi-verdad-e0/
 ---
 
-**Dani: Mi Verdad** — Sumérgete en una Novela Visual e Interactiva basada en las telenovelas clásicas mexicanas. Experimenta el drama y la temática de Día de Muertos creada con el motor personalizado 3D Novel Engine.
+**Dani: Mi Verdad** — Sumérgete en una novela visual interactiva inspirada en las telenovelas clásicas mexicanas. Vive el drama y la temática de Día de Muertos con el motor personalizado 3D Novel Engine.
 
 ### Instrucciones
 
 **¡Juega en pantalla completa!**
 
-- **Movimiento**: Letras WASD / Flechas (Teclado) o Joystick izquierdo (Gamepad WIP)
-- **Interacción**: Letra X (Teclado) o Botón acción izquierdo (Gamepad WIP)
-- **Cámara (tercera persona)**: Ejes del Ratón (Mouse) o Joystick derecho (Gamepad WIP)
-- **Salto (WIP)**: Barra espacio (Teclado) o Botón acción abajo (Gamepad WIP)
+- **Movimiento**: Teclas WASD / Flechas (teclado) o palanca izquierda (control, en desarrollo)
+- **Interacción**: Tecla X (teclado) o botón de acción izquierdo (control, en desarrollo)
+- **Cámara (tercera persona)**: Ratón o palanca derecha (control, en desarrollo)
+- **Salto (en desarrollo)**: Barra espaciadora (teclado) o botón inferior (control, en desarrollo)

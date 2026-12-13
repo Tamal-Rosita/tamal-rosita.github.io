@@ -39,7 +39,7 @@ og_image: null
 permalink: /es/projects/el-tesoro-de-boturini/
 ---
 
-**El Tesoro de Boturini** — ¡Sumérgete en una aventura pixelada dentro de la Biblioteca Nacional de Antropología e Historia! Como Dani, una jammer que durante su participación en la Game Jam para la Conservación del Patrimonio Documental se ve envuelta en una misión secundaria que no tenía planeada.
+**El Tesoro de Boturini** — ¡Sumérgete en una aventura pixelada dentro de la Biblioteca Nacional de Antropología e Historia! Juega como Dani, una jammer que durante la Game Jam para la Conservación del Patrimonio Documental termina envuelta en una misión secundaria inesperada.
 
 ### Características
 

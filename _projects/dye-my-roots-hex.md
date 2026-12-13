@@ -40,4 +40,4 @@ og_image: null
 permalink: /projects/dye-my-roots-hex/
 ---
 
-GGJ 2023 — Help Ms Kelly to fade non-dyed hair roots.
+GGJ 2023 — Help Ms. Kelly blend out un-dyed hair roots.

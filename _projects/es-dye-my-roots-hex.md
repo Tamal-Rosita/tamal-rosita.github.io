@@ -40,4 +40,4 @@ og_image: null
 permalink: /es/projects/dye-my-roots-hex/
 ---
 
-GGJ 2023 — Ayuda a Ms Kelly a difuminar las raíces sin teñir.
+GGJ 2023 — Ayuda a Ms. Kelly a emparejar las raíces sin tinte.

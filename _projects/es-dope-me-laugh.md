@@ -39,4 +39,4 @@ og_image: null
 permalink: /es/projects/dope-me-laugh/
 ---
 
-GGJ 2024 "Make me laugh".
+GGJ 2024 — «Hazme reír».
