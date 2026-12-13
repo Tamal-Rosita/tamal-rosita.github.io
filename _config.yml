@@ -50,3 +50,4 @@ exclude:
   - assets/CREDITS.md
   - assets/fonts/LICENSES.md
   - assets/fonts/README.md
+  - assets/vendor/three/VERSION.md

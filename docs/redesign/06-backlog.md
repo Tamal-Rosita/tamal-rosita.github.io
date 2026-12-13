@@ -64,17 +64,17 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-D5 | Screenshot lightbox | P1 | S | 2 | D3 | L3 | done |
 | TR-D6 | Per-game OG card generator | P1 | M | 3 | D1, F2 | L3 | todo |
 | **WS-E WebGL & Shaders** (`issues/WS-E-webgl.md`) |
-| TR-E1 | FX infrastructure: vendor three.js, renderer, low-res target, palette bridge, debug overlay | P0 | M | 2 | A4, A5 | L5 | todo |
-| TR-E2 | Hero scene: sky, stars, perspective-grid shader | P0 | L | 2 | E1, F5 | L5 | todo |
-| TR-E3 | Mascot billboard + steam particles | P0 | M | 2 | E2, F2 | L5 | todo |
-| TR-E4 | CRT post-process shader + strength control | P0 | M | 2 | E1, A6 | L5 | todo |
+| TR-E1 | FX infrastructure: vendor three.js, renderer, low-res target, palette bridge, debug overlay | P0 | M | 2 | A4, A5 | L5 | done |
+| TR-E2 | Hero scene: sky, stars, perspective-grid shader | P0 | L | 2 | E1, F5 | L5 | done |
+| TR-E3 | Mascot billboard + steam particles | P0 | M | 2 | E2, F2 | L5 | done |
+| TR-E4 | CRT post-process shader + strength control | P0 | M | 2 | E1, A6 | L5 | done |
 | TR-E5 | 3D cartridge carousel scene (+ foil shader) | P1 | L | 2 | E1, C3, F3 | L5 | todo |
 | TR-E6 | Dithered palette background shader (sub-pages) | P1 | M | 2 | E1 | L5 | todo |
-| TR-E7 | Performance governor, context-loss & fallback handoff | P0 | M | 2 | E1 | L5 | todo |
+| TR-E7 | Performance governor, context-loss & fallback handoff | P0 | M | 2 | E1 | L5 | done |
 | TR-E8 | Channel-change transition overlay | P2 | S | 3 | E1, B4 | L5 | todo |
 | TR-E9 | Tier 3: bloom + higher render scale | P2 | S | 3 | E2, E7 | L5 | todo |
 | TR-E10 | Tree-shaken FX bundle build (local esbuild, committed output) | P2 | S | 3 | E1–E7 | L5 | todo |
-| TR-E11 | Tier 1 fallback: canvas-2D starfield + CSS steam/CRT overlay | P0 | M | 2 | A4, A5, F5 | L5 | review |
+| TR-E11 | Tier 1 fallback: canvas-2D starfield + CSS steam/CRT overlay | P0 | M | 2 | A4, A5, F5 | L5 | done |
 | **WS-F Art & Assets** (`issues/WS-F-art-assets.md`) |
 | TR-F1 | Palette finalisation, palette PNGs, owner approval pack | P0 | S | 1 | – | L6 | done |
 | TR-F2 | Brand set: mascot + wordmark exports | P0 | S | 1 | A1 | L6 | done |

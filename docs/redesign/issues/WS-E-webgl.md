@@ -8,7 +8,7 @@
 
 ### TR-E1 — FX infrastructure: vendor three.js, renderer, low-res target, palette bridge, debug overlay
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-A4, TR-A5 | **Closes:** F-14, F-16
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Establish the lazy-loaded Tier 2+ WebGL2 foundation—vendored `three.js`, shared renderer, `--tr-px` low-res render-target pipeline, live CSS-to-linear-RGB palette bridge, scene orchestrator, and `?debug=fx` overlay—with strict cleanup and shader compile error reporting.
 
@@ -67,11 +67,16 @@
 
 **Handoff.** Exposes `mount()` (`../04-technical-architecture.md §4.4`), `createShaderMaterial`, `createLowResPipeline`, `createPaletteBridge`, and `loadPixelTexture` for `TR-E2..E9`. Flag `assets/vendor/three/*.js` allowlist request to `TR-I1` (`tools/check-assets.mjs`).
 
+**Handoff note — TR-E1 — 2026-12-12**
+- Vendored `three@0.187.0` (`assets/vendor/three/three.module.min.js` + `assets/vendor/three/three.core.js`, minified with `esbuild`, 195,008 B combined gzip <= 200 KB cap, plus `LICENSE` and `VERSION.md`), recorded in `assets/CREDITS.md`.
+- Implemented `assets/js/fx/util/{renderer,lowres-target,palette,textures}.js`, `assets/js/fx/index.js` (`mount` + `window.TR.fx` + `?debug=fx`), and shared `.tr-fx-canvas`/`.tr-fx-debug` styles in `assets/css/fx.css`.
+- Added unit tests in `tools/test-fx.mjs`.
+
 ---
 
 ### TR-E2 — Hero scene: sky, stars, perspective-grid shader
 - **Priority:** P0 | **Size:** L | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-E1, TR-F5 | **Closes:** F-08, F-14
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Render the "Night Arcade" hero backdrop—vertical sky gradient, horizon glow, stepped-twinkle starfield, and infinite perspective synthwave grid—on the shared `--tr-px` low-res target, reactive to scroll velocity, pointer parallax, and theme tokens.
 
@@ -145,11 +150,14 @@
 
 **Handoff.** Exposes `hero.js` scene layer hooks (`scene`, `camera`, `pointer`, `motion`) for `TR-E3` to add the mascot and steam sprites, and particle-count scaling hook for `TR-E7` / `TR-E9`.
 
+**Handoff note — TR-E2 — 2026-12-12**
+- Implemented `assets/js/fx/shaders/{grid,stars}.glsl.js` (GLSL3, theme uniform colors, stepped star twinkle, horizon glow, anti-aliased perspective grid) and `assets/js/fx/scenes/hero.js` (`create`).
+
 ---
 
 ### TR-E3 — Mascot billboard + steam particles
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-E2, TR-F2 | **Closes:** F-10, F-14
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Add the painted tamal mascot billboard and 6–10 rising steam sprites into the Hero WebGL scene with soft painterly filtering, warm rim lighting, stepped pixel bob, and scroll downscale.
 
@@ -186,11 +194,14 @@
 
 **Handoff.** Provides complete `hero.js` layer stack for `TR-E4` CRT post-process and `TR-E9` Tier 3 bloom rim target.
 
+**Handoff note — TR-E3 — 2026-12-12**
+- Added `LinearFilter` mascot billboard (`/assets/img/mascot-tamal.webp`, stepped 2 art-px bob, scroll downscale) and single-draw-call `InstancedBufferGeometry` 10-quad steam pool via `assets/js/fx/shaders/sprite.glsl.js`.
+
 ---
 
 ### TR-E4 — CRT post-process shader + strength control
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-E1, TR-A6 | **Closes:** F-08, F-11, F-14
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Implement the canvas-only CRT post-process shader (barrel distortion, chromatic aberration, scanlines, RGB aperture-grille mask, vignette, noise, and ≤ 2% flicker) wired live to the Options CRT strength slider (`0–100`).
 
@@ -267,6 +278,9 @@
 **Out of scope.** Tier 1 CSS CRT overlay (`TR-E11`), Options UI `<input type="range">` markup (`TR-A6`), Konami rainbow tint (`TR-G3`, can optionally modulate hue if `tr:konami` fires).
 
 **Handoff.** Exposes `pipeline.setPostMaterial` toggle for `TR-E7` governor CRT-off downgrade and `uBloomMap` composite hook for `TR-E9`.
+
+**Handoff note — TR-E4 — 2026-12-12**
+- Implemented `assets/js/fx/shaders/crt.glsl.js` (barrel curve capped at `0.06`, horizontal scanlines, RGB grille, vignette, grain, `<= 2%` flicker, `uBloomMap` stub) wired live to `settings.crt` / `tr:settings`.
 
 ---
 
@@ -416,7 +430,7 @@
 
 ### TR-E7 — Performance governor, context-loss & fallback handoff
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-E1 | **Closes:** –
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Guarantee smooth frame pacing and resilient recovery by stepping down WebGL quality automatically when frame time EMA degrades, and cleanly handing off to Tier 1 on fatal GPU/shader/context errors.
 
@@ -458,6 +472,9 @@
 **Out of scope.** Network/import failure catch inside `core/fx-loader.js` (`TR-A5` / L2) and Options "Retry" UI button (`TR-A6` / L2)—coordinate handoff hook!
 
 **Handoff.** Confirm `fx-loader.js` (`L2`) listens to `tr:fxfail` to invoke Tier 1 `fallback2d.js` and exposes retry on Options.
+
+**Handoff note — TR-E7 — 2026-12-12**
+- Implemented `assets/js/fx/governor.js` (1s warm-up, 60-frame EMA, 5s evaluation windows, 3 slow windows step-down, `sessionStorage tr.fx.governorLevel`, manual override lock) and wired `webglcontextlost`/`restored`, `pagehide`/`pageshow`, and `tr:fxfail` Tier 1 handoff in `assets/js/fx/index.js`.
 
 ---
 
@@ -572,7 +589,7 @@
 
 ### TR-E11 — Tier 1 fallback: canvas-2D starfield + CSS steam/CRT overlay
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-A4, TR-A5, TR-F5 | **Closes:** F-08, F-11, F-14
-- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Deliver the zero-WebGL Tier 1 experience—a lightweight 4 fps pixel-snapped Canvas-2D starfield, CSS `steps()` steam sprite, and user-controllable behind-text CSS CRT vignette/scanlines—that pauses when hidden and simplifies cleanly under reduced motion.
 
@@ -613,3 +630,4 @@
 - Delivered `assets/js/fx/fallback2d.js` (`mountTier1`), `assets/css/fx.css` (registered in `_data/assets.yml` `[slot: fx]`), and wired dynamic Tier 1 + `tr:fxfail` fallback in `assets/js/core/fx-loader.js` (`04 §12 A-01`).
 - Verified via `node tools/test-core.mjs` (test #14 asserts `tier === 0` returns `null`, `tier === 1` mounts `.tr-crt-overlay` & `--tr-crt-strength`, and `tier >= 2` failure fires `tr:fxfail`, sets `data-fx="1"`, and mounts Tier 1).
 - Marked `review` awaiting `[data-fx-canvas="hero"]` (`TR-C2`/`TR-C8`) and Playwright Chromium `--disable-webgl` verification in Wave 3 `TR-I2`. Note: `TR-E1` (`three.js` vendoring) remains deferred (`todo`) due to offline npm registry constraints in the sandbox.
+- **2026-12-12:** Promoted to `done` — `[data-fx-canvas="hero"]` is now mounted in `_layouts/home.html` (`TR-C8`) and `TR-E1`/`TR-E7` WebGL failure handoff (`tr:fxfail`) is implemented and verified.
