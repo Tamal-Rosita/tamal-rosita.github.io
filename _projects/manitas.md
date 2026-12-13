@@ -37,4 +37,4 @@ og_image: null
 permalink: /projects/manitas/
 ---
 
-Mañitas: cazador de fantasmas (Early Access).
+Mañitas: ghost hunter (Early Access).

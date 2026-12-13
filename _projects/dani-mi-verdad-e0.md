@@ -2,7 +2,7 @@
 layout: game
 ref: dani-mi-verdad-e0
 lang: en
-title: "Dani: Mi Verdad - Episodio 0 (Piloto)"
+title: "Dani: Mi Verdad - Episode 0 (Pilot)"
 tagline: "A 3D Visual Novel inspired by classic Mexican soap operas"
 description: "Episode 0 (Pilot): Behind the Curtain. A 3D visual novel with Día de Muertos and cemetery themes."
 cover: /assets/img/covers/dani-mi-verdad-e0.webp
@@ -49,7 +49,7 @@ og_image: null
 permalink: /projects/dani-mi-verdad-e0/
 ---
 
-**Dani: Mi Verdad** — Immerse yourself in an Interactive Visual Novel based on classic Mexican soap operas. Experience drama and Día de Muertos themes crafted with the custom 3D Novel Engine.
+**Dani: Mi Verdad** — Dive into an interactive 3D visual novel inspired by classic Mexican soap operas. Experience drama and Día de Muertos themes powered by the custom 3D Novel Engine.
 
 ### Instructions
 

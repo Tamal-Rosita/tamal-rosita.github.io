@@ -41,7 +41,7 @@ og_image: null
 permalink: /es/projects/super-penguin-rescue-64/
 ---
 
-**Super Penguin Rescue 64** — ¡El malvado Mario arrojó a unos resbaladizos pingüinos bebés por un acantilado! Ayuda a nuestro héroe a rescatar a esos pobres bebés de caer al vacío.
+**Super Penguin Rescue 64** — ¡El malvado Mario arrojó a unos resbaladizos pingüinos bebés por un acantilado! Ayuda a nuestro héroe a rescatarlos antes de que caigan al vacío.
 
 ### Instrucciones
 
