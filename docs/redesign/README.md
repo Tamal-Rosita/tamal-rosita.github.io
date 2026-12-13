@@ -1,6 +1,6 @@
 # Tamal Rosita — Website Redesign Plan ("Boot into the Tamal Station")
 
-> **Status:** Wave 1 Foundation complete & frozen (2026-12-10) · Wave 2 Priority Slice in progress (19 done, 5 review, 44 todo — 2026-12-11) · created 2026-12-09
+> **Status:** Wave 1 Foundation complete & frozen (2026-12-10) · Wave 2 offline build-out complete (`42` done, `3` review, `23` todo incl. WebGL `TR-E1`–`E7` deferred offline — 2026-12-12) · created 2026-12-09
 > This folder is the single place where the redesign is planned, delegated, documented and later maintained. Jekyll ignores it (`docs/` is excluded in `_config.yml`).
 
 ## 1. The idea in 60 seconds
@@ -54,13 +54,13 @@ flowchart TB
 
 ## 5. Current status board
 
-Maintained in [06-backlog.md](06-backlog.md#2-master-issue-table) (single source of truth). Wave 1 Foundation complete (`11/11` done); Wave 2 Priority Slice (`M1`–`M9`) integrated (`8` done, `5` review; remaining Wave 2 & Wave 3 issues `todo`).
+Maintained in [06-backlog.md](06-backlog.md#2-master-issue-table) (single source of truth). Wave 1 Foundation complete (`11/11` done); Wave 2 offline-capable P0 & P1 lanes complete (`31/34` Wave 2 offline issues done, `3` review [`TR-C5`, `TR-E11`, `TR-I1`], `7` WebGL [`TR-E1`–`E7`] deferred due to missing `three` package in offline sandbox; Wave 3 issues `todo`).
 
 | Wave | Status |
 |---|---|
 | 0 — Owner prerequisites | ☑ done (2026-12-10) |
 | 1 — Foundation | ☑ done (2026-12-10) |
-| 2 — Build-out | ◐ in progress (8 done, 5 review in priority slice) |
+| 2 — Build-out | ◐ in progress (31 Wave 2 done, 3 review, 7 WebGL deferred offline) |
 | 3 — Integrate & cutover | ☐ not started |
 
 ## 6. Things worth knowing up front
