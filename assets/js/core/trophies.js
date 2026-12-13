@@ -717,15 +717,20 @@ export function initTrophies(options = {}) {
   };
 
   const onProfileReset = () => {
+    renderAllShelves();
+  };
+
+  const onSettingsReset = (event) => {
+    if (event?.detail?.all !== true) return;
     suppressNextSettingsTheme = true;
     queueMicrotask(() => {
       suppressNextSettingsTheme = false;
     });
-    renderAllShelves();
   };
 
   document.addEventListener('tr:bootdone', onBootDone);
   document.addEventListener('tr:settings', onSettings);
+  document.addEventListener('tr:settings-reset', onSettingsReset);
   document.addEventListener('tr:konami', onKonami);
   document.addEventListener('tr:minigame-score', onMinigameScore);
   document.addEventListener('tr:select', onSelect);
@@ -736,6 +741,7 @@ export function initTrophies(options = {}) {
   cleanups.push(() => {
     document.removeEventListener('tr:bootdone', onBootDone);
     document.removeEventListener('tr:settings', onSettings);
+    document.removeEventListener('tr:settings-reset', onSettingsReset);
     document.removeEventListener('tr:konami', onKonami);
     document.removeEventListener('tr:minigame-score', onMinigameScore);
     document.removeEventListener('tr:select', onSelect);
