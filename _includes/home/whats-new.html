@@ -1,0 +1,75 @@
+{%- assign news_lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[news_lang] | default: site.data.i18n.en -%}
+{%- if news_lang == 'es' -%}
+  {%- assign news_url = '/es/news/' -%}
+  {%- assign default_new_badge = 'NUEVO' -%}
+{%- else -%}
+  {%- assign news_url = '/news/' -%}
+  {%- assign default_new_badge = 'NEW' -%}
+{%- endif -%}
+{%- assign news_items = site.data.news | sort: 'date' | reverse | slice: 0, 3 -%}
+{%- assign new_badge_label = i18n.home.news.new_badge | default: default_new_badge -%}
+<section class="tr-section tr-whats-new" id="news" aria-labelledby="news-heading" data-reveal>
+  {% include components/section-head.html
+     id="news-heading"
+     eyebrow=i18n.home.news.eyebrow
+     title=i18n.home.news.heading
+     action_label=i18n.home.news.all_cta
+     action_href=news_url %}
+
+  {%- if news_items.size > 0 -%}
+    <ul class="tr-whats-new__grid">
+      {%- for item in news_items -%}
+        {%- assign item_title = item.title[news_lang] | default: item.title.en | default: item.title -%}
+        {%- assign item_text = item.text[news_lang] | default: item.text.en | default: item.text -%}
+        {%- assign item_tag = item.tag | default: 'devlog' -%}
+        {%- assign tag_label = i18n.home.news.tags[item_tag] | default: i18n.news.tags[item_tag] | default: item_tag -%}
+        {%- case item_tag -%}
+          {%- when 'release' -%}{%- assign tag_variant = 'ok' -%}
+          {%- when 'jam' -%}{%- assign tag_variant = 'jam' -%}
+          {%- when 'console' -%}{%- assign tag_variant = 'platform' -%}
+          {%- else -%}{%- assign tag_variant = 'lang' -%}
+        {%- endcase -%}
+        {%- assign item_url = '' -%}
+        {%- if item.link -%}
+          {%- if item.link[news_lang] -%}
+            {%- assign item_url = item.link[news_lang] -%}
+          {%- elsif item.link.en -%}
+            {%- assign item_url = item.link.en -%}
+          {%- elsif item.link contains '/' or item.link contains 'http' -%}
+            {%- assign item_url = item.link -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- assign item_is_external = false -%}
+        {%- if item_url contains '://' -%}
+          {%- assign item_is_external = true -%}
+        {%- endif -%}
+        <li class="tr-whats-new__item tr-panel"
+            data-news-item
+            data-news-id="{{ item.id | escape }}"
+            data-news-date="{{ item.date | escape }}">
+          <div class="tr-whats-new__meta">
+            <time class="tr-whats-new__date" datetime="{{ item.date | escape }}">{{ item.date }}</time>
+            <span class="tr-badge tr-badge--{{ tag_variant }}{% if tag_variant != item_tag %} tr-badge--{{ item_tag }}{% endif %}">{{ tag_label }}</span>
+            <span class="tr-badge tr-badge--coin" data-news-badge hidden>{{ new_badge_label }}</span>
+          </div>
+          <h3 class="tr-whats-new__title">
+            {%- if item_url != '' -%}
+              <a href="{% if item_is_external %}{{ item_url }}{% else %}{{ item_url | relative_url }}{% endif %}"
+                 class="tr-whats-new__link"
+                 {% if item_is_external %}target="_blank" rel="noopener noreferrer"{% endif %}
+                 data-sfx="select">{{ item_title }}{% if item_is_external %}<span class="tr-sr-only"> {{ i18n.common.external_hint | default: '(opens in new tab)' }}</span>{% endif %}</a>
+            {%- else -%}
+              {{ item_title }}
+            {%- endif -%}
+          </h3>
+          <p class="tr-whats-new__text">{{ item_text }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- else -%}
+    <div class="tr-panel tr-whats-new__empty">
+      <p class="tr-whats-new__text">{{ i18n.home.news.empty }}</p>
+    </div>
+  {%- endif -%}
+</section>
