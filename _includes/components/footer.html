@@ -18,25 +18,7 @@
     <div class="tr-footer__coin-head">
       <p class="tr-footer__eyebrow">{{ footer_i18n.insert_coin | default: 'Insert Coin' }}</p>
       <ul class="tr-footer__socials" aria-label="{{ footer_i18n.socials_label | default: 'Social links' }}">
-        {%- for social in site.data.socials -%}
-          {%- assign social_icon = 'external' -%}
-          {%- if social.id == 'itchio' -%}
-            {%- assign social_icon = 'games' -%}
-          {%- endif -%}
-          <li>
-            <a
-              class="tr-btn tr-btn--secondary tr-btn--sm tr-footer__social"
-              href="{{ social.url }}"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-outbound="{{ social.id }}"
-            >
-              {% include components/icon.html name=social_icon %}
-              <span>{{ social.name }}</span>
-              <span class="tr-sr-only">{{ i18n.common.external_hint | default: '(opens in new tab)' }}</span>
-            </a>
-          </li>
-        {%- endfor -%}
+        {% include components/outbound-cta.html platform="all" placement="footer" variant="icon" list_items=true class="tr-footer__social" %}
       </ul>
     </div>
 

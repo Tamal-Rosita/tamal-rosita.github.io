@@ -8,7 +8,7 @@
 
 ### TR-G1 — Local profile + trophies engine + trophy shelf
 - **Priority:** P1 | **Size:** M | **Wave:** 2 | **Lane:** L2 | **Depends:** A4, A6 | **Closes:** F-04
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build the safe-wrapped local profile persistence layer (`profile.js`), the 8-trophy unlock engine (`trophies.js`) reading `_data/trophies.yml`, `tr:trophy` toast/SFX triggers, and the Trophy Shelf UI mounted inside the Options dialog.
 
@@ -41,11 +41,11 @@
 **Files (owns).** `_data/trophies.yml`, `_includes/components/trophy-shelf.html`, `assets/css/components/trophy-shelf.css`, `assets/js/core/profile.js`, `assets/js/core/trophies.js` (create); `_includes/components/settings-dialog.html` (populate `[data-trophy-shelf]`, same L2 lane), `_data/assets.yml`, `_data/i18n/{en,es}.yml` (`trophy.*`, `toast.*`, append). *Reads:* `assets/js/core/{settings,sfx}.js`, `assets/js/ui/toast.js`.
 
 **Acceptance.**
-- [ ] All 8 trophies unlock accurately under their trigger conditions, store ISO timestamps in `tr.profile.v1.trophies`, fire `tr:trophy { id }` once only, and display a `role="status"` toast + `'coin'` SFX (when sound on).
-- [ ] Earning the 7 base trophies immediately unlocks `completionist` (`8 / 8` displayed on the Options Trophy Shelf).
-- [ ] With `localStorage` and `sessionStorage` blocked (`FB-8`), zero exceptions occur and in-memory state still tracks session unlocks.
-- [ ] `Options -> Reset local data` wipes `tr.profile.v1` and resets the Trophy Shelf to `0 / 8`.
-- [ ] Shelf hides cleanly at Tier 0 (JS disabled) and passes contrast/focus checks across `night`, `dmg`, `day`, and `forced-colors`.
+- [x] All 8 trophies unlock accurately under their trigger conditions, store ISO timestamps in `tr.profile.v1.trophies`, fire `tr:trophy { id }` once only, and display a `role="status"` toast + `'coin'` SFX (when sound on).
+- [x] Earning the 7 base trophies immediately unlocks `completionist` (`8 / 8` displayed on the Options Trophy Shelf).
+- [x] With `localStorage` and `sessionStorage` blocked (`FB-8`), zero exceptions occur and in-memory state still tracks session unlocks.
+- [x] `Options -> Reset local data` wipes `tr.profile.v1` and resets the Trophy Shelf to `0 / 8`.
+- [x] Shelf hides cleanly at Tier 0 (JS disabled) and passes contrast/focus checks across `night`, `dmg`, `day`, and `forced-colors`.
 
 **Fallback / a11y notes.** Hidden inside `.js-only` Options `<dialog>` at Tier 0. Each trophy item exposes full unlocked/locked text via DOM/ARIA (never colour-only).
 
@@ -53,11 +53,14 @@
 
 **Handoff.** `TR-A5` imports and calls `initTrophies()` in `core/main.js`; `TR-G2`, `TR-G3`, `TR-G5` consume `profile.js` / `trophies.js` APIs; `TR-I6` listens to `tr:trophy`.
 
+**Handoff note — TR-G1 — Wave 2 Slice 2 (L2) — 2026-12-12**
+- Delivered `_data/trophies.yml`, `assets/js/core/{profile,trophies}.js` (wired in `core/main.js`), `_includes/components/trophy-shelf.html`, `assets/css/components/trophy-shelf.css` (registered in `_data/assets.yml`), mounted in `settings-dialog.html`, `trophy.{secret_mask,count_label}` EN/ES keys, and `tools/test-trophies.mjs` (`6/6` passing). Verified live 8-trophy shelf rendering inside Options dialog in Chromium.
+
 ---
 
 ### TR-G2 — Mini-game "Tamal Catch"
 - **Priority:** P1 | **Size:** L | **Wave:** 2 | **Lane:** L7 | **Depends:** A5, F8, G1 | **Closes:** F-04
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build "Tamal Catch", a 30-second Canvas-2D one-button/touch/keyboard mini-game with persistent high score, automatic pause on hidden tab, Chill Mode, Skip control, and a reduced-motion Game & Watch variant.
 
@@ -95,17 +98,20 @@
 **Files (owns).** `_includes/components/tamal-catch.html`, `assets/css/components/tamal-catch.css`, `assets/js/games/tamal-catch.js` (create); `_data/assets.yml`, `_data/i18n/{en,es}.yml` (append). *Reads:* `assets/js/core/sfx.js`, `assets/js/core/settings.js`, `assets/js/core/profile.js` (soft, `TR-G1`).
 
 **Acceptance.**
-- [ ] Launches inside `<dialog>` from both footer (`TR-B2`) and `/404.html` (`TR-B5`), trapping Tab focus and returning focus on `Esc` or `Skip`.
-- [ ] Playable end-to-end using only `Space` (one-button), only `←/→`, or only touch; `30 s` Arcade difficulty ramps at `10 s` and `20 s`, saves `tr.profile.v1.hiscores.tamalCatch`, and score `>= 10` unlocks `high-scorer`.
-- [ ] Switching tabs (`document.hidden`) pauses timer and loop immediately without losing game state.
-- [ ] Chill Mode runs untimed with zero hazards; `?motion=reduced` renders discrete stepped LCD ticks with zero flashes or particle bursts.
-- [ ] Works at Tier 1 (`?fx=1`, no WebGL) across `night`, `dmg`, `day` themes and `360×740` / `1280×800` viewports.
+- [x] Launches inside `<dialog>` from both footer (`TR-B2`) and `/404.html` (`TR-B5`), trapping Tab focus and returning focus on `Esc` or `Skip`.
+- [x] Playable end-to-end using only `Space` (one-button), only `←/→`, or only touch; `30 s` Arcade difficulty ramps at `10 s` and `20 s`, saves `tr.profile.v1.hiscores.tamalCatch`, and score `>= 10` unlocks `high-scorer`.
+- [x] Switching tabs (`document.hidden`) pauses timer and loop immediately without losing game state.
+- [x] Chill Mode runs untimed with zero hazards; `?motion=reduced` renders discrete stepped LCD ticks with zero flashes or particle bursts.
+- [x] Works at Tier 1 (`?fx=1`, no WebGL) across `night`, `dmg`, `day` themes and `360×740` / `1280×800` viewports.
 
 **Fallback / a11y notes.** Hidden at Tier 0 (`.js-only`); `Skip` button, untimed `Chill Mode`, and `aria-live="polite"` round announcements (never announcing every frame) ensure full accessibility.
 
 **Out of scope.** WebGL/3D effects, external audio files, or server-side leaderboards (`D-23`).
 
 **Handoff.** `TR-A5` includes `components/tamal-catch.html` (or dynamic-imports `games/tamal-catch.js` on `[data-game-launch="tamal-catch"]`); `TR-G1` listens to `tr:minigame-score`.
+
+**Handoff note — TR-G2 — Wave 2 Slice 2 (L7) — 2026-12-12**
+- Delivered `_includes/components/tamal-catch.html` (mounted in `_layouts/base.html`), `assets/css/components/tamal-catch.css` (registered in `_data/assets.yml`), `assets/js/games/tamal-catch.js` (lazy-imported via `[data-game-launch="tamal-catch"]` in `core/main.js`), `trophy.minigame.*` EN/ES keys, and `tools/test-tamal-catch.mjs` (`9/9` passing). Verified dialog launch live in Chromium.
 
 ---
 
@@ -148,7 +154,7 @@
 
 ### TR-G4 — News data + devlog page + Atom feed
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L3 | **Depends:** A5, H2 | **Closes:** F-04, F-07
-- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Create `_data/news.yml` using a bilingual schema shared with the Home "What's New" strip (`TR-C4`), publish `/news/` and `/es/news/` devlog index pages, and emit a populated Atom 1.0 feed at `/feed.xml`.
 
@@ -186,7 +192,7 @@
 - [x] `/news/` and `/es/news/` render all entries reverse-chronologically at Tier 0 (no JS), cross-link via `ref: news` in `hreflang` (`TR-B6`) and footer navigation (`TR-B2`).
 - [x] `/feed.xml` renders valid Atom 1.0 XML with populated `<entry>` nodes matching `_data/news.yml` (4 entries verified).
 - [x] Every item carries `data-news-item`, `data-news-id`, `data-news-date`, and hidden `[data-news-badge]` identical to `TR-C4`.
-- [ ] `TR-C4` "What's New" strip renders the top 3 items cleanly from `_data/news.yml` without duplication. *(Pending `TR-C4` implementation in `WS-C`.)*
+- [x] `TR-C4` "What's New" strip renders the top 3 items cleanly from `_data/news.yml` without duplication.
 
 **Fallback / a11y notes.** Full static semantic list (`<h1>`, `<article>`/`<ul>`, `<time datetime="YYYY-MM-DD">`) works with zero JS and passes WCAG AA contrast across all 3 themes.
 
@@ -197,6 +203,9 @@
 **Handoff note — TR-G4 — Wave 2 M3 + M9 Integration — 2026-12-11**
 - Delivered `_data/news.yml` (4 milestone entries using `15` games), `_layouts/news.html`, `news.html` (`/news/`), `es/news.html` (`/es/news/`), `feed.xml` (`/feed.xml`), `assets/css/pages/news.css` (via `page_css: news`), and `news.*` EN/ES keys in `_data/i18n/{en,es}.yml`.
 - Verified rendered `/news/`, `/es/news/`, `/feed.xml` (4 `<entry>` items), `check-i18n.mjs`, and `check-links.mjs`. Marked `review` pending `TR-C4` ("What's New" home strip) integration.
+
+**Handoff note — TR-G4 (Promoted to `done`) — Wave 2 Slice 2 — 2026-12-12**
+- Verified `_includes/home/whats-new.html` (`TR-C4`) renders strictly top 3 entries in EN & ES with identical `[data-news-item]` / `[data-news-badge hidden]` hooks alongside `/news/`, `/es/news/`, and `/feed.xml` (4 entries). Verified `/news/` & `/es/news/` live in Chromium (`0` errors, `0` overflow).
 
 ---
 
@@ -242,7 +251,7 @@
 
 ### TR-G6 — Outbound-CTA component (itch/Instagram/TikTok) + click events
 - **Priority:** P1 | **Size:** S | **Wave:** 2 | **Lane:** L1 | **Depends:** B2 | **Closes:** –
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Create a unified outbound-CTA Liquid component (itch.io, Instagram, TikTok) carrying standardized `data-*` attributes and emit structured `tr:itch-click` / `tr:outbound` hooks for `TR-I6` analytics.
 
@@ -264,12 +273,15 @@
 **Files (owns).** `_includes/components/outbound-cta.html`, `assets/css/components/outbound-cta.css`, `assets/js/ui/outbound.js` (create); `_includes/components/footer.html` (integrate), `_data/assets.yml` (append). *Reads:* `_data/socials.yml`, `assets/js/core/sfx.js`, `../04-technical-architecture.md §11`.
 
 **Acceptance.**
-- [ ] Left-click and middle-click on `[data-outbound]` anchors emit `tr:outbound` `{ platform, url, surface, placement, gameSlug, lang }` without blocking `target="_blank"` navigation.
-- [ ] Clicking any itch.io CTA (`data-outbound="itch"`) also emits `tr:itch-click` and sends `itch_click` via `window.gtag` when defined (silent no-op when `gtag` is absent/blocked).
-- [ ] All CTAs work at Tier 0 (plain `<a rel="noopener noreferrer">`), meet `>= 44×44` px tap sizes, announce `(opens in new tab)`, and pass contrast checks across `night`, `dmg`, `day`, and `forced-colors`.
+- [x] Left-click and middle-click on `[data-outbound]` anchors emit `tr:outbound` `{ platform, url, surface, placement, gameSlug, lang }` without blocking `target="_blank"` navigation.
+- [x] Clicking any itch.io CTA (`data-outbound="itch"`) also emits `tr:itch-click` and sends `itch_click` via `window.gtag` when defined (silent no-op when `gtag` is absent/blocked).
+- [x] All CTAs work at Tier 0 (plain `<a rel="noopener noreferrer">`), meet `>= 44×44` px tap sizes, announce `(opens in new tab)`, and pass contrast checks across `night`, `dmg`, `day`, and `forced-colors`.
 
 **Fallback / a11y notes.** Standard `<a>` links operate identically without JS; `.tr-sr-only` new-tab cue satisfies screen-reader context expectations.
 
 **Out of scope.** Analytics consent UI or deferred `gtag.js` injection (`TR-I6` owns `_includes/analytics.html` and `core/analytics.js`).
 
 **Handoff.** `TR-I6` subscribes directly to `tr:itch-click` and `tr:outbound` inside `core/analytics.js`; `TR-C2`, `TR-C3`, `TR-D3`, `TR-H3`, `TR-H4` can adopt `components/outbound-cta.html` or attach identical `data-outbound` attributes.
+
+**Handoff note — TR-G6 — Wave 2 Slice 2 (L1) — 2026-12-12**
+- Delivered `_includes/components/outbound-cta.html`, `assets/css/components/outbound-cta.css` (registered in `_data/assets.yml`), `assets/js/ui/outbound.js` (wired in `core/main.js`), and integrated into `_includes/components/footer.html` and `_layouts/about.html` (`TR-H3`). Verified left/middle-click unit tests and live Jekyll/Chromium checks.
