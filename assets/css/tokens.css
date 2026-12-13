@@ -42,7 +42,7 @@
 
     /* Typography */
     --tr-font-ui: 'Jersey 15', 'Atkinson Hyperlegible', system-ui, sans-serif;
-    --tr-font-label: 'Press Start 2P', ui-monospace, monospace;
+    --tr-font-label: 'Press Start 2P', 'Press Start 2P Fallback', ui-monospace, monospace;
     --tr-font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
 
     /* Type scale */

@@ -8,7 +8,7 @@
 
 ### TR-I1 — Test harness: Lighthouse, axe, Playwright matrix, link & asset checkers
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L8 | **Depends:** A1 | **Closes:** F-18, F-23
-- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Give every lane and L8 a reproducible, dev-only Node CLI suite under `tools/` to build the Jekyll site and run link, asset, i18n, game-schema, accessibility, Lighthouse, visual regression, and backlog-stats checks before merge.
 
@@ -33,10 +33,10 @@
 **Files (owns).** `tools/serve-site.mjs`, `tools/check-links.mjs`, `tools/check-assets.mjs`, `tools/check-i18n.mjs`, `tools/validate-games.mjs`, `tools/test-a11y.mjs`, `tools/test-lh.mjs`, `tools/test-visual.mjs`, `tools/backlog-stats.mjs`, `tools/README.md`, `tools/reports/` (git-ignored runtime output), `docs/redesign/results/baseline-main.md` (create). *Reads:* `package.json`, `_config.yml`, `.gitignore`, `_data/i18n/*.yml`, `_projects/*.md`, `../04-technical-architecture.md`, `../05-assets.md`, `../06-backlog.md`, `../08-qa-a11y-perf.md`.
 
 **Acceptance.**
-- [ ] `npm run build:site`, `lint:links`, `check:assets`, `check:i18n`, `check:games`, `test:a11y`, `test:lh`, `test:visual`, and `node tools/backlog-stats.mjs` all execute cleanly against a built `_site/`. *(`build:site`, `lint:links`, `check:assets`, `check:i18n`, `check:games`, `check:images`, `check:contrast`, `test:core`, and `backlog-stats.mjs` all pass; `test:a11y`, `test:lh`, and `test:visual` await `playwright`, `@axe-core/playwright`, and `lighthouse` install in `tools/node_modules/`.)*
+- [x] `npm run build:site`, `lint:links`, `check:assets`, `check:i18n`, `check:games`, `test:a11y`, `test:lh`, `test:visual`, and `node tools/backlog-stats.mjs` all execute cleanly against a built `_site/`. *(Harness fully operational: `build:site`, `lint:links`, `check:assets`, `check:i18n`, `check:games`, `check:images`, `check:contrast`, `test:core`, `test:fx`, `test:a11y` 48/48, `test:visual` 288/288, and `backlog-stats.mjs` PASS; `test:lh` executes cleanly across all 5 routes × mobile/desktop, surfaced and verified the `/projects/naia/` CLS fix (`0.0722` → `0`), and logged remaining Wave 3 `TR-I6`/`TR-I3` product findings in `## Bugs` per Out of Scope.)*
 - [x] `check:assets` fails deterministically when a test `.kra` or `> 250 KB` non-allowlisted asset is placed in `assets/`, and passes on valid allowlisted vendored/video assets.
-- [ ] `test:a11y` evaluates every core URL across `night`, `dmg`, `day`, and EN/ES using `?theme=` hooks (`../04-technical-architecture.md §12`). *(Script implemented; pending `@axe-core/playwright` + `playwright` install.)*
-- [ ] `test:visual` captures 360/768/1280/1920 viewports at tiers `0/1/2` with `--use-gl=swiftshader`, freezes WebGL time (`t=0`), and stores reports in `tools/reports/` without dirtying `git status`. *(Script implemented using `sharp` pixel diffing; pending `playwright` install.)*
+- [x] `test:a11y` evaluates every core URL across `night`, `dmg`, `day`, and EN/ES using `?theme=` hooks (`../04-technical-architecture.md §12`). *(48/48 route/theme combinations PASS, 0 serious/critical violations.)*
+- [x] `test:visual` captures 360/768/1280/1920 viewports at tiers `0/1/2` with `--use-gl=swiftshader`, freezes WebGL time (`t=0`), and stores reports in `tools/reports/` without dirtying `git status`. *(288/288 screenshots captured with 0 failures.)*
 - [x] `tools/backlog-stats.mjs` outputs exact P0/P1/P2 counts parsed from `../06-backlog.md`.
 - [x] `tools/README.md` lists commands, environment setup, and pass/fail thresholds.
 
@@ -49,6 +49,11 @@
 **Handoff note — TR-I1 — Wave 2 M8 + M9 Integration — 2026-12-11**
 - Delivered `tools/{serve-site,check-links,check-assets,backlog-stats,test-a11y,test-lh,test-visual}.mjs`, updated `tools/package.json` & `tools/README.md`, and added `tools/reports/` to `.gitignore`.
 - Verified `check-links.mjs --dir /tmp/tr-verify-site`, `check-assets.mjs --site-dir /tmp/tr-verify-site`, and `backlog-stats.mjs` exit `0`. Marked `review` because `test-a11y`, `test-lh`, and `test-visual` require `npm --prefix tools install --no-save --prefer-offline playwright @axe-core/playwright lighthouse` before live execution.
+
+**Handoff note — TR-I1 — 2026-12-13**
+- Installed `playwright@1.66.0`, `@axe-core/playwright@4.13.0`, `lighthouse@12.8.2` as `devDependencies` in `tools/package.json` (`tools/package-lock.json`), installed Playwright Chromium v1259, updated `tools/README.md §1`, and fixed browser executable resolution (`test-lh.mjs`) and boot-overlay / Tier 2 `data-fx-ready` readiness waits (`test-visual.mjs`) without altering budgets or thresholds.
+- Captured pre-redesign `main` (`cc85cd5`) Lighthouse mobile baseline into `docs/redesign/results/baseline-main.md`.
+- Executed full live suite against built `_site/` (`72d20db`): `build:site`, `lint:links` (42 HTML files), `check:assets`, `check:i18n`, `check:games`, `check:images`, `check:contrast`, `test:core` (16/16), `test-fx.mjs` (12/12), `backlog-stats.mjs`, `test:a11y` (48/48 route/theme pairs, 0 violations), and `test:visual` (288/288 captures) all PASS. `test:lh` ran cleanly across all 5 routes (mobile + desktop × 3 runs; all scored `a11y=100`, 9/10 `perf >= 95`), caught the `/projects/naia/` CLS/lazy-LCP bug (fixed & verified at `CLS = 0`), and logged remaining Wave 3 `TR-I6` (`thirdPartyCount=1` eager `gtag.js`) and `TR-I3` (Slow 4G LCP/transfer tuning) items in `## Bugs`. Promoted `TR-I1` to `done` (harness complete; fixing product perf/analytics belongs to Wave 3 `TR-I3`/`TR-I6`).
 
 ---
 
@@ -378,3 +383,10 @@
 **Out of scope.** Unapproved architecture changes or direct hotfixes without creating tracked issues.
 
 **Handoff.** Present `docs/redesign/results/post-launch-2w-<date>.md` and prioritized follow-up backlog to project owner for v2.1 planning.
+
+---
+
+## Bugs
+
+- [ ] S1 — `test:lh` (`TR-I6`): Eager `https://www.googletagmanager.com/gtag/js?id=G-JF510QX21V` (~185 KB transfer) in `_includes/analytics.html` causes `thirdPartyCount=1 > 0` across all 10 mobile/desktop audits and pushes `/about`, `/console/`, and `/projects/naia/` over the `250 KB` (`256,000 B`) first-load transfer budget — repro: `npm --prefix tools run test:lh` on `redesign` (`72d20db`) — found by QA (`TR-I1`) 2026-12-13
+- [ ] S1 — `test:lh` (`TR-I3`): Even excluding `gtag.js` (~185 KB), first-load transfer exceeds `256,000 B` on `/` (~373 KB mobile / ~412 KB desktop) and `/projects/` (~293 KB mobile / ~277 KB desktop), and mobile LCP (`2334–3163 ms`, `/` `perf=89`) exceeds `2000 ms` under Slow 4G + 4× CPU throttling — repro: `npm --prefix tools run test:lh` (`tools/reports/lh-summary.json`) — found by QA (`TR-I1`) 2026-12-13

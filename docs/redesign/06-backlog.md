@@ -68,8 +68,8 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-E2 | Hero scene: sky, stars, perspective-grid shader | P0 | L | 2 | E1, F5 | L5 | done |
 | TR-E3 | Mascot billboard + steam particles | P0 | M | 2 | E2, F2 | L5 | done |
 | TR-E4 | CRT post-process shader + strength control | P0 | M | 2 | E1, A6 | L5 | done |
-| TR-E5 | 3D cartridge carousel scene (+ foil shader) | P1 | L | 2 | E1, C3, F3 | L5 | todo |
-| TR-E6 | Dithered palette background shader (sub-pages) | P1 | M | 2 | E1 | L5 | todo |
+| TR-E5 | 3D cartridge carousel scene (+ foil shader) | P1 | L | 2 | E1, C3, F3 | L5 | done |
+| TR-E6 | Dithered palette background shader (sub-pages) | P1 | M | 2 | E1 | L5 | done |
 | TR-E7 | Performance governor, context-loss & fallback handoff | P0 | M | 2 | E1 | L5 | done |
 | TR-E8 | Channel-change transition overlay | P2 | S | 3 | E1, B4 | L5 | todo |
 | TR-E9 | Tier 3: bloom + higher render scale | P2 | S | 3 | E2, E7 | L5 | todo |
@@ -100,7 +100,7 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-H4 | Console page (`/console/`) | P0 | L | 2 | A7, F6, E1 (soft) | L7 | done |
 | TR-H5 | Press kit page | P2 | S | 3 | A7 | L3 | todo |
 | **WS-I Quality & Release** (`issues/WS-I-quality-release.md`) |
-| TR-I1 | Test harness: Lighthouse, axe, Playwright matrix, link & asset checkers | P0 | M | 2 | A1 | L8 | review |
+| TR-I1 | Test harness: Lighthouse, axe, Playwright matrix, link & asset checkers | P0 | M | 2 | A1 | L8 | done |
 | TR-I2 | Fallback verification: no-JS, reduced-motion, no-WebGL, context loss | P0 | M | 3 | all Wave 2 P0 issues | L8 | todo |
 | TR-I3 | Performance budget verification & tuning | P0 | M | 3 | all Wave 2 P0 issues | L8 | todo |
 | TR-I4 | Cross-browser & device pass | P1 | M | 3 | all Wave 2 issues | L8 | todo |

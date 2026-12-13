@@ -425,6 +425,11 @@
       gap: var(--tr-space-4);
     }
 
+    .tr-game-badges {
+      min-height: 4.5rem;
+      align-content: flex-start;
+    }
+
     .tr-game-hero__actions {
       position: fixed;
       inset-inline: 0;

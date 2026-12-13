@@ -1,6 +1,6 @@
 # Tamal Rosita — Website Redesign Plan ("Boot into the Tamal Station")
 
-> **Status:** Wave 1 Foundation complete & frozen (2026-12-10) · Wave 2 P0 build-out & Home cutover (`TR-C8`, `TR-E1`–`E4`, `E7`, `E11`) complete (`50` done, `1` review, `17` todo incl. P1 `TR-E5`/`E6` — 2026-12-12) · created 2026-12-09
+> **Status:** Wave 1 Foundation complete & frozen (2026-12-10) · Wave 2 complete (`41/41` Wave 2 done; `53` total done, `0` review, `15` Wave 3/post-launch `todo` — ready for Wave 3 — 2026-12-13) · created 2026-12-09
 > This folder is the single place where the redesign is planned, delegated, documented and later maintained. Jekyll ignores it (`docs/` is excluded in `_config.yml`).
 
 ## 1. The idea in 60 seconds
@@ -54,14 +54,14 @@ flowchart TB
 
 ## 5. Current status board
 
-Maintained in [06-backlog.md](06-backlog.md#2-master-issue-table) (single source of truth). Wave 1 Foundation complete (`11/11` done); Wave 2 all P0 issues complete (`50` total done, `1` review [`TR-I1`], only P1 `TR-E5` & `TR-E6` remaining in Wave 2).
+Maintained in [06-backlog.md](06-backlog.md#2-master-issue-table) (single source of truth). Wave 1 Foundation (`11/11`) and Wave 2 Build-out (`41/41`) are both 100% complete (`53` total done including Wave 3 `TR-C8`, `0` review, `15` Wave 3/post-launch issues `todo`).
 
 | Wave | Status |
 |---|---|
 | 0 — Owner prerequisites | ☑ done (2026-12-10) |
 | 1 — Foundation | ☑ done (2026-12-10) |
-| 2 — Build-out | ◐ P0 complete (38/41 Wave 2 done, 1 review `TR-I1`, 2 P1 `TR-E5`/`E6` todo) |
-| 3 — Integrate & cutover | ◐ started (`TR-C8` home cutover done; QA/cutover remaining) |
+| 2 — Build-out | ☑ done (`41/41` Wave 2 done, `0` review, `0` todo — 2026-12-13) |
+| 3 — Integrate & cutover | ◐ started (`TR-C8` home cutover done; `14` Wave 3 + `1` post-launch `todo`) |
 
 ## 6. Things worth knowing up front
 

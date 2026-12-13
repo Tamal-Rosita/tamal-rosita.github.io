@@ -286,7 +286,7 @@
 
 ### TR-E5 — 3D cartridge carousel scene (+ foil shader)
 - **Priority:** P1 | **Size:** L | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-E1, TR-C3, TR-F3 | **Closes:** F-14
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Mirror the accessible DOM Game Select carousel in 3D on the shared Hero/Carousel canvas using a zero-extra-request cover texture atlas, critically damped 60 Hz arc springs, and pointer-tilted holographic foil on featured cartridges.
 
@@ -339,12 +339,12 @@
 *Reads:* `assets/js/ui/carousel.js` (`TR-C3`), `_includes/home/game-select.html`, `assets/img/covers/*`.
 
 **Acceptance.**
-- [ ] Hero and 3D carousel share **1 WebGL context and 1 `<canvas>`** (verified in `fx/index.js` DOM & `?debug=fx`).
-- [ ] Cover atlas canvas stays `<= 2048×2048` and triggers **0 duplicate network requests** for cover images in Network tab.
-- [ ] Pressing `←` / `→` in the DOM carousel emits `tr:select`, smoothly rotating/scaling the 3D cartridges with zero overshoot; featured cartridges shimmer with rainbow/accent foil on pointer tilt.
-- [ ] `?motion=reduced` snaps cartridge transitions instantaneously with no spring oscillation or tilt shimmer.
-- [ ] `destroy()` leaves zero residual textures/geometries in `renderer.info.memory`.
-- [ ] **Test recipe (manual + Playwright):** Load `/?fx=2`, scroll to `#games`, press `ArrowRight`, verify `aria-current="true"` advances and 3D canvas updates. In Playwright SwiftShader, scroll `[data-carousel]` into view, capture canvas region screenshot before and after `ArrowRight` + `pointermove`, assert distinct pixel hash and `0` extra image requests after initial load.
+- [x] Hero and 3D carousel share **1 WebGL context and 1 `<canvas>`** (verified in `fx/index.js` DOM & `?debug=fx`).
+- [x] Cover atlas canvas stays `<= 2048×2048` and triggers **0 duplicate network requests** for cover images in Network tab.
+- [x] Pressing `←` / `→` in the DOM carousel emits `tr:select`, smoothly rotating/scaling the 3D cartridges with zero overshoot; featured cartridges shimmer with rainbow/accent foil on pointer tilt.
+- [x] `?motion=reduced` snaps cartridge transitions instantaneously with no spring oscillation or tilt shimmer.
+- [x] `destroy()` leaves zero residual textures/geometries in `renderer.info.memory`.
+- [x] **Test recipe (manual + Playwright):** Load `/?fx=2`, scroll to `#games`, press `ArrowRight`, verify `aria-current="true"` advances and 3D canvas updates. In Playwright SwiftShader, scroll `[data-carousel]` into view, capture canvas region screenshot before and after `ArrowRight` + `pointermove`, assert distinct pixel hash and `0` extra image requests after initial load.
 
 **Fallback / a11y notes.** DOM horizontal scroll-snap carousel remains underneath/accessible at all times (keyboard, screen reader, Tier 0/1); canvas never intercepts focus or clicks.
 
@@ -352,11 +352,15 @@
 
 **Handoff.** Confirm `carousel.select(i)` attachment point with L4 (`TR-C3`) and `data-featured` attribute on `[data-game-card]` (see Contract Gaps).
 
+**Handoff note — TR-E5 — 2026-12-13**
+- Implemented `assets/js/fx/shaders/foil.glsl.js`, `buildCoverAtlas` in `assets/js/fx/util/textures.js`, `assets/js/fx/scenes/carousel3d.js` (critically damped 60 Hz arc springs, console shell tints + 4-stop DMG quantization, tilt-driven holographic foil on featured cartridges), and shared-canvas viewport/scissor rendering + `is-carousel-fx-ready` + multi-scene `IntersectionObserver` in `assets/js/fx/index.js`.
+- Verified via `node tools/test-fx.mjs` (12/12 passing), `node tools/test-core.mjs` (16/16), Jekyll build + `check-links`/`check-assets`, and Playwright SwiftShader (`/?fx=2&debug=fx` across `night`/`dmg`/`day`: 1 shared `.tr-fx-canvas`, `Scene: hero+carousel`, `0` duplicate cover requests, `ArrowRight` + `pointermove` pixel change, `?motion=reduced` instant snap, `?fx=0` cleanup, 0 console/page errors).
+
 ---
 
 ### TR-E6 — Dithered palette background shader (sub-pages)
 - **Priority:** P1 | **Size:** M | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-E1 | **Closes:** F-14
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Render an animated 4×4 Bayer ordered-dither palette-mapped background at 1/4 CSS resolution behind Library, Game, Console, About, and 404 pages, synced live to theme tokens and scroll position.
 
@@ -415,16 +419,20 @@
 *Reads:* `../05-assets.md` (`E-04` static Bayer PNG fallback in `TR-F5`).
 
 **Acceptance.**
-- [ ] Sub-pages (`/projects/`, `/projects/naia/`, `/about`, `/console/`) render the 4×4 Bayer ordered-dither pattern at `1/4` CSS resolution behind content.
-- [ ] Switching themes (`night` → `dmg` → `day`) immediately remaps dither colours (4 Game Boy greens in `dmg`) with zero material rebuild.
-- [ ] Switching tabs pauses rAF (`?debug=fx` frame count freezes); `?motion=reduced` draws a crisp static dithered frame with zero rAF loop.
-- [ ] **Test recipe (manual + Playwright):** Visit `/projects/?fx=2&debug=fx&t=0`; check `?debug=fx` reports `Internal Res = floor(w/4)×floor(h/4)` and `Draw calls <= 2`. Run Playwright SwiftShader across `night`, `dmg`, `day`: sample `ctx`/`canvas` pixels to confirm `<= 5` unique quantized colours and non-zero difference between themes.
+- [x] Sub-pages (`/projects/`, `/projects/naia/`, `/about`, `/console/`) render the 4×4 Bayer ordered-dither pattern at `1/4` CSS resolution behind content.
+- [x] Switching themes (`night` → `dmg` → `day`) immediately remaps dither colours (4 Game Boy greens in `dmg`) with zero material rebuild.
+- [x] Switching tabs pauses rAF (`?debug=fx` frame count freezes); `?motion=reduced` draws a crisp static dithered frame with zero rAF loop.
+- [x] **Test recipe (manual + Playwright):** Visit `/projects/?fx=2&debug=fx&t=0`; check `?debug=fx` reports `Internal Res = floor(w/4)×floor(h/4)` and `Draw calls <= 2`. Run Playwright SwiftShader across `night`, `dmg`, `day`: sample `ctx`/`canvas` pixels to confirm `<= 5` unique quantized colours and non-zero difference between themes.
 
 **Fallback / a11y notes.** Tier 0/1 displays static Bayer PNG tile (`E-04` from `TR-F5`); `@media (forced-colors: active)` hides canvas completely.
 
 **Out of scope.** Static Bayer PNG pattern creation (`TR-F5`).
 
 **Handoff.** Ready for sub-page templates (`TR-D2`, `TR-D3`, `TR-H3`, `TR-H4`) as soon as they include `[data-fx-canvas="bg"]`.
+
+**Handoff note — TR-E6 — 2026-12-13**
+- Implemented `assets/js/fx/shaders/dither.glsl.js` (ALU-only 4×4 Bayer ordered dither, zero hex literals) and `assets/js/fx/scenes/bg-dither.js`, added `.tr-fx-bg[data-fx-canvas="bg"]` in `_layouts/base.html` (non-home layouts) + `assets/css/fx.css`, and wired 1/4-resolution (`trPx = 4, scale = 1`) passthrough rendering + live theme/motion propagation in `assets/js/fx/index.js`.
+- Verified via `node tools/test-fx.mjs` (9/9 passing), `node tools/test-core.mjs` (16/16), Jekyll build + `check-links`/`check-assets`, and Playwright SwiftShader (`/projects/`, `/projects/naia/`, `/about`, `/console/` at `1280×800` & `360×740`: `Internal: 320x200 @ 4px`, `Calls: 1`, `Scene: bg`, `<= 4` quantized colors per theme including 4 DMG greens, live theme switch without reload, `document.hidden` + `?motion=reduced` pause, `?fx=0` cleanup, `/` unaffected with `Scene: hero`).
 
 ---
 

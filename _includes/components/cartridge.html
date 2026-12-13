@@ -32,7 +32,8 @@
         alt="{% unless cart_decorative %}{{ cart_game.title | escape }}{% endunless %}"
         width="320"
         height="288"
-        loading="lazy"
+        loading="{% if include.eager %}eager{% else %}lazy{% endif %}"
+        {% if include.eager %}fetchpriority="high"{% endif %}
         decoding="async"
       />
     </div>

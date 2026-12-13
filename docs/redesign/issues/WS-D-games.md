@@ -428,3 +428,9 @@
 - Request `TR-A3` (L1) to keep the uncompressed `Jersey15-Regular.ttf` master in `_source/fonts/` alongside `assets/fonts/*.woff2`.
 - Confirm with `TR-B6` (L1) that `_includes/seo.html` resolves `og:image` and `twitter:image` via `page.og_image | default: '/assets/img/og/default.png' | absolute_url`.
 - Attach 3 sample generated OG PNGs (`default.png`, `naia-en.png`, `el-tesoro-de-boturini-es.png`) under `docs/redesign/screenshots/TR-D6/`.
+
+---
+
+## Bugs
+
+- [x] S1 — `test:lh` (`TR-D3`/`TR-D4`): On mobile `/projects/naia/`, `CLS = 0.0722 > 0.05` (`<section class="tr-container tr-game-section" aria-labelledby="tr-game-specs-head">` shifts during load) and the LCP cover image (`<img class="tr-cart__img tr-pixel" ... loading="lazy">`) uses `loading="lazy"` (`LCP = 2407 ms`) — repro: `npm --prefix tools run test:lh` (`tools/reports/lh-projects-naia-mobile.json`) — found by QA (`TR-I1`) 2026-12-13. **Fixed 2026-12-13:** added `eager=true` (`loading="eager" fetchpriority="high"`) on `_layouts/game.html` hero cartridge (`_includes/components/cartridge.html`), metric-matched `'Press Start 2P Fallback'` (`fonts.css`/`tokens.css`), and mobile `.tr-game-badges { min-height: 4.5rem }` (`game.css`); verified on `/projects/naia/` mobile Lighthouse (`cls: 0`, `shifts: []`, `perf: 95`, `a11y: 100`, `lcpMs: 2387`).
