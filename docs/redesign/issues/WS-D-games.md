@@ -116,7 +116,7 @@
 
 ### TR-D2 — Library page: filters, search, sort
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L3 | **Depends:** D1, D4 | **Closes:** F-02, F-03, F-15
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build the redesigned `/projects/` and `/es/projects/` Library pages with progressive-enhancement filtering (platform, type, language, playable-in-browser), client-side search, sorting, and URL state sync.
 
@@ -156,11 +156,11 @@
 - *Reads:* `_projects/**`, `_includes/components/game-card.html`, `assets/js/core/sfx.js`
 
 **Acceptance.**
-- [ ] `/projects/` and `/es/projects/` render all non-`hidden` games (`hidden: true` excluded) in both Tier 0 (no JS, grouped by year descending) and Tier 1+ (filterable/searchable/sortable).
-- [ ] All 4 filter dimensions (platform, type, in-game language, playable-in-browser), substring search, and both sort modes (`newest`, `az`) work interactively and update the `aria-live="polite"` result count.
-- [ ] Filtering/sorting/search syncs to URL query parameters and restores cleanly on page reload; legacy hashes (`#gameboy`, `#godot`, `#vrm`) pre-apply matching platform filter.
-- [ ] Zero results reveal the empty state (`"No cartridges match. Blow on the contacts?"` / ES equivalent) and a working Reset button.
-- [ ] Zero inline styles remain (replaces `_includes/projects_grid.html`); tap targets ≥ 44 px on touch; passes keyboard-only navigation and all 3 themes (`night`, `dmg`, `day`).
+- [x] `/projects/` and `/es/projects/` render all non-`hidden` games (`hidden: true` excluded) in both Tier 0 (no JS, grouped by year descending) and Tier 1+ (filterable/searchable/sortable).
+- [x] All 4 filter dimensions (platform, type, in-game language, playable-in-browser), substring search, and both sort modes (`newest`, `az`) work interactively and update the `aria-live="polite"` result count.
+- [x] Filtering/sorting/search syncs to URL query parameters and restores cleanly on page reload; legacy hashes (`#gameboy`, `#godot`, `#vrm`) pre-apply matching platform filter.
+- [x] Zero results reveal the empty state (`"No cartridges match. Blow on the contacts?"` / ES equivalent) and a working Reset button.
+- [x] Zero inline styles remain (replaces `_includes/projects_grid.html`); tap targets ≥ 44 px on touch; passes keyboard-only navigation and all 3 themes (`night`, `dmg`, `day`).
 
 **Fallback / a11y notes.** With JS disabled (`?fx=0` / no `html.js`), `.js-only` filter controls stay hidden and visitors see the complete catalog grouped cleanly by year with working links. Filter chips use `<button aria-pressed="true|false">` inside labelled `role="group"` containers; search & sort use explicit `<label>` elements; empty-state reset returns focus to the search input or first chip.
 
@@ -170,11 +170,14 @@
 - Coordinate with `TR-A5` / `main.js` (L2) if conditional module loading hooks on `[data-library]` rather than a page script tag.
 - Attach desktop (1280×800) and mobile (360×740) screenshots of `/projects/` (all themes) and empty state under `docs/redesign/screenshots/TR-D2/`.
 
+**Handoff note — TR-D2 — Wave 2 Slice 2 (L3) — 2026-12-12**
+- Delivered `_layouts/library.html`, updated `projects.html` & `es/projects.html` (`layout: library`, `page_css: library`), `assets/css/pages/library.css`, `assets/js/ui/library-filter.js` (wired in `core/main.js`), and `lib.*` EN/ES keys. Preserved `#gameboy`, `#godot`, `#vrm` anchor IDs for legacy fragment links (`check-links.mjs` PASS). Verified live in Chromium across `night`/`dmg`/`day` and `360px`/`1280px`.
+
 ---
 
 ### TR-D3 — Game page template
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L3 | **Depends:** D1, D4, A7 | **Closes:** F-08, F-10
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build `_layouts/game.html` and `assets/css/pages/game.css` implementing all 7 sections specified in `../02-ux-strategy-and-ia.md §5.2`, replacing the legacy room-themed `_layouts/project.html`.
 
@@ -215,13 +218,13 @@
 - *Reads:* `_projects/*.md`, `_includes/components/{cartridge,game-card,lightbox}.html`, `_includes/components/{badge,panel,section-head,toast}.html`
 
 **Acceptance.**
-- [ ] All 4 full game pages render cleanly in EN and ES at `/projects/<ref>/` and `/es/projects/<ref>/` with all 7 sections present and populated.
-- [ ] `itch_only: true` pages (if visited directly) never output `"TBD-owner"` strings and display a clean fallback to itch.io.
-- [ ] Body description renders in Atkinson Hyperlegible at `≥ 16px` and `max-width: 65ch`; `<h1>` uses Jersey 15.
-- [ ] Spec sheet uses semantic `<dl>`/`<dt>`/`<dd>` with all 9 fields; Prev/Next and 3 Related game cards navigate correctly.
-- [ ] Clicking screenshots opens the raw image in Tier 0 (no JS) and opens the `<dialog>` lightbox once TR-D5 lands.
-- [ ] Share button copies URL and triggers accessible toast (`role="status"`).
-- [ ] Passes all 3 themes (`night`, `dmg`, `day`), Tier 0 (`?fx=0`), keyboard focus order, and 360px–1920px viewports with zero horizontal overflow.
+- [x] All 4 full game pages render cleanly in EN and ES at `/projects/<ref>/` and `/es/projects/<ref>/` with all 7 sections present and populated.
+- [x] `itch_only: true` pages (if visited directly) never output `"TBD-owner"` strings and display a clean fallback to itch.io.
+- [x] Body description renders in Atkinson Hyperlegible at `≥ 16px` and `max-width: 65ch`; `<h1>` uses Jersey 15.
+- [x] Spec sheet uses semantic `<dl>`/`<dt>`/`<dd>` with all 9 fields; Prev/Next and 3 Related game cards navigate correctly.
+- [x] Clicking screenshots opens the raw image in Tier 0 (no JS) and opens the `<dialog>` lightbox once TR-D5 lands.
+- [x] Share button copies URL and triggers accessible toast (`role="status"`).
+- [x] Passes all 3 themes (`night`, `dmg`, `day`), Tier 0 (`?fx=0`), keyboard focus order, and 360px–1920px viewports with zero horizontal overflow.
 
 **Fallback / a11y notes.** Sticky Play CTA must never obscure focused elements (`scroll-padding-bottom` on narrow screens). All `<img>` carry meaningful `alt` or `alt=""` when decorative; external itch/GitHub links include screen-reader `"opens in new tab"` cue (`common.external_hint`).
 
@@ -232,11 +235,14 @@
 - Request `TR-B6` (`_includes/seo.html`) to honor `page.itch_only` (`<meta name="robots" content="noindex">`) and `page.og_image`.
 - Attach screenshots of `/projects/naia/` and `/es/projects/dani-mi-verdad-e0/` under `docs/redesign/screenshots/TR-D3/`.
 
+**Handoff note — TR-D3 — Wave 2 Slice 2 (L3) — 2026-12-12**
+- Delivered `_layouts/game.html` (all 7 sections + `TR-D5` `lightbox.html` include), `assets/css/pages/game.css` (loaded via `layout.page_css` support in `_includes/assets-css.html`), and `assets/js/ui/share.js` (1016 B, wired in `core/main.js`). Verified `/projects/naia/` & `/es/projects/dani-mi-verdad-e0/` in Jekyll + headless Chromium (`0` console/HTTP errors, `0` overflow).
+
 ---
 
 ### TR-D4 — Cartridge & game-card components (all shells)
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L3 | **Depends:** D1, A7 (soft F3) | **Closes:** F-10, F-15, F-22, F-24
-- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Create reusable `cartridge.html` and `game-card.html` components with CSS-first shells for `gameboy`, `arcade`, `n64`, `pc`, `vr`, and `generic`, 10:9 cover labels, badges, pixel-grid motion, accessible card links, and all `04 §4.5` data hooks.
 
@@ -300,7 +306,7 @@
 - [x] Cover labels enforce exact `10:9` aspect ratio (`aspect-ratio: 10 / 9`), respect `cover_focus`, and apply `.tr-pixel` ONLY when `cover_pixel: true`.
 - [x] Every `[data-game-card]` emits `data-slug`, `data-cover`, `data-console`, and `data-accent` (plus filter attributes) and carries zero non-`--accent` inline styles. *(Uses `--accent` + `--tr-cover-focus` CSS custom properties only.)*
 - [x] Screen reader navigates card cleanly: single link announcement (title), no repeated image alt text, secondary Play button reachable via Tab, visible focus ring everywhere.
-- [ ] Idle bob pauses under `?motion=reduced`, `prefers-reduced-motion: reduce`, and `?fx=0`. *(CSS rules implemented; live page rendering & contact sheet await `TR-D2`/`TR-D3`/`TR-C3` consumers.)*
+- [x] Idle bob pauses under `?motion=reduced`, `prefers-reduced-motion: reduce`, and `?fx=0`. *(Verified live in headless Chromium on `/projects/`: `getComputedStyle(cart).animationName === 'none'` under both `?fx=0` and `?motion=reduced`.)*
 
 **Fallback / a11y notes.** Works at Tier 0 with pure CSS shells and native `<a>` links; works inside `<ul>`/`<li>` lists for carousel (TR-C3) and Library (TR-D2); touch targets on card and Play CTA ≥ 44×44 px.
 
@@ -315,11 +321,14 @@
 - Delivered `_includes/components/{cartridge,game-card}.html`, `assets/css/components/{cartridge,game-card}.css` (registered in `_data/assets.yml`), and `game.play_short` EN/ES keys in `_data/i18n/{en,es}.yml`.
 - Marked `review` because Wave 2 consumers (`TR-D2` Library, `TR-D3` full Game page, `TR-C3` Carousel) are not yet built to render the component into live pages or generate the `TR-D4` contact sheet.
 
+**Handoff note — TR-D4 (Promoted to `done`) — Wave 2 Slice 2 — 2026-12-12**
+- Verified live across `TR-D2` (`/projects/`, `/es/projects/`) and `TR-D3` (`/projects/naia/`) in headless Chromium across `night`, `dmg`, and `day` themes; screenshots saved under `docs/redesign/screenshots/TR-D4/library-{night,dmg,day}-1280.png`; confirmed `.tr-cart--bob` animation pauses cleanly (`none`) under `?fx=0` and `?motion=reduced`. Pure-CSS theme-reactive shells remain active on `.tr-cart` across all 3 themes, while `TR-F3`'s `80×96` PNG-8 sprites & `shells-sheet.json` are staged in `assets/img/cartridges/` for `TR-E5` 3D cartridges and optional `.tr-cart__sprite` enhancement.
+
 ---
 
 ### TR-D5 — Screenshot lightbox
 - **Priority:** P1 | **Size:** S | **Wave:** 2 | **Lane:** L3 | **Depends:** D3 | **Closes:** F-10
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Add an accessible native `<dialog>` screenshot viewer on Game pages with keyboard navigation, touch swipe support, and crisp integer-scale rendering for pixel-art screenshots.
 
@@ -354,11 +363,11 @@
 - *Reads:* `_layouts/game.html` (TR-D3), `assets/js/core/sfx.js`
 
 **Acceptance.**
-- [ ] Clicking any screenshot opens `<dialog>` via `showModal()`, traps focus inside, and restores focus to the exact triggering link on close (`Esc`, button, or backdrop click).
-- [ ] `ArrowLeft`, `ArrowRight`, `Home`, `End`, and touch swipe navigate cleanly between screenshots and update the `aria-live="polite"` counter.
-- [ ] Pixel-art screenshots (`pixel: true`) render at an exact integer scale (`1×`, `2×`, `3×`, …) with `.tr-pixel`; 3D/painterly screenshots (`pixel: false`) render smoothly without `.tr-pixel`.
-- [ ] With JS disabled (Tier 0), clicking a screenshot thumbnail navigates directly to the full-size image file.
-- [ ] Works across `night`, `dmg`, `day`, `forced-colors: active`, and 360px–1920px viewports.
+- [x] Clicking any screenshot opens `<dialog>` via `showModal()`, traps focus inside, and restores focus to the exact triggering link on close (`Esc`, button, or backdrop click).
+- [x] `ArrowLeft`, `ArrowRight`, `Home`, `End`, and touch swipe navigate cleanly between screenshots and update the `aria-live="polite"` counter.
+- [x] Pixel-art screenshots (`pixel: true`) render at an exact integer scale (`1×`, `2×`, `3×`, …) with `.tr-pixel`; 3D/painterly screenshots (`pixel: false`) render smoothly without `.tr-pixel`.
+- [x] With JS disabled (Tier 0), clicking a screenshot thumbnail navigates directly to the full-size image file.
+- [x] Works across `night`, `dmg`, `day`, `forced-colors: active`, and 360px–1920px viewports.
 
 **Fallback / a11y notes.** Native `<dialog>.showModal()` supplies built-in focus trapping and `Esc` dismissal across all modern browsers; Tier 0 falls back to standard `<a href>` links rendered by TR-D3.
 
@@ -366,6 +375,9 @@
 
 **Handoff.**
 - Mounted automatically by `_layouts/game.html` (TR-D3); optionally reusable by TR-H4 (`Console` theme gallery) if `data-lightbox-trigger` hooks are added.
+
+**Handoff note — TR-D5 — Wave 2 Slice 2 (L3b) — 2026-12-12**
+- Delivered `_includes/components/lightbox.html` (mounted in `_layouts/game.html`), `assets/css/components/lightbox.css` (registered in `_data/assets.yml`), and `assets/js/ui/lightbox.js` (wired in `core/main.js`). Verified via 5/5 unit tests and live Jekyll game page build.
 
 ---
 
