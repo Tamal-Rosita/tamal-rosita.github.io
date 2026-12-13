@@ -1,0 +1,82 @@
+{%- assign hero_lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[hero_lang] | default: site.data.i18n.en -%}
+{%- assign itch_social = site.data.socials | where: 'id', 'itchio' | first -%}
+{%- assign itch_url = itch_social.url | default: 'https://tamalrosita.itch.io' -%}
+<section class="tr-hero" id="title-screen" aria-labelledby="hero-title">
+  <div class="tr-hero__canvas" data-fx-canvas="hero" aria-hidden="true"></div>
+
+  <picture class="tr-hero__fallback" data-fx-fallback aria-hidden="true">
+    <source media="(max-width: 767px)"
+            srcset="{{ '/assets/img/hero/hero-static-540x960.webp' | relative_url }}"
+            type="image/webp" />
+    <source media="(min-width: 768px)"
+            srcset="{{ '/assets/img/hero/hero-static-480.webp' | relative_url }} 480w, {{ '/assets/img/hero/hero-static-960.webp' | relative_url }} 960w, {{ '/assets/img/hero/hero-static-1920.webp' | relative_url }} 1920w"
+            sizes="100vw"
+            type="image/webp" />
+    <img src="{{ '/assets/img/hero/hero-static-960.webp' | relative_url }}"
+         alt=""
+         width="960"
+         height="540"
+         fetchpriority="high"
+         decoding="sync" />
+  </picture>
+
+  <div class="tr-hero__steam" aria-hidden="true"></div>
+
+  <button type="button"
+          class="tr-hero__mascot-hit js-only"
+          data-mascot-trigger
+          aria-label="{{ i18n.home.hero.mascot_boop | default: 'Boop the tamal mascot' | escape }}"
+          aria-hidden="true"
+          tabindex="-1"></button>
+
+  <div class="tr-hero__content">
+    <h1 id="hero-title" class="tr-hero__title">
+      <img class="tr-pixel tr-hero__wordmark tr-hero__wordmark--light"
+           src="{{ '/assets/img/brand/logo-wordmark-stacked-light-2x.webp' | relative_url }}"
+           srcset="{{ '/assets/img/brand/logo-wordmark-stacked-light-2x.webp' | relative_url }} 196w, {{ '/assets/img/brand/logo-wordmark-stacked-light-3x.webp' | relative_url }} 294w"
+           sizes="(max-width: 767px) 196px, 294px"
+           width="196"
+           height="98"
+           alt="{{ site.title | escape }}"
+           decoding="sync" />
+      <img class="tr-pixel tr-hero__wordmark tr-hero__wordmark--dark"
+           src="{{ '/assets/img/brand/logo-wordmark-stacked-dark-2x.webp' | relative_url }}"
+           srcset="{{ '/assets/img/brand/logo-wordmark-stacked-dark-2x.webp' | relative_url }} 196w, {{ '/assets/img/brand/logo-wordmark-stacked-dark-3x.webp' | relative_url }} 294w"
+           sizes="(max-width: 767px) 196px, 294px"
+           width="196"
+           height="98"
+           alt="{{ site.title | escape }}"
+           decoding="sync" />
+    </h1>
+
+    <p class="tr-hero__tagline">{{ i18n.home.hero.tagline }}</p>
+    <p class="tr-hero__sub">{{ i18n.home.hero.sub }}</p>
+
+    <div class="tr-hero__actions">
+      <a href="#games"
+         class="tr-btn tr-btn--primary tr-hero__start"
+         data-sfx="select">{{ i18n.home.hero.cta_start }}</a>
+      <a href="{{ itch_url }}"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="tr-btn tr-btn--secondary tr-hero__itch"
+         data-outbound="itch"
+         data-sfx="select">
+        <span>{{ i18n.home.hero.cta_itch }}</span>
+        <span aria-hidden="true">↗</span>
+        <span class="tr-sr-only"> {{ i18n.common.external_hint | default: '(opens in new tab)' }}</span>
+      </a>
+    </div>
+
+    <div class="tr-hero__hint js-only" data-hero-hint>
+      <button type="button"
+              class="tr-hero__hint-btn"
+              data-hero-hint-btn
+              data-sfx="select">
+        <span class="tr-hero__hint-arrow" aria-hidden="true">▶</span>
+        <span>{{ i18n.home.hero.press_key }}</span>
+      </button>
+    </div>
+  </div>
+</section>
