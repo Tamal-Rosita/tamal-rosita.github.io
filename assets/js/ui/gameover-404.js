@@ -185,7 +185,7 @@ export function initGameOver404({ root: providedRoot } = {}) {
     try {
       const mod = await import('../games/tamal-catch.js');
       if (typeof mod?.openTamalCatchDialog === 'function') {
-        mod.openTamalCatchDialog();
+        mod.openTamalCatchDialog(coinBtn);
         return;
       }
     } catch {

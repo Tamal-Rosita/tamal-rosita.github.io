@@ -1,0 +1,234 @@
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[lang] | default: site.data.i18n.en -%}
+{%- assign mg = i18n.trophy.minigame -%}
+{%- assign common_t = i18n.common -%}
+
+{%- if lang == 'es' -%}
+  {%- assign fb_title = 'Tamal Catch' -%}
+  {%- assign fb_mode_label = 'Modo de juego' -%}
+  {%- assign fb_mode_arcade = 'Arcade 30s' -%}
+  {%- assign fb_mode_chill = 'Modo Chill' -%}
+  {%- assign fb_close = 'Cerrar' -%}
+  {%- assign fb_skip = 'Saltar' -%}
+  {%- assign fb_score = 'Puntos' -%}
+  {%- assign fb_best = 'Mejor' -%}
+  {%- assign fb_time = 'Tiempo' -%}
+  {%- assign fb_pause = 'Pausa' -%}
+  {%- assign fb_resume = 'Seguir' -%}
+  {%- assign fb_start = 'Iniciar' -%}
+  {%- assign fb_again = 'Jugar de nuevo' -%}
+  {%- assign fb_left = 'Mover a la izquierda' -%}
+  {%- assign fb_right = 'Mover a la derecha' -%}
+  {%- assign fb_flip = 'Girar dirección (Espacio)' -%}
+  {%- assign fb_canvas_label = 'Escenario de Tamal Catch' -%}
+  {%- assign fb_hint = '←/→ o A/D mover · Espacio girar · P pausa · Esc saltar' -%}
+  {%- assign fb_status_ready = 'Presiona Iniciar o Espacio para jugar.' -%}
+  {%- assign fb_status_playing = '¡Atrapa tamales, esquiva chiles quemados!' -%}
+  {%- assign fb_status_chill = 'Modo Chill: sin reloj y sin chiles.' -%}
+  {%- assign fb_status_paused = 'PAUSA' -%}
+  {%- assign fb_status_gameover = '¡Tiempo! Puntos: {score}. Mejor: {best}.' -%}
+  {%- assign fb_status_new_best = '¡Nuevo récord: {score}!' -%}
+  {%- assign fb_status_reduced = 'Modo LCD de movimiento reducido.' -%}
+{%- else -%}
+  {%- assign fb_title = 'Tamal Catch' -%}
+  {%- assign fb_mode_label = 'Game mode' -%}
+  {%- assign fb_mode_arcade = 'Arcade 30s' -%}
+  {%- assign fb_mode_chill = 'Chill Mode' -%}
+  {%- assign fb_close = 'Close' -%}
+  {%- assign fb_skip = 'Skip' -%}
+  {%- assign fb_score = 'Score' -%}
+  {%- assign fb_best = 'Best' -%}
+  {%- assign fb_time = 'Time' -%}
+  {%- assign fb_pause = 'Pause' -%}
+  {%- assign fb_resume = 'Resume' -%}
+  {%- assign fb_start = 'Start' -%}
+  {%- assign fb_again = 'Play again' -%}
+  {%- assign fb_left = 'Move left' -%}
+  {%- assign fb_right = 'Move right' -%}
+  {%- assign fb_flip = 'Flip direction (Space)' -%}
+  {%- assign fb_canvas_label = 'Tamal Catch game stage' -%}
+  {%- assign fb_hint = '←/→ or A/D move · Space flip · P pause · Esc skip' -%}
+  {%- assign fb_status_ready = 'Press Start or Space to play!' -%}
+  {%- assign fb_status_playing = 'Catch tamales, dodge burnt chiles!' -%}
+  {%- assign fb_status_chill = 'Chill Mode: untimed, zero chiles.' -%}
+  {%- assign fb_status_paused = 'PAUSED' -%}
+  {%- assign fb_status_gameover = 'Time up! Score: {score}. Best: {best}.' -%}
+  {%- assign fb_status_new_best = 'New high score: {score}!' -%}
+  {%- assign fb_status_reduced = 'Reduced-motion LCD mode active.' -%}
+{%- endif -%}
+
+{%- assign lbl_title = mg.title | default: fb_title -%}
+{%- assign lbl_mode_label = mg.mode_label | default: fb_mode_label -%}
+{%- assign lbl_mode_arcade = mg.mode_arcade | default: fb_mode_arcade -%}
+{%- assign lbl_mode_chill = mg.mode_chill | default: fb_mode_chill -%}
+{%- assign lbl_close = common_t.close | default: fb_close -%}
+{%- assign lbl_skip = mg.skip | default: fb_skip -%}
+{%- assign lbl_score = mg.score_label | default: fb_score -%}
+{%- assign lbl_best = mg.best_label | default: fb_best -%}
+{%- assign lbl_time = mg.time_label | default: fb_time -%}
+{%- assign lbl_pause = mg.pause | default: fb_pause -%}
+{%- assign lbl_resume = mg.resume | default: fb_resume -%}
+{%- assign lbl_start = mg.start | default: fb_start -%}
+{%- assign lbl_again = mg.play_again | default: fb_again -%}
+{%- assign lbl_left = mg.move_left | default: fb_left -%}
+{%- assign lbl_right = mg.move_right | default: fb_right -%}
+{%- assign lbl_flip = mg.flip_btn | default: fb_flip -%}
+{%- assign lbl_canvas = mg.canvas_label | default: fb_canvas_label -%}
+{%- assign lbl_hint = mg.controls_hint | default: fb_hint -%}
+{%- assign lbl_status_ready = mg.status_ready | default: fb_status_ready -%}
+{%- assign lbl_status_playing = mg.status_playing | default: fb_status_playing -%}
+{%- assign lbl_status_chill = mg.status_chill | default: fb_status_chill -%}
+{%- assign lbl_status_paused = mg.status_paused | default: fb_status_paused -%}
+{%- assign lbl_status_gameover = mg.status_gameover | default: fb_status_gameover -%}
+{%- assign lbl_status_new_best = mg.status_new_best | default: fb_status_new_best -%}
+{%- assign lbl_status_reduced = mg.status_reduced | default: fb_status_reduced -%}
+
+<dialog
+  class="tr-dialog tr-minigame-dialog tr-panel js-only"
+  data-minigame-dialog
+  aria-modal="true"
+  aria-labelledby="tr-minigame-title"
+>
+  <div
+    class="tr-dialog__frame tr-minigame"
+    data-minigame-root
+    data-str-pause="{{ lbl_pause | escape }}"
+    data-str-resume="{{ lbl_resume | escape }}"
+    data-str-start="{{ lbl_start | escape }}"
+    data-str-again="{{ lbl_again | escape }}"
+    data-str-ready="{{ lbl_status_ready | escape }}"
+    data-str-playing="{{ lbl_status_playing | escape }}"
+    data-str-chill="{{ lbl_status_chill | escape }}"
+    data-str-paused="{{ lbl_status_paused | escape }}"
+    data-str-gameover="{{ lbl_status_gameover | escape }}"
+    data-str-new-best="{{ lbl_status_new_best | escape }}"
+    data-str-reduced="{{ lbl_status_reduced | escape }}"
+  >
+    <header class="tr-dialog__header tr-minigame__header">
+      <div class="tr-minigame__title-wrap">
+        <span class="tr-icon tr-icon--coin" aria-hidden="true"></span>
+        <h2 id="tr-minigame-title" class="tr-dialog__title tr-minigame__title">{{ lbl_title }}</h2>
+      </div>
+
+      <div class="tr-minigame__modes" role="group" aria-label="{{ lbl_mode_label | escape }}">
+        <button
+          type="button"
+          class="tr-btn tr-btn--sm tr-minigame__mode"
+          data-minigame-mode="arcade"
+          aria-pressed="true"
+        >{{ lbl_mode_arcade }}</button>
+        <button
+          type="button"
+          class="tr-btn tr-btn--sm tr-minigame__mode"
+          data-minigame-mode="chill"
+          aria-pressed="false"
+        >{{ lbl_mode_chill }}</button>
+      </div>
+
+      <button
+        type="button"
+        class="tr-btn tr-btn--secondary tr-btn--sm tr-minigame__close"
+        data-minigame-close
+        aria-label="{{ lbl_close | escape }}"
+        data-sfx="back"
+      >
+        {% include components/icon.html name="close" %}
+        <span class="tr-minigame__close-label">{{ lbl_close }}</span>
+      </button>
+    </header>
+
+    <div class="tr-minigame__body">
+      <div class="tr-minigame__hud">
+        <div class="tr-minigame__stat">
+          <span class="tr-minigame__stat-label">{{ lbl_score }}</span>
+          <strong class="tr-minigame__stat-value" data-minigame-score>0</strong>
+        </div>
+        <div class="tr-minigame__stat">
+          <span class="tr-minigame__stat-label">{{ lbl_best }}</span>
+          <strong class="tr-minigame__stat-value" data-minigame-best>0</strong>
+        </div>
+        <div class="tr-minigame__stat">
+          <span class="tr-minigame__stat-label">{{ lbl_time }}</span>
+          <strong class="tr-minigame__stat-value" data-minigame-time>30.0s</strong>
+        </div>
+        <button
+          type="button"
+          class="tr-btn tr-btn--secondary tr-btn--sm tr-minigame__pause"
+          data-minigame-pause
+          aria-pressed="false"
+          disabled
+        >{{ lbl_pause }}</button>
+      </div>
+
+      <p
+        class="tr-minigame__status"
+        data-minigame-status
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >{{ lbl_status_ready }}</p>
+
+      <div class="tr-minigame__stage">
+        <div class="tr-minigame__viewport">
+          <canvas
+            class="tr-minigame__canvas tr-pixel"
+            width="160"
+            height="144"
+            tabindex="0"
+            role="img"
+            aria-label="{{ lbl_canvas | escape }}"
+            data-minigame-canvas
+          ></canvas>
+        </div>
+
+        <div class="tr-minigame__pad">
+          <button
+            type="button"
+            class="tr-btn tr-btn--secondary tr-minigame__dir"
+            data-minigame-left
+            aria-label="{{ lbl_left | escape }}"
+          >
+            {% include components/icon.html name="arrow-left" %}
+            <span class="tr-sr-only">{{ lbl_left }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="tr-btn tr-btn--primary tr-minigame__tapbar"
+            data-minigame-flip
+          >{{ lbl_flip }}</button>
+
+          <button
+            type="button"
+            class="tr-btn tr-btn--secondary tr-minigame__dir"
+            data-minigame-right
+            aria-label="{{ lbl_right | escape }}"
+          >
+            {% include components/icon.html name="arrow-right" %}
+            <span class="tr-sr-only">{{ lbl_right }}</span>
+          </button>
+        </div>
+
+        <div class="tr-minigame__actions">
+          <button
+            type="button"
+            class="tr-btn tr-btn--primary tr-minigame__start"
+            data-minigame-start
+          >{{ lbl_start }}</button>
+
+          <button
+            type="button"
+            class="tr-btn tr-btn--secondary tr-minigame__skip"
+            data-minigame-skip
+            data-sfx="back"
+          >
+            <span>{{ lbl_skip }}</span>
+            <span class="tr-badge" aria-hidden="true">Esc</span>
+          </button>
+        </div>
+
+        <p class="tr-minigame__hint">{{ lbl_hint }}</p>
+      </div>
+    </div>
+  </div>
+</dialog>
