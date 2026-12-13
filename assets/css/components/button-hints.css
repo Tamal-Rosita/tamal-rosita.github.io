@@ -1,0 +1,141 @@
+@layer components {
+  .tr-button-hints {
+    display: none;
+  }
+
+  html:not(.js) .tr-button-hints {
+    display: none !important;
+  }
+
+  @media (pointer: fine) and (hover: hover) and (min-width: 768px) {
+    html.js .tr-button-hints[data-visible="true"] {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: calc(var(--tr-z-nav) - 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--tr-surface);
+      color: var(--tr-text);
+      border-top: 2px solid var(--tr-border);
+      box-shadow: 0 calc(var(--tr-px) * -1) 0 var(--tr-bg-deep);
+      pointer-events: none;
+      animation: tr-button-hints-in var(--tr-dur-fast) var(--tr-ease-step) both;
+    }
+
+    .tr-button-hints__list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--tr-space-6);
+      width: 100%;
+      max-width: var(--tr-max);
+      margin: 0 auto;
+      padding: var(--tr-space-2) var(--tr-gutter);
+      list-style: none;
+    }
+
+    .tr-button-hints__item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--tr-space-2);
+      white-space: nowrap;
+    }
+
+    .tr-button-hints__glyph {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      background-color: currentColor;
+      -webkit-mask: var(--glyph) no-repeat center / contain;
+      mask: var(--glyph) no-repeat center / contain;
+    }
+
+    .tr-button-hints__glyph--dpad {
+      --glyph: url('../../img/ui/glyphs/dpad.svg');
+      color: var(--tr-coin, var(--tr-coin-400));
+    }
+
+    .tr-button-hints__glyph--a {
+      --glyph: url('../../img/ui/glyphs/a.svg');
+      color: var(--tr-accent);
+    }
+
+    .tr-button-hints__glyph--b {
+      --glyph: url('../../img/ui/glyphs/b.svg');
+      color: var(--tr-coin, var(--tr-coin-400));
+    }
+
+    .tr-button-hints__glyph--start {
+      --glyph: url('../../img/ui/glyphs/start.svg');
+      color: var(--tr-accent);
+    }
+
+    .tr-button-hints__label {
+      font-family: var(--tr-font-label);
+      font-size: 8px;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--tr-text);
+    }
+  }
+
+  @keyframes tr-button-hints-in {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js .tr-button-hints[data-visible="true"] {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  html[data-motion="reduced"] .tr-button-hints[data-visible="true"] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (forced-colors: active) {
+    html.js .tr-button-hints[data-visible="true"] {
+      background: Canvas;
+      color: CanvasText;
+      border-top: 2px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .tr-button-hints__glyph {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+
+    .tr-button-hints__glyph--a,
+    .tr-button-hints__glyph--start {
+      background-color: Highlight;
+    }
+
+    .tr-button-hints__label {
+      color: CanvasText;
+    }
+  }
+
+  @media print {
+    .tr-button-hints {
+      display: none !important;
+    }
+  }
+}
