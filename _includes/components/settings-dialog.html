@@ -218,7 +218,9 @@
         </div>
       </form>
 
-      <section class="tr-options__trophies" data-trophy-shelf hidden aria-label="{{ trophy_t.shelf_heading | default: fallback_trophies | escape }}"></section>
+      <section class="tr-options__trophies" data-trophy-shelf aria-label="{{ trophy_t.shelf_heading | default: fallback_trophies | escape }}">
+        {% include components/trophy-shelf.html %}
+      </section>
 
       <details class="tr-options__stored">
         <summary class="tr-options__stored-summary">{{ opt.stored_summary | default: fallback_stored_summary }}</summary>

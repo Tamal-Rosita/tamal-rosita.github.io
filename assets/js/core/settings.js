@@ -395,6 +395,17 @@ export function reset({ all = false } = {}) {
   const resolved = get();
   applyToDocument(resolved);
   dispatchSettings(resolved);
+  if (all && typeof document !== 'undefined' && typeof document.dispatchEvent === 'function') {
+    const EventCtor =
+      typeof CustomEvent === 'function'
+        ? CustomEvent
+        : typeof window !== 'undefined' && typeof window.CustomEvent === 'function'
+          ? window.CustomEvent
+          : null;
+    if (EventCtor) {
+      document.dispatchEvent(new EventCtor('tr:settings-reset', { detail: { all: true } }));
+    }
+  }
   return resolved;
 }
 
