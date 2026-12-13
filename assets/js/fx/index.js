@@ -11,6 +11,7 @@ import {
 import { createLowResPipeline, readArtPixelSize } from './util/lowres-target.js';
 import { createPaletteBridge } from './util/palette.js';
 import { create as createHeroScene } from './scenes/hero.js';
+import { create as createCarousel3dScene } from './scenes/carousel3d.js';
 import { create as createBgDitherScene } from './scenes/bg-dither.js';
 import { createGovernor } from './governor.js';
 import crtShader from './shaders/crt.glsl.js';
@@ -41,6 +42,41 @@ function isUserOverridden(settings) {
   return settings?.raw?.fx !== 'auto';
 }
 
+function computeSceneRegion(el, targetSize) {
+  if (!el || typeof el.getBoundingClientRect !== 'function') return null;
+  const rect = el.getBoundingClientRect();
+  const vw = Math.max(1, window.innerWidth || targetSize.width);
+  const vh = Math.max(1, window.innerHeight || targetSize.height);
+
+  if (
+    rect.width <= 0 ||
+    rect.height <= 0 ||
+    rect.right <= 0 ||
+    rect.bottom <= 0 ||
+    rect.left >= vw ||
+    rect.top >= vh
+  ) {
+    return null;
+  }
+
+  // Unclipped viewport rect in WebGL bottom-up target coords
+  const vx = Math.round((rect.left / vw) * targetSize.width);
+  const vy = Math.round(((vh - rect.bottom) / vh) * targetSize.height);
+  const vwRt = Math.max(1, Math.round((rect.width / vw) * targetSize.width));
+  const vhRt = Math.max(1, Math.round((rect.height / vh) * targetSize.height));
+
+  // Clamped scissor intersection with [0, targetSize.width] x [0, targetSize.height]
+  const sx = Math.max(0, vx);
+  const sy = Math.max(0, vy);
+  const sx2 = Math.min(targetSize.width, vx + vwRt);
+  const sy2 = Math.min(targetSize.height, vy + vhRt);
+  const sw = sx2 - sx;
+  const sh = sy2 - sy;
+  if (sw <= 0 || sh <= 0) return null;
+
+  return { vx, vy, vw: vwRt, vh: vhRt, sx, sy, sw, sh };
+}
+
 export async function mount({ root = document, tier = 2, settings = settingsStore.get() } = {}) {
   const doc = root?.ownerDocument || (typeof document !== 'undefined' ? document : null);
   if (!doc?.body) {
@@ -67,10 +103,13 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
   }
 
   const heroContainer = doc.querySelector('[data-fx-canvas="hero"]');
+  const carouselEl = doc.querySelector('[data-carousel]');
+  const carouselStageEl = carouselEl
+    ? doc.querySelector('[data-fx-canvas="carousel"]') || carouselEl
+    : null;
   const bgContainer = doc.querySelector('[data-fx-canvas="bg"]');
-  // Carousel extension point (TR-E5 / M2): [data-carousel] / [data-fx-canvas="carousel"]
 
-  if (!heroContainer && !bgContainer) {
+  if (!heroContainer && !carouselEl && !bgContainer) {
     renderer.dispose?.();
     canvas.remove();
     return {
@@ -81,7 +120,7 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     };
   }
 
-  const isBgMode = Boolean(!heroContainer && bgContainer);
+  const isBgMode = Boolean(!heroContainer && !carouselEl && bgContainer);
 
   // Append canvas only after WebGL2 context succeeds.
   doc.body.appendChild(canvas);
@@ -93,24 +132,28 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
   let lastFrameMs = 0;
   let startTimeMs = typeof performance !== 'undefined' ? performance.now() : 0;
   let heroVisible = Boolean(heroContainer);
+  let carouselVisible = Boolean(carouselStageEl);
   let bgVisible = Boolean(bgContainer);
   let tabHidden = Boolean(doc.hidden);
   let hasDrawnFirstFrame = false;
+  let hasDrawnCarouselFrame = false;
   let crtEnabledByGov = true;
 
   let observer = null;
   let paletteBridge = null;
   let heroScene = null;
+  let carouselScene = null;
   let bgScene = null;
   let crtMaterial = null;
   let governor = null;
   let debugEl = null;
 
-  const anyVisible = () => heroVisible || bgVisible;
+  const anyVisible = () => heroVisible || carouselVisible || bgVisible;
 
   function getActiveSceneNames() {
     const names = [];
     if (heroScene) names.push('hero');
+    if (carouselScene) names.push('carousel');
     if (bgScene) names.push('bg');
     return names;
   }
@@ -150,6 +193,8 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
   let detachShaderErr = () => {};
   let onVisibilityChange = () => {};
   let onResize = () => {};
+  let onScrollStatic = () => {};
+  let onSelectStatic = () => {};
   let onSettings = () => {};
   let onContextLost = () => {};
   let onContextRestored = () => {};
@@ -163,13 +208,16 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     observer?.disconnect();
     doc.removeEventListener('visibilitychange', onVisibilityChange);
     doc.removeEventListener('tr:settings', onSettings);
+    doc.removeEventListener('tr:select', onSelectStatic);
     window.removeEventListener('resize', onResize);
+    window.removeEventListener('scroll', onScrollStatic);
     window.removeEventListener('pagehide', onPageHide);
     window.removeEventListener('pageshow', onPageShow);
     canvas.removeEventListener('webglcontextlost', onContextLost);
     canvas.removeEventListener('webglcontextrestored', onContextRestored);
     detachShaderErr();
     heroScene?.dispose?.();
+    carouselScene?.dispose?.();
     bgScene?.dispose?.();
     crtMaterial?.dispose?.();
     pipeline?.dispose?.();
@@ -220,10 +268,22 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     const internal = pipeline.resize(cssW, cssH, cfg.scale || 1, trPx);
     renderer.setSize(internal.width, internal.height, false);
     heroScene?.resize?.(internal.width, internal.height);
+    if (carouselScene && carouselStageEl) {
+      const rect = carouselStageEl.getBoundingClientRect?.();
+      if (rect && rect.width > 0 && rect.height > 0) {
+        carouselScene.resize?.(
+          Math.max(1, (rect.width / cssW) * internal.width),
+          Math.max(1, (rect.height / cssH) * internal.height)
+        );
+      } else {
+        carouselScene.resize?.(internal.width, internal.height);
+      }
+    }
   }
 
   paletteBridge = createPaletteBridge((tokens) => {
     heroScene?.setTheme?.(tokens);
+    carouselScene?.setTheme?.(tokens);
     bgScene?.setTheme?.(tokens);
     syncCanvasSize();
     if (currentSettings?.motion === 'reduced' || tokens.forcedColors) {
@@ -328,7 +388,41 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
         resize() {}
       };
     }
-  } else if (bgContainer) {
+  }
+
+  if (carouselEl && !isBgMode && !destroyed) {
+    const stageRect = carouselStageEl?.getBoundingClientRect?.();
+    const initialCarouselSize =
+      stageRect && stageRect.width > 0 && stageRect.height > 0
+        ? { width: stageRect.width, height: stageRect.height }
+        : pipeline.getSize();
+
+    carouselScene = createCarousel3dScene({
+      renderer,
+      size: initialCarouselSize,
+      theme: paletteBridge.tokens,
+      data: {
+        tier: govCfg.tier ?? tier,
+        motion: currentSettings?.motion || 'full',
+        carouselEl,
+        stageEl: carouselStageEl
+      }
+    });
+
+    try {
+      await carouselScene.ready;
+    } catch {
+      failToTier1('scene:carousel');
+      return {
+        destroy() {},
+        setTier() {},
+        setTheme() {},
+        resize() {}
+      };
+    }
+  }
+
+  if (isBgMode && bgContainer && !destroyed) {
     bgScene = createBgDitherScene({
       renderer,
       size: pipeline.getSize(),
@@ -369,34 +463,45 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
   }
 
   function drawOnce(tSec = 0, dtSec = 0) {
-    if (destroyed || (!heroScene && !bgScene)) return;
+    if (destroyed || (!heroScene && !carouselScene && !bgScene)) return;
     const effectiveT = debugCfg.frozenTime !== null ? debugCfg.frozenTime : tSec;
     crtUniforms.uTime.value = effectiveT;
 
     if (heroScene) {
       heroScene.update(effectiveT, dtSec, heroContainer);
     }
+    if (carouselScene) {
+      carouselScene.update(effectiveT, dtSec);
+    }
     if (bgScene) {
       bgScene.update(effectiveT, dtSec);
     }
 
+    let renderedCarouselThisFrame = false;
+
     pipeline.renderToScreen((_rt, targetSize) => {
       if (heroScene) {
-        // Scissor/viewport hero inside its DOM rect so it never bleeds past #title-screen
-        const rect = heroContainer.getBoundingClientRect();
-        const vw = Math.max(1, window.innerWidth || targetSize.width);
-        const vh = Math.max(1, window.innerHeight || targetSize.height);
-        const sx = Math.max(0, Math.floor((rect.left / vw) * targetSize.width));
-        const sw = Math.max(1, Math.min(targetSize.width - sx, Math.ceil((rect.width / vw) * targetSize.width)));
-        const bottomCss = vh - rect.bottom;
-        const sy = Math.max(0, Math.floor((bottomCss / vh) * targetSize.height));
-        const sh = Math.max(1, Math.min(targetSize.height - sy, Math.ceil((rect.height / vh) * targetSize.height)));
+        const region = computeSceneRegion(heroContainer, targetSize);
+        if (region) {
+          renderer.setViewport(region.vx, region.vy, region.vw, region.vh);
+          renderer.setScissor(region.sx, region.sy, region.sw, region.sh);
+          renderer.setScissorTest(true);
+          heroScene.render(targetSize);
+          renderer.setScissorTest(false);
+        }
+      }
 
-        renderer.setViewport(sx, sy, sw, sh);
-        renderer.setScissor(sx, sy, sw, sh);
-        renderer.setScissorTest(true);
-        heroScene.render(targetSize);
-        renderer.setScissorTest(false);
+      if (carouselScene) {
+        const region = computeSceneRegion(carouselStageEl, targetSize);
+        if (region) {
+          renderer.setViewport(region.vx, region.vy, region.vw, region.vh);
+          renderer.setScissor(region.sx, region.sy, region.sw, region.sh);
+          renderer.setScissorTest(true);
+          renderer.clearDepth();
+          carouselScene.render({ width: region.vw, height: region.vh });
+          renderer.setScissorTest(false);
+          renderedCarouselThisFrame = true;
+        }
       }
 
       if (bgScene) {
@@ -405,6 +510,11 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
         bgScene.render(targetSize);
       }
     });
+
+    if (renderedCarouselThisFrame && !hasDrawnCarouselFrame) {
+      hasDrawnCarouselFrame = true;
+      doc.documentElement.classList.add('is-carousel-fx-ready');
+    }
 
     if (!hasDrawnFirstFrame) {
       hasDrawnFirstFrame = true;
@@ -483,9 +593,22 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     drawOnce(0, 0);
   };
 
+  onScrollStatic = () => {
+    if (destroyed || !anyVisible() || shouldAnimate()) return;
+    if (heroScene || carouselScene) {
+      drawOnce(0, 0);
+    }
+  };
+
+  onSelectStatic = () => {
+    if (destroyed || !carouselScene || !anyVisible() || shouldAnimate()) return;
+    drawOnce(0, 0);
+  };
+
   onSettings = (e) => {
     currentSettings = e?.detail || settingsStore.get();
     heroScene?.setMotion?.(currentSettings.motion);
+    carouselScene?.setMotion?.(currentSettings.motion);
     bgScene?.setMotion?.(currentSettings.motion);
     syncPostPass();
     if (!shouldAnimate()) {
@@ -518,23 +641,36 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
       for (const entry of entries) {
         if (entry.target === heroContainer) {
           heroVisible = Boolean(entry.isIntersecting);
-        } else if (entry.target === bgContainer) {
+        }
+        if (entry.target === carouselStageEl) {
+          carouselVisible = Boolean(entry.isIntersecting);
+        }
+        if (entry.target === bgContainer) {
           bgVisible = Boolean(entry.isIntersecting);
         }
       }
       if (anyVisible()) {
-        ensureRunning();
+        if (!shouldAnimate()) {
+          drawOnce(0, 0);
+        } else {
+          ensureRunning();
+        }
       } else {
         stopLoop('off-screen');
       }
     });
     if (heroContainer) observer.observe(heroContainer);
-    if (bgContainer) observer.observe(bgContainer);
+    if (carouselStageEl && carouselStageEl !== heroContainer) observer.observe(carouselStageEl);
+    if (bgContainer && bgContainer !== heroContainer && bgContainer !== carouselStageEl) {
+      observer.observe(bgContainer);
+    }
   }
 
   doc.addEventListener('visibilitychange', onVisibilityChange);
   doc.addEventListener('tr:settings', onSettings);
+  doc.addEventListener('tr:select', onSelectStatic);
   window.addEventListener('resize', onResize, { passive: true });
+  window.addEventListener('scroll', onScrollStatic, { passive: true });
   window.addEventListener('pagehide', onPageHide);
   window.addEventListener('pageshow', onPageShow);
   canvas.addEventListener('webglcontextlost', onContextLost);
@@ -551,6 +687,7 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     setTheme() {
       paletteBridge.refresh();
       heroScene?.setTheme?.(paletteBridge.tokens);
+      carouselScene?.setTheme?.(paletteBridge.tokens);
       bgScene?.setTheme?.(paletteBridge.tokens);
       drawOnce(0, 0);
     },

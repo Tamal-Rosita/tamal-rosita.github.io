@@ -82,7 +82,14 @@ test('palette cssColorToLinearVec3 converts sRGB hex & rgb() into linear RGB acc
 });
 
 test('all GLSL3 shader modules export { name, vert, frag } with #version 300 es and zero hex literals', async () => {
-  const files = ['grid.glsl.js', 'stars.glsl.js', 'sprite.glsl.js', 'crt.glsl.js', 'dither.glsl.js'];
+  const files = [
+    'grid.glsl.js',
+    'stars.glsl.js',
+    'sprite.glsl.js',
+    'crt.glsl.js',
+    'dither.glsl.js',
+    'foil.glsl.js'
+  ];
   for (const file of files) {
     const mod = await import(`../assets/js/fx/shaders/${file}`);
     const shader = mod.default || mod;
@@ -308,5 +315,289 @@ test('bg-dither.js updates uniforms in-place, tracks scroll/reduced-motion, and 
   } finally {
     bridge.dispose();
     globalThis.window = prevWindow;
+  }
+});
+
+test('foil.glsl.js exports RawShaderMaterial GLSL3 contract with required uniforms and zero hex', async () => {
+  const mod = await import('../assets/js/fx/shaders/foil.glsl.js');
+  const shader = mod.default || mod;
+  assert.equal(shader.name, 'foil');
+  assert.match(shader.vert, /^#version 300 es/m);
+  assert.match(shader.vert, /uniform\s+mat4\s+modelViewMatrix\s*;/);
+  assert.match(shader.vert, /uniform\s+mat4\s+projectionMatrix\s*;/);
+  assert.match(shader.frag, /^#version 300 es/m);
+  assert.match(shader.frag, /precision\s+mediump\s+float;/);
+  assert.doesNotMatch(shader.frag, /#[0-9a-fA-F]{3,6}/);
+  assert.doesNotMatch(shader.frag, /\bdiscard\b/);
+
+  for (const decl of [
+    /uniform\s+sampler2D\s+uMap\s*;/,
+    /uniform\s+vec4\s+uUvRect\s*;/,
+    /uniform\s+vec2\s+uTilt\s*;/,
+    /uniform\s+vec3\s+uFoilColor\s*;/,
+    /uniform\s+float\s+uFeatured\s*;/,
+    /uniform\s+float\s+uTime\s*;/
+  ]) {
+    assert.match(shader.frag, decl, `Missing uniform ${decl}`);
+  }
+});
+
+test('buildCoverAtlas caps dimensions <= 2048x2048 and paints lazy images with zero extra fetches', async () => {
+  const THREE = await import('../assets/vendor/three/three.module.min.js');
+  const { buildCoverAtlas } = await import('../assets/js/fx/util/textures.js');
+
+  const prevDoc = globalThis.document;
+  const drawn = [];
+  const makeMockCanvas = () => ({
+    width: 0,
+    height: 0,
+    getContext() {
+      return {
+        fillStyle: '',
+        strokeStyle: '',
+        lineWidth: 1,
+        fillRect() {},
+        strokeRect() {},
+        drawImage(img, x, y, w, h) {
+          drawn.push({ img, x, y, w, h });
+        }
+      };
+    }
+  });
+
+  globalThis.document = {
+    createElement(tag) {
+      return tag === 'canvas' ? makeMockCanvas() : {};
+    }
+  };
+
+  try {
+    const makeImg = (complete) => {
+      const listeners = new Map();
+      return {
+        complete,
+        naturalWidth: complete ? 320 : 0,
+        addEventListener(type, fn) {
+          if (!listeners.has(type)) listeners.set(type, new Set());
+          listeners.get(type).add(fn);
+        },
+        removeEventListener(type, fn) {
+          listeners.get(type)?.delete(fn);
+        },
+        _fireLoad() {
+          this.complete = true;
+          this.naturalWidth = 320;
+          for (const fn of Array.from(listeners.get('load') || [])) {
+            listeners.get('load').delete(fn);
+            fn();
+          }
+        },
+        _listenerCount(type) {
+          return listeners.get(type)?.size || 0;
+        }
+      };
+    };
+
+    const imgs = [makeImg(true), makeImg(false), makeImg(false)];
+    const atlas = buildCoverAtlas(imgs);
+    assert.ok(atlas.width <= 2048 && atlas.height <= 2048);
+    assert.equal(atlas.texture.minFilter, THREE.NearestFilter);
+    assert.equal(atlas.texture.magFilter, THREE.NearestFilter);
+    assert.equal(atlas.texture.generateMipmaps, false);
+    assert.equal(atlas.texture.colorSpace, THREE.SRGBColorSpace);
+    assert.equal(atlas.rects.length, 3);
+    // FlipY=true: row 0 sits at top of canvas => v0 = 1 - cellH/height = 0.5 for 2x2 grid
+    assert.ok(Math.abs(atlas.rects[0].v0 - 0.5) < 1e-6);
+    assert.equal(drawn.length, 1);
+    assert.equal(imgs[1]._listenerCount('load'), 1);
+    assert.equal(imgs[2]._listenerCount('load'), 1);
+
+    // Lazy load of img[1] draws into its cell without creating any new Image/request
+    imgs[1]._fireLoad();
+    assert.equal(drawn.length, 2);
+    assert.equal(drawn[1].img, imgs[1]);
+
+    // dispose() cleans up remaining pending load listener on img[2]
+    atlas.dispose();
+    assert.equal(imgs[2]._listenerCount('load'), 0);
+
+    // Large count (60 covers) downscales uniformly to stay <= 2048x2048
+    const many = Array.from({ length: 60 }, () => makeImg(true));
+    const bigAtlas = buildCoverAtlas(many);
+    assert.ok(bigAtlas.width <= 2048, `width ${bigAtlas.width} > 2048`);
+    assert.ok(bigAtlas.height <= 2048, `height ${bigAtlas.height} > 2048`);
+    bigAtlas.dispose();
+  } finally {
+    globalThis.document = prevDoc;
+  }
+});
+
+test('carousel3d.js runs critically damped 60 Hz springs (zero overshoot), snaps in reduced motion, and disposes cleanly', async () => {
+  const { createPaletteBridge, cssColorToLinearVec3 } = await import('../assets/js/fx/util/palette.js');
+  const { create: createCarousel3d } = await import('../assets/js/fx/scenes/carousel3d.js');
+
+  const prevDoc = globalThis.document;
+  const docEmitter = new EventTarget();
+  const docListeners = new Map();
+
+  globalThis.document = {
+    addEventListener(type, fn) {
+      if (!docListeners.has(type)) docListeners.set(type, new Set());
+      docListeners.get(type).add(fn);
+      docEmitter.addEventListener(type, fn);
+    },
+    removeEventListener(type, fn) {
+      docListeners.get(type)?.delete(fn);
+      docEmitter.removeEventListener(type, fn);
+    },
+    dispatchEvent(ev) {
+      return docEmitter.dispatchEvent(ev);
+    },
+    createElement(tag) {
+      if (tag === 'canvas') {
+        return {
+          width: 0,
+          height: 0,
+          getContext: () => ({
+            fillStyle: '',
+            strokeStyle: '',
+            lineWidth: 1,
+            fillRect() {},
+            strokeRect() {},
+            drawImage() {}
+          })
+        };
+      }
+      return {};
+    }
+  };
+
+  const makeCard = (index, consoleType, featured) => {
+    const itemListeners = new Map();
+    const img = { complete: true, naturalWidth: 320, addEventListener() {}, removeEventListener() {} };
+    const card = {
+      dataset: { slug: `game-${index}`, console: consoleType, featured: String(featured) },
+      classList: { contains: (c) => index === 0 && c === 'is-selected' },
+      closest: (sel) => (sel === '.tr-carousel__item' ? item : null),
+      querySelector: (sel) => {
+        if (sel === '.tr-cart__img' || sel === 'img') return img;
+        return null;
+      }
+    };
+    const item = {
+      classList: { contains: (c) => index === 0 && c === 'is-selected' },
+      addEventListener(type, fn) {
+        if (!itemListeners.has(type)) itemListeners.set(type, new Set());
+        itemListeners.get(type).add(fn);
+      }
+    };
+    return card;
+  };
+
+  const cards = [
+    makeCard(0, 'gameboy', true),
+    makeCard(1, 'arcade', false),
+    makeCard(2, 'pc', true)
+  ];
+
+  const carouselListeners = new Map();
+  let selectedCalls = 0;
+  const carouselEl = {
+    _trCarousel: {
+      getState: () => ({ index: 0, count: 3, slug: 'game-0' }),
+      select: () => {
+        selectedCalls += 1;
+      }
+    },
+    querySelectorAll: (sel) => (sel === '[data-game-card]' ? cards : []),
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 800, height: 320 }),
+    addEventListener(type, fn) {
+      if (!carouselListeners.has(type)) carouselListeners.set(type, new Set());
+      carouselListeners.get(type).add(fn);
+    },
+    removeEventListener(type, fn) {
+      carouselListeners.get(type)?.delete(fn);
+    },
+    dispatchEvent(type, ev) {
+      for (const fn of carouselListeners.get(type) || []) fn(ev);
+    }
+  };
+
+  const bridge = createPaletteBridge(null, { dataset: { theme: 'night' } });
+
+  try {
+    const c3d = createCarousel3d({
+      renderer: null,
+      size: { width: 800, height: 320 },
+      theme: bridge.tokens,
+      data: { carouselEl, stageEl: carouselEl, motion: 'full' }
+    });
+    await c3d.ready;
+
+    assert.equal(c3d.camera.isPerspectiveCamera, true);
+    const groups = c3d.scene.children.filter((obj) => obj.isGroup);
+    assert.equal(groups.length, 3);
+    assert.ok(Math.abs(groups[0].position.z - 0.6) < 1e-6);
+    assert.ok(Math.abs(groups[0].scale.x - 1.25) < 1e-6);
+    assert.ok(Math.abs(groups[1].position.x - 1.15) < 1e-6);
+
+    // Click inside .tr-carousel__item must NOT trigger duplicate select()
+    carouselEl.dispatchEvent('click', {
+      defaultPrevented: false,
+      clientX: 400,
+      clientY: 160,
+      target: { closest: (sel) => (sel === '.tr-carousel__item' ? {} : null) }
+    });
+    assert.equal(selectedCalls, 0);
+
+    // Select card 1 via tr:select -> card 1 moves monotonically from x=1.15 to x=0 with zero overshoot
+    const ev = new Event('tr:select');
+    ev.detail = { index: 1, slug: 'game-1', source: 'key' };
+    globalThis.document.dispatchEvent(ev);
+
+    let minX = groups[1].position.x;
+    for (let step = 0; step < 90; step += 1) {
+      c3d.update((step + 1) / 60, 1 / 60);
+      const x = groups[1].position.x;
+      assert.ok(x >= -1e-4, `Spring overshot past 0: x=${x}`);
+      if (x < minX) minX = x;
+    }
+    assert.ok(Math.abs(groups[1].position.x) < 1e-3, `Did not converge to 0: ${groups[1].position.x}`);
+    assert.ok(Math.abs(groups[1].scale.x - 1.25) < 1e-3);
+
+    // DMG theme quantizes shell colors strictly to 4 DMG greens
+    const dmgBridge = createPaletteBridge(null, { dataset: { theme: 'dmg' } });
+    c3d.setTheme(dmgBridge.tokens);
+    const dmgPalette = ['#0F380F', '#306230', '#8BAC0F', '#9BBC0F'].map((h) =>
+      cssColorToLinearVec3(h)
+    );
+    for (const g of groups) {
+      const col = g.children[0].material.color;
+      const matchesDmg = dmgPalette.some(
+        (v) => Math.hypot(col.r - v.x, col.g - v.y, col.b - v.z) < 1e-4
+      );
+      assert.ok(matchesDmg, 'DMG shell color must match 4-color DMG palette');
+    }
+    dmgBridge.dispose();
+
+    // Reduced motion snaps instantaneously and zeroes foil uFeatured
+    c3d.setMotion('reduced');
+    const ev2 = new Event('tr:select');
+    ev2.detail = { index: 2, slug: 'game-2', source: 'key' };
+    globalThis.document.dispatchEvent(ev2);
+    c3d.update(1.0, 1 / 60);
+    assert.ok(Math.abs(groups[2].position.x - 0) < 1e-6);
+    assert.ok(Math.abs(groups[2].position.z - 0.6) < 1e-6);
+    assert.ok(Math.abs(groups[2].scale.x - 1.25) < 1e-6);
+    assert.equal(groups[0].children[1].material.uniforms.uFeatured.value, 0);
+
+    c3d.dispose();
+    assert.equal(docListeners.get('tr:select')?.size || 0, 0);
+    assert.equal(carouselListeners.get('pointermove')?.size || 0, 0);
+    assert.equal(carouselListeners.get('click')?.size || 0, 0);
+    assert.equal(c3d.scene.children.length, 0);
+  } finally {
+    bridge.dispose();
+    globalThis.document = prevDoc;
   }
 });
