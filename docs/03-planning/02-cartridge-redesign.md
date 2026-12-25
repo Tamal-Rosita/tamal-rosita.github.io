@@ -1,6 +1,6 @@
-# 02 — 2D & 3D Cartridge Redesign Plan (Next Up — `v0.5.0`)
+# 02 — 2D & 3D Physical Media & Cartridge Redesign Plan (Next Up — `v0.5.0`)
 
-> **Status:** `#1` next implementation priority on the [v0.4.0 → v1.0.0 roadmap](01-roadmap-v0.4-to-v1.0.md) — ready to build once the 3 quick design choices in §6 are confirmed.
+> **Status:** `#1` next implementation priority on the [v0.4.0 → v1.0.0 roadmap](01-roadmap-v0.4-to-v1.0.md). Expanded to support **diverse physical media** (Cartridges, CDs/Discs, Cassettes, Floppy/Magnetic Disks, Vinyl) AND **custom per-game `.glb` 3D models** (starting with *El Tesoro de Boturini*).
 
 ---
 
@@ -22,12 +22,21 @@
 
 ---
 
-## 2. Shared Art Direction Goals
+## 2. Shared Art Direction Goals (Multi-Media Physical Shells)
 
-1. **Instant console silhouettes:** Visitors tell **Game Boy**, **Arcade PCB/MVS**, **N64**, **PC Disk/Jewel**, and **VR** cartridges apart in half a second.
-2. **Cohesive 2D ↔ 3D parity:** Identical shell colors, grip bands, notch placement, and `10:9` recessed label proportions across Tier `0/1` (2D) and Tier `2/3` (3D).
-3. **Cover art is the star:** High-contrast recessed bezel frames the game cover sharply with zero muddy tint.
-4. **3-Theme plastic harmony:** Clean contrast across **Night Arcade** (deep indigo/lilac + warm rim), **Game Boy DMG** (4-stop `#0F380F`–`#9BBC0F` greens), and **Daylight** (tactile charcoal/plum or warm retro matte shells).
+Not every Tamal Rosita game is a cartridge — PC, Web, VR, and musical games deserve authentic physical formats that fit their identity:
+
+1. **Diverse Physical Media Silhouettes:**
+   - **Game Boy / Arduboy Cartridge:** Classic stepped top-right corner notch, 3 molded grip ribs, recessed `10:9` label well, bottom eject triangle.
+   - **N64 / Console Cartridge:** Domed/chamfered upper shoulders with side grip grooves.
+   - **Arcade PCB / MVS Cartridge:** Tall industrial block with marquee accent strip & bottom contact pins.
+   - **CD / Jewel Case (PC, 3D Visual Novels, Early Access):** Clear jewel-case spine + circular optical disc peek (`Dani: Mi Verdad`, `Frutiger Escape`, `Mañitas`).
+   - **Floppy / Magnetic Disk (Web Prototypes & Tools):** 3.5" diskette silhouette with metallic shutter slide (`Godot VRM Viewer`, `Dye my Roots HEX`).
+   - **Audio Cassette / Vinyl Sleeve (Musical & Rhythm Games):** Retro cassette shell or square vinyl sleeve with peeking record (`BOOM! Destroy Planets`).
+2. **Custom External `.glb` 3D Models (e.g. *El Tesoro de Boturini*):**
+   - `assets/js/fx/scenes/carousel3d.js` currently creates procedural `BoxGeometry` meshes at lines `147–170`.
+   - We will support an optional `model: /assets/models/<slug>.glb` front-matter field (loaded lazily via `GLTFLoader` from `three/examples/jsm/loaders/GLTFLoader.js`, keeping `three` + `GLTFLoader` under the `200 KB gz` cap via `esbuild` tree-shaking) so bespoke sculpted models like *El Tesoro de Boturini* load directly while other games use their procedural media shell.
+3. **Cohesive 2D ↔ 3D parity & 3-Theme harmony:** Same proportions and theme-aware materials across **Night Arcade**, **Game Boy DMG**, and **Daylight**, with cover artwork always crisp and legible.
 
 ---
 

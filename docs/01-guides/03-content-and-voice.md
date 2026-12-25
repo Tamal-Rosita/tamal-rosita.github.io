@@ -77,7 +77,7 @@ permalink: /projects/naia/
   - `Jersey 15` headings: **1–5 words**.
   - `Atkinson Hyperlegible` paragraphs: **1–3 concise sentences** (`<= 65ch`), `description` strictly **≤ 140 chars** (Featured Games info card clamps to 2 lines / 280 chars max).
 - **No decorative emojis in UI strings or bullet lists:** Use our pixel SVG icon system (`{% include components/icon.html name="..." %}`) instead of emoji pictographs. Directional text glyphs (`▶`, `◀`, `←`, `→`, `↗`) are fine.
-- **Natural Mexican / Latin American Spanish:** Use informal _tú_ (`Únete`, `Juega`, `Vuelve pronto`), full diacritics (`áéíóúüñ`), opening `¿` / `¡`, and natural game terms (`cruceta`, `mando`, `cartucho`, `navegador`).
+- **Natural Mexican / Latin American Spanish:** Use informal _tú_ (`Únete`, `Juega`, `Vuelve pronto`), full diacritics (`áéíóúüñ`), opening `¿` / `¡`, and natural game terms (`cruceta`, `mando`, `juego`, `navegador`). Avoid calling every game a "cartridge" in generic UI copy — reserve specific physical media names (`cartridge`, `CD`, `cassette`, `floppy disk`, `vinyl`) for each game's matching format.
 
 ### Canonical Section Vocabulary
 

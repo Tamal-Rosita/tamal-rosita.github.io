@@ -13,19 +13,100 @@ page_css: game
 
 {%- if lang == 'es' -%}
   {%- assign breadcrumb_label = 'Ruta de navegación' -%}
-  {%- assign desc_heading = 'Descripción del juego' -%}
-  {%- assign share_heading = 'Compartir este cartucho' -%}
-  {%- assign share_details_label = 'Ver enlace directo' -%}
+  {%- assign about_heading = g_i18n.about_heading | default: 'Sobre este juego' -%}
+  {%- assign details_heading = g_i18n.details_heading | default: 'Detalles' -%}
+  {%- assign share_aria = g_i18n.share_btn | default: 'Compartir juego' -%}
+  {%- assign gallery_aria = 'Galería de capturas' -%}
 {%- else -%}
   {%- assign breadcrumb_label = 'Breadcrumb' -%}
-  {%- assign desc_heading = 'Game overview' -%}
-  {%- assign share_heading = 'Share this cartridge' -%}
-  {%- assign share_details_label = 'Direct link' -%}
+  {%- assign about_heading = g_i18n.about_heading | default: 'About This Game' -%}
+  {%- assign details_heading = g_i18n.details_heading | default: 'Game Details' -%}
+  {%- assign share_aria = g_i18n.share_btn | default: 'Share game' -%}
+  {%- assign gallery_aria = 'Screenshot gallery' -%}
+{%- endif -%}
+
+{%- assign has_shots = false -%}
+{%- if page.screenshots and page.screenshots.size > 0 -%}
+  {%- assign has_shots = true -%}
+{%- endif -%}
+
+{%- assign cover_url = page.cover | default: '/assets/img/covers/placeholder-cover.webp' | relative_url -%}
+
+{%- comment -%} Prepare clean detail values {%- endcomment -%}
+{%- assign spec_platforms = '' -%}
+{%- if page.platform -%}
+  {%- for plat in page.platform -%}
+    {%- assign p_str = plat | append: '' | strip -%}
+    {%- if p_str != '' and p_str != 'TBD-owner' -%}
+      {%- assign p_label = i18n.lib.platforms[p_str] | default: p_str -%}
+      {%- if spec_platforms == '' -%}
+        {%- assign spec_platforms = p_label -%}
+      {%- else -%}
+        {%- assign spec_platforms = spec_platforms | append: ', ' | append: p_label -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if spec_platforms == '' -%}{%- assign spec_platforms = '—' -%}{%- endif -%}
+
+{%- assign spec_engine = page.engine | append: '' | strip -%}
+{%- if spec_engine == '' or spec_engine == 'TBD-owner' -%}{%- assign spec_engine = '—' -%}{%- endif -%}
+
+{%- assign spec_year = page.year | append: '' | strip -%}
+{%- if spec_year == '' or spec_year == 'TBD-owner' -%}{%- assign spec_year = '—' -%}{%- endif -%}
+
+{%- assign spec_jam = '—' -%}
+{%- if page.jam and page.jam.name -%}
+  {%- assign jam_n = page.jam.name | append: '' | strip -%}
+  {%- if jam_n != '' and jam_n != 'TBD-owner' -%}
+    {%- assign spec_jam = jam_n -%}
+    {%- assign jam_y = page.jam.year | append: '' | strip -%}
+    {%- if jam_y != '' and jam_y != 'TBD-owner' -%}
+      {%- assign spec_jam = spec_jam | append: ' (' | append: jam_y | append: ')' -%}
+    {%- endif -%}
+    {%- assign jam_t = page.jam.theme | append: '' | strip -%}
+    {%- if jam_t != '' and jam_t != 'TBD-owner' -%}
+      {%- assign spec_jam = spec_jam | append: ' — ' | append: jam_t -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign spec_players = page.players | append: '' | strip -%}
+{%- if spec_players == '' or spec_players == 'TBD-owner' -%}{%- assign spec_players = '—' -%}{%- endif -%}
+
+{%- assign spec_controls = page.controls | append: '' | strip -%}
+{%- if spec_controls == '' or spec_controls == 'TBD-owner' -%}{%- assign spec_controls = '—' -%}{%- endif -%}
+
+{%- assign spec_langs = '' -%}
+{%- if page.languages -%}
+  {%- for l_code in page.languages -%}
+    {%- assign l_str = l_code | append: '' | strip -%}
+    {%- if l_str != '' and l_str != 'TBD-owner' -%}
+      {%- assign l_up = l_str | upcase -%}
+      {%- if spec_langs == '' -%}
+        {%- assign spec_langs = l_up -%}
+      {%- else -%}
+        {%- assign spec_langs = spec_langs | append: ', ' | append: l_up -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if spec_langs == '' -%}{%- assign spec_langs = '—' -%}{%- endif -%}
+
+{%- assign spec_playtime = page.playtime | append: '' | strip -%}
+{%- if spec_playtime == '' or spec_playtime == 'TBD-owner' -%}{%- assign spec_playtime = '—' -%}{%- endif -%}
+
+{%- assign raw_status = page.status | append: '' | strip -%}
+{%- if raw_status == '' or raw_status == 'TBD-owner' -%}
+  {%- assign spec_status = '—' -%}
+{%- else -%}
+  {%- assign spec_status = g_i18n.statuses[raw_status] | default: raw_status -%}
 {%- endif -%}
 
 <div class="tr-game-page" data-game-page data-slug="{{ page.ref }}" data-game-slug="{{ page.ref }}">
-  {%- comment -%} 1. HERO {%- endcomment -%}
-  <section class="tr-game-hero" aria-labelledby="tr-game-title">
+  {%- comment -%} 1. STOREFRONT HERO (Nintendo eShop / Steam inspired) {%- endcomment -%}
+  <section class="tr-game-hero" aria-labelledby="tr-game-title" style="--tr-game-backdrop: url('{{ cover_url }}');">
+    <div class="tr-game-hero__scrim" aria-hidden="true"></div>
     <div class="tr-container tr-game-hero__inner">
       <nav class="tr-game-breadcrumb" aria-label="{{ breadcrumb_label }}">
         <a class="tr-game-back" href="{{ lib_url | relative_url }}" data-sfx="back">
@@ -33,13 +114,86 @@ page_css: game
         </a>
       </nav>
 
-      <div class="tr-game-hero__grid">
-        <div class="tr-game-hero__media">
-          {% include components/cartridge.html game=page size="lg" decorative=true eager=true %}
+      <div class="tr-game-store-grid">
+        {%- comment -%} Left: Visual Media Showcase (Screenshots or Cover Art) {%- endcomment -%}
+        <div class="tr-game-media-stage">
+          {%- if has_shots -%}
+            {%- assign first_shot = page.screenshots | first -%}
+            <a
+              href="{{ first_shot.src | relative_url }}"
+              class="tr-game-stage-main"
+              data-lightbox-trigger
+              data-index="0"
+              data-src="{{ first_shot.src | relative_url }}"
+              data-alt="{{ first_shot.alt | escape }}"
+              data-pixel="{{ first_shot.pixel | default: false }}"
+            >
+              <img
+                class="{% if first_shot.pixel %}tr-pixel{% endif %}"
+                src="{{ first_shot.src | relative_url }}"
+                alt="{{ first_shot.alt | escape }}"
+                {% if first_shot.width %}width="{{ first_shot.width }}" height="{{ first_shot.height }}"{% endif %}
+                fetchpriority="high"
+                decoding="sync"
+              />
+            </a>
+
+            <ul class="tr-game-thumbs" aria-label="{{ gallery_aria }}">
+              {%- for shot in page.screenshots -%}
+                <li>
+                  <a
+                    href="{{ shot.src | relative_url }}"
+                    class="tr-game-thumb{% if forloop.first %} is-primary{% endif %}"
+                    data-lightbox-trigger
+                    data-index="{{ forloop.index0 }}"
+                    data-src="{{ shot.src | relative_url }}"
+                    data-alt="{{ shot.alt | escape }}"
+                    data-pixel="{{ shot.pixel | default: false }}"
+                  >
+                    <img
+                      class="{% if shot.pixel %}tr-pixel{% endif %}"
+                      src="{{ shot.src | relative_url }}"
+                      alt="{{ shot.alt | escape }}"
+                      {% if shot.width %}width="{{ shot.width }}" height="{{ shot.height }}"{% endif %}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- else -%}
+            <div class="tr-game-cover-stage">
+              <img
+                class="tr-game-cover-stage__img{% if page.cover_pixel %} tr-pixel{% endif %}"
+                src="{{ cover_url }}"
+                alt="{{ page.title | escape }}"
+                style="object-position: {{ page.cover_focus | default: '50% 50%' }};"
+                fetchpriority="high"
+                decoding="sync"
+              />
+            </div>
+          {%- endif -%}
         </div>
 
-        <div class="tr-game-hero__copy tr-stack">
-          <h1 class="tr-game-hero__title" id="tr-game-title">{{ page.title }}</h1>
+        {%- comment -%} Right: Storefront Info, Top-Right Share Icon & Big itch.io CTA {%- endcomment -%}
+        <div class="tr-game-buybox">
+          <div class="tr-game-title-row">
+            <h1 class="tr-game-hero__title" id="tr-game-title">{{ page.title }}</h1>
+            <button
+              type="button"
+              class="tr-game-share-icon js-only"
+              data-share-btn
+              data-share-url="{{ page.url | absolute_url }}"
+              data-share-title="{{ page.title | escape }}"
+              data-share-copied="{{ i18n.toast.link_copied | default: 'Link copied!' | escape }}"
+              aria-label="{{ share_aria | escape }}"
+              title="{{ share_aria | escape }}"
+              data-sfx="select"
+            >
+              {% include components/icon.html name="share" %}
+            </button>
+          </div>
 
           {%- assign tagline_str = page.tagline | append: '' | strip -%}
           {%- if tagline_str != '' and tagline_str != 'TBD-owner' -%}
@@ -59,9 +213,8 @@ page_css: game
               {%- endfor -%}
             {%- endif -%}
 
-            {%- assign year_str = page.year | append: '' | strip -%}
-            {%- if year_str != '' and year_str != 'TBD-owner' -%}
-              {% include components/badge.html text=year_str variant="lang" %}
+            {%- if spec_year != '—' -%}
+              {% include components/badge.html text=spec_year variant="lang" %}
             {%- endif -%}
 
             {%- if page.jam and page.jam.name and page.jam.name != 'TBD-owner' -%}
@@ -85,234 +238,79 @@ page_css: game
             {%- endif -%}
           </div>
 
-          {%- if page.itch_only == true -%}
-            <div class="tr-game-itch-note" role="note">
-              <p>{{ g_i18n.itch_only_note | default: 'This cartridge is hosted directly on itch.io.' }}</p>
+          {%- if page.play_url or page.source_url -%}
+            {%- assign cta_label = g_i18n.play_cta | default: 'Play on itch.io' -%}
+            {%- if page.type == 'tool' and g_i18n.play_cta_tool -%}
+              {%- assign cta_label = g_i18n.play_cta_tool -%}
+            {%- endif -%}
+            {%- assign clean_itch_host = page.play_url | replace: 'https://', '' | replace: 'http://', '' -%}
+            <div class="tr-game-actions">
+              {%- if page.play_url -%}
+                <a
+                  class="tr-game-itch-cta"
+                  href="{{ page.play_url }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-outbound="itch"
+                  data-outbound-placement="game-hero"
+                  data-game-slug="{{ page.ref }}"
+                  data-sfx="select"
+                >
+                  {% include components/icon.html name="itchio" %}
+                  <span class="tr-game-itch-cta__copy">
+                    <span class="tr-game-itch-cta__label">{{ cta_label }}</span>
+                    <span class="tr-game-itch-cta__url">{{ clean_itch_host }} ↗</span>
+                  </span>
+                  <span class="tr-sr-only"> {{ ext_hint }}</span>
+                </a>
+              {%- endif -%}
+
+              {%- if page.source_url and page.source_url != '' -%}
+                <a
+                  class="tr-btn tr-btn--secondary tr-game-source"
+                  href="{{ page.source_url }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-outbound="github"
+                  data-game-slug="{{ page.ref }}"
+                  data-sfx="select"
+                >
+                  {% include components/icon.html name="github" %}
+                  <span>{{ g_i18n.source_cta | default: 'View source' }}</span>
+                  <span aria-hidden="true">↗</span>
+                  <span class="tr-sr-only"> {{ ext_hint }}</span>
+                </a>
+              {%- endif -%}
             </div>
           {%- endif -%}
+
+          <dl class="tr-game-quickfacts">
+            <div>
+              <dt>{{ g_i18n.spec_players | default: 'Players' }}</dt>
+              <dd>{{ spec_players }}</dd>
+            </div>
+            <div>
+              <dt>{{ g_i18n.spec_playtime | default: 'Play time' }}</dt>
+              <dd>{{ spec_playtime }}</dd>
+            </div>
+            <div>
+              <dt>{{ g_i18n.spec_languages | default: 'Languages' }}</dt>
+              <dd>{{ spec_langs }}</dd>
+            </div>
+          </dl>
         </div>
       </div>
-
-      {%- if page.play_url or page.source_url -%}
-        {%- assign cta_label = g_i18n.play_cta | default: 'Play on itch.io' -%}
-        {%- if page.type == 'tool' and g_i18n.play_cta_tool -%}
-          {%- assign cta_label = g_i18n.play_cta_tool -%}
-        {%- endif -%}
-        {%- assign clean_itch_host = page.play_url | replace: 'https://', '' | replace: 'http://', '' -%}
-        <div class="tr-game-cta-spotlight">
-          {%- if page.play_url -%}
-            <a
-              class="tr-game-itch-cta"
-              href="{{ page.play_url }}"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-outbound="itch"
-              data-outbound-placement="game-hero"
-              data-game-slug="{{ page.ref }}"
-              data-sfx="select"
-            >
-              {% include components/icon.html name="itchio" %}
-              <span class="tr-game-itch-cta__copy">
-                <span class="tr-game-itch-cta__label">{{ cta_label }}</span>
-                <span class="tr-game-itch-cta__url">{{ clean_itch_host }} ↗</span>
-              </span>
-              <span class="tr-sr-only"> {{ ext_hint }}</span>
-            </a>
-          {%- endif -%}
-
-          {%- if page.source_url and page.source_url != '' -%}
-            <a
-              class="tr-btn tr-btn--secondary tr-game-source"
-              href="{{ page.source_url }}"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-outbound="github"
-              data-game-slug="{{ page.ref }}"
-              data-sfx="select"
-            >
-              {% include components/icon.html name="github" %}
-              <span>{{ g_i18n.source_cta | default: 'View source' }}</span>
-              <span aria-hidden="true">↗</span>
-              <span class="tr-sr-only"> {{ ext_hint }}</span>
-            </a>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
     </div>
   </section>
 
-  {%- comment -%} 2. DESCRIPTION + COME BACK SOON NOTICE {%- endcomment -%}
+  {%- comment -%} 2. MAIN CONTENT SPLIT: Story Focus (Left) + Clean Details & Credits Sidebar (Right) {%- endcomment -%}
   {%- assign show_more_soon = false -%}
   {%- if page.more_soon == true -%}
     {%- assign show_more_soon = true -%}
-  {%- elsif page.more_soon != false -%}
-    {%- unless page.screenshots and page.screenshots.size > 0 -%}
-      {%- assign show_more_soon = true -%}
-    {%- endunless -%}
-  {%- endif -%}
-  <section class="tr-container tr-game-section" aria-labelledby="tr-game-desc-head">
-    <h2 class="tr-sr-only" id="tr-game-desc-head">{{ desc_heading }}</h2>
-    <article class="tr-prose tr-game-prose">
-      {{ content }}
-    </article>
-
-    {%- if show_more_soon -%}
-      <aside class="tr-game-more-soon" aria-label="{{ g_i18n.more_soon_badge | default: 'Come back soon for more' | escape }}">
-        <span class="tr-game-more-soon__pill">{{ g_i18n.more_soon_badge | default: 'Come back soon for more' }}</span>
-        <p class="tr-game-more-soon__text">{{ g_i18n.more_soon_text | default: 'Come back soon for more details, screenshots, and custom artwork for this game.' }}</p>
-      </aside>
-    {%- endif -%}
-  </section>
-
-  {%- comment -%} 3. SPEC SHEET PANEL {%- endcomment -%}
-  {%- assign spec_platforms = '' -%}
-  {%- if page.platform -%}
-    {%- for plat in page.platform -%}
-      {%- assign p_str = plat | append: '' | strip -%}
-      {%- if p_str != '' and p_str != 'TBD-owner' -%}
-        {%- assign p_label = i18n.lib.platforms[p_str] | default: p_str -%}
-        {%- if spec_platforms == '' -%}
-          {%- assign spec_platforms = p_label -%}
-        {%- else -%}
-          {%- assign spec_platforms = spec_platforms | append: ', ' | append: p_label -%}
-        {%- endif -%}
-      {%- endif -%}
-    {%- endfor -%}
-  {%- endif -%}
-  {%- if spec_platforms == '' -%}{%- assign spec_platforms = '—' -%}{%- endif -%}
-
-  {%- assign spec_engine = page.engine | append: '' | strip -%}
-  {%- if spec_engine == '' or spec_engine == 'TBD-owner' -%}{%- assign spec_engine = '—' -%}{%- endif -%}
-
-  {%- assign spec_year = page.year | append: '' | strip -%}
-  {%- if spec_year == '' or spec_year == 'TBD-owner' -%}{%- assign spec_year = '—' -%}{%- endif -%}
-
-  {%- assign spec_jam = '—' -%}
-  {%- if page.jam and page.jam.name -%}
-    {%- assign jam_n = page.jam.name | append: '' | strip -%}
-    {%- if jam_n != '' and jam_n != 'TBD-owner' -%}
-      {%- assign spec_jam = jam_n -%}
-      {%- assign jam_y = page.jam.year | append: '' | strip -%}
-      {%- if jam_y != '' and jam_y != 'TBD-owner' -%}
-        {%- assign spec_jam = spec_jam | append: ' (' | append: jam_y | append: ')' -%}
-      {%- endif -%}
-      {%- assign jam_t = page.jam.theme | append: '' | strip -%}
-      {%- if jam_t != '' and jam_t != 'TBD-owner' -%}
-        {%- assign spec_jam = spec_jam | append: ' — ' | append: jam_t -%}
-      {%- endif -%}
-    {%- endif -%}
+  {%- elsif page.more_soon != false and has_shots == false -%}
+    {%- assign show_more_soon = true -%}
   {%- endif -%}
 
-  {%- assign spec_players = page.players | append: '' | strip -%}
-  {%- if spec_players == '' or spec_players == 'TBD-owner' -%}{%- assign spec_players = '—' -%}{%- endif -%}
-
-  {%- assign spec_controls = page.controls | append: '' | strip -%}
-  {%- if spec_controls == '' or spec_controls == 'TBD-owner' -%}{%- assign spec_controls = '—' -%}{%- endif -%}
-
-  {%- assign spec_langs = '' -%}
-  {%- if page.languages -%}
-    {%- for l_code in page.languages -%}
-      {%- assign l_str = l_code | append: '' | strip -%}
-      {%- if l_str != '' and l_str != 'TBD-owner' -%}
-        {%- assign l_up = l_str | upcase -%}
-        {%- if spec_langs == '' -%}
-          {%- assign spec_langs = l_up -%}
-        {%- else -%}
-          {%- assign spec_langs = spec_langs | append: ', ' | append: l_up -%}
-        {%- endif -%}
-      {%- endif -%}
-    {%- endfor -%}
-  {%- endif -%}
-  {%- if spec_langs == '' -%}{%- assign spec_langs = '—' -%}{%- endif -%}
-
-  {%- assign spec_playtime = page.playtime | append: '' | strip -%}
-  {%- if spec_playtime == '' or spec_playtime == 'TBD-owner' -%}{%- assign spec_playtime = '—' -%}{%- endif -%}
-
-  {%- assign raw_status = page.status | append: '' | strip -%}
-  {%- if raw_status == '' or raw_status == 'TBD-owner' -%}
-    {%- assign spec_status = '—' -%}
-  {%- else -%}
-    {%- assign spec_status = g_i18n.statuses[raw_status] | default: raw_status -%}
-  {%- endif -%}
-
-  <section class="tr-container tr-game-section" aria-labelledby="tr-game-specs-head">
-    <div class="tr-panel">
-      <h2 class="tr-panel__title" id="tr-game-specs-head">{{ g_i18n.specs_heading | default: 'Spec Sheet' }}</h2>
-      <div class="tr-panel__body">
-        <dl class="tr-spec-sheet">
-          <div class="tr-spec-sheet__row">
-            <dt>{{ g_i18n.spec_platform | default: 'Platform' }}</dt>
-            <dd>{{ spec_platforms }}</dd>
-          </div>
-          <div class="tr-spec-sheet__row">
-            <dt>{{ g_i18n.spec_engine | default: 'Engine' }}</dt>
-            <dd>{{ spec_engine }}</dd>
-          </div>
-          <div class="tr-spec-sheet__row">
-            <dt>{{ g_i18n.spec_year | default: 'Year' }}</dt>
-            <dd>{{ spec_year }}</dd>
-          </div>
-          <div class="tr-spec-sheet__row">
-            <dt>{{ g_i18n.spec_jam | default: 'Game Jam' }}</dt>
-            <dd>{{ spec_jam }}</dd>
-          </div>
-          <div class="tr-spec-sheet__row">
-            <dt>{{ g_i18n.spec_players | default: 'Players' }}</dt>
-            <dd>{{ spec_players }}</dd>
-          </div>
-          <div class="tr-spec-sheet__row">
-            <dt>{{ g_i18n.spec_controls | default: 'Controls' }}</dt>
-            <dd>{{ spec_controls }}</dd>
-          </div>
-          <div class="tr-spec-sheet__row">
-            <dt>{{ g_i18n.spec_languages | default: 'Languages' }}</dt>
-            <dd>{{ spec_langs }}</dd>
-          </div>
-          <div class="tr-spec-sheet__row">
-            <dt>{{ g_i18n.spec_playtime | default: 'Play time' }}</dt>
-            <dd>{{ spec_playtime }}</dd>
-          </div>
-          <div class="tr-spec-sheet__row">
-            <dt>{{ g_i18n.spec_status | default: 'Status' }}</dt>
-            <dd>{{ spec_status }}</dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  {%- comment -%} 4. SCREENSHOTS {%- endcomment -%}
-  {%- if page.screenshots and page.screenshots.size > 0 -%}
-    <section class="tr-container tr-game-section" aria-labelledby="tr-game-shots-head">
-      <h2 class="tr-game-section__title" id="tr-game-shots-head">{{ g_i18n.screenshots_heading | default: 'Screenshots' }}</h2>
-      <ul class="tr-shots-grid">
-        {%- for shot in page.screenshots -%}
-          <li>
-            <a
-              href="{{ shot.src | relative_url }}"
-              class="tr-shot-link"
-              data-lightbox-trigger
-              data-index="{{ forloop.index0 }}"
-              data-src="{{ shot.src | relative_url }}"
-              data-alt="{{ shot.alt | escape }}"
-              data-pixel="{{ shot.pixel | default: false }}"
-            >
-              <img
-                class="{% if shot.pixel %}tr-pixel{% endif %}"
-                src="{{ shot.src | relative_url }}"
-                alt="{{ shot.alt | escape }}"
-                {% if shot.width %}width="{{ shot.width }}" height="{{ shot.height }}"{% endif %}
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-          </li>
-        {%- endfor -%}
-      </ul>
-    </section>
-  {%- endif -%}
-
-  {%- comment -%} 5. CREDITS + LICENSE NOTE {%- endcomment -%}
   {%- assign has_credits = false -%}
   {%- if page.credits and page.credits.size > 0 -%}
     {%- assign has_credits = true -%}
@@ -323,40 +321,88 @@ page_css: game
     {%- assign has_license = true -%}
   {%- endif -%}
 
-  {%- if has_credits or has_license -%}
-    <section class="tr-container tr-game-section" aria-labelledby="tr-game-credits-head">
-      <div class="tr-panel">
-        <h2 class="tr-panel__title" id="tr-game-credits-head">{{ g_i18n.credits_heading | default: 'Credits' }}</h2>
-        <div class="tr-panel__body">
-          {%- if has_credits -%}
-            <ul class="tr-credits-list">
-              {%- for credit in page.credits -%}
-                <li class="tr-credits-list__item">
-                  <span class="tr-credits-list__role">{{ credit.role }}</span>
-                  <span class="tr-credits-list__name">
-                    {%- if credit.url and credit.url != '' -%}
-                      <a href="{{ credit.url }}" target="_blank" rel="noopener noreferrer">
-                        {{ credit.name }}<span class="tr-sr-only"> {{ ext_hint }}</span>
-                      </a>
-                    {%- else -%}
-                      {{ credit.name }}
-                    {%- endif -%}
-                  </span>
-                </li>
-              {%- endfor -%}
-            </ul>
-          {%- endif -%}
+  <section class="tr-container tr-game-main-section" aria-labelledby="tr-game-about-head">
+    <div class="tr-game-main-grid">
+      <div class="tr-game-overview">
+        <h2 class="tr-game-section__title" id="tr-game-about-head">{{ about_heading }}</h2>
+        <article class="tr-prose tr-game-prose">
+          {{ content }}
+        </article>
 
-          {%- if has_license -%}
-            <p class="tr-game-license">{{ page.license }}</p>
-          {%- endif -%}
-        </div>
+        {%- if show_more_soon -%}
+          <aside class="tr-game-more-soon" aria-label="{{ g_i18n.more_soon_badge | default: 'Come back soon for more' | escape }}">
+            <span class="tr-game-more-soon__pill">{{ g_i18n.more_soon_badge | default: 'Come back soon for more' }}</span>
+            <p class="tr-game-more-soon__text">{{ g_i18n.more_soon_text | default: 'Come back soon for more details, screenshots, and custom artwork for this game.' }}</p>
+          </aside>
+        {%- endif -%}
       </div>
-    </section>
-  {%- endif -%}
 
-  {%- comment -%} 6. PREV / NEXT CARTRIDGE + RELATED GAMES {%- endcomment -%}
-  {%- assign pager_pool = site.projects | where: "lang", lang | where_exp: "g", "g.hidden != true" | where_exp: "g", "g.itch_only != true" | sort: "order" -%}
+      <aside class="tr-game-sidebar" aria-labelledby="tr-game-details-head">
+        <div class="tr-game-info-card">
+          <h2 class="tr-game-info-card__title" id="tr-game-details-head">{{ details_heading }}</h2>
+          <dl class="tr-game-info-list">
+            <div class="tr-game-info-list__row">
+              <dt>{{ g_i18n.spec_platform | default: 'Platform' }}</dt>
+              <dd>{{ spec_platforms }}</dd>
+            </div>
+            <div class="tr-game-info-list__row">
+              <dt>{{ g_i18n.spec_engine | default: 'Engine' }}</dt>
+              <dd>{{ spec_engine }}</dd>
+            </div>
+            <div class="tr-game-info-list__row">
+              <dt>{{ g_i18n.spec_year | default: 'Year' }}</dt>
+              <dd>{{ spec_year }}</dd>
+            </div>
+            {%- if spec_jam != '—' -%}
+              <div class="tr-game-info-list__row">
+                <dt>{{ g_i18n.spec_jam | default: 'Game Jam' }}</dt>
+                <dd>{{ spec_jam }}</dd>
+              </div>
+            {%- endif -%}
+            <div class="tr-game-info-list__row">
+              <dt>{{ g_i18n.spec_controls | default: 'Controls' }}</dt>
+              <dd>{{ spec_controls }}</dd>
+            </div>
+            <div class="tr-game-info-list__row">
+              <dt>{{ g_i18n.spec_status | default: 'Status' }}</dt>
+              <dd>{{ spec_status }}</dd>
+            </div>
+          </dl>
+        </div>
+
+        {%- if has_credits or has_license -%}
+          <div class="tr-game-info-card">
+            <h2 class="tr-game-info-card__title" id="tr-game-credits-head">{{ g_i18n.credits_heading | default: 'Credits' }}</h2>
+            {%- if has_credits -%}
+              <ul class="tr-credits-list">
+                {%- for credit in page.credits -%}
+                  <li class="tr-credits-list__item">
+                    <span class="tr-credits-list__role">{{ credit.role }}</span>
+                    <span class="tr-credits-list__name">
+                      {%- if credit.url and credit.url != '' -%}
+                        <a href="{{ credit.url }}" target="_blank" rel="noopener noreferrer">
+                          {{ credit.name }}<span class="tr-sr-only"> {{ ext_hint }}</span>
+                        </a>
+                      {%- else -%}
+                        {{ credit.name }}
+                      {%- endif -%}
+                    </span>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+
+            {%- if has_license -%}
+              <p class="tr-game-license">{{ page.license }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </aside>
+    </div>
+  </section>
+
+  {%- comment -%} 3. COMPACT MORE GAMES STRIP + PREV / NEXT NAV {%- endcomment -%}
+  {%- assign pager_pool = site.projects | where: "lang", lang | where_exp: "g", "g.hidden != true" | sort: "order" -%}
   {%- assign current_idx = nil -%}
   {%- for g in pager_pool -%}
     {%- if g.ref == page.ref -%}
@@ -384,7 +430,6 @@ page_css: game
     {%- endif -%}
   {%- endif -%}
 
-  {%- assign rel_pool = site.projects | where: "lang", lang | where_exp: "g", "g.hidden != true" | sort: "order" -%}
   {%- assign b3 = '' -%}
   {%- assign b2 = '' -%}
   {%- assign b1 = '' -%}
@@ -394,7 +439,7 @@ page_css: game
     {%- assign page_jam_name = page.jam.name -%}
   {%- endif -%}
 
-  {%- for g in rel_pool -%}
+  {%- for g in pager_pool -%}
     {%- if g.ref != page.ref -%}
       {%- assign same_jam = false -%}
       {%- if page_jam_name != '' and g.jam and g.jam.name == page_jam_name -%}
@@ -438,37 +483,31 @@ page_css: game
   {%- assign related_refs = related_refs_str | split: '|' -%}
 
   {%- if prev_game or next_game or related_count > 0 -%}
-    <section class="tr-container tr-game-section tr-stack" aria-label="{{ g_i18n.pager_label | default: 'Cartridge navigation' | escape }}">
-      {%- if prev_game or next_game -%}
-        <nav class="tr-game-pager" aria-label="{{ g_i18n.pager_label | default: 'Cartridge navigation' | escape }}">
-          {%- if prev_game -%}
-            <a class="tr-panel tr-game-pager__link tr-game-pager__link--prev" href="{{ prev_game.url | relative_url }}" data-sfx="select">
-              <span class="tr-game-pager__dir">← {{ g_i18n.prev_cart | default: 'Previous cartridge' }}</span>
-              <span class="tr-game-pager__title">{{ prev_game.title }}</span>
-            </a>
-          {%- else -%}
-            <div></div>
-          {%- endif -%}
-
-          {%- if next_game -%}
-            <a class="tr-panel tr-game-pager__link tr-game-pager__link--next" href="{{ next_game.url | relative_url }}" data-sfx="select">
-              <span class="tr-game-pager__dir">{{ g_i18n.next_cart | default: 'Next cartridge' }} →</span>
-              <span class="tr-game-pager__title">{{ next_game.title }}</span>
-            </a>
-          {%- endif -%}
-        </nav>
-      {%- endif -%}
-
+    <section class="tr-container tr-game-footer-nav" aria-label="{{ g_i18n.pager_label | default: 'Game navigation' | escape }}">
       {%- if related_count > 0 -%}
-        <div class="tr-game-related">
-          <h2 class="tr-game-section__title" id="tr-game-related-head">{{ g_i18n.related_heading | default: 'Related Cartridges' }}</h2>
-          <ul class="tr-related-grid">
+        <div class="tr-more-games">
+          <h2 class="tr-more-games__heading" id="tr-game-related-head">{{ g_i18n.related_heading | default: 'More Games' }}</h2>
+          <ul class="tr-more-games__list">
             {%- for rel_ref in related_refs -%}
               {%- if rel_ref != '' -%}
-                {%- assign rel_game = rel_pool | where: "ref", rel_ref | first -%}
+                {%- assign rel_game = pager_pool | where: "ref", rel_ref | first -%}
                 {%- if rel_game -%}
                   <li>
-                    {% include components/game-card.html game=rel_game variant="compact" %}
+                    <a class="tr-more-game-chip" href="{{ rel_game.url | relative_url }}" data-sfx="select">
+                      <img
+                        class="tr-more-game-chip__thumb{% if rel_game.cover_pixel %} tr-pixel{% endif %}"
+                        src="{{ rel_game.cover | relative_url }}"
+                        width="56"
+                        height="50"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span class="tr-more-game-chip__meta">
+                        <span class="tr-more-game-chip__title">{{ rel_game.title }}</span>
+                        <span class="tr-more-game-chip__sub">{{ rel_game.year }} · {{ rel_game.engine | split: ' ' | first }}</span>
+                      </span>
+                    </a>
                   </li>
                 {%- endif -%}
               {%- endif -%}
@@ -476,37 +515,28 @@ page_css: game
           </ul>
         </div>
       {%- endif -%}
+
+      {%- if prev_game or next_game -%}
+        <nav class="tr-game-pager" aria-label="{{ g_i18n.pager_label | default: 'Game navigation' | escape }}">
+          {%- if prev_game -%}
+            <a class="tr-game-pager__link tr-game-pager__link--prev" href="{{ prev_game.url | relative_url }}" data-sfx="select">
+              <span class="tr-game-pager__dir">← {{ g_i18n.prev_cart | default: 'Previous game' }}</span>
+              <span class="tr-game-pager__title">{{ prev_game.title }}</span>
+            </a>
+          {%- else -%}
+            <div></div>
+          {%- endif -%}
+
+          {%- if next_game -%}
+            <a class="tr-game-pager__link tr-game-pager__link--next" href="{{ next_game.url | relative_url }}" data-sfx="select">
+              <span class="tr-game-pager__dir">{{ g_i18n.next_cart | default: 'Next game' }} →</span>
+              <span class="tr-game-pager__title">{{ next_game.title }}</span>
+            </a>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
     </section>
   {%- endif -%}
-
-  {%- comment -%} 7. SHARE BAR {%- endcomment -%}
-  <section class="tr-container tr-game-section" aria-labelledby="tr-game-share-head">
-    <div class="tr-panel tr-game-share">
-      <div class="tr-panel__body tr-stack">
-        <div class="tr-game-share__row">
-          <h2 class="tr-game-share__title" id="tr-game-share-head">{{ share_heading }}</h2>
-          <button
-            type="button"
-            class="tr-btn tr-btn--secondary js-only"
-            data-share-btn
-            data-share-url="{{ page.url | absolute_url }}"
-            data-share-title="{{ page.title | escape }}"
-            data-share-copied="{{ i18n.toast.link_copied | default: 'Link copied!' | escape }}"
-            data-sfx="select"
-          >
-            {{ g_i18n.share_btn | default: 'Copy link' }}
-          </button>
-        </div>
-
-        <details class="tr-game-share__details">
-          <summary>{{ share_details_label }}</summary>
-          <p class="tr-game-share__url-wrap">
-            <code class="tr-game-share__url">{{ page.url | absolute_url }}</code>
-          </p>
-        </details>
-      </div>
-    </div>
-  </section>
 </div>
 
 {% include components/lightbox.html %}
