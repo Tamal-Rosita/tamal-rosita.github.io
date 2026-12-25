@@ -53,4 +53,10 @@ trailer: FcAjcoZaJhw
 more_soon: false
 ---
 
-You are the pilot of Professor Requin's mythic explorer submarine, lost in the depths of the ocean. Your dim light is failing and essential machine parts must be found before you can return to the surface. Dark 3D platformer made in **Unity**.
+Your submarine is dead in the water and the lights are going out. Find the missing machine parts before you run out of dark.
+
+A moody 3D puzzle-platformer made in **Unity** in 48 hours for Global Game Jam 2021 (theme: _Lost and Found_). You pilot Professor Requin's mythic explorer sub, lost in the depths of the ocean.
+
+- A weak light is your only tool; essential parts are hidden in the deep.
+- Made by the Deep Inside team: Jaime Hernández, Sebastián Porthoz, Alejandro Trejo, Gonzorco and Luis Barón, with 3D environment help from Gary Roberts.
+- Windows and macOS downloads; source on [GitHub](https://github.com/Aestial/GGJ2021).

@@ -51,4 +51,10 @@ jams:
 more_soon: false
 ---
 
-Run away from the infected scientist to avoid the spread of the chicken flu! A local multiplayer 3D party platformer for up to 4 players (keyboard and joysticks), made in **Unity** at the Centro de Cultura Digital in Mexico City.
+Run away from the infected scientist before the chicken flu gets you.
+
+A local multiplayer 3D party platformer for **up to 4 players**: two share the keyboard, two plug in joysticks. Made in **Unity** at Global Game Jam 2018 at the Centro de Cultura Digital in Mexico City, by Plátano Macho.
+
+- Quick, chaotic rounds, best with friends on the same couch.
+- macOS download. The project is on hold, but still fun.
+- Team: Daniel Hernández, Jaime Hernández, Sebastián Porthoz, Gary Roberts, Alejandro Trejo and René Villegas.

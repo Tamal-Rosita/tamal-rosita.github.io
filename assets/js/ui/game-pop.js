@@ -11,7 +11,9 @@ export function initGamePops() {
     pops.forEach((pop) => {
       if (pop === except) return;
       pop.classList.remove("is-open");
-      pop.querySelector("[data-game-pop-btn]")?.setAttribute("aria-expanded", "false");
+      pop
+        .querySelector("[data-game-pop-btn]")
+        ?.setAttribute("aria-expanded", "false");
     });
   };
 
@@ -28,7 +30,8 @@ export function initGamePops() {
   });
 
   document.addEventListener("click", (e) => {
-    if (!(e.target instanceof Element) || !e.target.closest("[data-game-pop]")) closeAll();
+    if (!(e.target instanceof Element) || !e.target.closest("[data-game-pop]"))
+      closeAll();
   });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;

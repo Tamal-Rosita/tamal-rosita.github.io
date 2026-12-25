@@ -54,7 +54,7 @@ platform_list:
 jams:
   - name: Monarca Game Jam 2026
     url: https://itch.io/jam/monarca-game-jam-2026
-more_soon: false
+more_soon: true
 ---
 
-Escapa de los horrores del Frutiger Aero de Windows y Office en este simulador de combate corporativo de los 2000: un shooter en tercera persona estilizado hecho en **Godot** y Blender, con personajes de *Dani: Mi Verdad*.
+Escapa de los horrores del Frutiger Aero de Windows y Office en este simulador de combate corporativo de los 2000: un shooter en tercera persona estilizado hecho en **Godot** y Blender, con personajes de _Dani: Mi Verdad_.

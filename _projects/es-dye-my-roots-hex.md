@@ -66,4 +66,11 @@ jams:
 more_soon: false
 ---
 
-¡Ayuda a Ms Kelly a teñir cabello desteñido! Ingresa el color hexadecimal exacto que quiere cada cliente, vence al reloj y gana unos billetes. Marcador estilo arcade, hecho en **Godot** por Sakbé Corona y Jaime Hernandez.
+Los clientes de Ms Kelly quieren un color de cabello exacto y te lo dirán en hexadecimal. Escribe el código correcto, tiñe las raíces y gana unos billetes.
+
+Un colorido rompecabezas arcade hecho en **Godot** para la Global Game Jam 2023 (sede Philly) por Sakbé Corona (diseño y arte 2D) y Jaime Hernandez (código).
+
+- Entrada estilo arcade: gira cada uno de los seis dígitos hex como en una tabla de récords.
+- Compite contra el reloj; las respuestas buenas o rápidas suman tiempo.
+- Top 10 que se guarda entre sesiones. Corre en navegador, macOS, Linux y Raspberry Pi.
+- Código abierto en [GitHub](https://github.com/Aestial/dye-my-roots-hex).

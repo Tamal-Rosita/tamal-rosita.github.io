@@ -57,4 +57,10 @@ trailer: lLN2N2cLIfM
 more_soon: false
 ---
 
-Home is where light is. Lighters must keep their house lights on or The Darkness will expand, one room at a time... at least until dawn. An atmospheric horror platformer made in **Unity** during GGJ 2019 in Mexico City.
+Home is where the light is. Keep your house lights on or **The Darkness** will take the house, one room at a time... at least until dawn.
+
+An atmospheric horror platformer made in **Unity** in 48 hours at Global Game Jam 2019 in Mexico City (theme: _What home means to you_) by the Gigateam.
+
+- Play with a controller or keyboard.
+- Moody lighting, rooms to defend and a clock that only ends at sunrise.
+- Team: Fernando Hdz, GanSolo, Gary Roberts, Jaime Hernandez, Ricardo Lazaro, Rojo Villegas and Seb Porthoz. Source on [GitHub](https://github.com/Aestial/Lighter/).

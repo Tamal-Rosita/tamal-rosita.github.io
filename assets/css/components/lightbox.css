@@ -47,7 +47,8 @@
     height: 3.5rem;
     padding: 0 var(--tr-space-4);
     background: var(--tr-bg-deep);
-    border-bottom: 1px solid color-mix(in srgb, var(--tr-border) 78%, transparent);
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--tr-border) 78%, transparent);
     flex-shrink: 0;
   }
 

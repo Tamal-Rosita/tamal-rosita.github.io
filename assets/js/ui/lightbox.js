@@ -484,7 +484,10 @@ export function initLightbox({
     if (!touch) return;
     const dx = touch.clientX - start.x;
     const dy = touch.clientY - start.y;
-    if (Math.abs(dx) >= SWIPE_MIN_X && Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO) {
+    if (
+      Math.abs(dx) >= SWIPE_MIN_X &&
+      Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO
+    ) {
       if (dx < 0) onInlineNextClick();
       else onInlinePrevClick();
     }

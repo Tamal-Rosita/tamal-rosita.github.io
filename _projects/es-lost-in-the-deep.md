@@ -53,4 +53,10 @@ trailer: FcAjcoZaJhw
 more_soon: false
 ---
 
-Eres el piloto del mítico submarino explorador del profesor Requin, perdido en las profundidades del océano. Tu luz se apaga y debes encontrar piezas esenciales de la máquina antes de volver a la superficie. Plataformas 3D oscuro hecho en **Unity**.
+Tu submarino está varado y las luces se apagan. Encuentra las piezas que faltan antes de quedarte sin luz.
+
+Un atmosférico juego de plataformas y puzzles en 3D hecho en **Unity** en 48 horas para la Global Game Jam 2021 (tema: _Lost and Found_). Pilotas el mítico submarino explorador del profesor Requin, perdido en lo profundo del océano.
+
+- Una luz débil es tu única herramienta; las piezas esenciales están escondidas en las profundidades.
+- Hecho por el equipo Deep Inside: Jaime Hernández, Sebastián Porthoz, Alejandro Trejo, Gonzorco y Luis Barón, con apoyo de arte 3D de Gary Roberts.
+- Descargas para Windows y macOS; código en [GitHub](https://github.com/Aestial/GGJ2021).

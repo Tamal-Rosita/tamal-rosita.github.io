@@ -9,7 +9,8 @@
     position: relative;
     overflow: clip;
     padding-block: var(--tr-space-4) var(--tr-space-8);
-    border-bottom: 1px solid color-mix(in srgb, var(--tr-border) 72%, transparent);
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--tr-border) 72%, transparent);
     background: var(--tr-bg-deep);
   }
 
@@ -39,9 +40,11 @@
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(180deg,
-        color-mix(in srgb, var(--tr-bg-deep) 74%, transparent) 0%,
-        color-mix(in srgb, var(--tr-bg) 90%, transparent) 100%);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--tr-bg-deep) 74%, transparent) 0%,
+      color-mix(in srgb, var(--tr-bg) 90%, transparent) 100%
+    );
   }
 
   .tr-game-hero__inner {
@@ -667,11 +670,11 @@
     color: var(--tr-text);
   }
 
-  .tr-game-prose> :first-child {
+  .tr-game-prose > :first-child {
     margin-top: 0;
   }
 
-  .tr-game-prose> :last-child {
+  .tr-game-prose > :last-child {
     margin-bottom: 0;
   }
 
@@ -695,7 +698,7 @@
     padding-inline-start: 1.35em;
   }
 
-  .tr-game-prose li+li {
+  .tr-game-prose li + li {
     margin-top: 0.4rem;
   }
 
@@ -713,7 +716,8 @@
     padding: 1rem 1.25rem;
     border-radius: 10px;
     background: color-mix(in srgb, var(--tr-surface) 76%, transparent);
-    border: 1px dashed color-mix(in srgb, var(--tr-accent) 55%, var(--tr-border));
+    border: 1px dashed
+      color-mix(in srgb, var(--tr-accent) 55%, var(--tr-border));
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -1012,7 +1016,6 @@
 
   /* ── Responsive Breakpoints (Mobile & Tablet) ─────────────────────── */
   @media (max-width: 900px) {
-
     .tr-game-store-grid,
     .tr-game-main-grid {
       grid-template-columns: minmax(0, 1fr);
@@ -1058,7 +1061,6 @@
 
   /* ── Reduced Motion & High Contrast ───────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-
     .tr-game-stage-nav,
     .tr-game-stage-expand,
     .tr-game-thumb,
@@ -1138,42 +1140,24 @@
     position: relative;
   }
 
+  /* Chips reuse .tr-badge (+ --platform / --jam) so they match the static status badges */
   .tr-game-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    padding: 0 0.95rem;
-    border-radius: 999px;
-    font-family: var(--tr-font-body);
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--tr-text);
-    background: color-mix(in srgb, var(--tr-surface) 70%, transparent);
-    border: 1px solid color-mix(in srgb, var(--tr-border) 85%, transparent);
+    min-height: 36px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.5625rem;
     cursor: pointer;
     transition:
       border-color var(--tr-dur-fast) var(--tr-ease-out),
-      background-color var(--tr-dur-fast) var(--tr-ease-out),
-      color var(--tr-dur-fast) var(--tr-ease-out);
-  }
-
-  .tr-game-chip__glyph {
-    color: var(--tr-accent);
-    font-size: 0.8rem;
+      background-color var(--tr-dur-fast) var(--tr-ease-out);
   }
 
   .tr-game-chip__caret {
-    font-size: 0.75rem;
-    opacity: 0.75;
+    font-size: 0.6rem;
     transition: transform var(--tr-dur-fast) var(--tr-ease-out);
   }
 
   .tr-game-chip:hover,
-  .tr-game-chip:focus-visible,
   .tr-game-chip[aria-expanded="true"] {
-    border-color: var(--tr-accent);
     background: var(--tr-surface);
   }
 

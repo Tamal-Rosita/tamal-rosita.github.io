@@ -56,4 +56,11 @@ jams:
 more_soon: false
 ---
 
-A 1-bit survival game for the **Arduboy** handheld, emulated in your browser. Run to build momentum, tax some space capital and avoid fast food before the supermassive whitehole gets you. Regain stamina with coffee.
+Tax some space capital before the supermassive whitehole gets you.
+
+A 1-bit survival game for the **Arduboy**, the tiny open-source handheld, running in your browser on desktop or mobile.
+
+- **Run** to build momentum, **sprint** to escape, collect money.
+- **Avoid fast food.** Regain stamina with **coffee**.
+- Black and white, pixel art and gravity doing its worst. Made for 1-BIT JAM 14.
+- Prefer the real thing? The `.hex` file runs on an actual Arduboy.

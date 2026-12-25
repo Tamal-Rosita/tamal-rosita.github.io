@@ -226,7 +226,9 @@ async function runCheck(manifest) {
     }
     if (ext === ".gif") {
       if (size > videoCeiling) {
-        failures.push(`Animated GIF > 600 KB ceiling in assets/: ${rel} (${size} B)`);
+        failures.push(
+          `Animated GIF > 600 KB ceiling in assets/: ${rel} (${size} B)`,
+        );
       }
     } else if (IMAGE_EXTS.has(ext) && size > imageCeiling) {
       failures.push(`Image > 250 KB ceiling in assets/: ${rel} (${size} B)`);

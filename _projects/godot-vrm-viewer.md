@@ -55,7 +55,7 @@ platform_list:
   - macOS
   - Linux
 jams: []
-more_soon: false
+more_soon: true
 ---
 
 A work-in-progress **VRM model viewer** for web and desktop, made with Godot and the V-Sekai plugin. Handy for previewing VTuber and VRChat-style 3D avatars.

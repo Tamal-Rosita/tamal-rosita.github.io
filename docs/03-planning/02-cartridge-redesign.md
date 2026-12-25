@@ -1,6 +1,6 @@
 # 02 — 2D & 3D Physical Media & Cartridge Redesign Plan (Next Up — `v0.5.0`)
 
-> **Status:** `#1` next implementation priority on the [v0.4.0 → v1.0.0 roadmap](01-roadmap-v0.4-to-v1.0.md). Expanded to support **diverse physical media** (Cartridges, CDs/Discs, Cassettes, Floppy/Magnetic Disks, Vinyl) AND **custom per-game `.glb` 3D models** (starting with *El Tesoro de Boturini*).
+> **Status:** `#1` next implementation priority on the [v0.4.0 → v1.0.0 roadmap](01-roadmap-v0.4-to-v1.0.md). Expanded to support **diverse physical media** (Cartridges, CDs/Discs, Cassettes, Floppy/Magnetic Disks, Vinyl) AND **custom per-game `.glb` 3D models** (starting with _El Tesoro de Boturini_).
 
 ---
 
@@ -33,9 +33,9 @@ Not every Tamal Rosita game is a cartridge — PC, Web, VR, and musical games de
    - **CD / Jewel Case (PC, 3D Visual Novels, Early Access):** Clear jewel-case spine + circular optical disc peek (`Dani: Mi Verdad`, `Frutiger Escape`, `Mañitas`).
    - **Floppy / Magnetic Disk (Web Prototypes & Tools):** 3.5" diskette silhouette with metallic shutter slide (`Godot VRM Viewer`, `Dye my Roots HEX`).
    - **Audio Cassette / Vinyl Sleeve (Musical & Rhythm Games):** Retro cassette shell or square vinyl sleeve with peeking record (`BOOM! Destroy Planets`).
-2. **Custom External `.glb` 3D Models (e.g. *El Tesoro de Boturini*):**
+2. **Custom External `.glb` 3D Models (e.g. _El Tesoro de Boturini_):**
    - `assets/js/fx/scenes/carousel3d.js` currently creates procedural `BoxGeometry` meshes at lines `147–170`.
-   - We will support an optional `model: /assets/models/<slug>.glb` front-matter field (loaded lazily via `GLTFLoader` from `three/examples/jsm/loaders/GLTFLoader.js`, keeping `three` + `GLTFLoader` under the `200 KB gz` cap via `esbuild` tree-shaking) so bespoke sculpted models like *El Tesoro de Boturini* load directly while other games use their procedural media shell.
+   - We will support an optional `model: /assets/models/<slug>.glb` front-matter field (loaded lazily via `GLTFLoader` from `three/examples/jsm/loaders/GLTFLoader.js`, keeping `three` + `GLTFLoader` under the `200 KB gz` cap via `esbuild` tree-shaking) so bespoke sculpted models like _El Tesoro de Boturini_ load directly while other games use their procedural media shell.
 3. **Cohesive 2D ↔ 3D parity & 3-Theme harmony:** Same proportions and theme-aware materials across **Night Arcade**, **Game Boy DMG**, and **Daylight**, with cover artwork always crisp and legible.
 
 ---

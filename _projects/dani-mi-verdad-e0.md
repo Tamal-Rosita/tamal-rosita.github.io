@@ -70,6 +70,10 @@ jams:
 more_soon: false
 ---
 
-An interactive visual novel inspired by classic Mexican telenovelas, built with the **3D Novel Engine**, a Godot tool using Dialogic and VRM characters.
+A visual novel in the spirit of the classic Mexican telenovela: dramatic stares, big secrets and a pilot episode that takes itself exactly as seriously as it should.
 
-Explore a subway station, a theater and an Olmec maze in this Day of the Dead pilot episode. Best played fullscreen; Spanish with subtitles. Source on [GitHub](https://github.com/Tamal-Rosita/GJDDM2025).
+Built with the **3D Novel Engine**, a tool we made in Godot that mixes Dialogic dialogues with VRM 3D characters. You walk through a subway station and a theater, then get lost in an Olmec-head maze.
+
+- Third-person exploration with 3D characters, Spanish text and subtitles.
+- Episode 0 (Pilot) for Game Jam Día de Muertos 2025, available in the browser and for Windows, macOS and Linux.
+- The engine and the game are open source on [GitHub](https://github.com/Tamal-Rosita/GJDDM2025). Some voices, text and code were AI-assisted; see the credits.

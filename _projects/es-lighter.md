@@ -57,4 +57,10 @@ trailer: lLN2N2cLIfM
 more_soon: false
 ---
 
-Hogar es donde hay luz. Los Lighters deben mantener encendidas las luces de su casa o La Oscuridad se expandirá, un cuarto a la vez... al menos hasta el amanecer. Un platformer atmosférico de terror hecho en **Unity** durante la GGJ 2019 en Ciudad de México.
+Hogar es donde hay luz. Mantén las luces de tu casa encendidas o **La Oscuridad** se la tragará cuarto por cuarto... al menos hasta el amanecer.
+
+Un atmosférico platformer de terror hecho en **Unity** en 48 horas en la Global Game Jam 2019 en Ciudad de México (tema: _What home means to you_) por el Gigateam.
+
+- Se juega con control o teclado.
+- Iluminación sombría, cuartos que defender y un reloj que solo termina al amanecer.
+- Equipo: Fernando Hdz, GanSolo, Gary Roberts, Jaime Hernandez, Ricardo Lazaro, Rojo Villegas y Seb Porthoz. Código en [GitHub](https://github.com/Aestial/Lighter/).

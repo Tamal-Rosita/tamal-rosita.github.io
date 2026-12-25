@@ -62,4 +62,10 @@ trailer: QhWzjn3JZVM
 more_soon: false
 ---
 
-Evil Mario threw slippery baby penguins off a cliff! Help our hero catch as many as possible in this casual low-poly survival game, a tribute to Super Mario 64 made with **Godot**.
+Evil Mario threw slippery baby penguins off a cliff. Somebody has to catch them. That somebody is you.
+
+A casual, low-poly survival game and tribute to Super Mario 64, made with **Godot**. Slide left and right, catch as many penguins as you can and don't let them hit the ground.
+
+- One simple rule: **catch penguins, don't drop penguins**.
+- Low-poly 3D with Lakitu from SM64 as your hero's most suspicious ally.
+- A bad-parody game jam entry. We don't own the rights to the third-party models; credits below.

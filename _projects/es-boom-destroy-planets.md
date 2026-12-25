@@ -68,4 +68,10 @@ jams:
 more_soon: false
 ---
 
-¡Descubre planetas en el espacio exterior y presume nuestra tecnología avanzada destruyéndolos todos! Un experimento tipo *Simon dice* hecho en **Unity**, pensado originalmente como juego móvil. La versión web no funciona en teléfonos.
+Descubre planetas en el espacio exterior y presume nuestra tecnología avanzada **destruyéndolos todos**.
+
+Un juego musical de memoria tipo _Simon dice_: repite bien la secuencia de sonidos cósmicos y el planeta explota. Hecho en **Unity** por Tamal Rosita y Seb Porthoz.
+
+- Nació como un campo de juegos para artistas estudiantes que querían un juego publicado para su portafolio.
+- Fue pensado como juego móvil, pero mantenerlo actualizado en las tiendas es difícil, así que la versión web es **solo para escritorio**.
+- Participó en Insane Game Jam: Future, Feedback Quest 2 y Finally Finish Something 2023.

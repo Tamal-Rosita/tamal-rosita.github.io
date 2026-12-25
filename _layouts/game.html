@@ -301,8 +301,7 @@ page_css: game
           <div class="tr-game-chips">
             {%- if plist and plist.size > 0 -%}
               <div class="tr-game-pop" data-game-pop>
-                <button type="button" class="tr-game-chip" aria-expanded="false" aria-controls="tr-pop-platforms" data-game-pop-btn>
-                  <span class="tr-game-chip__glyph" aria-hidden="true">▣</span>
+                <button type="button" class="tr-badge tr-badge--platform tr-game-chip" aria-expanded="false" aria-controls="tr-pop-platforms" data-game-pop-btn>
                   <span>{{ g_i18n.platforms_chip | default: 'Platforms' }}</span>
                   <span class="tr-game-chip__caret" aria-hidden="true">▾</span>
                 </button>
@@ -320,8 +319,7 @@ page_css: game
             {%- if has_jams -%}
               {%- assign jam_chip = g_i18n.statuses.jam | default: 'Jam Entry' -%}
               <div class="tr-game-pop" data-game-pop>
-                <button type="button" class="tr-game-chip tr-game-chip--jam" aria-expanded="false" aria-controls="tr-pop-jams" data-game-pop-btn>
-                  <span class="tr-game-chip__glyph" aria-hidden="true">★</span>
+                <button type="button" class="tr-badge tr-badge--jam tr-game-chip tr-game-chip--jam" aria-expanded="false" aria-controls="tr-pop-jams" data-game-pop-btn>
                   <span>{{ jam_chip }}</span>
                   <span class="tr-game-chip__caret" aria-hidden="true">▾</span>
                 </button>

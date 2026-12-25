@@ -59,4 +59,10 @@ jams:
 more_soon: false
 ---
 
-BACON-A-TOR quiere conocer a Dios a través de distintos reinos. Aletea por el cielo, el infierno y la oscuridad en esta parodia pixel art de Flappy Bird hecha en **Unity**, con música de Koko Chanel.
+BACON-A-TOR solo quiere conocer a Dios. El camino pasa por el cielo, el infierno y una cueva muy oscura.
+
+Una parodia pixel art de Flappy Bird de un solo botón, hecha en **Unity** para lame jam 21. Las partidas duran segundos, y justo ahí está el problema.
+
+- Aletea por tres reinos con sus propios fondos y banda sonora de Koko Chanel.
+- Funciona con teclado, ratón y pantalla táctil.
+- Honesto con sus raíces: toma prestado el efecto de fuego de Doom de un proyecto de código abierto, acreditado abajo.

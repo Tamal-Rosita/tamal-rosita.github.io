@@ -62,4 +62,10 @@ trailer: 47jbIY-6xBs
 more_soon: false
 ---
 
-¡Eres la enfermera a cargo del turno de esta noche en el manicomio! Prepara la receta de cada paciente con las pastillas correctas y mantén a todos riendo, o gritarán histéricos. Estilo dibujado a mano con carboncillo, hecho en **Godot** para la Global Game Jam 2024.
+Eres la enfermera a cargo del turno de esta noche en el manicomio. Todos necesitan sus pastillas. Todos necesitan seguir riendo. O **gritarán**.
+
+Un frenético juego de rompecabezas y supervivencia con estilo dibujado a mano en carboncillo, hecho en **Godot** para la Global Game Jam 2024 (tema: _Make Me Laugh_).
+
+- Elige a un paciente, prepara la receta con las pastillas correctas y entrégaselas.
+- Entre más aguantes, más ruido hay. Un jugador llegó a 674 antes de dejarlos enloquecer.
+- Arte de Sakbe Corona, código de Jaime Hernandez, desarrollo de Tamal Rosita.

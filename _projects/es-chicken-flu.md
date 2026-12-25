@@ -51,4 +51,10 @@ jams:
 more_soon: false
 ---
 
-¡Huye del científico infectado para evitar que se propague la gripe aviar! Un party game de plataformas 3D multijugador local para hasta 4 jugadores (teclado y joysticks), hecho en **Unity** en el Centro de Cultura Digital de Ciudad de México.
+Huye del científico infectado antes de que te alcance la gripe aviar.
+
+Un party game de plataformas 3D multijugador local para **hasta 4 jugadores**: dos comparten teclado y dos conectan joysticks. Hecho en **Unity** en la Global Game Jam 2018 en el Centro de Cultura Digital de Ciudad de México, por Plátano Macho.
+
+- Rondas rápidas y caóticas, mejor con amigos en el mismo sillón.
+- Descarga para macOS. El proyecto está en pausa, pero sigue siendo divertido.
+- Equipo: Daniel Hernández, Jaime Hernández, Sebastián Porthoz, Gary Roberts, Alejandro Trejo y René Villegas.

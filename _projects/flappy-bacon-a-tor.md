@@ -59,4 +59,10 @@ jams:
 more_soon: false
 ---
 
-BACON-A-TOR wants to meet God through different realms. Flap through heaven, hell and darkness in this pixel-art Flappy Bird spoof made in **Unity**, with music by Koko Chanel.
+BACON-A-TOR just wants to meet God. The road goes through heaven, hell and a very dark cave.
+
+A one-button, pixel-art Flappy Bird spoof made in **Unity** for lame jam 21. Sessions last seconds, which is exactly the problem.
+
+- Flap through three realms with their own backgrounds and a soundtrack by Koko Chanel.
+- Works on keyboard, mouse and touchscreen.
+- Honest about its roots: it borrows the Doom fire effect from an open-source project, credited below.

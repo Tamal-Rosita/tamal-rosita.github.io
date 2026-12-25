@@ -55,7 +55,7 @@ platform_list:
   - macOS
   - Linux
 jams: []
-more_soon: false
+more_soon: true
 ---
 
 Un **visor de modelos VRM** en desarrollo para web y escritorio, hecho con Godot y el plugin V-Sekai. Útil para previsualizar avatares 3D estilo VTuber y VRChat.

@@ -57,7 +57,7 @@ platform_list:
   - Linux
 jams: []
 trailer: zYdcPUQghQA
-more_soon: false
+more_soon: true
 ---
 
 Una aventura de acción satírica protagonizada por el cazafantasmas más famoso de Popotla. Combate fantasmas en 3D con comedia y horror.

@@ -57,7 +57,7 @@ platform_list:
   - Linux
 jams: []
 trailer: zYdcPUQghQA
-more_soon: false
+more_soon: true
 ---
 
 A satirical action-adventure starring the most notorious ghost buster from Popotla. Fight ghosts in 3D, comedy and horror combined.

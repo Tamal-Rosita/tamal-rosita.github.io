@@ -56,4 +56,11 @@ jams:
 more_soon: false
 ---
 
-Un juego de supervivencia de 1 bit para la consola portátil **Arduboy**, emulada en tu navegador. Corre para ganar impulso, cobra impuestos al capital espacial y evita la comida rápida antes de que el agujero blanco supermasivo te alcance. Recupera energía con café.
+Cobra impuestos al capital espacial antes de que el agujero blanco supermasivo te alcance.
+
+Un juego de supervivencia de 1 bit para el **Arduboy**, la diminuta consola portátil de código abierto, que corre en tu navegador en escritorio o móvil.
+
+- **Corre** para ganar impulso, **esprinta** para escapar y junta dinero.
+- **Evita la comida rápida.** Recupera energía con **café**.
+- Blanco y negro, pixel art y gravedad haciendo de las suyas. Hecho para la 1-BIT JAM 14.
+- ¿Lo quieres en físico? El archivo `.hex` corre en un Arduboy real.

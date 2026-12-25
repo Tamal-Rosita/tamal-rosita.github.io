@@ -62,4 +62,10 @@ trailer: 47jbIY-6xBs
 more_soon: false
 ---
 
-You are the nurse in charge of tonight's shift at the asylum! Fill each inmate's prescription with the right pills and keep everybody laughing, or they will hysterically scream. Hand-drawn charcoal look, made in **Godot** for Global Game Jam 2024.
+You are the nurse in charge of tonight's shift at the asylum. Everybody needs their pills. Everybody needs to keep laughing. Or they will **scream**.
+
+A frantic puzzle-survival game with a hand-drawn, charcoal look, made in **Godot** for Global Game Jam 2024 (theme: _Make Me Laugh_).
+
+- Pick a patient, fill the prescription with the right pills, hand them over.
+- The longer you last, the louder it gets. One player got to 674 before letting them go crazy.
+- Art by Sakbe Corona, code by Jaime Hernandez, development by Tamal Rosita.

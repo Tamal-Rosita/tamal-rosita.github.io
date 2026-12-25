@@ -62,4 +62,10 @@ trailer: QhWzjn3JZVM
 more_soon: false
 ---
 
-¡El malvado Mario lanzó pingüinos bebé resbalosos por un acantilado! Ayuda a nuestro héroe a atrapar tantos como puedas en este juego casual de supervivencia low-poly, un tributo a Super Mario 64 hecho con **Godot**.
+El malvado Mario lanzó pingüinos bebé resbalosos por un acantilado. Alguien tiene que atraparlos. Ese alguien eres tú.
+
+Un juego casual de supervivencia low-poly y tributo a Super Mario 64, hecho con **Godot**. Muévete a izquierda y derecha, atrapa a todos los pingüinos que puedas y no dejes que toquen el suelo.
+
+- Una sola regla: **atrapa pingüinos, no sueltes pingüinos**.
+- 3D low-poly con Lakitu de SM64 como el aliado más sospechoso de tu héroe.
+- Participó en una jam de parodias malas. No tenemos los derechos de los modelos de terceros; créditos abajo.

@@ -68,4 +68,10 @@ jams:
 more_soon: false
 ---
 
-Discover planets across outer space and show off our advanced tech by destroying them all! A *Simon says* experiment built in **Unity**, originally designed as a mobile game. The web version does not work on phones.
+Discover planets across outer space and show off our advanced tech by **destroying them all**.
+
+A musical _Simon says_ memory game: repeat the cosmic sound sequence correctly and the planet goes boom. Made in **Unity** by Tamal Rosita and Seb Porthoz.
+
+- It started as a playground for student artists who wanted a published game for their portfolio.
+- Designed as a mobile game, but keeping it updated in the stores is hard, so the web version is **desktop only**.
+- Entered in Insane Game Jam: Future, Feedback Quest 2 and Finally Finish Something 2023.

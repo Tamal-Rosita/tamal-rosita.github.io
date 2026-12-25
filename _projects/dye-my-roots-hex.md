@@ -66,4 +66,11 @@ jams:
 more_soon: false
 ---
 
-Help Ms Kelly dye some faded-out hair! Enter the exact hex color each customer wants, race the clock and earn some bucks. Arcade-style leaderboard, made in **Godot** by Sakbé Corona and Jaime Hernandez.
+Ms Kelly's customers want an exact hair color, and they will tell you in hexadecimal. Type the right hex code, dye the roots and earn some bucks.
+
+A colorful arcade puzzle made in **Godot** for Global Game Jam 2023 (Philly site) by Sakbé Corona (design and 2D art) and Jaime Hernandez (code).
+
+- Arcade-style input: roll each of the six hex digits like an old high-score table.
+- Race the turn timer; good or fast guesses add time.
+- Top-10 leaderboard, saved between sessions. Runs in the browser, macOS, Linux and Raspberry Pi.
+- Open source on [GitHub](https://github.com/Aestial/dye-my-roots-hex).

@@ -70,6 +70,10 @@ jams:
 more_soon: false
 ---
 
-Una novela visual interactiva inspirada en las telenovelas mexicanas clásicas, hecha con el **3D Novel Engine**, una herramienta de Godot que usa Dialogic y personajes VRM.
+Una novela visual al estilo de la telenovela mexicana clásica: miradas dramáticas, grandes secretos y un episodio piloto que se toma tan en serio como debe.
 
-Recorre una estación de metro, un teatro y un laberinto olmeca en este episodio piloto de Día de Muertos. Se recomienda jugar en pantalla completa; en español con subtítulos. Código en [GitHub](https://github.com/Tamal-Rosita/GJDDM2025).
+Hecha con el **3D Novel Engine**, una herramienta que creamos en Godot y que mezcla diálogos de Dialogic con personajes 3D VRM. Recorres una estación de metro y un teatro, y luego te pierdes en un laberinto de cabezas olmecas.
+
+- Exploración en tercera persona con personajes 3D, texto en español y subtítulos.
+- Episodio 0 (Piloto) para la Game Jam Día de Muertos 2025, en navegador y para Windows, macOS y Linux.
+- El motor y el juego son código abierto en [GitHub](https://github.com/Tamal-Rosita/GJDDM2025). Parte de las voces, el texto y el código tuvo asistencia de IA; consulta los créditos.
