@@ -15,7 +15,7 @@ common:
     options: "Opciones"
     pad_connected: "Mando conectado — usa la cruceta para navegar."
   footer:
-    insert_coin: "Inserta moneda"
+    connect_eyebrow: "Encuéntranos"
     socials_label: "Redes sociales"
     tagline: "Juegos Experimentales para Almas Raras."
     aria_links: "Navegación del pie"
@@ -49,7 +49,7 @@ nav:
     options: "Opciones"
     pad_connected: "Mando conectado — usa la cruceta para navegar."
   footer:
-    insert_coin: "Inserta moneda"
+    connect_eyebrow: "Encuéntranos"
     socials_label: "Redes sociales"
     tagline: "Juegos Experimentales para Almas Raras."
     aria_links: "Navegación del pie"

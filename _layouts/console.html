@@ -10,23 +10,17 @@ layout: base
   {% assign fallback_eyebrow = "Hardware Propio" %}
   {% assign fallback_intro = "Nuestra consola portátil en Raspberry Pi con Batocera Linux y un tema propio de EmulationStation pensado para llevar nuestras aventuras indie a donde vayas." %}
   {% assign fallback_hero_alt = "Prototipo portátil de Tamal Station en Raspberry Pi corriendo Batocera Linux" %}
-  {% assign fallback_cta_boot = "Ver secuencia de arranque" %}
-  {% assign fallback_cta_shorts = "Clips de hardware" %}
-  {% assign fallback_boot_eyebrow = "Secuencia de arranque" %}
+  {% assign fallback_cta_media = "Ver clips y arranque" %}
+  {% assign fallback_cta_specs = "Especificaciones" %}
+  {% assign fallback_media_eyebrow = "En acción" %}
+  {% assign fallback_media_title = "Arranque y clips de hardware" %}
+  {% assign fallback_media_sub = "Secuencia de encendido en Batocera y clips reales del prototipo." %}
   {% assign fallback_boot_title = "Del encendido al juego" %}
-  {% assign fallback_boot_sub = "Pantalla de inicio animada hecha a la medida para el arranque en Batocera." %}
-  {% assign fallback_play_video = "Reproducir arranque" %}
-  {% assign fallback_pause_video = "Pausar arranque" %}
+  {% assign fallback_play_video = "Reproducir" %}
+  {% assign fallback_pause_video = "Pausar" %}
   {% assign fallback_scrub_label = "Línea de tiempo del video de arranque" %}
-  {% assign fallback_shorts_eyebrow = "En acción" %}
-  {% assign fallback_shorts_title = "Shorts de hardware" %}
-  {% assign fallback_shorts_sub = "Clips verticales del prototipo real en movimiento. Se cargan solo al hacer clic." %}
-  {% assign fallback_short_watch = "Ver Short en YouTube" %}
+  {% assign fallback_short_watch = "YouTube" %}
   {% assign fallback_short_load = "Reproducir clip" %}
-  {% assign fallback_short_badge = "YouTube Short" %}
-  {% assign fallback_gallery_eyebrow = "Tema de EmulationStation" %}
-  {% assign fallback_gallery_title = "Pantallas del tema y arranque" %}
-  {% assign fallback_gallery_sub = "Arte de arranque, logotipo del tema y pantalla de carga diseñados para el portátil." %}
   {% assign fallback_specs_eyebrow = "Ficha técnica" %}
   {% assign fallback_specs_title = "Especificaciones" %}
   {% assign fallback_roadmap_eyebrow = "Estado del proyecto" %}
@@ -39,23 +33,17 @@ layout: base
   {% assign fallback_eyebrow = "Custom Hardware" %}
   {% assign fallback_intro = "Our custom Raspberry Pi handheld running Batocera Linux and a bespoke EmulationStation theme built to showcase our indie adventures anywhere." %}
   {% assign fallback_hero_alt = "Tamal Station Raspberry Pi handheld prototype running Batocera Linux" %}
-  {% assign fallback_cta_boot = "Watch boot sequence" %}
-  {% assign fallback_cta_shorts = "Hardware clips" %}
-  {% assign fallback_boot_eyebrow = "Boot Sequence" %}
+  {% assign fallback_cta_media = "Watch boot & clips" %}
+  {% assign fallback_cta_specs = "Specifications" %}
+  {% assign fallback_media_eyebrow = "In Motion" %}
+  {% assign fallback_media_title = "Boot Splash & Hardware Clips" %}
+  {% assign fallback_media_sub = "Custom Batocera startup sequence alongside quick clips of the real handheld." %}
   {% assign fallback_boot_title = "Power On to Play" %}
-  {% assign fallback_boot_sub = "Custom animated boot splash designed specifically for our Batocera startup flow." %}
-  {% assign fallback_play_video = "Play boot video" %}
-  {% assign fallback_pause_video = "Pause boot video" %}
+  {% assign fallback_play_video = "Play" %}
+  {% assign fallback_pause_video = "Pause" %}
   {% assign fallback_scrub_label = "Boot video timeline scrubber" %}
-  {% assign fallback_shorts_eyebrow = "In Motion" %}
-  {% assign fallback_shorts_title = "Hardware Shorts" %}
-  {% assign fallback_shorts_sub = "Vertical clips of the physical prototype in action. Click to load privacy-enhanced embeds." %}
-  {% assign fallback_short_watch = "Watch Short on YouTube" %}
-  {% assign fallback_short_load = "Load Short" %}
-  {% assign fallback_short_badge = "YouTube Short" %}
-  {% assign fallback_gallery_eyebrow = "EmulationStation Theme" %}
-  {% assign fallback_gallery_title = "Splash & Theme Screens" %}
-  {% assign fallback_gallery_sub = "Custom boot splash, theme logo, and loading artwork tailored for the handheld display." %}
+  {% assign fallback_short_watch = "YouTube" %}
+  {% assign fallback_short_load = "Play clip" %}
   {% assign fallback_specs_eyebrow = "Hardware Sheet" %}
   {% assign fallback_specs_title = "Specifications" %}
   {% assign fallback_roadmap_eyebrow = "Build Progress" %}
@@ -69,7 +57,7 @@ layout: base
 {% assign console_status_key = cdata.status | default: 'prototype' %}
 {% assign console_status_label = c.statuses[console_status_key] | default: console_status_key %}
 
-<div class="tr-console-page" data-section="console">
+<div class="tr-console-page" data-section="console" data-console-boot>
   <section class="tr-console-hero" aria-labelledby="tr-console-title">
     <div class="tr-console-fx" data-fx-canvas="console" aria-hidden="true" role="presentation" tabindex="-1"></div>
     <div class="tr-console-fx-fallback" data-fx-fallback aria-hidden="true"></div>
@@ -90,13 +78,13 @@ layout: base
         </p>
 
         <div class="tr-cluster">
-          <a class="tr-btn tr-btn--primary" href="#console-boot">
+          <a class="tr-btn tr-btn--primary" href="#console-media">
             <span class="tr-icon tr-icon--play" aria-hidden="true"></span>
-            <span>{{ c.cta_boot | default: fallback_cta_boot }}</span>
+            <span>{{ fallback_cta_media }}</span>
           </a>
-          <a class="tr-btn tr-btn--secondary" href="#console-shorts">
+          <a class="tr-btn tr-btn--secondary" href="#console-specs">
             <span class="tr-icon tr-icon--console" aria-hidden="true"></span>
-            <span>{{ c.cta_shorts | default: fallback_cta_shorts }}</span>
+            <span>{{ c.specs.title | default: fallback_cta_specs }}</span>
           </a>
         </div>
       </div>
@@ -130,83 +118,78 @@ layout: base
     </div>
   </section>
 
-  <section class="tr-container tr-console-section" id="console-boot" aria-labelledby="tr-console-boot-head">
-    {% assign boot_eyebrow = c.boot.eyebrow | default: fallback_boot_eyebrow %}
-    {% assign boot_title = c.boot.title | default: fallback_boot_title %}
-    {% assign boot_sub = c.boot.sub | default: fallback_boot_sub %}
+  <!-- 2x2 Media Mosaic: Boot Splash Video + 3 YouTube Short Thumbnails -->
+  <section class="tr-container tr-console-section" id="console-media" aria-labelledby="tr-console-media-head">
     {% include components/section-head.html
-      id="tr-console-boot-head"
-      eyebrow=boot_eyebrow
-      title=boot_title
-      sub=boot_sub
+      id="tr-console-media-head"
+      eyebrow=fallback_media_eyebrow
+      title=fallback_media_title
+      sub=fallback_media_sub
     %}
 
-    <div class="tr-console-boot tr-panel">
-      <div class="tr-console-video-wrap">
-        <video
-          class="tr-console-video"
-          controls
-          muted
-          loop
-          playsinline
-          preload="none"
-          poster="{{ cdata.video.poster | relative_url }}"
-          width="{{ cdata.video.width }}"
-          height="{{ cdata.video.height }}"
-          aria-label="{{ c.boot.video_aria | default: fallback_boot_title | escape }}"
-          data-console-video
-        >
-          <source src="{{ cdata.video.webm | relative_url }}" type="video/webm" />
-          <source src="{{ cdata.video.mp4 | relative_url }}" type="video/mp4" />
-        </video>
-      </div>
-
-      <div class="tr-console-controls js-only">
-        <button
-          type="button"
-          class="tr-btn tr-btn--secondary tr-btn--sm"
-          data-console-play
-          data-label-play="{{ c.boot.play_btn | default: fallback_play_video | escape }}"
-          data-label-pause="{{ c.boot.pause_btn | default: fallback_pause_video | escape }}"
-          aria-pressed="false"
-        >
-          <span class="tr-icon tr-icon--play" aria-hidden="true"></span>
-          <span data-console-play-text>{{ c.boot.play_btn | default: fallback_play_video }}</span>
-        </button>
-
-        <div class="tr-console-scrubber">
-          <label class="tr-sr-only" for="tr-console-scrub">
-            {{ c.boot.scrub_label | default: fallback_scrub_label }}
-          </label>
-          <input
-            id="tr-console-scrub"
-            class="tr-console-scrubber__range"
-            type="range"
-            min="0"
-            max="100"
-            step="1"
-            value="0"
-            aria-valuetext="0%"
-            data-console-scrub
-          />
-          <span class="tr-console-scrubber__pct" data-console-pct aria-hidden="true">0%</span>
+    <div class="tr-console-mosaic">
+      <!-- Tile 1: Custom Boot Splash Video -->
+      <article class="tr-media-card tr-media-card--boot tr-panel">
+        <div class="tr-media-card__frame">
+          <video
+            class="tr-console-video"
+            controls
+            muted
+            loop
+            playsinline
+            preload="none"
+            poster="{{ cdata.video.poster | relative_url }}"
+            width="{{ cdata.video.width }}"
+            height="{{ cdata.video.height }}"
+            aria-label="{{ c.boot.video_aria | default: fallback_boot_title | escape }}"
+            data-console-video
+          >
+            <source src="{{ cdata.video.webm | relative_url }}" type="video/webm" />
+            <source src="{{ cdata.video.mp4 | relative_url }}" type="video/mp4" />
+          </video>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="tr-container tr-console-section" id="console-shorts" aria-labelledby="tr-console-shorts-head">
-    {% assign shorts_eyebrow = c.shorts.eyebrow | default: fallback_shorts_eyebrow %}
-    {% assign shorts_title = c.shorts.title | default: fallback_shorts_title %}
-    {% assign shorts_sub = c.shorts.sub | default: fallback_shorts_sub %}
-    {% include components/section-head.html
-      id="tr-console-shorts-head"
-      eyebrow=shorts_eyebrow
-      title=shorts_title
-      sub=shorts_sub
-    %}
+        <div class="tr-media-card__foot">
+          <div class="tr-media-card__info">
+            <h3 class="tr-media-card__title">{{ c.boot.title | default: fallback_boot_title }}</h3>
+            <span class="tr-badge tr-badge--platform">Batocera</span>
+          </div>
 
-    <div class="tr-console-shorts-grid">
+          <div class="tr-console-controls js-only">
+            <button
+              type="button"
+              class="tr-btn tr-btn--secondary tr-btn--sm"
+              data-console-play
+              data-label-play="{{ fallback_play_video | escape }}"
+              data-label-pause="{{ fallback_pause_video | escape }}"
+              aria-pressed="false"
+            >
+              <span class="tr-icon tr-icon--play" aria-hidden="true"></span>
+              <span data-console-play-text>{{ fallback_play_video }}</span>
+            </button>
+
+            <div class="tr-console-scrubber">
+              <label class="tr-sr-only" for="tr-console-scrub">
+                {{ c.boot.scrub_label | default: fallback_scrub_label }}
+              </label>
+              <input
+                id="tr-console-scrub"
+                class="tr-console-scrubber__range"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+                aria-valuetext="0%"
+                data-console-scrub
+              />
+              <span class="tr-console-scrubber__pct" data-console-pct aria-hidden="true">0%</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tiles 2–4: Compact YouTube Short Thumbnail Cards -->
       {% for short in cdata.shorts %}
         {% assign short_title_key = short.title_key %}
         {% if lang == 'es' %}
@@ -215,38 +198,47 @@ layout: base
           {% assign default_short_title = "Hardware Clip #" | append: forloop.index %}
         {% endif %}
         {% assign short_title = c.shorts.items[short_title_key] | default: default_short_title %}
+        {% assign short_thumb = "https://i.ytimg.com/vi/" | append: short.id | append: "/hqdefault.jpg" %}
 
-        <article class="tr-short-card tr-panel">
+        <article class="tr-media-card tr-short-card tr-panel">
           <div
-            class="tr-short-card__stage"
+            class="tr-media-card__frame tr-short-card__stage"
             data-short-facade
             data-short-id="{{ short.id | escape }}"
             data-short-title="{{ short_title | escape }}"
           >
-            <div class="tr-short-card__poster">
-              <span class="tr-badge tr-badge--platform">{{ c.shorts.badge | default: fallback_short_badge }}</span>
-              <span class="tr-icon tr-icon--console tr-short-card__glyph" aria-hidden="true"></span>
-              <h3 class="tr-short-card__title">{{ short_title }}</h3>
+            <img
+              class="tr-short-card__thumb"
+              src="{{ short_thumb }}"
+              width="480"
+              height="360"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="tr-short-card__scrim" aria-hidden="true"></div>
+            <button
+              type="button"
+              class="tr-short-card__play js-only"
+              data-short-play
+              aria-label="{{ fallback_short_load | escape }}: {{ short_title | escape }}"
+            >
+              <span class="tr-icon tr-icon--play" aria-hidden="true"></span>
+            </button>
+          </div>
 
-              <button
-                type="button"
-                class="tr-btn tr-btn--primary js-only"
-                data-short-play
-                aria-label="{{ c.shorts.load_btn | default: fallback_short_load | escape }}: {{ short_title | escape }}"
-              >
-                <span class="tr-icon tr-icon--play" aria-hidden="true"></span>
-                <span>{{ c.shorts.load_btn | default: fallback_short_load }}</span>
-              </button>
-
+          <div class="tr-media-card__foot">
+            <div class="tr-media-card__info">
+              <h3 class="tr-media-card__title">{{ short_title }}</h3>
               <a
-                class="tr-btn tr-btn--secondary tr-btn--sm"
+                class="tr-media-card__ext"
                 href="{{ short.url }}"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>{{ c.shorts.watch_link | default: fallback_short_watch }}</span>
-                <span class="tr-icon tr-icon--external" aria-hidden="true"></span>
-                <span class="tr-sr-only">{{ i18n.common.external_hint | default: "(opens in new tab)" }}</span>
+                <span>{{ fallback_short_watch }}</span>
+                <span aria-hidden="true">↗</span>
+                <span class="tr-sr-only"> {{ i18n.common.external_hint | default: "(opens in new tab)" }}</span>
               </a>
             </div>
           </div>
@@ -255,87 +247,7 @@ layout: base
     </div>
   </section>
 
-  <section class="tr-container tr-console-section" id="console-gallery" aria-labelledby="tr-console-gallery-head">
-    {% assign gallery_eyebrow = c.gallery.eyebrow | default: fallback_gallery_eyebrow %}
-    {% assign gallery_title = c.gallery.title | default: fallback_gallery_title %}
-    {% assign gallery_sub = c.gallery.sub | default: fallback_gallery_sub %}
-    {% include components/section-head.html
-      id="tr-console-gallery-head"
-      eyebrow=gallery_eyebrow
-      title=gallery_title
-      sub=gallery_sub
-    %}
-
-    <div class="tr-console-gallery-grid">
-      {% for item in cdata.gallery %}
-        {% assign item_meta = c.gallery.items[item.id] %}
-        {% if item.id == 'theme_boot' %}
-          {% if lang == 'es' %}
-            {% assign def_title = "Splash de arranque" %}
-            {% assign def_cap = "Pantalla inicial al encender la consola con el logotipo de Tamal Rosita." %}
-          {% else %}
-            {% assign def_title = "Boot Splash" %}
-            {% assign def_cap = "Startup emblem displayed when powering on the handheld." %}
-          {% endif %}
-        {% elsif item.id == 'theme_logo' %}
-          {% if lang == 'es' %}
-            {% assign def_title = "Logotipo del tema" %}
-            {% assign def_cap = "Marca principal para el selector de sistemas en EmulationStation." %}
-          {% else %}
-            {% assign def_title = "Theme Logo" %}
-            {% assign def_cap = "Primary studio branding inside the EmulationStation system selector." %}
-          {% endif %}
-        {% else %}
-          {% if lang == 'es' %}
-            {% assign def_title = "Pantalla de carga" %}
-            {% assign def_cap = "Ilustración de transición entre los menús de EmulationStation y cada juego." %}
-          {% else %}
-            {% assign def_title = "Loading Splash" %}
-            {% assign def_cap = "Transition screen displayed while launching cartridges from EmulationStation." %}
-          {% endif %}
-        {% endif %}
-
-        {% assign item_title = item_meta.title | default: def_title %}
-        {% assign item_caption = item_meta.caption | default: def_cap %}
-        {% assign item_alt = item_meta.alt | default: item_caption %}
-
-        <figure class="tr-console-shot tr-panel">
-          <a
-            class="tr-console-shot__media"
-            href="{{ item.webp | relative_url }}"
-            data-lightbox-trigger
-            data-lightbox-src="{{ item.webp | relative_url }}"
-            data-lightbox-caption="{{ item_caption | escape }}"
-          >
-            <picture>
-              {% if item.avif %}
-                <source type="image/avif" srcset="{{ item.avif | relative_url }}" />
-              {% endif %}
-              <source
-                type="image/webp"
-                srcset="{{ item.webp_640 | relative_url }} 640w, {{ item.webp | relative_url }} {{ item.width }}w"
-                sizes="(max-width: 767px) 92vw, 360px"
-              />
-              <img
-                src="{{ item.webp_640 | relative_url }}"
-                width="{{ item.width }}"
-                height="{{ item.height }}"
-                alt="{{ item_alt | escape }}"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-          </a>
-          <figcaption class="tr-console-shot__caption">
-            <strong class="tr-console-shot__title">{{ item_title }}</strong>
-            <span>{{ item_caption }}</span>
-          </figcaption>
-        </figure>
-      {% endfor %}
-    </div>
-  </section>
-
-  <section class="tr-container tr-console-section tr-console-details" aria-labelledby="tr-console-specs-head">
+  <section class="tr-container tr-console-section tr-console-details" id="console-specs" aria-labelledby="tr-console-specs-head">
     <div class="tr-panel tr-console-panel">
       <div class="tr-panel__body tr-stack">
         <div class="tr-console-panel__head">
@@ -454,11 +366,7 @@ layout: base
               rel="noopener noreferrer"
               data-outbound="{{ social.id }}"
             >
-              {% if social.id == 'itchio' %}
-                <span class="tr-icon tr-icon--games" aria-hidden="true"></span>
-              {% else %}
-                <span class="tr-icon tr-icon--external" aria-hidden="true"></span>
-              {% endif %}
+              {% include components/icon.html name=social.id %}
               <span>{{ social.name }}</span>
               <span class="tr-sr-only">{{ i18n.common.external_hint | default: "(opens in new tab)" }}</span>
             </a>

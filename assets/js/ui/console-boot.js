@@ -24,6 +24,13 @@ function initShortsFacades(root) {
   const cleanups = [];
 
   for (const stage of facades) {
+    const thumb = stage.querySelector('.tr-short-card__thumb');
+    if (thumb) {
+      const hideThumb = () => { thumb.hidden = true; };
+      if (thumb.complete && thumb.naturalWidth === 0) hideThumb();
+      else thumb.addEventListener('error', hideThumb, { once: true });
+    }
+
     const playBtn = stage.querySelector('[data-short-play]');
     const id = stage.dataset.shortId;
     const title = stage.dataset.shortTitle || 'Tamal Station Short';

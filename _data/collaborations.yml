@@ -1,8 +1,39 @@
+# Collaborating artists & friends shown prominently on /about and /es/about.
+# To swap a placeholder for a real artist logo, drop the file in
+# assets/img/collabs/ and set `logo: /assets/img/collabs/<filename>.webp` (or .png/.svg).
+
 - name: Cristian Téllez
+  initials: "CT"
+  role:
+    en: "Pixel Art & Characters"
+    es: "Pixel Art y Personajes"
   url: https://www.behance.net/gallery/164885473/Pixel-Art-Characters
+  logo: ""
+  accent: "#E78889"
+
 - name: David el Astronomo
+  initials: "DA"
+  role:
+    en: "Visual Art & Illustration"
+    es: "Arte Visual e Ilustración"
   url: https://www.instagram.com/4stronomo
+  logo: ""
+  accent: "#AEB4E8"
+
 - name: Koko Chanel
+  initials: "KC"
+  role:
+    en: "Music & Sound"
+    es: "Música y Sonido"
   url: https://soundcloud.com/koko-chanel-379185127
+  logo: ""
+  accent: "#D19574"
+
 - name: Tramario
+  initials: "TR"
+  role:
+    en: "Creative Collaboration"
+    es: "Colaboración Creativa"
   url: https://tramario.com/
+  logo: ""
+  accent: "#E2E6F3"

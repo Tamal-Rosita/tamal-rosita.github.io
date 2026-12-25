@@ -15,7 +15,7 @@ platform:
 engine: "Unity"
 console: arcade
 type: full
-year: "TBD-owner"
+year: 2020
 jam: null
 status: released
 play_url: "https://tamalrosita.itch.io/boom-destroy-planets"

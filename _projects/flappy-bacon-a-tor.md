@@ -15,7 +15,7 @@ platform:
 engine: "Unity"
 console: arcade
 type: full
-year: "TBD-owner"
+year: 2023
 jam: null
 status: released
 play_url: "https://tamalrosita.itch.io/flappy-bacon-a-tor"

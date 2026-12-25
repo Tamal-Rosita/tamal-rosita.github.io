@@ -16,7 +16,7 @@ platform:
 engine: "Godot"
 console: n64
 type: full
-year: "TBD-owner"
+year: 2022
 jam: null
 status: released
 play_url: "https://tamalrosita.itch.io/super-penguin-rescue-64"

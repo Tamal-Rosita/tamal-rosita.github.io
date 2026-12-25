@@ -15,7 +15,7 @@ platform:
 engine: "Godot"
 console: pc
 type: full
-year: "TBD-owner"
+year: 2026
 jam: null
 status: released
 play_url: "https://tamalrosita.itch.io/frutiger-escape"

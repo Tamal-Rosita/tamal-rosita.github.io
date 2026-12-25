@@ -14,9 +14,9 @@
 {%- include helpers/lang-pair.html -%}
 
 <div class="tr-container tr-footer__inner">
-  <div class="tr-footer__coin-bar" id="insert-coin">
-    <div class="tr-footer__coin-head">
-      <p class="tr-footer__eyebrow">{{ footer_i18n.insert_coin | default: 'Insert Coin' }}</p>
+  <div class="tr-footer__social-bar" id="studio-socials">
+    <div class="tr-footer__social-head">
+      <p class="tr-footer__eyebrow">{{ footer_i18n.connect_eyebrow | default: 'Find Us' }}</p>
       <ul class="tr-footer__socials" aria-label="{{ footer_i18n.socials_label | default: 'Social links' }}">
         {% include components/outbound-cta.html platform="all" placement="footer" variant="icon" list_items=true class="tr-footer__social" %}
       </ul>

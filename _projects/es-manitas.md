@@ -15,7 +15,7 @@ platform:
 engine: "Unity"
 console: generic
 type: full
-year: "TBD-owner"
+year: 2025
 jam: null
 status: early-access
 play_url: "https://tamalrosita.itch.io/manitas"

@@ -15,7 +15,7 @@ common:
     options: "Options"
     pad_connected: "Controller connected — use D-pad to navigate."
   footer:
-    insert_coin: "Insert Coin"
+    connect_eyebrow: "Find Us"
     socials_label: "Social links"
     tagline: "Experimental Games for Weird Souls."
     aria_links: "Footer navigation"
@@ -49,7 +49,7 @@ nav:
     options: "Options"
     pad_connected: "Controller connected — use D-pad to navigate."
   footer:
-    insert_coin: "Insert Coin"
+    connect_eyebrow: "Find Us"
     socials_label: "Social links"
     tagline: "Experimental Games for Weird Souls."
     aria_links: "Footer navigation"

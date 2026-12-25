@@ -16,7 +16,7 @@ platform:
 engine: "Godot"
 console: vr
 type: tool
-year: "TBD-owner"
+year: 2026
 jam: null
 status: released
 play_url: "https://tamalrosita.itch.io/godot-vrm-viewer"

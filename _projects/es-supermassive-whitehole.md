@@ -14,10 +14,10 @@ platform:
 engine: "Arduboy (Arduino, C++)"
 console: gameboy
 type: jam
-year: "TBD-owner"
+year: 2026
 jam:
   name: "1-BIT JAM 14"
-  year: "TBD-owner"
+  year: 2026
   theme: "TBD-owner"
 status: jam
 play_url: "https://tamalrosita.itch.io/supermassive-whitehole"
