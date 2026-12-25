@@ -27,6 +27,7 @@ The studio's three public surfaces — **itch.io profile**, **EmulationStation b
 | 08 | [QA, a11y & performance](08-qa-a11y-perf.md) | test matrix, fallback verification, budgets protocol | QA |
 | 09 | [Maintenance guide](09-maintenance.md) | how to run/extend the site afterwards (living) | owner, maintainers |
 | 10 | [Decisions & open questions](10-decisions.md) | binding decisions + owner questions with defaults | owner, leads |
+| – | [Completion summary (2026-12-25)](summary-2026-12-25.md) | full recap of delivered work & remaining owner items | owner, team |
 
 ## 3. Wave 0 — owner prerequisites (≈ 10 minutes, before delegating)
 
