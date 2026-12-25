@@ -184,7 +184,252 @@
     border-color: var(--tr-ok);
   }
 
-  /* ── 4. Collaborations ────────────────────────────────────── */
+  /* ── 4. Game Jam Timeline ("Save Files") ───────────────────── */
+  .tr-save-files {
+    min-width: 0;
+    scroll-margin-top: calc(var(--tr-nav-h) + var(--tr-space-4));
+  }
+
+  .tr-save-files__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--tr-space-2);
+  }
+
+  .tr-save-files__nav {
+    min-width: 48px;
+    min-height: 48px;
+    padding: var(--tr-space-2) var(--tr-space-3);
+  }
+
+  .tr-save-files__nav:focus-visible {
+    outline: 2px solid var(--tr-focus);
+    outline-offset: 2px;
+  }
+
+  .tr-save-files__track {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: var(--tr-space-4);
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding-block: var(--tr-space-4) var(--tr-space-6);
+    padding-inline: var(--tr-space-2);
+    list-style: none;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--tr-space-2);
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--tr-border) var(--tr-bg-deep);
+  }
+
+  .tr-save-files__node {
+    position: relative;
+    flex: 0 0 clamp(210px, 68vw, 256px);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-3);
+    min-width: 0;
+  }
+
+  .tr-save-files__pin {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--tr-space-2);
+  }
+
+  .tr-save-files__pin::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--tr-space-4) * -0.5);
+    right: calc(var(--tr-space-4) * -0.5);
+    bottom: var(--tr-px);
+    height: var(--tr-px);
+    z-index: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to right,
+      var(--tr-border) 0 calc(var(--tr-px) * 2),
+      transparent calc(var(--tr-px) * 2) calc(var(--tr-px) * 4)
+    );
+  }
+
+  .tr-save-files__node:first-child .tr-save-files__pin::before {
+    left: 50%;
+  }
+
+  .tr-save-files__node:last-child .tr-save-files__pin::before {
+    right: 50%;
+  }
+
+  .tr-save-files__year {
+    font-family: var(--tr-font-label);
+    font-size: 0.625rem;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    color: var(--tr-text-2);
+  }
+
+  .tr-save-files__dot {
+    position: relative;
+    z-index: 1;
+    width: calc(var(--tr-px) * 3);
+    height: calc(var(--tr-px) * 3);
+    background: var(--tr-surface);
+    border: 2px solid var(--tr-border);
+    box-shadow: 0 0 0 2px var(--tr-bg);
+    transition:
+      background-color var(--tr-dur-fast) var(--tr-ease-step),
+      border-color var(--tr-dur-fast) var(--tr-ease-step);
+  }
+
+  .tr-save-node {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-3);
+    flex: 1 1 auto;
+    min-width: 44px;
+    min-height: 140px;
+    padding: var(--tr-space-4);
+    text-decoration: none;
+    color: var(--tr-text);
+    transition:
+      transform var(--tr-dur-fast) var(--tr-ease-step),
+      border-color var(--tr-dur-fast) var(--tr-ease-step),
+      box-shadow var(--tr-dur-fast) var(--tr-ease-step);
+  }
+
+  .tr-save-node:hover,
+  .tr-save-node:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--tr-accent);
+    box-shadow:
+      var(--tr-px) var(--tr-px) 0 var(--tr-bg-deep),
+      0 0 0 1px var(--tr-accent);
+  }
+
+  .tr-save-node:focus-visible {
+    outline: 2px solid var(--tr-focus);
+    outline-offset: 2px;
+  }
+
+  .tr-save-files__node:hover .tr-save-files__dot,
+  .tr-save-files__node:focus-within .tr-save-files__dot {
+    background: var(--tr-coin);
+    border-color: var(--tr-accent);
+  }
+
+  .tr-save-node__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tr-space-2);
+  }
+
+  .tr-save-node__slot {
+    font-family: var(--tr-font-label);
+    font-size: 0.5625rem;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    color: var(--tr-text-3);
+  }
+
+  .tr-save-node__ext {
+    font-family: var(--tr-font-ui);
+    font-size: var(--tr-text-md);
+    line-height: 1;
+    color: var(--tr-text-2);
+    flex-shrink: 0;
+  }
+
+  .tr-save-node__body {
+    display: flex;
+    align-items: center;
+    gap: var(--tr-space-3);
+    min-width: 0;
+  }
+
+  .tr-save-node__cover {
+    width: 48px;
+    height: 43px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border: 1px solid var(--tr-border);
+    background: var(--tr-bg-deep);
+  }
+
+  .tr-save-node__title {
+    margin: 0;
+    font-family: var(--tr-font-ui);
+    font-size: var(--tr-text-lg);
+    line-height: 1.15;
+    color: var(--tr-text);
+    overflow-wrap: break-word;
+  }
+
+  .tr-save-node:hover .tr-save-node__title,
+  .tr-save-node:focus-visible .tr-save-node__title {
+    color: var(--tr-accent);
+  }
+
+  .tr-save-node__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tr-space-1);
+    margin-top: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tr-save-files__track {
+      scroll-behavior: auto;
+    }
+
+    .tr-save-node,
+    .tr-save-files__dot {
+      transition: none;
+    }
+
+    .tr-save-node:hover,
+    .tr-save-node:focus-visible {
+      transform: none;
+    }
+  }
+
+  html[data-motion="reduced"] .tr-save-files__track {
+    scroll-behavior: auto;
+  }
+
+  html[data-motion="reduced"] .tr-save-node,
+  html[data-motion="reduced"] .tr-save-files__dot {
+    transition: none;
+  }
+
+  html[data-motion="reduced"] .tr-save-node:hover,
+  html[data-motion="reduced"] .tr-save-node:focus-visible {
+    transform: none;
+  }
+
+  @media print {
+    .tr-save-files__controls {
+      display: none !important;
+    }
+
+    .tr-save-files__track {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      overflow: visible;
+    }
+  }
+
+  /* ── 5. Collaborations ────────────────────────────────────── */
   .tr-collab-list {
     gap: var(--tr-space-3);
   }
@@ -195,7 +440,7 @@
     text-transform: none;
   }
 
-  /* ── 5. Connect ───────────────────────────────────────────── */
+  /* ── 6. Connect ───────────────────────────────────────────── */
   .tr-about-connect__body {
     padding: var(--tr-space-4);
   }
@@ -212,23 +457,6 @@
   .tr-about-connect__list .tr-outbound-cta {
     min-width: 44px;
     min-height: 44px;
-  }
-
-  /* TR-F4 social SVG masks until icon.css registers social icons */
-  .tr-about-connect .tr-icon--itchio {
-    --icon: url('../../img/ui/icons/itchio.svg');
-  }
-
-  .tr-about-connect .tr-icon--instagram {
-    --icon: url('../../img/ui/icons/instagram.svg');
-  }
-
-  .tr-about-connect .tr-icon--tiktok {
-    --icon: url('../../img/ui/icons/tiktok.svg');
-  }
-
-  .tr-about-connect .tr-icon--mail {
-    --icon: url('../../img/ui/icons/mail.svg');
   }
 
   /* ── Forced colors ────────────────────────────────────────── */
@@ -249,6 +477,37 @@
     .tr-stat-bar__seg.is-filled.is-max {
       background: Highlight;
       border-color: Highlight;
+    }
+
+    .tr-save-files__pin::before {
+      background: CanvasText;
+    }
+
+    .tr-save-files__dot {
+      background: Canvas;
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+
+    .tr-save-files__node:hover .tr-save-files__dot,
+    .tr-save-files__node:focus-within .tr-save-files__dot {
+      background: Highlight;
+      border-color: Highlight;
+    }
+
+    .tr-save-node {
+      border: 2px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .tr-save-node:hover,
+    .tr-save-node:focus-visible {
+      border-color: Highlight;
+      box-shadow: none;
+    }
+
+    .tr-save-node:focus-visible {
+      outline: 2px solid Highlight;
     }
   }
 }

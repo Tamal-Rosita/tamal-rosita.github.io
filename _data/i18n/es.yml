@@ -112,6 +112,7 @@ home:
   team:
     eyebrow: "Selección de jugador"
     heading: "Conoce al equipo"
+    summary: "Cuatro devs indie en México haciendo juegos arcade y de Game Boy, pixel art y hardware retro propio."
     about_cta: "Sobre el estudio"
     collabs_heading: "Colaboraciones artísticas"
   boot:

@@ -112,6 +112,7 @@ home:
   team:
     eyebrow: "Player Select"
     heading: "Meet the Crew"
+    summary: "Four indie devs in Mexico crafting arcade & Game Boy games, pixel art, and custom retro hardware."
     about_cta: "About the studio"
     collabs_heading: "Artistic Collaborations"
   boot:

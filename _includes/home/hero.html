@@ -29,13 +29,6 @@
 
   <div class="tr-hero__steam" aria-hidden="true"></div>
 
-  <div class="tr-hero__frame" aria-hidden="true">
-    <span class="tr-hero__corner tr-hero__corner--tl"></span>
-    <span class="tr-hero__corner tr-hero__corner--tr"></span>
-    <span class="tr-hero__corner tr-hero__corner--bl"></span>
-    <span class="tr-hero__corner tr-hero__corner--br"></span>
-  </div>
-
   <button type="button"
           class="tr-hero__mascot-hit js-only"
           data-mascot-trigger
@@ -44,123 +37,105 @@
           tabindex="-1"></button>
 
   <div class="tr-hero__content">
-    <h1 id="hero-title" class="tr-hero__title">
-      <img class="tr-pixel tr-hero__wordmark tr-hero__wordmark--light"
-           src="{{ '/assets/img/brand/logo-wordmark-stacked-light-2x.webp' | relative_url }}"
-           srcset="{{ '/assets/img/brand/logo-wordmark-stacked-light-2x.webp' | relative_url }} 196w, {{ '/assets/img/brand/logo-wordmark-stacked-light-3x.webp' | relative_url }} 294w"
-           sizes="(max-width: 767px) 196px, 294px"
-           width="196"
-           height="98"
-           alt="{{ site.title | escape }}"
-           decoding="sync" />
-      <img class="tr-pixel tr-hero__wordmark tr-hero__wordmark--dark"
-           src="{{ '/assets/img/brand/logo-wordmark-stacked-dark-2x.webp' | relative_url }}"
-           srcset="{{ '/assets/img/brand/logo-wordmark-stacked-dark-2x.webp' | relative_url }} 196w, {{ '/assets/img/brand/logo-wordmark-stacked-dark-3x.webp' | relative_url }} 294w"
-           sizes="(max-width: 767px) 196px, 294px"
-           width="196"
-           height="98"
-           alt="{{ site.title | escape }}"
-           decoding="sync" />
-    </h1>
+    <header class="tr-hero__header">
+      <h1 id="hero-title" class="tr-hero__title">
+        <img class="tr-pixel tr-hero__wordmark tr-hero__wordmark--light"
+             src="{{ '/assets/img/brand/logo-wordmark-stacked-light-2x.webp' | relative_url }}"
+             srcset="{{ '/assets/img/brand/logo-wordmark-stacked-light-2x.webp' | relative_url }} 196w, {{ '/assets/img/brand/logo-wordmark-stacked-light-3x.webp' | relative_url }} 294w"
+             sizes="(max-width: 767px) 168px, 212px"
+             width="196"
+             height="98"
+             alt="{{ site.title | escape }}"
+             decoding="sync" />
+        <img class="tr-pixel tr-hero__wordmark tr-hero__wordmark--dark"
+             src="{{ '/assets/img/brand/logo-wordmark-stacked-dark-2x.webp' | relative_url }}"
+             srcset="{{ '/assets/img/brand/logo-wordmark-stacked-dark-2x.webp' | relative_url }} 196w, {{ '/assets/img/brand/logo-wordmark-stacked-dark-3x.webp' | relative_url }} 294w"
+             sizes="(max-width: 767px) 168px, 212px"
+             width="196"
+             height="98"
+             alt="{{ site.title | escape }}"
+             decoding="sync" />
+      </h1>
 
-    <p class="tr-hero__tagline">{{ i18n.home.hero.tagline }}</p>
-    <p class="tr-hero__sub">{{ i18n.home.hero.sub }}</p>
+      <p class="tr-hero__tagline">{{ i18n.home.hero.tagline }}</p>
+    </header>
 
-    <div class="tr-hero__deck">
-      <div class="tr-hero__keys">
+    <div class="tr-hero__stage" aria-hidden="true"></div>
+
+    <div class="tr-hero__actions">
+      <div class="tr-hero__cta-row">
         <a href="{{ discord_url | escape }}"
            target="_blank"
            rel="noopener noreferrer"
-           class="tr-arcade-key tr-arcade-key--discord"
+           class="tr-hero-btn tr-hero-btn--discord"
            data-outbound="discord"
            data-outbound-placement="hero"
            data-sfx="select">
-          <span class="tr-arcade-key__socket" aria-hidden="true">
-            {% include components/icon.html name="discord" %}
-          </span>
-          <span class="tr-arcade-key__copy">
-            <span class="tr-arcade-key__title">{{ i18n.home.hero.cta_discord | default: 'Join Discord' }}</span>
-            <span class="tr-arcade-key__meta">
-              <span class="tr-arcade-key__led" aria-hidden="true"></span>
-              <span>{{ i18n.home.hero.cta_discord_sub | default: 'Community hub' }}</span>
-            </span>
-          </span>
-          <span class="tr-arcade-key__arrow" aria-hidden="true">↗</span>
+          {% include components/icon.html name="discord" %}
+          <span>{{ i18n.home.hero.cta_discord | default: 'Join Discord' }}</span>
           <span class="tr-sr-only"> {{ ext_hint }}</span>
         </a>
 
         <a href="{{ itch_url | escape }}"
            target="_blank"
            rel="noopener noreferrer"
-           class="tr-arcade-key tr-arcade-key--itch"
+           class="tr-hero-btn tr-hero-btn--itch"
            data-outbound="itch"
            data-outbound-placement="hero"
            data-sfx="select">
-          <span class="tr-arcade-key__socket" aria-hidden="true">
-            {% include components/icon.html name="itchio" %}
-          </span>
-          <span class="tr-arcade-key__copy">
-            <span class="tr-arcade-key__title">{{ i18n.home.hero.cta_itch | default: 'Play on itch.io' }}</span>
-            <span class="tr-arcade-key__meta">
-              <span>{{ i18n.home.hero.cta_itch_sub | default: '15 indie games' }}</span>
-            </span>
-          </span>
-          <span class="tr-arcade-key__arrow" aria-hidden="true">↗</span>
+          {% include components/icon.html name="itchio" %}
+          <span>{{ i18n.home.hero.cta_itch | default: 'Play on itch.io' }}</span>
           <span class="tr-sr-only"> {{ ext_hint }}</span>
         </a>
       </div>
 
-      <div class="tr-hero__rail" role="group" aria-label="{{ i18n.home.social_heading | default: 'Find Us' }}">
-        <span class="tr-hero__rail-screw" aria-hidden="true"></span>
-        <ul class="tr-hero__rail-list">
-          {% if bluesky_social %}
-          <li>
-            <a href="{{ bluesky_social.url | escape }}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="tr-rail-chip tr-rail-chip--bluesky"
-               data-outbound="bluesky"
-               data-outbound-placement="hero"
-               data-sfx="select">
-              {% include components/icon.html name="bluesky" %}
-              <span>Bluesky</span>
-              <span class="tr-sr-only"> {{ ext_hint }}</span>
-            </a>
-          </li>
-          {% endif %}
-          {% if ig_social %}
-          <li>
-            <a href="{{ ig_social.url | escape }}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="tr-rail-chip tr-rail-chip--instagram"
-               data-outbound="instagram"
-               data-outbound-placement="hero"
-               data-sfx="select">
-              {% include components/icon.html name="instagram" %}
-              <span>Instagram</span>
-              <span class="tr-sr-only"> {{ ext_hint }}</span>
-            </a>
-          </li>
-          {% endif %}
-          {% if tiktok_social %}
-          <li>
-            <a href="{{ tiktok_social.url | escape }}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="tr-rail-chip tr-rail-chip--tiktok"
-               data-outbound="tiktok"
-               data-outbound-placement="hero"
-               data-sfx="select">
-              {% include components/icon.html name="tiktok" %}
-              <span>TikTok</span>
-              <span class="tr-sr-only"> {{ ext_hint }}</span>
-            </a>
-          </li>
-          {% endif %}
-        </ul>
-        <span class="tr-hero__rail-screw" aria-hidden="true"></span>
-      </div>
+      <ul class="tr-hero__socials" aria-label="{{ i18n.home.social_heading | default: 'Find Us' }}">
+        {% if bluesky_social %}
+        <li>
+          <a href="{{ bluesky_social.url | escape }}"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="tr-hero-social"
+             data-outbound="bluesky"
+             data-outbound-placement="hero"
+             data-sfx="select">
+            {% include components/icon.html name="bluesky" %}
+            <span>Bluesky</span>
+            <span class="tr-sr-only"> {{ ext_hint }}</span>
+          </a>
+        </li>
+        {% endif %}
+        {% if ig_social %}
+        <li>
+          <a href="{{ ig_social.url | escape }}"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="tr-hero-social"
+             data-outbound="instagram"
+             data-outbound-placement="hero"
+             data-sfx="select">
+            {% include components/icon.html name="instagram" %}
+            <span>Instagram</span>
+            <span class="tr-sr-only"> {{ ext_hint }}</span>
+          </a>
+        </li>
+        {% endif %}
+        {% if tiktok_social %}
+        <li>
+          <a href="{{ tiktok_social.url | escape }}"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="tr-hero-social"
+             data-outbound="tiktok"
+             data-outbound-placement="hero"
+             data-sfx="select">
+            {% include components/icon.html name="tiktok" %}
+            <span>TikTok</span>
+            <span class="tr-sr-only"> {{ ext_hint }}</span>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
 
       <a href="#games" class="tr-hero__jump" data-sfx="select">
         <span class="tr-hero__jump-arrow" aria-hidden="true">{% include components/icon.html name="chevron-down" %}</span>
