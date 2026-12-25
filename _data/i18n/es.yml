@@ -65,7 +65,7 @@ home:
   hero:
     tagline: "Juegos Experimentales para Almas Raras."
     sub: "Juegos arcade y de Game Boy hechos en México. Ahora corriendo en nuestras propias consolas y portátiles."
-    cta_start: "Cartuchos destacados"
+    cta_start: "Juegos destacados"
     cta_itch: "Jugar en itch.io"
     cta_itch_sub: "15 juegos indie"
     cta_discord: "Únete a Discord"
@@ -110,7 +110,7 @@ home:
     sub: "De la Global Game Jam 2018 a nuestras aventuras de Game Boy en 2026."
     list_label: "Hitos de game jams"
   team:
-    eyebrow: "Selección de jugador"
+    eyebrow: "El equipo"
     heading: "Conoce al equipo"
     summary: "Cuatro devs indie en México haciendo juegos arcade y de Game Boy, pixel art y hardware retro propio."
     about_cta: "Sobre el estudio"
@@ -210,7 +210,8 @@ about:
   skill_chiptune_desc: "Música original, desde chiptunes nostálgicos hasta atmósferas sonoras envolventes."
   skill_story_title: "Narrativa"
   skill_story_desc: "Historias arraigadas en la cultura, el mito y la imaginación."
-  team_heading: "Selección de jugador"
+  team_eyebrow: "Equipo principal"
+  team_heading: "El equipo"
   collaborations_heading: "Colaboraciones artísticas"
   connect_heading: "Conéctate con nosotros"
 

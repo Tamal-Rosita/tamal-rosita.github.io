@@ -1,4 +1,5 @@
-# Collaborating artists & friends shown prominently on /about and /es/about.
+# Collaborating artists & friends shown on /about and /es/about.
+# Uses the exact same card size, layout, and responsive grid as The Team.
 # To swap a placeholder for a real artist logo, drop the file in
 # assets/img/collabs/ and set `logo: /assets/img/collabs/<filename>.webp` (or .png/.svg).
 
@@ -7,6 +8,9 @@
   role:
     en: "Pixel Art & Characters"
     es: "Pixel Art y Personajes"
+  bio:
+    en: "Expressive pixel characters, animations, and sprite direction."
+    es: "Personajes en pixel art, animaciones y dirección de sprites."
   url: https://www.behance.net/gallery/164885473/Pixel-Art-Characters
   logo: ""
   accent: "#E78889"
@@ -16,6 +20,9 @@
   role:
     en: "Visual Art & Illustration"
     es: "Arte Visual e Ilustración"
+  bio:
+    en: "Illustration, color worlds, and visual atmosphere."
+    es: "Ilustración, paletas de color y atmósferas visuales."
   url: https://www.instagram.com/4stronomo
   logo: ""
   accent: "#AEB4E8"
@@ -25,6 +32,9 @@
   role:
     en: "Music & Sound"
     es: "Música y Sonido"
+  bio:
+    en: "Original soundtracks, synth textures, and audio atmosphere."
+    es: "Bandas sonoras originales, texturas synth y atmósfera sonora."
   url: https://soundcloud.com/koko-chanel-379185127
   logo: ""
   accent: "#D19574"
@@ -34,6 +44,9 @@
   role:
     en: "Creative Collaboration"
     es: "Colaboración Creativa"
+  bio:
+    en: "Creative direction, visual experimentation, and studio collaborations."
+    es: "Dirección creativa, experimentación visual y colaboraciones."
   url: https://tramario.com/
   logo: ""
   accent: "#E2E6F3"

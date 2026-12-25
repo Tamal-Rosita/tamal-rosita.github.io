@@ -10,24 +10,18 @@ layout: base
   <!-- 1. Header + Story -->
   <section class="tr-about-section tr-about-story" id="about-story" aria-labelledby="about-page-title">
     {% include components/section-head.html
-       id="about-page-title"
-       heading_level="h1"
-       eyebrow=i18n.common.studio_name
-       title=a.page_title
-       sub=a.description %}
+    id="about-page-title"
+    heading_level="h1"
+    eyebrow=i18n.common.studio_name
+    title=a.page_title
+    sub=a.description %}
 
     <div class="tr-about-story__grid">
       <figure class="tr-panel tr-about-mascot">
         <div class="tr-about-mascot__frame">
-          <img
-            class="tr-about-mascot__img"
-            src="{{ '/assets/img/brand/mascot-tamal-256.webp' | relative_url }}"
-            width="256"
-            height="143"
-            alt="{{ i18n.common.studio_name | escape }}"
-            decoding="async"
-            fetchpriority="high"
-          />
+          <img class="tr-about-mascot__img" src="{{ '/assets/img/brand/mascot-tamal-256.webp' | relative_url }}"
+            width="256" height="143" alt="{{ i18n.common.studio_name | escape }}" decoding="async"
+            fetchpriority="high" />
         </div>
         <figcaption class="tr-about-mascot__caption">
           {{ i18n.common.footer.tagline | default: i18n.home.hero.tagline }}
@@ -36,24 +30,24 @@ layout: base
 
       <div class="tr-about-story__panels">
         {% capture who_body %}
-          <p class="tr-prose tr-about-prose">{{ a.who_text }}</p>
+        <p class="tr-prose tr-about-prose">{{ a.who_text }}</p>
         {% endcapture %}
         {% include components/panel.html
-           title=a.who_heading
-           title_id="about-who-heading"
-           heading_level="h2"
-           body=who_body
-           class="tr-about-story__panel" %}
+        title=a.who_heading
+        title_id="about-who-heading"
+        heading_level="h2"
+        body=who_body
+        class="tr-about-story__panel" %}
 
         {% capture mission_body %}
-          <p class="tr-prose tr-about-prose">{{ a.mission_text }}</p>
+        <p class="tr-prose tr-about-prose">{{ a.mission_text }}</p>
         {% endcapture %}
         {% include components/panel.html
-           title=a.mission_heading
-           title_id="about-mission-heading"
-           heading_level="h2"
-           body=mission_body
-           class="tr-about-story__panel" %}
+        title=a.mission_heading
+        title_id="about-mission-heading"
+        heading_level="h2"
+        body=mission_body
+        class="tr-about-story__panel" %}
       </div>
     </div>
   </section>
@@ -61,9 +55,9 @@ layout: base
   <!-- 2. Craft Stat Tiles -->
   <section class="tr-about-section tr-about-craft" id="about-craft" aria-labelledby="about-craft-heading">
     {% include components/section-head.html
-       id="about-craft-heading"
-       heading_level="h2"
-       title=a.skills_heading %}
+    id="about-craft-heading"
+    heading_level="h2"
+    title=a.skills_heading %}
 
     <ul class="tr-about-stats">
       <li class="tr-panel tr-stat-tile">
@@ -150,169 +144,152 @@ layout: base
 
   <!-- 3. Artistic Collaborations (prominent cards, logo-ready) -->
   {%- if site.data.collaborations and site.data.collaborations.size > 0 -%}
-    <section class="tr-about-section tr-about-collabs" id="about-collaborations" aria-labelledby="about-collabs-heading">
-      {%- if lang == 'es' -%}
-        {%- assign collab_eyebrow = 'Artistas invitados' -%}
-      {%- else -%}
-        {%- assign collab_eyebrow = 'Guest Artists' -%}
-      {%- endif -%}
-      {% include components/section-head.html
-         id="about-collabs-heading"
-         heading_level="h2"
-         eyebrow=collab_eyebrow
-         title=a.collaborations_heading %}
+  <section class="tr-about-section tr-about-collabs" id="about-collaborations" aria-labelledby="about-collabs-heading">
+    {%- if lang == 'es' -%}
+    {%- assign collab_eyebrow = 'Artistas invitados' -%}
+    {%- else -%}
+    {%- assign collab_eyebrow = 'Guest Artists' -%}
+    {%- endif -%}
+    {% include components/section-head.html
+    id="about-collabs-heading"
+    heading_level="h2"
+    eyebrow=collab_eyebrow
+    title=a.collaborations_heading %}
 
-      <ul class="tr-collab-grid">
-        {%- for collab in site.data.collaborations -%}
-          {%- assign collab_url = collab.url | default: '' | strip -%}
-          {%- assign collab_logo = collab.logo | default: '' | strip -%}
-          {%- assign collab_role = collab.role[lang] | default: collab.role.en | default: '' -%}
-          {%- assign collab_accent = collab.accent | default: 'var(--tr-accent)' -%}
-          {%- assign collab_initials = collab.initials | default: collab.name | slice: 0, 2 | upcase -%}
-          <li class="tr-collab-tile" style="--collab-accent: {{ collab_accent }};">
-            {%- if collab_url != '' -%}
-              <a href="{{ collab_url }}"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="tr-collab-card tr-panel"
-                 data-sfx="select">
-                <div class="tr-collab-card__top">
-                  <span class="tr-collab-card__badge" aria-hidden="true">★</span>
-                  <span class="tr-collab-card__ext" aria-hidden="true">↗</span>
-                </div>
+    <ul class="tr-player-grid">
+      {%- for collab in site.data.collaborations -%}
+      {%- assign collab_url = collab.url | default: '' | strip -%}
+      {%- assign collab_logo = collab.logo | default: '' | strip -%}
+      {%- assign collab_role = collab.role[lang] | default: collab.role.en | default: '' -%}
+      {%- assign collab_bio = collab.bio[lang] | default: collab.bio.en | default: '' -%}
+      {%- assign collab_accent = collab.accent | default: 'var(--tr-accent)' -%}
+      {%- assign collab_initials = collab.initials | default: collab.name | slice: 0, 2 | upcase -%}
+      <li class="tr-player-tile" style="--player-accent: {{ collab_accent }};">
+        {%- if collab_url != '' -%}
+        <a href="{{ collab_url }}" target="_blank" rel="noopener noreferrer" class="tr-player-tile__card tr-panel"
+          data-sfx="select">
+          <div class="tr-player-tile__top">
+            <span class="tr-player-tile__slot" aria-hidden="true">★</span>
+            <span class="tr-player-tile__ext" aria-hidden="true">↗</span>
+          </div>
 
-                <div class="tr-collab-card__logo-frame" aria-hidden="true">
-                  {%- if collab_logo != '' -%}
-                    <img class="tr-collab-card__logo"
-                         src="{{ collab_logo | relative_url }}"
-                         width="72"
-                         height="72"
-                         alt=""
-                         loading="lazy"
-                         decoding="async" />
-                  {%- else -%}
-                    <span class="tr-collab-card__monogram">{{ collab_initials }}</span>
-                  {%- endif -%}
-                </div>
-
-                <h3 class="tr-collab-card__name">{{ collab.name }}</h3>
-                {%- if collab_role != '' -%}
-                  <p class="tr-collab-card__role">{{ collab_role }}</p>
-                {%- endif -%}
-                <span class="tr-sr-only"> {{ ext_hint }}</span>
-              </a>
+          <div class="tr-player-tile__avatar tr-player-tile__avatar--logo" aria-hidden="true">
+            {%- if collab_logo != '' -%}
+            <img class="tr-player-tile__logo-img" src="{{ collab_logo | relative_url }}" width="128" height="128" alt=""
+              loading="lazy" decoding="async" />
             {%- else -%}
-              <div class="tr-collab-card tr-panel">
-                <div class="tr-collab-card__logo-frame" aria-hidden="true">
-                  {%- if collab_logo != '' -%}
-                    <img class="tr-collab-card__logo"
-                         src="{{ collab_logo | relative_url }}"
-                         width="72"
-                         height="72"
-                         alt=""
-                         loading="lazy"
-                         decoding="async" />
-                  {%- else -%}
-                    <span class="tr-collab-card__monogram">{{ collab_initials }}</span>
-                  {%- endif -%}
-                </div>
-                <h3 class="tr-collab-card__name">{{ collab.name }}</h3>
-                {%- if collab_role != '' -%}
-                  <p class="tr-collab-card__role">{{ collab_role }}</p>
-                {%- endif -%}
-              </div>
+            <span class="tr-player-tile__monogram">{{ collab_initials }}</span>
             {%- endif -%}
-          </li>
-        {%- endfor -%}
-      </ul>
-    </section>
+          </div>
+
+          <h3 class="tr-player-tile__name">{{ collab.name }}</h3>
+          {%- if collab_role != '' -%}
+          <p class="tr-player-tile__role">{{ collab_role }}</p>
+          {%- endif -%}
+          {%- if collab_bio != '' -%}
+          <p class="tr-player-tile__bio">{{ collab_bio }}</p>
+          {%- endif -%}
+          <span class="tr-sr-only"> {{ ext_hint }}</span>
+        </a>
+        {%- else -%}
+        <div class="tr-player-tile__card tr-panel">
+          <div class="tr-player-tile__top">
+            <span class="tr-player-tile__slot" aria-hidden="true">★</span>
+          </div>
+          <div class="tr-player-tile__avatar tr-player-tile__avatar--logo" aria-hidden="true">
+            {%- if collab_logo != '' -%}
+            <img class="tr-player-tile__logo-img" src="{{ collab_logo | relative_url }}" width="128" height="128" alt=""
+              loading="lazy" decoding="async" />
+            {%- else -%}
+            <span class="tr-player-tile__monogram">{{ collab_initials }}</span>
+            {%- endif -%}
+          </div>
+          <h3 class="tr-player-tile__name">{{ collab.name }}</h3>
+          {%- if collab_role != '' -%}
+          <p class="tr-player-tile__role">{{ collab_role }}</p>
+          {%- endif -%}
+          {%- if collab_bio != '' -%}
+          <p class="tr-player-tile__bio">{{ collab_bio }}</p>
+          {%- endif -%}
+        </div>
+        {%- endif -%}
+      </li>
+      {%- endfor -%}
+    </ul>
+  </section>
   {%- endif -%}
 
-  <!-- 4. Game Jam Timeline ("Save Files") -->
-  {% include home/save-files.html %}
-
-  <!-- 5. Team ("Player Select") -->
+  <!-- 4. The Team (Core Team) -->
   <section class="tr-about-section tr-player-select" id="about-team" aria-labelledby="about-team-heading">
     {% include components/section-head.html
-       id="about-team-heading"
-       heading_level="h2"
-       eyebrow=i18n.home.team.eyebrow
-       title=a.team_heading %}
+    id="about-team-heading"
+    heading_level="h2"
+    eyebrow=a.team_eyebrow
+    title=a.team_heading %}
 
     <ul class="tr-player-grid">
       {%- for member in site.data.team -%}
-        {%- assign m_role = member.role[lang] | default: member.role.en -%}
-        {%- assign m_bio = member.bio[lang] | default: member.bio.en -%}
-        {%- assign m_slot = member.slot | default: 'P1' -%}
-        {%- assign m_accent = member.accent | default: 'var(--tr-accent)' -%}
-        <li class="tr-player-tile" style="--player-accent: {{ m_accent }};">
-          <a href="{{ member.url }}"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="tr-player-tile__card tr-panel"
-             data-sfx="select">
-            <div class="tr-player-tile__top">
-              <span class="tr-player-tile__slot">{{ m_slot }}</span>
-              <span class="tr-player-tile__ext" aria-hidden="true">↗</span>
-            </div>
+      {%- assign m_role = member.role[lang] | default: member.role.en -%}
+      {%- assign m_bio = member.bio[lang] | default: member.bio.en -%}
+      {%- assign m_accent = member.accent | default: 'var(--tr-accent)' -%}
+      <li class="tr-player-tile" style="--player-accent: {{ m_accent }};">
+        <a href="{{ member.url }}" target="_blank" rel="noopener noreferrer" class="tr-player-tile__card tr-panel"
+          data-sfx="select">
+          <div class="tr-player-tile__top">
+            <span class="tr-player-tile__slot" aria-hidden="true">●</span>
+            <span class="tr-player-tile__ext" aria-hidden="true">↗</span>
+          </div>
 
-            <div class="tr-player-tile__avatar" aria-hidden="true">
-              <img class="tr-pixel tr-player-tile__img tr-player-tile__img--base"
-                   src="{{ member.portrait | relative_url }}"
-                   width="64"
-                   height="64"
-                   alt=""
-                   loading="lazy"
-                   decoding="async" />
-              {%- if member.portrait_idle and member.portrait_idle != '' -%}
-                <img class="tr-pixel tr-player-tile__img tr-player-tile__img--idle"
-                     src="{{ member.portrait_idle | relative_url }}"
-                     width="64"
-                     height="64"
-                     alt=""
-                     loading="lazy"
-                     decoding="async" />
-              {%- endif -%}
-            </div>
+          <div class="tr-player-tile__avatar" aria-hidden="true">
+            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--base"
+              src="{{ member.portrait | relative_url }}" width="64" height="64" alt="" loading="lazy"
+              decoding="async" />
+            {%- if member.portrait_idle and member.portrait_idle != '' -%}
+            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--idle"
+              src="{{ member.portrait_idle | relative_url }}" width="64" height="64" alt="" loading="lazy"
+              decoding="async" />
+            {%- endif -%}
+          </div>
 
-            <h3 class="tr-player-tile__name">{{ member.name }}</h3>
-            {%- if m_role and m_role != '' -%}
-              <p class="tr-player-tile__role">{{ m_role }}</p>
-            {%- endif -%}
-            {%- if m_bio and m_bio != '' -%}
-              <p class="tr-player-tile__bio">{{ m_bio }}</p>
-            {%- endif -%}
-            <span class="tr-sr-only"> {{ ext_hint }}</span>
-          </a>
-        </li>
+          <h3 class="tr-player-tile__name">{{ member.name }}</h3>
+          {%- if m_role and m_role != '' -%}
+          <p class="tr-player-tile__role">{{ m_role }}</p>
+          {%- endif -%}
+          {%- if m_bio and m_bio != '' -%}
+          <p class="tr-player-tile__bio">{{ m_bio }}</p>
+          {%- endif -%}
+          <span class="tr-sr-only"> {{ ext_hint }}</span>
+        </a>
+      </li>
       {%- endfor -%}
     </ul>
   </section>
 
-  <!-- 6. Connect (always at bottom) -->
+  <!-- 5. Game Jams ("Save Files") -->
+  {% include home/save-files.html %}
+
+  <!-- 6. Connect With Us (always at bottom) -->
   <section class="tr-about-section tr-about-connect-section" id="about-connect" aria-labelledby="about-connect-heading">
     {% include components/section-head.html
-       id="about-connect-heading"
-       heading_level="h2"
-       eyebrow=i18n.common.footer.connect_eyebrow
-       title=a.connect_heading %}
+    id="about-connect-heading"
+    heading_level="h2"
+    eyebrow=i18n.common.footer.connect_eyebrow
+    title=a.connect_heading %}
 
     <div class="tr-panel tr-about-connect">
       <div class="tr-panel__body tr-about-connect__body">
         <ul class="tr-about-connect__list">
-          {% include components/outbound-cta.html platform="all" placement="about" variant="secondary" list_items=true %}
+          {% include components/outbound-cta.html platform="all" placement="about" variant="secondary" list_items=true
+          %}
           {%- assign mail_social = site.data.socials | where: 'id', 'mail' | first -%}
           {%- if mail_social == nil and a.contact_email and a.contact_email != '' -%}
-            <li>
-              <a class="tr-btn tr-btn--secondary tr-outbound-cta"
-                 href="mailto:{{ a.contact_email | escape }}"
-                 data-outbound="mail"
-                 data-outbound-placement="about"
-                 data-sfx="select">
-                {% include components/icon.html url='/assets/img/ui/icons/mail.svg' %}
-                <span class="tr-outbound-cta__label">{{ a.contact_email }}</span>
-              </a>
-            </li>
+          <li>
+            <a class="tr-btn tr-btn--secondary tr-outbound-cta" href="mailto:{{ a.contact_email | escape }}"
+              data-outbound="mail" data-outbound-placement="about" data-sfx="select">
+              {% include components/icon.html url='/assets/img/ui/icons/mail.svg' %}
+              <span class="tr-outbound-cta__label">{{ a.contact_email }}</span>
+            </a>
+          </li>
           {%- endif -%}
         </ul>
       </div>

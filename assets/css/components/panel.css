@@ -1,9 +1,23 @@
 @layer components {
   .tr-panel {
-    background: var(--tr-surface);
+    background: color-mix(in srgb, var(--tr-surface) 92%, transparent);
     color: var(--tr-text);
+    border: 1px solid color-mix(in srgb, var(--tr-border) 88%, transparent);
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+  }
+
+  html[data-theme="day"] .tr-panel {
+    background: color-mix(in srgb, var(--tr-surface) 96%, transparent);
+    border-color: color-mix(in srgb, var(--tr-border) 75%, transparent);
+    box-shadow: 0 3px 14px rgba(42, 26, 51, 0.08);
+  }
+
+  html[data-theme="dmg"] .tr-panel {
+    background: var(--tr-surface);
     border: 2px solid var(--tr-border);
-    box-shadow: var(--tr-px) var(--tr-px) 0 var(--tr-bg-deep);
+    border-radius: 2px;
+    box-shadow: none;
   }
 
   .tr-panel__title {
@@ -15,11 +29,21 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--tr-text-2);
-    border-bottom: 2px solid var(--tr-border);
+    border-bottom: 1px solid var(--tr-border);
     background: var(--tr-bg-deep);
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
   }
 
   .tr-panel__body {
     padding: var(--tr-space-4);
+  }
+
+  @media (forced-colors: active) {
+    .tr-panel {
+      background: Canvas;
+      border: 2px solid CanvasText;
+      box-shadow: none;
+    }
   }
 }

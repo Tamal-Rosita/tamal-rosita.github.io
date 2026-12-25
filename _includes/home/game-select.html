@@ -45,9 +45,9 @@
             {%- assign g_playable = true -%}
           {%- endif -%}
           {%- if game.tagline and game.tagline != 'TBD-owner' and game.tagline != '' -%}
-            {%- assign g_hook = game.tagline -%}
+            {%- assign g_hook = game.tagline | truncate: 280 -%}
           {%- else -%}
-            {%- assign g_hook = game.description -%}
+            {%- assign g_hook = game.description | truncate: 280 -%}
           {%- endif -%}
           {%- if g_itch_only -%}
             {%- assign g_url = game.play_url -%}
@@ -102,9 +102,9 @@
         {%- assign first_playable = true -%}
       {%- endif -%}
       {%- if first_game.tagline and first_game.tagline != 'TBD-owner' and first_game.tagline != '' -%}
-        {%- assign first_hook = first_game.tagline -%}
+        {%- assign first_hook = first_game.tagline | truncate: 280 -%}
       {%- else -%}
-        {%- assign first_hook = first_game.description -%}
+        {%- assign first_hook = first_game.description | truncate: 280 -%}
       {%- endif -%}
       {%- if first_itch_only -%}
         {%- assign first_url = first_game.play_url -%}

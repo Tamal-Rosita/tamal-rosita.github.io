@@ -42,27 +42,23 @@
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--tr-bg-deep) 68%, transparent) 0%,
-      color-mix(in srgb, var(--tr-bg-deep) 24%, transparent) 22%,
-      transparent 34%,
-      transparent 64%,
-      color-mix(in srgb, var(--tr-bg-deep) 68%, transparent) 80%,
-      color-mix(in srgb, var(--tr-bg-deep) 90%, transparent) 100%
-    );
+    background: linear-gradient(180deg,
+        color-mix(in srgb, var(--tr-bg-deep) 68%, transparent) 0%,
+        color-mix(in srgb, var(--tr-bg-deep) 24%, transparent) 22%,
+        transparent 34%,
+        transparent 64%,
+        color-mix(in srgb, var(--tr-bg-deep) 68%, transparent) 80%,
+        color-mix(in srgb, var(--tr-bg-deep) 90%, transparent) 100%);
   }
 
   html[data-theme="day"] .tr-hero::before {
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--tr-bg) 78%, transparent) 0%,
-      color-mix(in srgb, var(--tr-bg) 32%, transparent) 24%,
-      transparent 36%,
-      transparent 64%,
-      color-mix(in srgb, var(--tr-bg) 76%, transparent) 80%,
-      color-mix(in srgb, var(--tr-bg) 94%, transparent) 100%
-    );
+    background: linear-gradient(180deg,
+        color-mix(in srgb, var(--tr-bg) 78%, transparent) 0%,
+        color-mix(in srgb, var(--tr-bg) 32%, transparent) 24%,
+        transparent 36%,
+        transparent 64%,
+        color-mix(in srgb, var(--tr-bg) 76%, transparent) 80%,
+        color-mix(in srgb, var(--tr-bg) 94%, transparent) 100%);
   }
 
   .tr-hero__canvas,
@@ -144,7 +140,7 @@
 
   .tr-hero__wordmark {
     display: block;
-    width: 176px;
+    width: 330px;
     max-width: 100%;
     height: auto;
     margin-inline: auto;
@@ -152,7 +148,7 @@
 
   @media (min-width: 768px) {
     .tr-hero__wordmark {
-      width: 244px;
+      width: 420px;
     }
   }
 
@@ -169,6 +165,7 @@
   }
 
   @media (prefers-color-scheme: light) {
+
     html.no-js:not([data-theme="dmg"]) .tr-hero__wordmark--light,
     :root:not([data-theme="night"]):not([data-theme="dmg"]) .tr-hero__wordmark--light {
       display: none;
@@ -203,7 +200,7 @@
 
   @media (max-width: 767px) {
     .tr-hero__stage {
-      min-height: clamp(140px, 24svh, 220px);
+      min-height: clamp(118px, 20svh, 190px);
     }
   }
 
@@ -212,7 +209,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.7rem;
+    gap: 0.85rem;
     width: 100%;
   }
 
@@ -221,7 +218,7 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.85rem;
     width: 100%;
   }
 
@@ -331,7 +328,7 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.65rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -431,30 +428,33 @@
     box-shadow: none;
   }
 
-  /* Quiet downward cue to Featured Cartridges */
+  /* Prominent, clean downward trigger to Featured Games */
   .tr-hero__jump {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
-    min-height: 44px;
-    padding: 0 0.85rem;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.55rem 1.25rem;
+    border-radius: 6px;
     font-family: var(--tr-font-body);
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
+    font-size: 1.03125rem;
+    font-weight: 600;
+    letter-spacing: 0.015em;
     text-decoration: none;
-    color: var(--tr-text-2);
-    opacity: 0.88;
+    color: var(--tr-text);
+    opacity: 0.92;
     transition:
       opacity var(--tr-dur-fast) var(--tr-ease-out),
-      color var(--tr-dur-fast) var(--tr-ease-out);
+      background-color var(--tr-dur-fast) var(--tr-ease-out),
+      transform var(--tr-dur-fast) var(--tr-ease-out);
   }
 
   .tr-hero__jump:hover,
   .tr-hero__jump:focus-visible {
     opacity: 1;
-    color: var(--tr-text);
+    background: color-mix(in srgb, var(--tr-surface) 58%, transparent);
+    transform: translateY(1px);
   }
 
   .tr-hero__jump:focus-visible {
@@ -465,35 +465,54 @@
   .tr-hero__jump-arrow {
     display: inline-flex;
     align-items: center;
-    --tr-icon-size: 0.9rem;
+    --tr-icon-size: 1.05rem;
   }
 
-  @media (max-width: 479px) {
+  @media (max-width: 767px) {
+    .tr-hero__actions {
+      gap: 0.85rem;
+    }
+
     .tr-hero__cta-row {
-      gap: 0.5rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
     }
 
     .tr-hero-btn {
-      min-height: 46px;
-      padding: 0.6rem 0.95rem;
+      width: 100%;
+      min-height: 52px;
+      padding: 0.75rem 0.65rem;
       font-size: 0.9375rem;
       gap: 0.45rem;
-      --tr-icon-size: 1.05rem;
+      --tr-icon-size: 1.1rem;
     }
 
     .tr-hero__socials {
-      gap: 0.4rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      width: 100%;
     }
 
     .tr-hero-social {
-      padding: 0.45rem 0.7rem;
-      font-size: 0.875rem;
+      width: 100%;
+      min-height: 48px;
+      padding: 0.65rem 0.35rem;
+      font-size: 0.85rem;
       gap: 0.35rem;
       --tr-icon-size: 0.95rem;
+    }
+
+    .tr-hero__jump {
+      min-height: 48px;
+      padding: 0.55rem 1.2rem;
+      font-size: 1rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
+
     .tr-hero__fallback,
     .tr-hero-btn,
     .tr-hero-social,
@@ -524,6 +543,7 @@
   }
 
   @media (forced-colors: active) {
+
     .tr-hero::before,
     .tr-hero__fallback {
       display: none;
@@ -709,6 +729,7 @@
   }
 
   @media (forced-colors: active) {
+
     .tr-whats-new__item,
     .tr-whats-new__empty {
       border: 2px solid CanvasText;
@@ -857,6 +878,7 @@
   }
 
   @media (forced-colors: active) {
+
     .tr-duo-card,
     .tr-duo-card__media,
     .tr-duo-card__avatar {
@@ -870,19 +892,19 @@
   }
 
   /* ── TR-C8: Home composition, band rhythm, anchors, print & forced-colors ── */
-  .tr-home > .tr-section {
+  .tr-home>.tr-section {
     max-width: none;
     padding-inline: max(var(--tr-gutter), calc((100% - var(--tr-max)) / 2));
     padding-block: clamp(2.5rem, 7vh, 5rem);
     border-top: var(--tr-px) solid var(--tr-border);
   }
 
-  .tr-home > .tr-section:nth-of-type(even) {
+  .tr-home>.tr-section:nth-of-type(even) {
     background: color-mix(in srgb, var(--tr-surface) 38%, var(--tr-bg));
   }
 
   /* Keep #games transparent when the shared WebGL carousel canvas (z-index: 0) is active */
-  html.is-carousel-fx-ready .tr-home > .tr-section#games {
+  html.is-carousel-fx-ready .tr-home>.tr-section#games {
     background: transparent;
   }
 
@@ -897,11 +919,11 @@
   }
 
   @media (forced-colors: active) {
-    .tr-home > .tr-section:nth-of-type(even) {
+    .tr-home>.tr-section:nth-of-type(even) {
       background: Canvas;
     }
 
-    .tr-home > .tr-section {
+    .tr-home>.tr-section {
       border-top-color: CanvasText;
     }
 
@@ -913,7 +935,7 @@
   }
 
   @media print {
-    .tr-home > .tr-section {
+    .tr-home>.tr-section {
       background: transparent !important;
       border-top: 1px solid #000;
       padding-block: 1.5rem;

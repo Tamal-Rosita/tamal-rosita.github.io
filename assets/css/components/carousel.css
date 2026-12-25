@@ -163,6 +163,16 @@
     flex-direction: column;
     gap: var(--tr-space-3);
     padding: var(--tr-space-4);
+    height: 268px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  @media (min-width: 640px) {
+    .tr-carousel__info {
+      height: 224px;
+      padding: var(--tr-space-4) var(--tr-space-6);
+    }
   }
 
   .tr-carousel__info-head {
@@ -171,6 +181,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--tr-space-2);
+    flex-shrink: 0;
   }
 
   .tr-carousel__info-title {
@@ -194,6 +205,10 @@
     line-height: 1.5;
     color: var(--tr-text-2);
     max-width: 65ch;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
   }
 
   .tr-carousel__info-actions {
@@ -201,6 +216,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--tr-space-3);
+    margin-top: auto;
+    flex-shrink: 0;
   }
 
   .tr-carousel__info-actions .tr-btn {

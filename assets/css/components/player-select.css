@@ -75,7 +75,7 @@
   .tr-player-tile__card:focus-visible {
     border-color: var(--player-accent, var(--tr-accent));
     box-shadow:
-      var(--tr-px) var(--tr-px) 0 var(--tr-bg-deep),
+      0 6px 20px rgba(0, 0, 0, 0.28),
       0 0 0 1px var(--player-accent, var(--tr-accent));
   }
 
@@ -129,6 +129,7 @@
     margin-block: var(--tr-space-1);
     background: var(--tr-bg-deep);
     border: 2px solid var(--tr-border);
+    border-radius: 6px;
     overflow: hidden;
   }
 

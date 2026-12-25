@@ -14,6 +14,13 @@ import { play as playSfx } from '../core/sfx.js';
 const CAROUSEL_MAP = new WeakMap();
 const SCROLL_DEBOUNCE_MS = 120;
 const PROGRAMMATIC_SCROLL_LOCK_MS = 450;
+const MAX_HOOK_CHARS = 280;
+
+function clampHook(text) {
+  const clean = String(text || '').trim();
+  if (clean.length <= MAX_HOOK_CHARS) return clean;
+  return `${clean.slice(0, MAX_HOOK_CHARS - 1).trimEnd()}…`;
+}
 
 function isReducedMotion() {
   if (typeof document !== 'undefined' && document.documentElement?.dataset?.motion === 'reduced') {
@@ -253,7 +260,7 @@ export function initCarousel(rootEl) {
       titleEl.textContent = meta.title;
     }
     if (hookEl) {
-      hookEl.textContent = meta.hook;
+      hookEl.textContent = clampHook(meta.hook);
     }
 
     if (badgesEl) {
