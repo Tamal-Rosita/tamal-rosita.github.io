@@ -1,11 +1,19 @@
-- id: tiktok
-  name: TikTok
-  url: https://www.tiktok.com/@tamal.rosita
+- id: discord
+  name: Discord
+  url: https://discord.gg/5SpPfePuTS
+
+- id: itchio
+  name: itch.io
+  url: https://tamalrosita.itch.io
+
+- id: bluesky
+  name: Bluesky
+  url: https://bsky.app/profile/tamalrosita.bsky.social
 
 - id: instagram
   name: Instagram
   url: https://www.instagram.com/tamalrositagames/
 
-- id: itchio
-  name: itch.io
-  url: https://tamalrosita.itch.io
+- id: tiktok
+  name: TikTok
+  url: https://www.tiktok.com/@tamal.rosita

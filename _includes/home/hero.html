@@ -1,6 +1,12 @@
 {%- assign hero_lang = page.lang | default: 'en' -%}
 {%- assign i18n = site.data.i18n[hero_lang] | default: site.data.i18n.en -%}
+{%- assign ext_hint = i18n.common.external_hint | default: '(opens in new tab)' -%}
+{%- assign discord_social = site.data.socials | where: 'id', 'discord' | first -%}
 {%- assign itch_social = site.data.socials | where: 'id', 'itchio' | first -%}
+{%- assign bluesky_social = site.data.socials | where: 'id', 'bluesky' | first -%}
+{%- assign ig_social = site.data.socials | where: 'id', 'instagram' | first -%}
+{%- assign tiktok_social = site.data.socials | where: 'id', 'tiktok' | first -%}
+{%- assign discord_url = discord_social.url | default: 'https://discord.gg/5SpPfePuTS' -%}
 {%- assign itch_url = itch_social.url | default: 'https://tamalrosita.itch.io' -%}
 <section class="tr-hero" id="title-screen" aria-labelledby="hero-title">
   <div class="tr-hero__canvas" data-fx-canvas="hero" aria-hidden="true"></div>
@@ -22,6 +28,13 @@
   </picture>
 
   <div class="tr-hero__steam" aria-hidden="true"></div>
+
+  <div class="tr-hero__frame" aria-hidden="true">
+    <span class="tr-hero__corner tr-hero__corner--tl"></span>
+    <span class="tr-hero__corner tr-hero__corner--tr"></span>
+    <span class="tr-hero__corner tr-hero__corner--bl"></span>
+    <span class="tr-hero__corner tr-hero__corner--br"></span>
+  </div>
 
   <button type="button"
           class="tr-hero__mascot-hit js-only"
@@ -53,28 +66,106 @@
     <p class="tr-hero__tagline">{{ i18n.home.hero.tagline }}</p>
     <p class="tr-hero__sub">{{ i18n.home.hero.sub }}</p>
 
-    <div class="tr-hero__socials-wrap">
-      <p class="tr-hero__socials-label">{{ i18n.home.social_heading | default: 'Find Us' }}</p>
-      <ul class="tr-hero__socials" aria-label="{{ i18n.nav.footer.socials_label | default: 'Social links' }}">
-        {% include components/outbound-cta.html platform="all" placement="hero" variant="secondary" list_items=true class="tr-hero__social" %}
-      </ul>
-    </div>
+    <div class="tr-hero__deck">
+      <div class="tr-hero__keys">
+        <a href="{{ discord_url | escape }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="tr-arcade-key tr-arcade-key--discord"
+           data-outbound="discord"
+           data-outbound-placement="hero"
+           data-sfx="select">
+          <span class="tr-arcade-key__socket" aria-hidden="true">
+            {% include components/icon.html name="discord" %}
+          </span>
+          <span class="tr-arcade-key__copy">
+            <span class="tr-arcade-key__title">{{ i18n.home.hero.cta_discord | default: 'Join Discord' }}</span>
+            <span class="tr-arcade-key__meta">
+              <span class="tr-arcade-key__led" aria-hidden="true"></span>
+              <span>{{ i18n.home.hero.cta_discord_sub | default: 'Community hub' }}</span>
+            </span>
+          </span>
+          <span class="tr-arcade-key__arrow" aria-hidden="true">↗</span>
+          <span class="tr-sr-only"> {{ ext_hint }}</span>
+        </a>
 
-    <div class="tr-hero__actions">
-      <a href="{{ itch_url }}"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="tr-btn tr-btn--primary tr-hero__itch"
-         data-outbound="itch"
-         data-outbound-placement="hero"
-         data-sfx="select">
-        <span>{{ i18n.home.hero.cta_itch }}</span>
-        <span aria-hidden="true">↗</span>
-        <span class="tr-sr-only"> {{ i18n.common.external_hint | default: '(opens in new tab)' }}</span>
+        <a href="{{ itch_url | escape }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="tr-arcade-key tr-arcade-key--itch"
+           data-outbound="itch"
+           data-outbound-placement="hero"
+           data-sfx="select">
+          <span class="tr-arcade-key__socket" aria-hidden="true">
+            {% include components/icon.html name="itchio" %}
+          </span>
+          <span class="tr-arcade-key__copy">
+            <span class="tr-arcade-key__title">{{ i18n.home.hero.cta_itch | default: 'Play on itch.io' }}</span>
+            <span class="tr-arcade-key__meta">
+              <span>{{ i18n.home.hero.cta_itch_sub | default: '15 indie games' }}</span>
+            </span>
+          </span>
+          <span class="tr-arcade-key__arrow" aria-hidden="true">↗</span>
+          <span class="tr-sr-only"> {{ ext_hint }}</span>
+        </a>
+      </div>
+
+      <div class="tr-hero__rail" role="group" aria-label="{{ i18n.home.social_heading | default: 'Find Us' }}">
+        <span class="tr-hero__rail-screw" aria-hidden="true"></span>
+        <ul class="tr-hero__rail-list">
+          {% if bluesky_social %}
+          <li>
+            <a href="{{ bluesky_social.url | escape }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="tr-rail-chip tr-rail-chip--bluesky"
+               data-outbound="bluesky"
+               data-outbound-placement="hero"
+               data-sfx="select">
+              {% include components/icon.html name="bluesky" %}
+              <span>Bluesky</span>
+              <span class="tr-sr-only"> {{ ext_hint }}</span>
+            </a>
+          </li>
+          {% endif %}
+          {% if ig_social %}
+          <li>
+            <a href="{{ ig_social.url | escape }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="tr-rail-chip tr-rail-chip--instagram"
+               data-outbound="instagram"
+               data-outbound-placement="hero"
+               data-sfx="select">
+              {% include components/icon.html name="instagram" %}
+              <span>Instagram</span>
+              <span class="tr-sr-only"> {{ ext_hint }}</span>
+            </a>
+          </li>
+          {% endif %}
+          {% if tiktok_social %}
+          <li>
+            <a href="{{ tiktok_social.url | escape }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="tr-rail-chip tr-rail-chip--tiktok"
+               data-outbound="tiktok"
+               data-outbound-placement="hero"
+               data-sfx="select">
+              {% include components/icon.html name="tiktok" %}
+              <span>TikTok</span>
+              <span class="tr-sr-only"> {{ ext_hint }}</span>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+        <span class="tr-hero__rail-screw" aria-hidden="true"></span>
+      </div>
+
+      <a href="#games" class="tr-hero__jump" data-sfx="select">
+        <span class="tr-hero__jump-arrow" aria-hidden="true">{% include components/icon.html name="chevron-down" %}</span>
+        <span>{{ i18n.home.hero.cta_start | default: 'Featured Cartridges' }}</span>
       </a>
-      <a href="#games"
-         class="tr-btn tr-btn--secondary tr-hero__start"
-         data-sfx="select">{{ i18n.home.hero.cta_start }}</a>
     </div>
   </div>
 </section>

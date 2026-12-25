@@ -65,8 +65,11 @@ home:
   hero:
     tagline: "Experimental Games for Weird Souls."
     sub: "Arcade-style & Game Boy games made in Mexico. Now running on our own consoles and handhelds."
-    cta_start: "▶ START"
+    cta_start: "Featured Cartridges"
     cta_itch: "Play on itch.io"
+    cta_itch_sub: "15 indie games"
+    cta_discord: "Join Discord"
+    cta_discord_sub: "Community hub"
     press_key: "Press any key or tap to continue"
     mascot_boop: "Boop the tamal mascot"
   games:

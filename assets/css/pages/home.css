@@ -254,6 +254,34 @@
     z-index: 2;
   }
 
+  /* Subtle arcade monitor corner brackets framing the title screen */
+  .tr-hero__frame {
+    position: absolute;
+    inset: clamp(0.75rem, 2.5vw, 1.5rem);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .tr-hero__corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: color-mix(in srgb, var(--tr-border) 68%, var(--tr-accent) 32%);
+    border-style: solid;
+    border-width: 0;
+  }
+
+  .tr-hero__corner--tl { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; }
+  .tr-hero__corner--tr { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; }
+  .tr-hero__corner--bl { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; }
+  .tr-hero__corner--br { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; }
+
+  @media (max-width: 767px) {
+    .tr-hero__frame {
+      display: none;
+    }
+  }
+
   .tr-hero__mascot-hit {
     position: absolute;
     left: 50%;
@@ -335,137 +363,403 @@
     margin: 0;
     font-family: var(--tr-font-body);
     font-size: max(1rem, var(--tr-text-md));
-    line-height: 1.55;
+    line-height: 1.5;
     color: var(--tr-text-2);
-    max-width: 48ch;
+    max-width: 46ch;
+    text-shadow: 0 1px 2px var(--tr-bg-deep);
   }
 
-  .tr-hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: var(--tr-space-3);
-    margin-top: var(--tr-space-1);
-  }
-
-  .tr-hero__socials-wrap {
+  /* ── Hero Arcade Command Deck (Discord + itch.io + Social Rail) ─────── */
+  .tr-hero__deck {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--tr-space-2);
-    width: 100%;
+    gap: 1.15rem;
+    width: min(100%, 34rem);
     margin-top: var(--tr-space-2);
   }
 
-  .tr-hero__socials-label {
-    margin: 0;
-    font-family: var(--tr-font-label);
-    font-size: var(--tr-text-xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--tr-text-2);
-    text-shadow: 1px 1px 0 var(--tr-bg-deep);
+  .tr-hero__keys {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--tr-space-3);
+    width: 100%;
   }
 
-  .tr-hero__socials {
-    display: flex;
-    flex-wrap: wrap;
+  .tr-arcade-key {
+    --key-bg: var(--tr-accent);
+    --key-bg-hover: var(--tr-accent-hi);
+    --key-fg: var(--tr-on-accent);
+    --key-hi: var(--tr-bevel-hi);
+    --key-base: var(--tr-accent-press);
+    --key-border: var(--tr-bg-deep);
+    --key-socket: color-mix(in srgb, var(--key-base) 72%, transparent);
+    --key-glow: color-mix(in srgb, var(--key-bg) 34%, transparent);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--tr-space-3);
+    min-height: 60px;
+    padding: 0.65rem 0.9rem;
+    text-align: left;
+    text-decoration: none;
+    background: var(--key-bg);
+    color: var(--key-fg);
+    border: 2px solid var(--key-border);
+    box-shadow:
+      inset 0 3px 0 var(--key-hi),
+      inset 2px 0 0 color-mix(in srgb, var(--key-hi) 45%, transparent),
+      inset -2px 0 0 color-mix(in srgb, var(--key-base) 55%, transparent),
+      inset 0 -3px 0 var(--key-base),
+      0 6px 0 var(--key-base),
+      0 8px 0 var(--key-border),
+      0 12px 24px var(--key-glow);
+    transition:
+      transform var(--tr-dur-fast) var(--tr-ease-step),
+      box-shadow var(--tr-dur-fast) var(--tr-ease-step),
+      background-color var(--tr-dur-fast) var(--tr-ease-step);
+  }
+
+  .tr-arcade-key:hover {
+    background: var(--key-bg-hover);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 3px 0 var(--key-hi),
+      inset 2px 0 0 color-mix(in srgb, var(--key-hi) 55%, transparent),
+      inset -2px 0 0 color-mix(in srgb, var(--key-base) 55%, transparent),
+      inset 0 -3px 0 var(--key-base),
+      0 7px 0 var(--key-base),
+      0 9px 0 var(--key-border),
+      0 14px 28px var(--key-glow);
+  }
+
+  .tr-arcade-key:active {
+    transform: translateY(4px);
+    box-shadow:
+      inset 0 2px 0 var(--key-base),
+      inset 0 -2px 0 color-mix(in srgb, var(--key-hi) 50%, transparent),
+      0 2px 0 var(--key-base),
+      0 4px 0 var(--key-border);
+  }
+
+  .tr-arcade-key:focus-visible {
+    outline: 3px solid var(--tr-focus);
+    outline-offset: 4px;
+  }
+
+  /* Special Discord Community Keycap — harmonized with Night / Day / DMG */
+  .tr-arcade-key--discord {
+    --key-bg: #4752C4;
+    --key-bg-hover: #5360DC;
+    --key-fg: #FEFEFC;
+    --key-hi: #838EFF;
+    --key-base: #262E82;
+    --key-border: #120B24;
+    --key-socket: rgba(18, 11, 36, 0.34);
+    --key-glow: rgba(88, 101, 242, 0.42);
+  }
+
+  html[data-theme="day"] .tr-arcade-key--discord {
+    --key-bg: #3D47B5;
+    --key-bg-hover: #4954CC;
+    --key-fg: #FEFEFC;
+    --key-hi: #7D88F5;
+    --key-base: #22286E;
+    --key-border: #1C0D2F;
+    --key-glow: rgba(61, 71, 181, 0.22);
+  }
+
+  html[data-theme="dmg"] .tr-arcade-key--discord {
+    --key-bg: #9BBC0F;
+    --key-bg-hover: #8BAC0F;
+    --key-fg: #0F380F;
+    --key-hi: #9BBC0F;
+    --key-base: #306230;
+    --key-border: #0F380F;
+    --key-socket: rgba(15, 56, 15, 0.16);
+    --key-glow: transparent;
+  }
+
+  html[data-theme="dmg"] .tr-arcade-key--itch {
+    --key-bg: #8BAC0F;
+    --key-bg-hover: #9BBC0F;
+    --key-fg: #0F380F;
+    --key-hi: #9BBC0F;
+    --key-base: #306230;
+    --key-border: #0F380F;
+    --key-socket: rgba(15, 56, 15, 0.16);
+    --key-glow: transparent;
+  }
+
+  .tr-arcade-key__socket {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: var(--key-socket);
+    border: 2px solid color-mix(in srgb, var(--key-border) 55%, transparent);
+    box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.25);
+    --tr-icon-size: 1.35rem;
+  }
+
+  .tr-arcade-key__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .tr-arcade-key__title {
+    font-family: var(--tr-font-ui);
+    font-size: clamp(1.125rem, 2.2vw, 1.35rem);
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .tr-arcade-key__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--tr-font-label);
+    font-size: 0.5625rem;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+
+  .tr-arcade-key__led {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #6EE7B7;
+    box-shadow: 0 0 6px #6EE7B7;
+    flex-shrink: 0;
+  }
+
+  html[data-theme="dmg"] .tr-arcade-key__led {
+    background: #0F380F;
+    box-shadow: none;
+  }
+
+  html[data-motion="full"] .tr-arcade-key__led {
+    animation: tr-blink 2s steps(2, end) infinite;
+  }
+
+  .tr-arcade-key__arrow {
+    font-family: var(--tr-font-ui);
+    font-size: 1.15rem;
+    line-height: 1;
+    opacity: 0.85;
+  }
+
+  /* Recessed Hardware Social Rail (Bluesky · Instagram · TikTok) */
+  .tr-hero__rail {
+    display: flex;
+    align-items: center;
+    gap: var(--tr-space-2);
+    width: 100%;
+    padding: 0.35rem 0.5rem;
+    background: color-mix(in srgb, var(--tr-bg-deep) 88%, transparent);
+    border: 2px solid var(--tr-border);
+    box-shadow:
+      inset 0 3px 0 rgba(0, 0, 0, 0.42),
+      0 3px 0 var(--tr-bg-deep);
+  }
+
+  html[data-theme="day"] .tr-hero__rail {
+    background: color-mix(in srgb, var(--tr-surface) 92%, transparent);
+    box-shadow:
+      inset 0 2px 0 rgba(42, 26, 51, 0.14),
+      0 3px 0 var(--tr-bg-deep);
+  }
+
+  .tr-hero__rail-screw {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    background: var(--tr-border);
+    box-shadow: inset 1px 1px 0 var(--tr-bg-deep);
+  }
+
+  .tr-hero__rail-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--tr-space-2);
     list-style: none;
     margin: 0;
     padding: 0;
-    width: 100%;
+    flex: 1 1 auto;
   }
 
-  .tr-hero__socials li {
+  .tr-hero__rail-list li {
     display: flex;
   }
 
-  .tr-hero__social {
-    min-width: 48px;
-    min-height: 48px;
-    padding-inline: var(--tr-space-4);
-    background: color-mix(in srgb, var(--tr-surface) 92%, transparent);
-    border-color: var(--tr-accent);
-  }
-
-  @media (max-width: 479px) {
-    .tr-hero__socials {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--tr-space-2);
-    }
-
-    .tr-hero__social {
-      width: 100%;
-      padding-inline: var(--tr-space-2);
-      font-size: var(--tr-text-sm);
-    }
-
-    .tr-hero__social .tr-outbound-cta__arrow {
-      display: none;
-    }
-
-    .tr-hero__actions {
-      width: 100%;
-      flex-direction: column;
-    }
-
-    .tr-hero__actions .tr-btn {
-      width: 100%;
-    }
-  }
-
-  .tr-hero__actions .tr-btn {
-    min-width: 44px;
-    min-height: 44px;
-  }
-
-  .tr-hero__hint {
-    margin-top: var(--tr-space-1);
-  }
-
-  .tr-hero__hint-btn {
+  .tr-rail-chip {
+    --chip-accent: var(--tr-accent);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--tr-space-2);
-    min-width: 44px;
+    gap: 0.45rem;
+    width: 100%;
     min-height: 44px;
-    padding: var(--tr-space-2) var(--tr-space-3);
-    border: 0;
-    background: transparent;
-    color: var(--tr-text-2);
+    padding: 0.35rem 0.5rem;
     font-family: var(--tr-font-ui);
     font-size: var(--tr-text-md);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    cursor: pointer;
-  }
-
-  .tr-hero__hint-btn:hover,
-  .tr-hero__hint-btn:focus-visible {
+    text-decoration: none;
     color: var(--tr-text);
+    background: color-mix(in srgb, var(--tr-surface) 78%, transparent);
+    border: 2px solid transparent;
+    border-bottom-color: color-mix(in srgb, var(--tr-border) 85%, transparent);
+    transition:
+      background-color var(--tr-dur-fast) var(--tr-ease-step),
+      border-color var(--tr-dur-fast) var(--tr-ease-step),
+      color var(--tr-dur-fast) var(--tr-ease-step),
+      transform var(--tr-dur-fast) var(--tr-ease-step);
+    --tr-icon-size: 1.05rem;
   }
 
-  .tr-hero__hint-btn:focus-visible {
+  .tr-rail-chip--bluesky { --chip-accent: #60B5FF; }
+  .tr-rail-chip--instagram { --chip-accent: var(--tr-accent); }
+  .tr-rail-chip--tiktok { --chip-accent: var(--tr-info); }
+
+  html[data-theme="dmg"] .tr-rail-chip,
+  html[data-theme="day"] .tr-rail-chip {
+    --chip-accent: var(--tr-accent);
+  }
+
+  .tr-rail-chip:hover {
+    background: var(--tr-surface);
+    border-color: var(--chip-accent);
+    border-bottom-width: 3px;
+    transform: translateY(-1px);
+  }
+
+  .tr-rail-chip:hover .tr-icon {
+    background-color: var(--chip-accent);
+  }
+
+  .tr-rail-chip:active {
+    transform: translateY(1px);
+  }
+
+  .tr-rail-chip:focus-visible {
     outline: 2px solid var(--tr-focus);
     outline-offset: 2px;
   }
 
-  @media (pointer: coarse) {
-    .tr-hero__actions .tr-btn,
-    .tr-hero__hint-btn {
-      min-width: 48px;
-      min-height: 48px;
+  /* Compact downward jump cue to Featured Cartridges */
+  .tr-hero__jump {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tr-space-2);
+    min-height: 44px;
+    padding: var(--tr-space-1) var(--tr-space-3);
+    font-family: var(--tr-font-label);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--tr-text-2);
+    text-shadow: 1px 1px 0 var(--tr-bg-deep);
+  }
+
+  .tr-hero__jump:hover,
+  .tr-hero__jump:focus-visible {
+    color: var(--tr-text);
+  }
+
+  .tr-hero__jump:focus-visible {
+    outline: 2px solid var(--tr-focus);
+    outline-offset: 2px;
+  }
+
+  .tr-hero__jump-arrow {
+    display: inline-flex;
+    align-items: center;
+    --tr-icon-size: 0.85rem;
+  }
+
+  html[data-motion="full"] .tr-hero__jump-arrow {
+    animation: tr-blink 1.6s steps(2, end) infinite;
+  }
+
+  @media (max-width: 559px) {
+    .tr-hero__keys {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .tr-arcade-key {
+      min-height: 54px;
+      padding: 0.55rem 0.85rem;
+    }
+
+    .tr-hero__rail-screw {
+      display: none;
+    }
+
+    .tr-rail-chip {
+      font-size: var(--tr-text-sm);
+      gap: 0.3rem;
+      padding-inline: 0.25rem;
+      --tr-icon-size: 0.95rem;
     }
   }
 
-  html[data-motion="full"] .tr-hero__hint-arrow {
-    animation: tr-blink 1.2s steps(2, end) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    .tr-arcade-key:hover,
+    .tr-arcade-key:active,
+    .tr-rail-chip:hover,
+    .tr-rail-chip:active {
+      transform: none;
+    }
+
+    .tr-arcade-key__led,
+    .tr-hero__jump-arrow {
+      animation: none !important;
+    }
+  }
+
+  html[data-motion="reduced"] .tr-arcade-key:hover,
+  html[data-motion="reduced"] .tr-arcade-key:active,
+  html[data-motion="reduced"] .tr-rail-chip:hover,
+  html[data-motion="reduced"] .tr-rail-chip:active {
+    transform: none;
+  }
+
+  html[data-motion="reduced"] .tr-arcade-key__led,
+  html[data-motion="reduced"] .tr-hero__jump-arrow {
+    animation: none !important;
+  }
+
+  @media (forced-colors: active) {
+    .tr-arcade-key,
+    .tr-rail-chip {
+      background: ButtonFace;
+      color: ButtonText;
+      border: 2px solid ButtonText;
+      box-shadow: none;
+    }
+
+    .tr-hero__rail {
+      background: Canvas;
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+
+    .tr-arcade-key .tr-icon,
+    .tr-rail-chip .tr-icon {
+      background-color: ButtonText;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

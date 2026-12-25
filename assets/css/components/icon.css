@@ -39,6 +39,8 @@
   .tr-icon--controller { --icon: url('../../img/ui/icons/controller.svg'); }
   .tr-icon--keyboard { --icon: url('../../img/ui/icons/keyboard.svg'); }
   .tr-icon--touch { --icon: url('../../img/ui/icons/touch.svg'); }
+  .tr-icon--discord { --icon: url('../../img/ui/icons/discord.svg'); }
+  .tr-icon--bluesky { --icon: url('../../img/ui/icons/bluesky.svg'); }
   .tr-icon--itchio { --icon: url('../../img/ui/icons/itchio.svg'); }
   .tr-icon--instagram { --icon: url('../../img/ui/icons/instagram.svg'); }
   .tr-icon--tiktok { --icon: url('../../img/ui/icons/tiktok.svg'); }

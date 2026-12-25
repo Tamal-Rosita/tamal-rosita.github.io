@@ -65,8 +65,11 @@ home:
   hero:
     tagline: "Juegos Experimentales para Almas Raras."
     sub: "Juegos arcade y de Game Boy hechos en México. Ahora corriendo en nuestras propias consolas y portátiles."
-    cta_start: "▶ INICIAR"
+    cta_start: "Cartuchos destacados"
     cta_itch: "Jugar en itch.io"
+    cta_itch_sub: "15 juegos indie"
+    cta_discord: "Únete a Discord"
+    cta_discord_sub: "Comunidad"
     press_key: "Presiona cualquier tecla o toca para seguir"
     mascot_boop: "Toca al tamalito"
   games:
