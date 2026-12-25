@@ -17,20 +17,54 @@ page_css: game
   {%- assign details_heading = g_i18n.details_heading | default: 'Detalles' -%}
   {%- assign share_aria = g_i18n.share_btn | default: 'Compartir juego' -%}
   {%- assign gallery_aria = 'Galería de capturas' -%}
+  {%- assign gallery_prev_aria = g_i18n.lightbox_prev | default: 'Captura anterior' -%}
+  {%- assign gallery_next_aria = g_i18n.lightbox_next | default: 'Siguiente captura' -%}
+  {%- assign gallery_expand_aria = g_i18n.gallery_expand | default: 'Ver en pantalla completa' -%}
 {%- else -%}
   {%- assign breadcrumb_label = 'Breadcrumb' -%}
   {%- assign about_heading = g_i18n.about_heading | default: 'About This Game' -%}
   {%- assign details_heading = g_i18n.details_heading | default: 'Game Details' -%}
   {%- assign share_aria = g_i18n.share_btn | default: 'Share game' -%}
   {%- assign gallery_aria = 'Screenshot gallery' -%}
+  {%- assign gallery_prev_aria = g_i18n.lightbox_prev | default: 'Previous screenshot' -%}
+  {%- assign gallery_next_aria = g_i18n.lightbox_next | default: 'Next screenshot' -%}
+  {%- assign gallery_expand_aria = g_i18n.gallery_expand | default: 'View full screen' -%}
 {%- endif -%}
 
+{%- assign gif_badge_text = g_i18n.gif_badge | default: 'GIF' -%}
 {%- assign has_shots = false -%}
 {%- if page.screenshots and page.screenshots.size > 0 -%}
   {%- assign has_shots = true -%}
 {%- endif -%}
 
 {%- assign cover_url = page.cover | default: '/assets/img/covers/placeholder-cover.webp' | relative_url -%}
+
+{%- comment -%} Non-circular linear catalog pool (1 .. N, strict start & end) {%- endcomment -%}
+{%- assign pager_pool = site.projects | where: "lang", lang | where_exp: "g", "g.hidden != true" | sort: "order" -%}
+{%- assign catalog_total = pager_pool.size -%}
+{%- assign current_idx = nil -%}
+{%- for g in pager_pool -%}
+  {%- if g.ref == page.ref -%}
+    {%- assign current_idx = forloop.index0 -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign prev_game = nil -%}
+{%- assign next_game = nil -%}
+{%- assign catalog_pos = 1 -%}
+{%- if current_idx != nil -%}
+  {%- assign catalog_pos = current_idx | plus: 1 -%}
+  {%- assign last_idx = catalog_total | minus: 1 -%}
+  {%- if current_idx > 0 -%}
+    {%- assign prev_idx = current_idx | minus: 1 -%}
+    {%- assign prev_game = pager_pool[prev_idx] -%}
+  {%- endif -%}
+  {%- if current_idx < last_idx -%}
+    {%- assign next_idx = current_idx | plus: 1 -%}
+    {%- assign next_game = pager_pool[next_idx] -%}
+  {%- endif -%}
+{%- endif -%}
 
 {%- comment -%} Prepare clean detail values {%- endcomment -%}
 {%- assign spec_platforms = '' -%}
@@ -104,7 +138,7 @@ page_css: game
 {%- endif -%}
 
 <div class="tr-game-page" data-game-page data-slug="{{ page.ref }}" data-game-slug="{{ page.ref }}">
-  {%- comment -%} 1. STOREFRONT HERO (Nintendo eShop / Steam inspired) {%- endcomment -%}
+  {%- comment -%} 1. STOREFRONT HERO (Steam / Epic / Nintendo eShop / App Store style) {%- endcomment -%}
   <section class="tr-game-hero" aria-labelledby="tr-game-title" style="--tr-game-backdrop: url('{{ cover_url }}');">
     <div class="tr-game-hero__scrim" aria-hidden="true"></div>
     <div class="tr-container tr-game-hero__inner">
@@ -115,40 +149,88 @@ page_css: game
       </nav>
 
       <div class="tr-game-store-grid">
-        {%- comment -%} Left: Visual Media Showcase (Screenshots or Cover Art) {%- endcomment -%}
-        <div class="tr-game-media-stage">
+        {%- comment -%} Left: Normalized Fixed-Aspect Interactive Gallery (zero button shift) {%- endcomment -%}
+        <div class="tr-game-media-stage"{% if has_shots %} data-game-gallery{% endif %}>
           {%- if has_shots -%}
             {%- assign first_shot = page.screenshots | first -%}
-            <a
-              href="{{ first_shot.src | relative_url }}"
-              class="tr-game-stage-main"
-              data-lightbox-trigger
-              data-index="0"
-              data-src="{{ first_shot.src | relative_url }}"
-              data-alt="{{ first_shot.alt | escape }}"
-              data-pixel="{{ first_shot.pixel | default: false }}"
-            >
-              <img
-                class="{% if first_shot.pixel %}tr-pixel{% endif %}"
-                src="{{ first_shot.src | relative_url }}"
-                alt="{{ first_shot.alt | escape }}"
-                {% if first_shot.width %}width="{{ first_shot.width }}" height="{{ first_shot.height }}"{% endif %}
-                fetchpriority="high"
-                decoding="sync"
-              />
-            </a>
+            {%- assign first_is_gif = false -%}
+            {%- if first_shot.animated == true or first_shot.src contains '.gif' -%}
+              {%- assign first_is_gif = true -%}
+            {%- endif -%}
+            <div class="tr-game-stage-viewport" data-gallery-viewport>
+              <a
+                href="{{ first_shot.src | relative_url }}"
+                class="tr-game-stage-main"
+                data-gallery-main
+                data-gallery-open
+                aria-label="{{ gallery_expand_aria | escape }}"
+              >
+                <img
+                  data-gallery-img
+                  class="{% if first_shot.pixel %}tr-pixel{% endif %}"
+                  src="{{ first_shot.src | relative_url }}"
+                  alt="{{ first_shot.alt | escape }}"
+                  {% if first_shot.width %}width="{{ first_shot.width }}" height="{{ first_shot.height }}"{% endif %}
+                  fetchpriority="high"
+                  decoding="sync"
+                />
+              </a>
+
+              {%- if page.screenshots.size > 1 -%}
+                <button
+                  type="button"
+                  class="tr-game-stage-nav tr-game-stage-nav--prev js-only"
+                  data-gallery-prev
+                  disabled
+                  aria-label="{{ gallery_prev_aria | escape }}"
+                >
+                  <span aria-hidden="true">◀</span>
+                </button>
+                <button
+                  type="button"
+                  class="tr-game-stage-nav tr-game-stage-nav--next js-only"
+                  data-gallery-next
+                  aria-label="{{ gallery_next_aria | escape }}"
+                >
+                  <span aria-hidden="true">▶</span>
+                </button>
+              {%- endif -%}
+
+              <button
+                type="button"
+                class="tr-game-stage-expand js-only"
+                data-gallery-expand
+                data-gallery-open
+                aria-label="{{ gallery_expand_aria | escape }}"
+                title="{{ gallery_expand_aria | escape }}"
+              >
+                {% include components/icon.html name="search" %}
+              </button>
+
+              <div class="tr-game-stage-hud" aria-hidden="true">
+                <span class="tr-game-stage-gif" data-gallery-gif-badge{% unless first_is_gif %} hidden{% endunless %}>{{ gif_badge_text }}</span>
+                <span class="tr-game-stage-count" data-gallery-counter>1 / {{ page.screenshots.size }}</span>
+              </div>
+            </div>
 
             <ul class="tr-game-thumbs" aria-label="{{ gallery_aria }}">
               {%- for shot in page.screenshots -%}
+                {%- assign shot_is_gif = false -%}
+                {%- if shot.animated == true or shot.src contains '.gif' -%}
+                  {%- assign shot_is_gif = true -%}
+                {%- endif -%}
                 <li>
                   <a
                     href="{{ shot.src | relative_url }}"
-                    class="tr-game-thumb{% if forloop.first %} is-primary{% endif %}"
+                    class="tr-game-thumb{% if forloop.first %} is-active{% endif %}"
+                    {% if forloop.first %}aria-current="true"{% endif %}
+                    data-gallery-thumb
                     data-lightbox-trigger
                     data-index="{{ forloop.index0 }}"
                     data-src="{{ shot.src | relative_url }}"
                     data-alt="{{ shot.alt | escape }}"
                     data-pixel="{{ shot.pixel | default: false }}"
+                    data-animated="{{ shot_is_gif }}"
                   >
                     <img
                       class="{% if shot.pixel %}tr-pixel{% endif %}"
@@ -158,6 +240,9 @@ page_css: game
                       loading="lazy"
                       decoding="async"
                     />
+                    {%- if shot_is_gif -%}
+                      <span class="tr-game-thumb__gif" aria-hidden="true">{{ gif_badge_text }}</span>
+                    {%- endif -%}
                   </a>
                 </li>
               {%- endfor -%}
@@ -176,7 +261,7 @@ page_css: game
           {%- endif -%}
         </div>
 
-        {%- comment -%} Right: Storefront Info, Top-Right Share Icon & Big itch.io CTA {%- endcomment -%}
+        {%- comment -%} Right: Storefront Info, Top-Right Share Icon, Big itch.io CTA & Quickfacts {%- endcomment -%}
         <div class="tr-game-buybox">
           <div class="tr-game-title-row">
             <h1 class="tr-game-hero__title" id="tr-game-title">{{ page.title }}</h1>
@@ -303,22 +388,71 @@ page_css: game
     </div>
   </section>
 
-  {%- comment -%} 2. MAIN CONTENT SPLIT: Story Focus (Left) + Clean Details & Credits Sidebar (Right) {%- endcomment -%}
+  {%- comment -%} 2. NON-CIRCULAR CATALOG NAVIGATOR BAR (Directly below Hero/Quickfacts & above Overview) {%- endcomment -%}
+  {%- if catalog_total > 1 -%}
+    <nav class="tr-container tr-catalog-nav-wrap" aria-label="{{ g_i18n.pager_label | default: 'Game catalog navigation' | escape }}">
+      <div class="tr-catalog-bar">
+        {%- if prev_game -%}
+          <a class="tr-catalog-btn tr-catalog-btn--prev" href="{{ prev_game.url | relative_url }}" data-sfx="select">
+            <span class="tr-catalog-btn__arrow" aria-hidden="true">←</span>
+            <img
+              class="tr-catalog-btn__thumb{% if prev_game.cover_pixel %} tr-pixel{% endif %}"
+              src="{{ prev_game.cover | relative_url }}"
+              width="40"
+              height="36"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="tr-catalog-btn__copy">
+              <span class="tr-catalog-btn__dir">{{ g_i18n.prev_cart | default: 'Previous game' }}</span>
+              <span class="tr-catalog-btn__title">{{ prev_game.title }}</span>
+            </span>
+          </a>
+        {%- else -%}
+          <div class="tr-catalog-btn tr-catalog-btn--bound" aria-disabled="true">
+            <span class="tr-catalog-btn__bound-label">{{ g_i18n.catalog_start | default: 'First game' }}</span>
+          </div>
+        {%- endif -%}
+
+        <a class="tr-catalog-index" href="{{ lib_url | relative_url }}" data-sfx="select">
+          {% include components/icon.html name="games" %}
+          <span class="tr-catalog-index__pos">{{ catalog_pos }} / {{ catalog_total }}</span>
+          <span class="tr-catalog-index__all">{{ g_i18n.catalog_all | default: 'All Games' }}</span>
+        </a>
+
+        {%- if next_game -%}
+          <a class="tr-catalog-btn tr-catalog-btn--next" href="{{ next_game.url | relative_url }}" data-sfx="select">
+            <span class="tr-catalog-btn__copy">
+              <span class="tr-catalog-btn__dir">{{ g_i18n.next_cart | default: 'Next game' }}</span>
+              <span class="tr-catalog-btn__title">{{ next_game.title }}</span>
+            </span>
+            <img
+              class="tr-catalog-btn__thumb{% if next_game.cover_pixel %} tr-pixel{% endif %}"
+              src="{{ next_game.cover | relative_url }}"
+              width="40"
+              height="36"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="tr-catalog-btn__arrow" aria-hidden="true">→</span>
+          </a>
+        {%- else -%}
+          <div class="tr-catalog-btn tr-catalog-btn--bound tr-catalog-btn--bound-end" aria-disabled="true">
+            <span class="tr-catalog-btn__bound-label">{{ g_i18n.catalog_end | default: 'Last game' }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+    </nav>
+  {%- endif -%}
+
+  {%- comment -%} 3. MAIN CONTENT SPLIT: Story Focus (Left) + Sticky Details Card (Right) {%- endcomment -%}
   {%- assign show_more_soon = false -%}
   {%- if page.more_soon == true -%}
     {%- assign show_more_soon = true -%}
   {%- elsif page.more_soon != false and has_shots == false -%}
     {%- assign show_more_soon = true -%}
-  {%- endif -%}
-
-  {%- assign has_credits = false -%}
-  {%- if page.credits and page.credits.size > 0 -%}
-    {%- assign has_credits = true -%}
-  {%- endif -%}
-  {%- assign license_str = page.license | append: '' | strip -%}
-  {%- assign has_license = false -%}
-  {%- if license_str != '' and license_str != 'TBD-owner' -%}
-    {%- assign has_license = true -%}
   {%- endif -%}
 
   <section class="tr-container tr-game-main-section" aria-labelledby="tr-game-about-head">
@@ -369,67 +503,11 @@ page_css: game
             </div>
           </dl>
         </div>
-
-        {%- if has_credits or has_license -%}
-          <div class="tr-game-info-card">
-            <h2 class="tr-game-info-card__title" id="tr-game-credits-head">{{ g_i18n.credits_heading | default: 'Credits' }}</h2>
-            {%- if has_credits -%}
-              <ul class="tr-credits-list">
-                {%- for credit in page.credits -%}
-                  <li class="tr-credits-list__item">
-                    <span class="tr-credits-list__role">{{ credit.role }}</span>
-                    <span class="tr-credits-list__name">
-                      {%- if credit.url and credit.url != '' -%}
-                        <a href="{{ credit.url }}" target="_blank" rel="noopener noreferrer">
-                          {{ credit.name }}<span class="tr-sr-only"> {{ ext_hint }}</span>
-                        </a>
-                      {%- else -%}
-                        {{ credit.name }}
-                      {%- endif -%}
-                    </span>
-                  </li>
-                {%- endfor -%}
-              </ul>
-            {%- endif -%}
-
-            {%- if has_license -%}
-              <p class="tr-game-license">{{ page.license }}</p>
-            {%- endif -%}
-          </div>
-        {%- endif -%}
       </aside>
     </div>
   </section>
 
-  {%- comment -%} 3. COMPACT MORE GAMES STRIP + PREV / NEXT NAV {%- endcomment -%}
-  {%- assign pager_pool = site.projects | where: "lang", lang | where_exp: "g", "g.hidden != true" | sort: "order" -%}
-  {%- assign current_idx = nil -%}
-  {%- for g in pager_pool -%}
-    {%- if g.ref == page.ref -%}
-      {%- assign current_idx = forloop.index0 -%}
-      {%- break -%}
-    {%- endif -%}
-  {%- endfor -%}
-
-  {%- assign prev_game = nil -%}
-  {%- assign next_game = nil -%}
-  {%- if current_idx != nil and pager_pool.size > 1 -%}
-    {%- assign last_idx = pager_pool.size | minus: 1 -%}
-    {%- if current_idx > 0 -%}
-      {%- assign prev_idx = current_idx | minus: 1 -%}
-      {%- assign prev_game = pager_pool[prev_idx] -%}
-    {%- elsif pager_pool.size > 2 -%}
-      {%- assign prev_game = pager_pool[last_idx] -%}
-    {%- endif -%}
-
-    {%- if current_idx < last_idx -%}
-      {%- assign next_idx = current_idx | plus: 1 -%}
-      {%- assign next_game = pager_pool[next_idx] -%}
-    {%- elsif pager_pool.size > 2 -%}
-      {%- assign next_game = pager_pool[0] -%}
-    {%- endif -%}
-  {%- endif -%}
-
+  {%- comment -%} 4. COMPACT MORE GAMES STRIP {%- endcomment -%}
   {%- assign b3 = '' -%}
   {%- assign b2 = '' -%}
   {%- assign b1 = '' -%}
@@ -482,59 +560,76 @@ page_css: game
   {%- endfor -%}
   {%- assign related_refs = related_refs_str | split: '|' -%}
 
-  {%- if prev_game or next_game or related_count > 0 -%}
-    <section class="tr-container tr-game-footer-nav" aria-label="{{ g_i18n.pager_label | default: 'Game navigation' | escape }}">
-      {%- if related_count > 0 -%}
-        <div class="tr-more-games">
-          <h2 class="tr-more-games__heading" id="tr-game-related-head">{{ g_i18n.related_heading | default: 'More Games' }}</h2>
-          <ul class="tr-more-games__list">
-            {%- for rel_ref in related_refs -%}
-              {%- if rel_ref != '' -%}
-                {%- assign rel_game = pager_pool | where: "ref", rel_ref | first -%}
-                {%- if rel_game -%}
-                  <li>
-                    <a class="tr-more-game-chip" href="{{ rel_game.url | relative_url }}" data-sfx="select">
-                      <img
-                        class="tr-more-game-chip__thumb{% if rel_game.cover_pixel %} tr-pixel{% endif %}"
-                        src="{{ rel_game.cover | relative_url }}"
-                        width="56"
-                        height="50"
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span class="tr-more-game-chip__meta">
-                        <span class="tr-more-game-chip__title">{{ rel_game.title }}</span>
-                        <span class="tr-more-game-chip__sub">{{ rel_game.year }} · {{ rel_game.engine | split: ' ' | first }}</span>
-                      </span>
+  {%- if related_count > 0 -%}
+    <section class="tr-container tr-more-games-section" aria-labelledby="tr-game-related-head">
+      <h2 class="tr-more-games__heading" id="tr-game-related-head">{{ g_i18n.related_heading | default: 'More Games' }}</h2>
+      <ul class="tr-more-games__list">
+        {%- for rel_ref in related_refs -%}
+          {%- if rel_ref != '' -%}
+            {%- assign rel_game = pager_pool | where: "ref", rel_ref | first -%}
+            {%- if rel_game -%}
+              <li>
+                <a class="tr-more-game-chip" href="{{ rel_game.url | relative_url }}" data-sfx="select">
+                  <img
+                    class="tr-more-game-chip__thumb{% if rel_game.cover_pixel %} tr-pixel{% endif %}"
+                    src="{{ rel_game.cover | relative_url }}"
+                    width="56"
+                    height="50"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="tr-more-game-chip__meta">
+                    <span class="tr-more-game-chip__title">{{ rel_game.title }}</span>
+                    <span class="tr-more-game-chip__sub">{{ rel_game.year }} · {{ rel_game.engine | split: ' ' | first }}</span>
+                  </span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} 5. CREDITS & LEGAL / LICENSE FOOTER SECTION (At the very bottom, after More Games) {%- endcomment -%}
+  {%- assign has_credits = false -%}
+  {%- if page.credits and page.credits.size > 0 -%}
+    {%- assign has_credits = true -%}
+  {%- endif -%}
+  {%- assign license_str = page.license | append: '' | strip -%}
+  {%- assign has_license = false -%}
+  {%- if license_str != '' and license_str != 'TBD-owner' -%}
+    {%- assign has_license = true -%}
+  {%- endif -%}
+
+  {%- if has_credits or has_license -%}
+    <section class="tr-container tr-game-credits-section" aria-labelledby="tr-game-credits-head">
+      <div class="tr-game-credits-card">
+        <h2 class="tr-game-credits-card__title" id="tr-game-credits-head">{{ g_i18n.credits_heading | default: 'Credits' }}</h2>
+        {%- if has_credits -%}
+          <ul class="tr-credits-grid">
+            {%- for credit in page.credits -%}
+              <li class="tr-credits-grid__item">
+                <span class="tr-credits-grid__role">{{ credit.role }}</span>
+                <span class="tr-credits-grid__name">
+                  {%- if credit.url and credit.url != '' -%}
+                    <a href="{{ credit.url }}" target="_blank" rel="noopener noreferrer">
+                      {{ credit.name }}<span class="tr-sr-only"> {{ ext_hint }}</span>
                     </a>
-                  </li>
-                {%- endif -%}
-              {%- endif -%}
+                  {%- else -%}
+                    {{ credit.name }}
+                  {%- endif -%}
+                </span>
+              </li>
             {%- endfor -%}
           </ul>
-        </div>
-      {%- endif -%}
+        {%- endif -%}
 
-      {%- if prev_game or next_game -%}
-        <nav class="tr-game-pager" aria-label="{{ g_i18n.pager_label | default: 'Game navigation' | escape }}">
-          {%- if prev_game -%}
-            <a class="tr-game-pager__link tr-game-pager__link--prev" href="{{ prev_game.url | relative_url }}" data-sfx="select">
-              <span class="tr-game-pager__dir">← {{ g_i18n.prev_cart | default: 'Previous game' }}</span>
-              <span class="tr-game-pager__title">{{ prev_game.title }}</span>
-            </a>
-          {%- else -%}
-            <div></div>
-          {%- endif -%}
-
-          {%- if next_game -%}
-            <a class="tr-game-pager__link tr-game-pager__link--next" href="{{ next_game.url | relative_url }}" data-sfx="select">
-              <span class="tr-game-pager__dir">{{ g_i18n.next_cart | default: 'Next game' }} →</span>
-              <span class="tr-game-pager__title">{{ next_game.title }}</span>
-            </a>
-          {%- endif -%}
-        </nav>
-      {%- endif -%}
+        {%- if has_license -%}
+          <p class="tr-game-license">{{ page.license }}</p>
+        {%- endif -%}
+      </div>
     </section>
   {%- endif -%}
 </div>

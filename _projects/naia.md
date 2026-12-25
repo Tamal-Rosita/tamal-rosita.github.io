@@ -9,6 +9,12 @@ cover: /assets/img/covers/naia.webp
 cover_focus: "50% 50%"
 cover_pixel: true
 screenshots:
+  - src: /assets/img/screenshots/naia/03-gameplay.gif
+    alt: "Animated gameplay of NAIA exploring prehistoric Yucatán shrines and boulders"
+    width: 160
+    height: 144
+    pixel: true
+    animated: true
   - src: /assets/img/screenshots/naia/01-gameplay.webp
     alt: "Top-down prehistoric Yucatán village and cave entrances in NAIA"
     width: 480
@@ -18,11 +24,6 @@ screenshots:
     alt: "Turn-based RPG battle screen against a cave creature in NAIA"
     width: 514
     height: 461
-    pixel: true
-  - src: /assets/img/screenshots/naia/03-gameplay.webp
-    alt: "Exploring a prehistoric clearing with boulders and water shrines in NAIA"
-    width: 320
-    height: 288
     pixel: true
   - src: /assets/img/screenshots/naia/04-gameplay.webp
     alt: "Navigating underground cavern stairs and cenote passages in NAIA"

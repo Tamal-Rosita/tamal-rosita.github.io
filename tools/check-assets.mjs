@@ -6,7 +6,7 @@
  * Enforces on assets/ (and <site-dir>/assets/ when --site-dir is passed):
  *   - Zero raw master files (.kra, .psd, .aseprite)
  *   - assets/vendor/three/* allowlisted (JS/MJS gzip <= 200 KB)
- *   - assets/video/* <= 600 KB (614,400 B)
+ *   - assets/video/* and animated .gif gameplay clips <= 600 KB (614,400 B)
  *   - assets/downloads/tamal-rosita-press-kit.zip (or press-kit.zip) <= 5 MB (5,242,880 B)
  *   - All other files <= 250 KB (256,000 B)
  *   - No .mp4 > 1 MB anywhere
@@ -105,10 +105,10 @@ function scanAssetsRoot(baseDir, label, errors, warnings) {
       continue;
     }
 
-    if (rel.startsWith("assets/video/")) {
+    if (rel.startsWith("assets/video/") || ext === ".gif") {
       if (size > VIDEO_CEILING) {
         errors.push(
-          `[${label}] Video file > 600 KB ceiling: ${rel} is ${formatKB(size)}`,
+          `[${label}] Video/GIF file > 600 KB ceiling: ${rel} is ${formatKB(size)}`,
         );
       }
       continue;

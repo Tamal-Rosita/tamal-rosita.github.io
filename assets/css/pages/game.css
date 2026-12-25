@@ -4,7 +4,7 @@
     min-width: 0;
   }
 
-  /* ── 1. Storefront Hero (Nintendo eShop / Steam inspired) ─────────── */
+  /* ── 1. Storefront Hero (Epic / Steam / Nintendo / App Store) ─────── */
   .tr-game-hero {
     position: relative;
     overflow: clip;
@@ -13,7 +13,6 @@
     background: var(--tr-bg-deep);
   }
 
-  /* Soft atmospheric cover-tinted backdrop behind the storefront hero */
   .tr-game-hero::before {
     content: "";
     position: absolute;
@@ -76,45 +75,47 @@
 
   .tr-game-store-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
     align-items: start;
     gap: clamp(1.5rem, 3vw, 2.75rem);
     min-width: 0;
   }
 
-  /* Left: Visual Media Showcase */
+  /* Left: Normalized Fixed-Aspect Interactive Media Stage */
   .tr-game-media-stage {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.7rem;
     min-width: 0;
   }
 
-  .tr-game-stage-main,
+  /* Strictly fixed 16:10 frame — images fit inside without ever moving controls */
+  .tr-game-stage-viewport,
   .tr-game-cover-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    background: #080510;
+    border: 1px solid color-mix(in srgb, var(--tr-border) 82%, transparent);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+    overflow: hidden;
+  }
+
+  html[data-theme="day"] .tr-game-stage-viewport,
+  html[data-theme="day"] .tr-game-cover-stage {
+    background: #1a1224;
+  }
+
+  .tr-game-stage-main {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--tr-bg-deep) 88%, #000);
-    border: 1px solid color-mix(in srgb, var(--tr-border) 82%, transparent);
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
-    overflow: hidden;
-  }
-
-  .tr-game-stage-main {
+    height: 100%;
+    padding: 0.5rem;
     text-decoration: none;
-    transition:
-      border-color var(--tr-dur-fast) var(--tr-ease-out),
-      transform var(--tr-dur-fast) var(--tr-ease-out);
-  }
-
-  .tr-game-stage-main:hover,
-  .tr-game-stage-main:focus-visible {
-    border-color: var(--tr-accent);
-    transform: translateY(-2px);
+    cursor: zoom-in;
   }
 
   .tr-game-stage-main img {
@@ -122,6 +123,8 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+    object-position: center;
+    user-select: none;
   }
 
   .tr-game-cover-stage__img {
@@ -131,6 +134,112 @@
     object-fit: cover;
   }
 
+  /* Pinned Prev/Next & Expand overlay buttons — fixed coordinates, never shift */
+  .tr-game-stage-nav,
+  .tr-game-stage-expand {
+    position: absolute;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border-radius: 8px;
+    background: rgba(14, 9, 26, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fefefc;
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    transition:
+      background-color var(--tr-dur-fast) var(--tr-ease-out),
+      border-color var(--tr-dur-fast) var(--tr-ease-out),
+      opacity var(--tr-dur-fast) var(--tr-ease-out);
+  }
+
+  .tr-game-stage-nav {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.875rem;
+  }
+
+  .tr-game-stage-nav--prev {
+    left: 0.65rem;
+  }
+
+  .tr-game-stage-nav--next {
+    right: 0.65rem;
+  }
+
+  .tr-game-stage-nav:disabled {
+    opacity: 0.26;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .tr-game-stage-expand {
+    top: 0.65rem;
+    right: 0.65rem;
+    width: 38px;
+    height: 38px;
+    --tr-icon-size: 1rem;
+  }
+
+  .tr-game-stage-nav:hover:not(:disabled),
+  .tr-game-stage-nav:focus-visible,
+  .tr-game-stage-expand:hover,
+  .tr-game-stage-expand:focus-visible {
+    background: rgba(28, 17, 48, 0.94);
+    border-color: var(--tr-accent);
+    color: var(--tr-accent);
+  }
+
+  .tr-game-stage-nav:focus-visible,
+  .tr-game-stage-expand:focus-visible {
+    outline: 2px solid var(--tr-focus);
+    outline-offset: 2px;
+  }
+
+  .tr-game-stage-hud {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    pointer-events: none;
+  }
+
+  .tr-game-stage-gif,
+  .tr-game-stage-count {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 0.55rem;
+    border-radius: 5px;
+    font-family: var(--tr-font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .tr-game-stage-gif {
+    background: #e78889;
+    color: #150e28;
+  }
+
+  .tr-game-stage-gif[hidden] {
+    display: none !important;
+  }
+
+  .tr-game-stage-count {
+    background: rgba(14, 9, 26, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fefefc;
+  }
+
+  /* Normalized Fixed-Aspect Thumbnail Strip */
   .tr-game-thumbs {
     list-style: none;
     margin: 0;
@@ -141,27 +250,31 @@
   }
 
   .tr-game-thumb {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    aspect-ratio: 10 / 9;
+    aspect-ratio: 16 / 10;
+    padding: 0.2rem;
     border-radius: 8px;
-    background: color-mix(in srgb, var(--tr-bg-deep) 90%, #000);
-    border: 1px solid color-mix(in srgb, var(--tr-border) 80%, transparent);
+    background: #080510;
+    border: 2px solid color-mix(in srgb, var(--tr-border) 72%, transparent);
+    opacity: 0.76;
     overflow: hidden;
     transition:
       border-color var(--tr-dur-fast) var(--tr-ease-out),
-      transform var(--tr-dur-fast) var(--tr-ease-out);
+      opacity var(--tr-dur-fast) var(--tr-ease-out);
+  }
+
+  html[data-theme="day"] .tr-game-thumb {
+    background: #1a1224;
   }
 
   .tr-game-thumb:hover,
   .tr-game-thumb:focus-visible,
-  .tr-game-thumb.is-primary {
+  .tr-game-thumb.is-active {
+    opacity: 1;
     border-color: var(--tr-accent);
-  }
-
-  .tr-game-thumb:hover {
-    transform: translateY(-1px);
   }
 
   .tr-game-thumb img {
@@ -169,6 +282,21 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+  }
+
+  .tr-game-thumb__gif {
+    position: absolute;
+    left: 0.3rem;
+    bottom: 0.3rem;
+    padding: 0.08rem 0.35rem;
+    border-radius: 4px;
+    background: #e78889;
+    color: #150e28;
+    font-family: var(--tr-font-body);
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
   }
 
   /* Right: Storefront Info & Launch Box */
@@ -195,7 +323,6 @@
     overflow-wrap: break-word;
   }
 
-  /* Sleek top-right Share Icon Button (replaces bulky bottom share bar) */
   .tr-game-share-icon {
     flex: 0 0 auto;
     display: inline-flex;
@@ -252,12 +379,11 @@
     gap: 0.45rem;
   }
 
-  /* Primary itch.io CTA & Secondary Source Button */
   .tr-game-actions {
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
-    padding-top: 0.25rem;
+    padding-top: 0.2rem;
   }
 
   .tr-game-itch-cta {
@@ -337,7 +463,6 @@
     gap: 0.5rem;
   }
 
-  /* Compact eShop-style 3-fact strip */
   .tr-game-quickfacts {
     margin: 0.2rem 0 0;
     padding: 0.85rem 1rem;
@@ -368,7 +493,153 @@
     overflow-wrap: anywhere;
   }
 
-  /* ── 2. Main Content Split (Story Focus + Clean Sidebar) ──────────── */
+  /* ── 2. Non-Circular Catalog Navigator Bar (Below Hero / Above Overview) ── */
+  .tr-catalog-nav-wrap {
+    padding-top: var(--tr-space-5);
+  }
+
+  .tr-catalog-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 0.5rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--tr-surface) 64%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tr-border) 72%, transparent);
+  }
+
+  .tr-catalog-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 52px;
+    padding: 0.45rem 0.75rem;
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--tr-bg-deep) 56%, transparent);
+    border: 1px solid transparent;
+    text-decoration: none;
+    color: var(--tr-text);
+    min-width: 0;
+    transition:
+      border-color var(--tr-dur-fast) var(--tr-ease-out),
+      background-color var(--tr-dur-fast) var(--tr-ease-out);
+  }
+
+  .tr-catalog-btn--next {
+    justify-content: flex-end;
+    text-align: end;
+  }
+
+  .tr-catalog-btn:not(.tr-catalog-btn--bound):hover,
+  .tr-catalog-btn:not(.tr-catalog-btn--bound):focus-visible {
+    border-color: var(--tr-accent);
+    background: color-mix(in srgb, var(--tr-surface) 88%, transparent);
+  }
+
+  .tr-catalog-btn--bound {
+    background: transparent;
+    border: 1px dashed color-mix(in srgb, var(--tr-border) 48%, transparent);
+    color: var(--tr-text-3);
+    opacity: 0.72;
+    user-select: none;
+  }
+
+  .tr-catalog-btn--bound-end {
+    justify-content: flex-end;
+  }
+
+  .tr-catalog-btn__bound-label {
+    font-family: var(--tr-font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .tr-catalog-btn__arrow {
+    flex: 0 0 auto;
+    font-family: var(--tr-font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--tr-accent);
+  }
+
+  .tr-catalog-btn__thumb {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 36px;
+    border-radius: 4px;
+    object-fit: cover;
+    background: var(--tr-bg-deep);
+  }
+
+  .tr-catalog-btn__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.06rem;
+    min-width: 0;
+  }
+
+  .tr-catalog-btn__dir {
+    font-family: var(--tr-font-body);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--tr-text-3);
+  }
+
+  .tr-catalog-btn__title {
+    font-family: var(--tr-font-body);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--tr-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tr-catalog-index {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    padding: 0.35rem 1rem;
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--tr-bg-deep) 56%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tr-border) 55%, transparent);
+    text-decoration: none;
+    color: var(--tr-text);
+    --tr-icon-size: 0.95rem;
+    transition: border-color var(--tr-dur-fast) var(--tr-ease-out);
+  }
+
+  .tr-catalog-index:hover,
+  .tr-catalog-index:focus-visible {
+    border-color: var(--tr-accent);
+    color: var(--tr-accent);
+  }
+
+  .tr-catalog-index__pos {
+    font-family: var(--tr-font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .tr-catalog-index__all {
+    font-family: var(--tr-font-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--tr-text-3);
+  }
+
+  /* ── 3. Main Content Split (Overview Focus + Sticky Specs Card) ───── */
   .tr-game-main-section {
     padding-top: var(--tr-space-8);
     min-width: 0;
@@ -376,7 +647,7 @@
 
   .tr-game-main-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.78fr) minmax(0, 1fr);
     align-items: start;
     gap: clamp(1.75rem, 3.5vw, 3rem);
     min-width: 0;
@@ -438,7 +709,6 @@
     border: 1px solid color-mix(in srgb, var(--tr-border) 80%, transparent);
   }
 
-  /* Subtle "Come back soon for more" callout (shown only on WIP pages) */
   .tr-game-more-soon {
     margin-top: var(--tr-space-6);
     max-width: 62ch;
@@ -478,11 +748,10 @@
     color: var(--tr-text-2);
   }
 
-  /* Right Sidebar: Clean Details & Credits Cards */
+  /* Sticky Desktop Specifications Sidebar (Epic / Steam Store standard) */
   .tr-game-sidebar {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+    position: sticky;
+    top: calc(var(--tr-nav-h) + 1.25rem);
     min-width: 0;
   }
 
@@ -542,62 +811,11 @@
     overflow-wrap: anywhere;
   }
 
-  .tr-credits-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .tr-credits-list__item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.12rem;
-    padding-block: 0.5rem;
-    border-top: 1px solid color-mix(in srgb, var(--tr-border) 55%, transparent);
-  }
-
-  .tr-credits-list__item:first-child {
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .tr-credits-list__role {
-    font-family: var(--tr-font-body);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--tr-text-3);
-  }
-
-  .tr-credits-list__name {
-    font-family: var(--tr-font-body);
-    font-size: 0.9375rem;
-    color: var(--tr-text);
-    overflow-wrap: anywhere;
-  }
-
-  .tr-game-license {
-    margin: 0.85rem 0 0;
-    padding: 0.65rem 0.85rem;
-    border-radius: 6px;
-    background: color-mix(in srgb, var(--tr-bg-deep) 78%, transparent);
-    border-left: 3px solid var(--tr-accent-2);
-    font-size: 0.84375rem;
-    line-height: 1.45;
-    color: var(--tr-text-2);
-  }
-
-  /* ── 3. Compact "More Games" Strip & Subtle Prev/Next ─────────────── */
-  .tr-game-footer-nav {
+  /* ── 4. Compact "More Games" Strip ────────────────────────────────── */
+  .tr-more-games-section {
     margin-top: var(--tr-space-10);
     padding-top: var(--tr-space-6);
     border-top: 1px solid color-mix(in srgb, var(--tr-border) 60%, transparent);
-    display: flex;
-    flex-direction: column;
-    gap: var(--tr-space-5);
   }
 
   .tr-more-games__heading {
@@ -674,37 +892,45 @@
     color: var(--tr-text-3);
   }
 
-  .tr-game-pager {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+  /* ── 5. Bottom Credits & Legal / License Section (After More Games) ─ */
+  .tr-game-credits-section {
+    margin-top: var(--tr-space-6);
   }
 
-  .tr-game-pager__link {
+  .tr-game-credits-card {
+    padding: 1.25rem 1.4rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--tr-surface) 58%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tr-border) 64%, transparent);
+  }
+
+  .tr-game-credits-card__title {
+    margin: 0 0 0.85rem;
+    font-family: var(--tr-font-body);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tr-text-3);
+  }
+
+  .tr-credits-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.85rem 1.5rem;
+  }
+
+  .tr-credits-grid__item {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 0.12rem;
-    min-height: 52px;
-    padding: 0.65rem 1rem;
-    border-radius: 8px;
-    background: color-mix(in srgb, var(--tr-surface) 55%, transparent);
-    border: 1px solid color-mix(in srgb, var(--tr-border) 68%, transparent);
-    text-decoration: none;
-    color: var(--tr-text);
-    transition: border-color var(--tr-dur-fast) var(--tr-ease-out);
+    gap: 0.14rem;
+    min-width: 0;
   }
 
-  .tr-game-pager__link--next {
-    text-align: end;
-  }
-
-  .tr-game-pager__link:hover,
-  .tr-game-pager__link:focus-visible {
-    border-color: var(--tr-accent);
-  }
-
-  .tr-game-pager__dir {
+  .tr-credits-grid__role {
     font-family: var(--tr-font-body);
     font-size: 0.75rem;
     font-weight: 700;
@@ -713,25 +939,48 @@
     color: var(--tr-text-3);
   }
 
-  .tr-game-pager__title {
-    font-family: var(--tr-font-ui);
-    font-size: 1.2rem;
-    line-height: 1.15;
-    color: var(--tr-accent);
+  .tr-credits-grid__name {
+    font-family: var(--tr-font-body);
+    font-size: 0.9375rem;
+    color: var(--tr-text);
+    overflow-wrap: anywhere;
+  }
+
+  .tr-game-license {
+    margin: 0.9rem 0 0;
+    padding: 0.65rem 0.9rem;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--tr-bg-deep) 74%, transparent);
+    border-left: 3px solid var(--tr-accent-2);
+    font-size: 0.84375rem;
+    line-height: 1.45;
+    color: var(--tr-text-2);
+  }
+
+  .tr-game-license:first-child {
+    margin-top: 0;
   }
 
   /* ── Game Boy DMG Theme Harmony ───────────────────────────────────── */
-  html[data-theme="dmg"] .tr-game-stage-main,
+  html[data-theme="dmg"] .tr-game-stage-viewport,
   html[data-theme="dmg"] .tr-game-cover-stage,
+  html[data-theme="dmg"] .tr-game-stage-nav,
+  html[data-theme="dmg"] .tr-game-stage-expand,
+  html[data-theme="dmg"] .tr-game-stage-gif,
+  html[data-theme="dmg"] .tr-game-stage-count,
   html[data-theme="dmg"] .tr-game-thumb,
+  html[data-theme="dmg"] .tr-game-thumb__gif,
   html[data-theme="dmg"] .tr-game-share-icon,
   html[data-theme="dmg"] .tr-game-itch-cta,
   html[data-theme="dmg"] .tr-game-quickfacts,
+  html[data-theme="dmg"] .tr-catalog-bar,
+  html[data-theme="dmg"] .tr-catalog-btn,
+  html[data-theme="dmg"] .tr-catalog-index,
   html[data-theme="dmg"] .tr-game-info-card,
   html[data-theme="dmg"] .tr-game-more-soon,
   html[data-theme="dmg"] .tr-game-more-soon__pill,
   html[data-theme="dmg"] .tr-more-game-chip,
-  html[data-theme="dmg"] .tr-game-pager__link {
+  html[data-theme="dmg"] .tr-game-credits-card {
     border-radius: 0;
     box-shadow: none;
   }
@@ -746,6 +995,12 @@
     background: #8bac0f;
   }
 
+  html[data-theme="dmg"] .tr-game-stage-gif,
+  html[data-theme="dmg"] .tr-game-thumb__gif {
+    background: #9bbc0f;
+    color: #0f380f;
+  }
+
   html[data-theme="dmg"] .tr-game-more-soon {
     border: 2px dashed #8bac0f;
     background: #0f380f;
@@ -757,11 +1012,15 @@
     color: #9bbc0f;
   }
 
-  /* ── Responsive Breakpoints ───────────────────────────────────────── */
+  /* ── Responsive Breakpoints (Mobile & Tablet) ─────────────────────── */
   @media (max-width: 900px) {
     .tr-game-store-grid,
     .tr-game-main-grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tr-game-sidebar {
+      position: static;
     }
 
     .tr-more-games__list {
@@ -769,39 +1028,57 @@
     }
   }
 
-  @media (max-width: 639px) {
-    .tr-game-pager {
-      grid-template-columns: minmax(0, 1fr);
+  @media (max-width: 680px) {
+    .tr-catalog-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      gap: 0.5rem;
     }
 
-    .tr-game-pager__link--next {
-      text-align: start;
+    .tr-catalog-index {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      flex-direction: row;
+      gap: 0.5rem;
+      min-height: 38px;
+      padding: 0.3rem 0.75rem;
+    }
+
+    .tr-catalog-btn {
+      padding: 0.5rem 0.65rem;
+    }
+
+    .tr-catalog-btn__thumb {
+      display: none;
     }
 
     .tr-game-quickfacts {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
       padding: 0.75rem;
     }
   }
 
   /* ── Reduced Motion & High Contrast ───────────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    .tr-game-stage-main,
+    .tr-game-stage-nav,
+    .tr-game-stage-expand,
     .tr-game-thumb,
     .tr-game-share-icon,
     .tr-game-itch-cta,
-    .tr-more-game-chip,
-    .tr-game-pager__link {
+    .tr-catalog-btn,
+    .tr-catalog-index,
+    .tr-more-game-chip {
       transition: none;
     }
   }
 
-  html[data-motion="reduced"] .tr-game-stage-main,
+  html[data-motion="reduced"] .tr-game-stage-nav,
+  html[data-motion="reduced"] .tr-game-stage-expand,
   html[data-motion="reduced"] .tr-game-thumb,
   html[data-motion="reduced"] .tr-game-share-icon,
   html[data-motion="reduced"] .tr-game-itch-cta,
-  html[data-motion="reduced"] .tr-more-game-chip,
-  html[data-motion="reduced"] .tr-game-pager__link {
+  html[data-motion="reduced"] .tr-catalog-btn,
+  html[data-motion="reduced"] .tr-catalog-index,
+  html[data-motion="reduced"] .tr-more-game-chip {
     transition: none;
   }
 
@@ -811,16 +1088,21 @@
       border-bottom: 2px solid CanvasText;
     }
 
-    .tr-game-stage-main,
+    .tr-game-stage-viewport,
     .tr-game-cover-stage,
+    .tr-game-stage-nav,
+    .tr-game-stage-expand,
     .tr-game-thumb,
     .tr-game-share-icon,
     .tr-game-itch-cta,
     .tr-game-quickfacts,
+    .tr-catalog-bar,
+    .tr-catalog-btn,
+    .tr-catalog-index,
     .tr-game-info-card,
     .tr-game-more-soon,
     .tr-more-game-chip,
-    .tr-game-pager__link {
+    .tr-game-credits-card {
       border-color: CanvasText;
       box-shadow: none;
     }

@@ -58,7 +58,7 @@ tamal-rosita.github.io/
 │   ├── css/                   # @layer stylesheets (reset, tokens, base, layout, components, themes, pages, fx)
 │   ├── js/                    # ES modules (`core/`, `ui/`, `fx/`, `head-boot.js`)
 │   ├── fonts/                 # Self-hosted subsetted WOFF2s (Jersey 15, Press Start 2P, Atkinson Hyperlegible)
-│   ├── img/                   # Optimized WebP/AVIF/PNG/SVG images (`brand/`, `collabs/`, `console/`, `covers/`, `hero/`, `icons/`, `og/`, `team/`, `ui/`)
+│   ├── img/                   # Optimized WebP/AVIF/GIF/PNG/SVG images (`brand/`, `collabs/`, `console/`, `covers/`, `hero/`, `icons/`, `og/`, `screenshots/`, `team/`, `ui/`)
 │   ├── video/                 # Optimized Batocera boot video (`.webm`, `.mp4`, poster)
 │   ├── downloads/             # Downloadable press kit (`tamal-rosita-press-kit.zip`)
 │   └── vendor/three/          # Pinned local three.js (`v0.187.0`, <= 200 KB gz)
@@ -95,7 +95,8 @@ Every game has **its own dedicated EN & ES page** (`/projects/<slug>/` and `/es/
    - Place the high-res cover master in `_source/covers/<Name>.png` (10:9 friendly, ≥ `320×288`).
    - Register the cover in `tools/assets.manifest.json` & `tools/covers-map.json`, then run `node tools/optimize-images.mjs` to generate `assets/img/covers/<slug>.webp` and `<slug>-160.webp`.
    - Create `_projects/<slug>.md` (`lang: en`, `permalink: /projects/<slug>/`) and `_projects/es-<slug>.md` (`lang: es`, `permalink: /es/projects/<slug>/`) with matching `ref: <slug>` and shared metadata fields.
-   - Note: While `screenshots: []` is empty (and `more_soon` is not `false`), the game page automatically shows a friendly _"Come back soon for more"_ banner below the overview. Once full screenshots and custom page artwork are added, populate `screenshots:` (or set `more_soon: false`) to hide that banner.
+   - Note: While `screenshots: []` is empty (and `more_soon` is not `false`), the game page automatically shows a friendly _"Come back soon for more"_ banner below the overview. Once screenshots or animated `.gif` gameplay clips (`assets/img/screenshots/<slug>/`, `≤ 600 KB` for `.gif` / `≤ 250 KB` for static WebP, optional `animated: true` + `pixel: true`) are added, populate `screenshots:` (or set `more_soon: false`) to hide that banner.
+   - **Storefront layout order (`_layouts/game.html`):** Hero (normalized fixed `16:10` inline gallery + Quickfacts + top-right Share icon) → Non-circular Catalog Bar (`1 / N`, no wrap-around at first/last game) → Overview (`About This Game`) + sticky `Game Details` sidebar → `More Games` → Bottom `Credits & License`.
    - Validate and generate Hero-matched `1200×630` Open Graph PNGs:
      ```bash
      node tools/validate-games.mjs

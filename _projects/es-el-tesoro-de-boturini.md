@@ -9,15 +9,16 @@ cover: /assets/img/covers/el-tesoro-de-boturini.webp
 cover_focus: "45% 50%"
 cover_pixel: true
 screenshots:
+  - src: /assets/img/screenshots/el-tesoro-de-boturini/02-gameplay.gif
+    alt: "Gameplay animado dentro de la sala de la biblioteca junto a un pug pixelado en El Tesoro de Boturini"
+    width: 160
+    height: 144
+    pixel: true
+    animated: true
   - src: /assets/img/screenshots/el-tesoro-de-boturini/03-gameplay.webp
     alt: "Dani comenzando su aventura rumbo a la Biblioteca Nacional de Antropología e Historia"
     width: 480
     height: 432
-    pixel: true
-  - src: /assets/img/screenshots/el-tesoro-de-boturini/02-gameplay.webp
-    alt: "Exploración dentro de la sala de la biblioteca junto a un pug pixelado"
-    width: 320
-    height: 288
     pixel: true
   - src: /assets/img/screenshots/el-tesoro-de-boturini/04-gameplay.webp
     alt: "Retrato dithered de Game Boy a 4 tonos de Lorenzo Boturini"

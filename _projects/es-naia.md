@@ -9,6 +9,12 @@ cover: /assets/img/covers/naia.webp
 cover_focus: "50% 50%"
 cover_pixel: true
 screenshots:
+  - src: /assets/img/screenshots/naia/03-gameplay.gif
+    alt: "Gameplay animado de NAIA explorando rocas y altares de agua en el Yucatán prehistórico"
+    width: 160
+    height: 144
+    pixel: true
+    animated: true
   - src: /assets/img/screenshots/naia/01-gameplay.webp
     alt: "Exploración top-down de asentamientos y cuevas prehistóricas en NAIA"
     width: 480
@@ -18,11 +24,6 @@ screenshots:
     alt: "Combate RPG por turnos contra una criatura de cueva en NAIA"
     width: 514
     height: 461
-    pixel: true
-  - src: /assets/img/screenshots/naia/03-gameplay.webp
-    alt: "Recorrido entre rocas y símbolos de agua en la península prehistórica de NAIA"
-    width: 320
-    height: 288
     pixel: true
   - src: /assets/img/screenshots/naia/04-gameplay.webp
     alt: "Pasajes subterráneos y escaleras de caverna en NAIA"

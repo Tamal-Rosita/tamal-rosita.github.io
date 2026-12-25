@@ -43,8 +43,8 @@ node tools/test-visual.mjs --dir /tmp/tr-verify-site
 | Inline pre-paint boot script (`_includes/head-boot.html`)       |                                  `< 1,024 B` | `tools/test-core.mjs`                            |
 | WebAudio synth module (`assets/js/core/sfx.js`)                 |             `≤ 3,072 B` raw / `< 1,536 B` gz | `tools/test-sfx.mjs`                             |
 | Vendored `three.js` (`assets/vendor/three/*.js`)                |   `≤ 200 KB` combined gz (`190.4 KB` actual) | `tools/test-fx.mjs` & `check-assets.mjs`         |
-| Individual raster image (`assets/img/**`)                       | `≤ 250 KB` (`60 KB` target outside OG cards) | `tools/optimize-images.mjs` & `check-assets.mjs` |
-| Video files (`assets/video/**`)                                 |                                   `≤ 600 KB` | `tools/check-assets.mjs`                         |
+| Individual static raster image (`assets/img/**`, non-GIF)       | `≤ 250 KB` (`60 KB` target outside OG cards) | `tools/optimize-images.mjs` & `check-assets.mjs` |
+| Video & animated `.gif` gameplay clips (`assets/video/**`, `.gif`) |                                   `≤ 600 KB` | `tools/optimize-images.mjs` & `check-assets.mjs` |
 | Press kit archive (`assets/downloads/*.zip`)                    |                                     `≤ 5 MB` | `tools/check-assets.mjs`                         |
 | Raw editable masters (`.kra`, `.psd`, `.aseprite`) in `assets/` |  `0` files allowed (must stay in `_source/`) | `tools/check-assets.mjs`                         |
 | First-paint third-party network requests                        |                                 `0` requests | `tools/test-lh.mjs`                              |

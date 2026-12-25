@@ -1,19 +1,19 @@
 /**
- * lightbox.js — Accessible native <dialog> screenshot viewer (TR-D5).
+ * lightbox.js — Normalized fixed-size inline storefront gallery + fullscreen <dialog> viewer.
  *
  * Features:
- * - Intercepts `[data-lightbox-trigger]` clicks and opens `[data-lightbox]` via `showModal()`
- * - Integer-scale pixel-art rendering for `pixel === true` screenshots
- * - Keyboard navigation (`Esc`, `ArrowLeft`, `ArrowRight`, `Home`, `End`)
- * - Touch swipe navigation on `[data-lightbox-stage]`
- * - Backdrop click close, SFX cues (`select`, `move`, `back`), and focus restoration
+ * - Drives `[data-game-gallery]` inline stage switcher (fixed 16:10 frame, zero button shift,
+ *   non-circular Prev/Next, animated GIF badge, keyboard & touch swipe support).
+ * - Opens `[data-lightbox]` fullscreen modal via `[data-gallery-open]` or standalone
+ *   `[data-lightbox-trigger]` with fixed stage dimensions and non-circular start/end boundaries.
+ * - Integer-scale pixel-art rendering for `pixel === true` screenshots & animated GIFs.
  */
 
 import { play } from "../core/sfx.js";
 
 const controllers = new WeakMap();
-const SWIPE_MIN_X = 40;
-const SWIPE_RATIO = 1.5;
+const SWIPE_MIN_X = 36;
+const SWIPE_RATIO = 1.4;
 
 export function computeIntegerScale(natW, natH, stageW, stageH) {
   if (
@@ -33,6 +33,11 @@ export function computeIntegerScale(natW, natH, stageW, stageH) {
     return 1;
   }
   return Math.max(1, Math.floor(Math.min(stageW / natW, stageH / natH)));
+}
+
+function clampIndex(index, length) {
+  if (length <= 0) return 0;
+  return Math.max(0, Math.min(length - 1, index));
 }
 
 function readTriggerItem(trigger, index) {
@@ -56,12 +61,17 @@ function readTriggerItem(trigger, index) {
     rawPixel === "true" ||
     (rawPixel == null && Boolean(imgChild?.classList?.contains("tr-pixel")));
 
+  const rawAnim =
+    trigger.dataset?.animated ?? trigger.getAttribute?.("data-animated");
+  const animated = rawAnim === "true" || /\.gif(?:$|\?)/i.test(src);
+
   return {
     trigger,
     index,
     src,
     alt,
     pixel,
+    animated,
   };
 }
 
@@ -140,6 +150,24 @@ export function initLightbox({
   const imgEl = dialog.querySelector("[data-lightbox-img]");
   const captionEl = dialog.querySelector("[data-lightbox-caption]");
 
+  // Inline Storefront Gallery elements (if present on Game Page)
+  const inlineGallery = root.querySelector?.("[data-game-gallery]") || null;
+  const inlineImg = inlineGallery?.querySelector("[data-gallery-img]") || null;
+  const inlineOpenLink =
+    inlineGallery?.querySelector("[data-gallery-main]") || null;
+  const inlinePrevBtn =
+    inlineGallery?.querySelector("[data-gallery-prev]") || null;
+  const inlineNextBtn =
+    inlineGallery?.querySelector("[data-gallery-next]") || null;
+  const inlineExpandBtn =
+    inlineGallery?.querySelector("[data-gallery-expand]") || null;
+  const inlineCounterEl =
+    inlineGallery?.querySelector("[data-gallery-counter]") || null;
+  const inlineGifBadge =
+    inlineGallery?.querySelector("[data-gallery-gif-badge]") || null;
+  const inlineViewport =
+    inlineGallery?.querySelector("[data-gallery-viewport]") || null;
+
   const items = triggers.map((trigger, i) => readTriggerItem(trigger, i));
   const defaultTitle = titleEl?.textContent?.trim() || "Screenshots";
   const counterPattern =
@@ -147,13 +175,59 @@ export function initLightbox({
     counterEl?.getAttribute?.("data-counter-pattern") ||
     "";
 
+  let inlineIndex = 0;
   let currentIndex = 0;
   let lastFocusedEl = null;
   let renderToken = 0;
   let activeLoadCleanup = null;
   let destroyed = false;
   let activeGesture = null;
+  let inlineGesture = null;
   let lastPointerGestureAt = 0;
+
+  function renderInline(index, { silent = true } = {}) {
+    if (!inlineGallery || items.length === 0) return;
+    const clamped = clampIndex(index, items.length);
+    if (clamped === inlineIndex && !silent) return;
+    inlineIndex = clamped;
+    const item = items[inlineIndex];
+    if (!item) return;
+
+    if (!silent) {
+      play("move");
+    }
+
+    if (inlineImg) {
+      inlineImg.src = item.src;
+      inlineImg.alt = item.alt || "";
+      inlineImg.classList.toggle("tr-pixel", Boolean(item.pixel));
+    }
+    if (inlineOpenLink) {
+      inlineOpenLink.setAttribute("href", item.src);
+    }
+    if (inlineCounterEl) {
+      inlineCounterEl.textContent = `${inlineIndex + 1} / ${items.length}`;
+    }
+    if (inlineGifBadge) {
+      inlineGifBadge.hidden = !item.animated;
+    }
+    if (inlinePrevBtn) {
+      inlinePrevBtn.disabled = inlineIndex <= 0;
+    }
+    if (inlineNextBtn) {
+      inlineNextBtn.disabled = inlineIndex >= items.length - 1;
+    }
+
+    items.forEach((it, idx) => {
+      const active = idx === inlineIndex;
+      it.trigger.classList?.toggle("is-active", active);
+      if (active) {
+        it.trigger.setAttribute?.("aria-current", "true");
+      } else {
+        it.trigger.removeAttribute?.("aria-current");
+      }
+    });
+  }
 
   function isOpen() {
     return Boolean(dialog.open || dialog.hasAttribute?.("open"));
@@ -221,9 +295,14 @@ export function initLightbox({
     }
     updateCounter(currentIndex);
 
-    const single = items.length <= 1;
-    if (prevBtn) prevBtn.disabled = single;
-    if (nextBtn) nextBtn.disabled = single;
+    // Non-circular boundaries: disable Prev at index 0 and Next at last index
+    if (prevBtn) prevBtn.disabled = currentIndex <= 0;
+    if (nextBtn) nextBtn.disabled = currentIndex >= items.length - 1;
+
+    // Keep inline storefront stage synced with lightbox selection
+    if (inlineGallery && inlineIndex !== currentIndex) {
+      renderInline(currentIndex, { silent: true });
+    }
 
     if (!imgEl) return;
 
@@ -276,8 +355,9 @@ export function initLightbox({
 
   function goTo(index, { silent = false } = {}) {
     if (items.length === 0) return;
-    const normalized = ((index % items.length) + items.length) % items.length;
-    currentIndex = normalized;
+    const clamped = clampIndex(index, items.length);
+    if (clamped === currentIndex) return;
+    currentIndex = clamped;
     if (!silent) {
       play("move");
     }
@@ -285,21 +365,21 @@ export function initLightbox({
   }
 
   function next() {
-    if (items.length <= 1) return;
+    if (currentIndex >= items.length - 1) return;
     goTo(currentIndex + 1);
   }
 
   function prev() {
-    if (items.length <= 1) return;
+    if (currentIndex <= 0) return;
     goTo(currentIndex - 1);
   }
 
   function open(index = 0, triggerEl = null) {
     if (destroyed || items.length === 0) return;
-    const normalized = ((index % items.length) + items.length) % items.length;
-    currentIndex = normalized;
+    const clamped = clampIndex(index, items.length);
+    currentIndex = clamped;
     lastFocusedEl =
-      triggerEl || items[normalized]?.trigger || document.activeElement || null;
+      triggerEl || items[clamped]?.trigger || document.activeElement || null;
 
     if (!isOpen()) {
       if (typeof dialog.showModal === "function") {
@@ -346,6 +426,15 @@ export function initLightbox({
   }
 
   function onRootClick(event) {
+    // 1. Expand / Main Stage click -> open fullscreen lightbox at current inline slide
+    const openBtn = event.target?.closest?.("[data-gallery-open]");
+    if (openBtn && inlineGallery?.contains(openBtn)) {
+      event.preventDefault();
+      open(inlineIndex, openBtn);
+      return;
+    }
+
+    // 2. Thumbnail or standalone lightbox trigger click
     const trigger = event.target?.closest?.("[data-lightbox-trigger]");
     if (!trigger) return;
 
@@ -353,7 +442,52 @@ export function initLightbox({
     if (index === -1) return;
 
     event.preventDefault();
-    open(index, trigger);
+    if (trigger.hasAttribute("data-gallery-thumb") && inlineGallery) {
+      renderInline(index, { silent: false });
+    } else {
+      open(index, trigger);
+    }
+  }
+
+  function onInlinePrevClick() {
+    if (inlineIndex > 0) renderInline(inlineIndex - 1, { silent: false });
+  }
+
+  function onInlineNextClick() {
+    if (inlineIndex < items.length - 1) {
+      renderInline(inlineIndex + 1, { silent: false });
+    }
+  }
+
+  function onInlineKeydown(event) {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      onInlinePrevClick();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      onInlineNextClick();
+    }
+  }
+
+  function onInlineTouchStart(event) {
+    const touch = event.changedTouches?.[0] || event.touches?.[0];
+    if (!touch) return;
+    inlineGesture = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function onInlineTouchEnd(event) {
+    if (!inlineGesture) return;
+    const touch = event.changedTouches?.[0] || event.touches?.[0];
+    const start = inlineGesture;
+    inlineGesture = null;
+    if (!touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) >= SWIPE_MIN_X && Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO) {
+      if (dx < 0) onInlineNextClick();
+      else onInlinePrevClick();
+    }
   }
 
   function onDialogKeydown(event) {
@@ -502,6 +636,20 @@ export function initLightbox({
     next();
   }
 
+  // Initialize inline gallery state immediately
+  if (inlineGallery) {
+    renderInline(0, { silent: true });
+    inlinePrevBtn?.addEventListener("click", onInlinePrevClick);
+    inlineNextBtn?.addEventListener("click", onInlineNextClick);
+    inlineGallery.addEventListener("keydown", onInlineKeydown);
+    inlineViewport?.addEventListener("touchstart", onInlineTouchStart, {
+      passive: true,
+    });
+    inlineViewport?.addEventListener("touchend", onInlineTouchEnd, {
+      passive: true,
+    });
+  }
+
   root.addEventListener("click", onRootClick);
   dialog.addEventListener("close", handleDialogClose);
   dialog.addEventListener("keydown", onDialogKeydown);
@@ -529,6 +677,7 @@ export function initLightbox({
       return {
         open: isOpen(),
         index: currentIndex,
+        inlineIndex,
         total: items.length,
         item: items[currentIndex] || null,
       };
@@ -537,6 +686,13 @@ export function initLightbox({
       if (destroyed) return;
       destroyed = true;
       clearPendingLoad();
+      if (inlineGallery) {
+        inlinePrevBtn?.removeEventListener("click", onInlinePrevClick);
+        inlineNextBtn?.removeEventListener("click", onInlineNextClick);
+        inlineGallery.removeEventListener("keydown", onInlineKeydown);
+        inlineViewport?.removeEventListener("touchstart", onInlineTouchStart);
+        inlineViewport?.removeEventListener("touchend", onInlineTouchEnd);
+      }
       root.removeEventListener("click", onRootClick);
       dialog.removeEventListener("close", handleDialogClose);
       dialog.removeEventListener("keydown", onDialogKeydown);

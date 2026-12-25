@@ -224,7 +224,11 @@ async function runCheck(manifest) {
     if (RAW_MASTER_EXTS.has(ext)) {
       failures.push(`Raw master file forbidden in assets/: ${rel}`);
     }
-    if (IMAGE_EXTS.has(ext) && size > imageCeiling) {
+    if (ext === ".gif") {
+      if (size > videoCeiling) {
+        failures.push(`Animated GIF > 600 KB ceiling in assets/: ${rel} (${size} B)`);
+      }
+    } else if (IMAGE_EXTS.has(ext) && size > imageCeiling) {
       failures.push(`Image > 250 KB ceiling in assets/: ${rel} (${size} B)`);
     }
     if (VIDEO_EXTS.has(ext) && size > videoCeiling) {
