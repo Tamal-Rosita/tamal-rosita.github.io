@@ -8,11 +8,26 @@ description: "Mañitas: cazador de fantasmas."
 cover: /assets/img/covers/manitas.webp
 cover_focus: 12% 50%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/manitas/01-shot.webp
+    alt: Captura 1 de Mañitas (Early Access)
+    width: 1280
+    height: 720
+  - src: /assets/img/screenshots/manitas/02-shot.webp
+    alt: Captura 2 de Mañitas (Early Access)
+    width: 1280
+    height: 720
+  - src: /assets/img/screenshots/manitas/03-shot.webp
+    alt: Captura 3 de Mañitas (Early Access)
+    width: 1280
+    height: 720
+  - src: /assets/img/screenshots/manitas/04-shot.webp
+    alt: Captura 4 de Mañitas (Early Access)
+    width: 895
+    height: 501
 platform:
-  - pc
   - browser
-  - console
+  - pc
 engine: Unity
 console: generic
 type: full
@@ -37,6 +52,14 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/manitas-es.png
 permalink: /es/projects/manitas/
+platform_list:
+  - Navegador (HTML5)
+  - Linux
+jams: []
+trailer: zYdcPUQghQA
+more_soon: false
 ---
 
-**Mañitas: Cazador de Fantasmas (Early Access)** — Aventura satírica de acción, terror y comedia en 3D protagonizada por el cazafantasmas más célebre de Popotla.
+Una aventura de acción satírica protagonizada por el cazafantasmas más famoso de Popotla. Combate fantasmas en 3D con comedia y horror.
+
+Acceso anticipado, en pruebas públicas con el Diplomado de Videojuegos de la Facultad de Ingeniería de la UNAM.

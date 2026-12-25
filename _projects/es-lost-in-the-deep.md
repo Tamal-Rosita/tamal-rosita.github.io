@@ -8,9 +8,12 @@ description: GGJ 2021 — De vuelta a la superficie… si puedes.
 cover: /assets/img/covers/lost-in-the-deep.webp
 cover_focus: 50% 50%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/lost-in-the-deep/01-shot.webp
+    alt: Captura 1 de Lost in the Deep
+    width: 611
+    height: 434
 platform:
-  - browser
   - pc
 engine: Unity
 console: generic
@@ -39,6 +42,15 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/lost-in-the-deep-es.png
 permalink: /es/projects/lost-in-the-deep/
+platform_list:
+  - Windows
+  - macOS
+jams:
+  - name: Global Game Jam 2021
+    theme: Lost and Found
+    url: https://globalgamejam.org/2021/games/lost-deep-7
+trailer: FcAjcoZaJhw
+more_soon: false
 ---
 
-**Lost in the Deep** — Global Game Jam 2021 (_Lost and Found_). Varado en el fondo del océano a bordo del submarino del profesor Requin y sin reflector principal, explora las profundidades en busca de las piezas perdidas para volver a la superficie.
+Eres el piloto del mítico submarino explorador del profesor Requin, perdido en las profundidades del océano. Tu luz se apaga y debes encontrar piezas esenciales de la máquina antes de volver a la superficie. Plataformas 3D oscuro hecho en **Unity**.

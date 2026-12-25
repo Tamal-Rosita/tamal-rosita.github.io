@@ -8,7 +8,11 @@ description: Juego de la Global Game Jam 2018 — Transmisión.
 cover: /assets/img/covers/chicken-flu.webp
 cover_focus: 50% 50%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/chicken-flu/01-shot.webp
+    alt: Captura 1 de Chicken Flu!
+    width: 1280
+    height: 709
 platform:
   - pc
 engine: Unity
@@ -38,6 +42,13 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/chicken-flu-es.png
 permalink: /es/projects/chicken-flu/
+platform_list:
+  - macOS
+jams:
+  - name: Global Game Jam 2018
+    theme: Transmission
+    url: https://globalgamejam.org/2018/jam-sites/centro-de-cultura-digital-mermelada-de-juegos
+more_soon: false
 ---
 
-**Chicken Flu!** — Creado en el Centro de Cultura Digital (Mermelada de Juegos) para la Global Game Jam 2018 (_Transmission_). Reúne hasta 4 jugadores en multijugador local y huye del científico infectado antes de que se transmita la gripe aviar.
+¡Huye del científico infectado para evitar que se propague la gripe aviar! Un party game de plataformas 3D multijugador local para hasta 4 jugadores (teclado y joysticks), hecho en **Unity** en el Centro de Cultura Digital de Ciudad de México.

@@ -8,7 +8,19 @@ description: Flappy Bird, pero con una baconator con huevo.
 cover: /assets/img/covers/flappy-bacon-a-tor.webp
 cover_focus: 50% 50%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/flappy-bacon-a-tor/01-shot.webp
+    alt: Captura 1 de Flappy BACON-A-TOR
+    width: 880
+    height: 420
+  - src: /assets/img/screenshots/flappy-bacon-a-tor/02-shot.webp
+    alt: Captura 2 de Flappy BACON-A-TOR
+    width: 592
+    height: 358
+  - src: /assets/img/screenshots/flappy-bacon-a-tor/03-shot.webp
+    alt: Captura 3 de Flappy BACON-A-TOR
+    width: 592
+    height: 386
 platform:
   - browser
   - pc
@@ -39,6 +51,12 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/flappy-bacon-a-tor-es.png
 permalink: /es/projects/flappy-bacon-a-tor/
+platform_list:
+  - Navegador (HTML5)
+jams:
+  - name: lame jam 21
+    url: https://itch.io/jam/lame-jam-21
+more_soon: false
 ---
 
-**Flappy BACON-A-TOR** — BACON-A-TOR atraviesa reinos pixel art desde las llamas hasta las nubes. Supera cada obstáculo con controles arcade de un solo botón y música original de Koko Chanel.
+BACON-A-TOR quiere conocer a Dios a través de distintos reinos. Aletea por el cielo, el infierno y la oscuridad en esta parodia pixel art de Flappy Bird hecha en **Unity**, con música de Koko Chanel.

@@ -8,7 +8,27 @@ description: Funny outer space musical memory game.
 cover: /assets/img/covers/boom-destroy-planets.webp
 cover_focus: 50% 50%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/boom-destroy-planets/01-shot.webp
+    alt: BOOM! Destroy Planets screenshot 1
+    width: 1242
+    height: 2208
+  - src: /assets/img/screenshots/boom-destroy-planets/02-shot.webp
+    alt: BOOM! Destroy Planets screenshot 2
+    width: 1242
+    height: 2208
+  - src: /assets/img/screenshots/boom-destroy-planets/03-shot.webp
+    alt: BOOM! Destroy Planets screenshot 3
+    width: 1242
+    height: 2208
+  - src: /assets/img/screenshots/boom-destroy-planets/04-shot.webp
+    alt: BOOM! Destroy Planets screenshot 4
+    width: 1242
+    height: 2208
+  - src: /assets/img/screenshots/boom-destroy-planets/05-shot.webp
+    alt: BOOM! Destroy Planets screenshot 5
+    width: 1242
+    height: 2208
 platform:
   - browser
   - pc
@@ -36,6 +56,16 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/boom-destroy-planets-en.png
 permalink: /projects/boom-destroy-planets/
+platform_list:
+  - Browser (HTML5, desktop only)
+jams:
+  - name: "Insane Game Jam: Future"
+    url: https://itch.io/jam/insane-game-jam-future
+  - name: Feedback Quest 2
+    url: https://itch.io/jam/feedback-quest-2
+  - name: Finally Finish Something 2023
+    url: https://itch.io/jam/finally-finish-something-2023
+more_soon: false
 ---
 
-**BOOM! Destroy Planets** — Travel across outer space in this musical _Simon-says_ memory experiment built in Unity. Repeat cosmic sound sequences accurately to detonate planets across the galaxy! _(Best played in a desktop browser.)_
+Discover planets across outer space and show off our advanced tech by destroying them all! A *Simon says* experiment built in **Unity**, originally designed as a mobile game. The web version does not work on phones.

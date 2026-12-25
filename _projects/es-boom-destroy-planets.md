@@ -8,7 +8,27 @@ description: Divertido juego musical de memoria en el espacio exterior.
 cover: /assets/img/covers/boom-destroy-planets.webp
 cover_focus: 50% 50%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/boom-destroy-planets/01-shot.webp
+    alt: Captura 1 de BOOM! Destroy Planets
+    width: 1242
+    height: 2208
+  - src: /assets/img/screenshots/boom-destroy-planets/02-shot.webp
+    alt: Captura 2 de BOOM! Destroy Planets
+    width: 1242
+    height: 2208
+  - src: /assets/img/screenshots/boom-destroy-planets/03-shot.webp
+    alt: Captura 3 de BOOM! Destroy Planets
+    width: 1242
+    height: 2208
+  - src: /assets/img/screenshots/boom-destroy-planets/04-shot.webp
+    alt: Captura 4 de BOOM! Destroy Planets
+    width: 1242
+    height: 2208
+  - src: /assets/img/screenshots/boom-destroy-planets/05-shot.webp
+    alt: Captura 5 de BOOM! Destroy Planets
+    width: 1242
+    height: 2208
 platform:
   - browser
   - pc
@@ -36,6 +56,16 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/boom-destroy-planets-es.png
 permalink: /es/projects/boom-destroy-planets/
+platform_list:
+  - Navegador (HTML5, solo escritorio)
+jams:
+  - name: "Insane Game Jam: Future"
+    url: https://itch.io/jam/insane-game-jam-future
+  - name: Feedback Quest 2
+    url: https://itch.io/jam/feedback-quest-2
+  - name: Finally Finish Something 2023
+    url: https://itch.io/jam/finally-finish-something-2023
+more_soon: false
 ---
 
-**BOOM! Destroy Planets** — Viaja por el espacio exterior en este experimento musical de memoria estilo _Simón dice_ hecho en Unity. Repite las secuencias sonoras cósmicas para hacer estallar planetas por toda la galaxia. _(Recomendado jugar en navegador de escritorio.)_
+¡Descubre planetas en el espacio exterior y presume nuestra tecnología avanzada destruyéndolos todos! Un experimento tipo *Simon dice* hecho en **Unity**, pensado originalmente como juego móvil. La versión web no funciona en teléfonos.

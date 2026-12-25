@@ -8,7 +8,19 @@ description: Visor de modelos VRM basado en el plugin V-Sekai para el motor Godo
 cover: /assets/img/covers/godot-vrm-viewer.webp
 cover_focus: 48% 45%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/godot-vrm-viewer/01-shot.webp
+    alt: Captura 1 de Godot VRM Viewer
+    width: 1152
+    height: 648
+  - src: /assets/img/screenshots/godot-vrm-viewer/02-shot.webp
+    alt: Captura 2 de Godot VRM Viewer
+    width: 1152
+    height: 648
+  - src: /assets/img/screenshots/godot-vrm-viewer/03-shot.webp
+    alt: Captura 3 de Godot VRM Viewer
+    width: 1152
+    height: 648
 platform:
   - pc
   - browser
@@ -37,6 +49,13 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/godot-vrm-viewer-es.png
 permalink: /es/projects/godot-vrm-viewer/
+platform_list:
+  - Navegador (HTML5)
+  - Windows
+  - macOS
+  - Linux
+jams: []
+more_soon: false
 ---
 
-**Godot VRM Viewer** — Visor 3D de avatares y modelos VRM para navegador y escritorio construido con el motor Godot y el plugin V-Sekai VRM.
+Un **visor de modelos VRM** en desarrollo para web y escritorio, hecho con Godot y el plugin V-Sekai. Útil para previsualizar avatares 3D estilo VTuber y VRChat.

@@ -8,7 +8,19 @@ description: "Episodio 0 (Piloto): Detrás del Telón. Novela visual 3D con tem�
 cover: /assets/img/covers/dani-mi-verdad-e0.webp
 cover_focus: 45% 45%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/dani-mi-verdad-e0/01-shot.webp
+    alt: "Captura 1 de Dani: Mi Verdad - Episodio 0 (Piloto)"
+    width: 1280
+    height: 723
+  - src: /assets/img/screenshots/dani-mi-verdad-e0/02-shot.webp
+    alt: "Captura 2 de Dani: Mi Verdad - Episodio 0 (Piloto)"
+    width: 1280
+    height: 724
+  - src: /assets/img/screenshots/dani-mi-verdad-e0/03-shot.webp
+    alt: "Captura 3 de Dani: Mi Verdad - Episodio 0 (Piloto)"
+    width: 1280
+    height: 724
 platform:
   - pc
   - browser
@@ -47,15 +59,17 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/dani-mi-verdad-e0-es.png
 permalink: /es/projects/dani-mi-verdad-e0/
+platform_list:
+  - Navegador (HTML5)
+  - Windows
+  - macOS
+  - Linux
+jams:
+  - name: Game Jam Día de Muertos 2025
+    url: https://itch.io/jam/game-jam-dia-de-muertos-2025
+more_soon: false
 ---
 
-**Dani: Mi Verdad** — Sumérgete en una novela visual interactiva inspirada en las telenovelas clásicas mexicanas. Vive el drama y la temática de Día de Muertos con el motor personalizado 3D Novel Engine.
+Una novela visual interactiva inspirada en las telenovelas mexicanas clásicas, hecha con el **3D Novel Engine**, una herramienta de Godot que usa Dialogic y personajes VRM.
 
-### Instrucciones
-
-**¡Juega en pantalla completa!**
-
-- **Movimiento**: Teclas WASD / Flechas (teclado) o palanca izquierda (control, en desarrollo)
-- **Interacción**: Tecla X (teclado) o botón de acción izquierdo (control, en desarrollo)
-- **Cámara (tercera persona)**: Ratón o palanca derecha (control, en desarrollo)
-- **Salto (en desarrollo)**: Barra espaciadora (teclado) o botón inferior (control, en desarrollo)
+Recorre una estación de metro, un teatro y un laberinto olmeca en este episodio piloto de Día de Muertos. Se recomienda jugar en pantalla completa; en español con subtítulos. Código en [GitHub](https://github.com/Tamal-Rosita/GJDDM2025).

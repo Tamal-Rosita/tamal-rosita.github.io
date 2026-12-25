@@ -8,11 +8,26 @@ description: "Mañitas: ghost hunter — early access action prototype."
 cover: /assets/img/covers/manitas.webp
 cover_focus: 12% 50%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/manitas/01-shot.webp
+    alt: Mañitas (Early Access) screenshot 1
+    width: 1280
+    height: 720
+  - src: /assets/img/screenshots/manitas/02-shot.webp
+    alt: Mañitas (Early Access) screenshot 2
+    width: 1280
+    height: 720
+  - src: /assets/img/screenshots/manitas/03-shot.webp
+    alt: Mañitas (Early Access) screenshot 3
+    width: 1280
+    height: 720
+  - src: /assets/img/screenshots/manitas/04-shot.webp
+    alt: Mañitas (Early Access) screenshot 4
+    width: 895
+    height: 501
 platform:
-  - pc
   - browser
-  - console
+  - pc
 engine: Unity
 console: generic
 type: full
@@ -37,6 +52,14 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/manitas-en.png
 permalink: /projects/manitas/
+platform_list:
+  - Browser (HTML5)
+  - Linux
+jams: []
+trailer: zYdcPUQghQA
+more_soon: false
 ---
 
-**Mañitas: Cazador de Fantasmas (Early Access)** — A satirical 3D comedy-horror action adventure starring the most notorious ghost hunter from Popotla.
+A satirical action-adventure starring the most notorious ghost buster from Popotla. Fight ghosts in 3D, comedy and horror combined.
+
+Early Access, in public testing with the Diplomado de Videojuegos at UNAM's Faculty of Engineering.

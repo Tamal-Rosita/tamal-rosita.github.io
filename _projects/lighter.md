@@ -8,7 +8,15 @@ description: GGJ 2019 — Home is where light is… light it up!
 cover: /assets/img/covers/lighter.webp
 cover_focus: 50% 50%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/lighter/01-shot.webp
+    alt: Lighter screenshot 1
+    width: 1174
+    height: 720
+  - src: /assets/img/screenshots/lighter/02-shot.webp
+    alt: Lighter screenshot 2
+    width: 354
+    height: 251
 platform:
   - browser
   - pc
@@ -39,6 +47,14 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/lighter-en.png
 permalink: /projects/lighter/
+platform_list:
+  - Browser (HTML5)
+jams:
+  - name: Global Game Jam 2019
+    theme: What home means to you
+    url: https://globalgamejam.org/2019
+trailer: lLN2N2cLIfM
+more_soon: false
 ---
 
-**Lighter** — Developed in Mexico City during Global Game Jam 2019 (_What home means to you_). Home is where the light is: rush from room to room keeping the house lights burning before The Darkness swallows your home — just survive until dawn.
+Home is where light is. Lighters must keep their house lights on or The Darkness will expand, one room at a time... at least until dawn. An atmospheric horror platformer made in **Unity** during GGJ 2019 in Mexico City.

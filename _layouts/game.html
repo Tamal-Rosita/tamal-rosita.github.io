@@ -264,7 +264,12 @@ page_css: game
         {%- comment -%} Right: Storefront Info, Top-Right Share Icon, Big itch.io CTA & Quickfacts {%- endcomment -%}
         <div class="tr-game-buybox">
           <div class="tr-game-title-row">
-            <h1 class="tr-game-hero__title" id="tr-game-title">{{ page.title }}</h1>
+            <div class="tr-game-title-block">
+              <h1 class="tr-game-hero__title" id="tr-game-title">{{ page.title }}</h1>
+              {%- if spec_year != '—' -%}
+                <span class="tr-game-year" aria-label="{{ g_i18n.spec_year | default: 'Year' }} {{ spec_year }}">{{ spec_year }}</span>
+              {%- endif -%}
+            </div>
             <button
               type="button"
               class="tr-game-share-icon js-only"
@@ -290,29 +295,55 @@ page_css: game
             <p class="tr-game-hook">{{ page.description }}</p>
           {%- endif -%}
 
-          <div class="tr-game-badges">
-            {%- if page.platform -%}
-              {%- for plat in page.platform -%}
-                {%- assign plat_label = i18n.lib.platforms[plat] | default: plat -%}
-                {% include components/badge.html text=plat_label variant="platform" %}
-              {%- endfor -%}
+          {%- assign plist = page.platform_list -%}
+          {%- assign has_jams = false -%}
+          {%- if page.jams and page.jams.size > 0 -%}{%- assign has_jams = true -%}{%- endif -%}
+          <div class="tr-game-chips">
+            {%- if plist and plist.size > 0 -%}
+              <div class="tr-game-pop" data-game-pop>
+                <button type="button" class="tr-game-chip" aria-expanded="false" aria-controls="tr-pop-platforms" data-game-pop-btn>
+                  <span class="tr-game-chip__glyph" aria-hidden="true">▣</span>
+                  <span>{{ g_i18n.platforms_chip | default: 'Platforms' }}</span>
+                  <span class="tr-game-chip__caret" aria-hidden="true">▾</span>
+                </button>
+                <div class="tr-game-pop__panel" id="tr-pop-platforms" role="group" aria-label="{{ g_i18n.platforms_chip | default: 'Platforms' }}">
+                  <p class="tr-game-pop__title">{{ g_i18n.platforms_title | default: 'Play it on' }}</p>
+                  <ul class="tr-game-pop__list">
+                    {%- for item in plist -%}
+                      <li>{{ item }}</li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              </div>
             {%- endif -%}
 
-            {%- if spec_year != '—' -%}
-              {% include components/badge.html text=spec_year variant="lang" %}
+            {%- if has_jams -%}
+              {%- assign jam_chip = g_i18n.statuses.jam | default: 'Jam Entry' -%}
+              <div class="tr-game-pop" data-game-pop>
+                <button type="button" class="tr-game-chip tr-game-chip--jam" aria-expanded="false" aria-controls="tr-pop-jams" data-game-pop-btn>
+                  <span class="tr-game-chip__glyph" aria-hidden="true">★</span>
+                  <span>{{ jam_chip }}</span>
+                  <span class="tr-game-chip__caret" aria-hidden="true">▾</span>
+                </button>
+                <div class="tr-game-pop__panel" id="tr-pop-jams" role="group" aria-label="{{ jam_chip }}">
+                  <p class="tr-game-pop__title">{{ g_i18n.jams_title | default: 'Entered in' }}</p>
+                  <ul class="tr-game-pop__list">
+                    {%- for j in page.jams -%}
+                      <li>
+                        {%- if j.url -%}
+                          <a href="{{ j.url }}" target="_blank" rel="noopener noreferrer">{{ j.name }}<span class="tr-sr-only"> {{ ext_hint }}</span></a>
+                        {%- else -%}
+                          {{ j.name }}
+                        {%- endif -%}
+                        {%- if j.theme %}<span class="tr-game-pop__note">{{ j.theme }}</span>{% endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              </div>
             {%- endif -%}
 
-            {%- if page.jam and page.jam.name and page.jam.name != 'TBD-owner' -%}
-              {%- assign jam_year_str = page.jam.year | append: '' | strip -%}
-              {%- if jam_year_str != '' and jam_year_str != 'TBD-owner' -%}
-                {%- assign jam_badge = page.jam.name | append: ' ' | append: jam_year_str -%}
-              {%- else -%}
-                {%- assign jam_badge = page.jam.name -%}
-              {%- endif -%}
-              {% include components/badge.html text=jam_badge variant="jam" %}
-            {%- endif -%}
-
-            {%- if page.status and page.status != 'TBD-owner' -%}
+            {%- if page.status and page.status != 'TBD-owner' and page.status != 'jam' -%}
               {%- assign status_label = g_i18n.statuses[page.status] | default: page.status -%}
               {%- if page.status == 'released' -%}
                 {%- assign status_variant = 'ok' -%}
@@ -362,6 +393,23 @@ page_css: game
                 >
                   {% include components/icon.html name="github" %}
                   <span>{{ g_i18n.source_cta | default: 'View source' }}</span>
+                  <span aria-hidden="true">↗</span>
+                  <span class="tr-sr-only"> {{ ext_hint }}</span>
+                </a>
+              {%- endif -%}
+
+              {%- if page.trailer -%}
+                <a
+                  class="tr-btn tr-btn--secondary tr-game-source"
+                  href="https://www.youtube.com/watch?v={{ page.trailer }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-outbound="youtube"
+                  data-game-slug="{{ page.ref }}"
+                  data-sfx="select"
+                >
+                  <span aria-hidden="true">▶</span>
+                  <span>{{ g_i18n.trailer_cta | default: 'Watch trailer' }}</span>
                   <span aria-hidden="true">↗</span>
                   <span class="tr-sr-only"> {{ ext_hint }}</span>
                 </a>
@@ -482,20 +530,6 @@ page_css: game
             <div class="tr-game-info-list__row">
               <dt>{{ g_i18n.spec_engine | default: 'Engine' }}</dt>
               <dd>{{ spec_engine }}</dd>
-            </div>
-            <div class="tr-game-info-list__row">
-              <dt>{{ g_i18n.spec_year | default: 'Year' }}</dt>
-              <dd>{{ spec_year }}</dd>
-            </div>
-            {%- if spec_jam != '—' -%}
-              <div class="tr-game-info-list__row">
-                <dt>{{ g_i18n.spec_jam | default: 'Game Jam' }}</dt>
-                <dd>{{ spec_jam }}</dd>
-              </div>
-            {%- endif -%}
-            <div class="tr-game-info-list__row">
-              <dt>{{ g_i18n.spec_controls | default: 'Controls' }}</dt>
-              <dd>{{ spec_controls }}</dd>
             </div>
             <div class="tr-game-info-list__row">
               <dt>{{ g_i18n.spec_status | default: 'Status' }}</dt>

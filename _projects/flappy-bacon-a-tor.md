@@ -8,7 +8,19 @@ description: Flappy bird but with an eggy baconator.
 cover: /assets/img/covers/flappy-bacon-a-tor.webp
 cover_focus: 50% 50%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/flappy-bacon-a-tor/01-shot.webp
+    alt: Flappy BACON-A-TOR screenshot 1
+    width: 880
+    height: 420
+  - src: /assets/img/screenshots/flappy-bacon-a-tor/02-shot.webp
+    alt: Flappy BACON-A-TOR screenshot 2
+    width: 592
+    height: 358
+  - src: /assets/img/screenshots/flappy-bacon-a-tor/03-shot.webp
+    alt: Flappy BACON-A-TOR screenshot 3
+    width: 592
+    height: 386
 platform:
   - browser
   - pc
@@ -39,6 +51,12 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/flappy-bacon-a-tor-en.png
 permalink: /projects/flappy-bacon-a-tor/
+platform_list:
+  - Browser (HTML5)
+jams:
+  - name: lame jam 21
+    url: https://itch.io/jam/lame-jam-21
+more_soon: false
 ---
 
-**Flappy BACON-A-TOR** — BACON-A-TOR is on a quest across surreal pixel-art realms from the depths of fire to the clouds above. Flap your way through with simple one-button arcade controls and original music by Koko Chanel.
+BACON-A-TOR wants to meet God through different realms. Flap through heaven, hell and darkness in this pixel-art Flappy Bird spoof made in **Unity**, with music by Koko Chanel.

@@ -8,7 +8,23 @@ description: Global Game Jam 2024 entry built around the theme 'Make me laugh'.
 cover: /assets/img/covers/dope-me-laugh.webp
 cover_focus: 50% 50%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/dope-me-laugh/01-shot.webp
+    alt: Dope Me Laugh screenshot 1
+    width: 1152
+    height: 648
+  - src: /assets/img/screenshots/dope-me-laugh/02-shot.webp
+    alt: Dope Me Laugh screenshot 2
+    width: 1152
+    height: 648
+  - src: /assets/img/screenshots/dope-me-laugh/03-shot.webp
+    alt: Dope Me Laugh screenshot 3
+    width: 1152
+    height: 648
+  - src: /assets/img/screenshots/dope-me-laugh/04-shot.webp
+    alt: Dope Me Laugh screenshot 4
+    width: 1152
+    height: 648
 platform:
   - browser
 engine: Godot
@@ -36,6 +52,14 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/dope-me-laugh-en.png
 permalink: /projects/dope-me-laugh/
+platform_list:
+  - Browser (HTML5)
+jams:
+  - name: Global Game Jam 2024
+    theme: Make Me Laugh
+    url: https://globalgamejam.org/
+trailer: 47jbIY-6xBs
+more_soon: false
 ---
 
-**Dope Me Laugh** — Created for Global Game Jam 2024 (_Make me laugh_). Take charge of tonight’s chaotic night shift in a hand-drawn charcoal puzzle challenge: select each patient by number, type the exact prescription initials, and keep everyone laughing!
+You are the nurse in charge of tonight's shift at the asylum! Fill each inmate's prescription with the right pills and keep everybody laughing, or they will hysterically scream. Hand-drawn charcoal look, made in **Godot** for Global Game Jam 2024.

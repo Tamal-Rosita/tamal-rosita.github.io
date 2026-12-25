@@ -8,7 +8,19 @@ description: Rescue baby penguins thrown carelessly from a cliff. Made with Godo
 cover: /assets/img/covers/super-penguin-rescue-64.webp
 cover_focus: 50% 70%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/super-penguin-rescue-64/01-shot.webp
+    alt: Super Penguin Rescue 64 screenshot 1
+    width: 640
+    height: 480
+  - src: /assets/img/screenshots/super-penguin-rescue-64/02-shot.webp
+    alt: Super Penguin Rescue 64 screenshot 2
+    width: 1024
+    height: 768
+  - src: /assets/img/screenshots/super-penguin-rescue-64/03-shot.webp
+    alt: Super Penguin Rescue 64 screenshot 3
+    width: 640
+    height: 480
 platform:
   - console
   - browser
@@ -39,12 +51,15 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/super-penguin-rescue-64-en.png
 permalink: /projects/super-penguin-rescue-64/
+platform_list:
+  - Browser (HTML5, desktop · not Safari)
+jams:
+  - name: bad parody games
+    url: https://itch.io/jam/bad-parody-games
+  - name: Winter Game Jam
+    url: https://itch.io/jam/winter-snow-game-jam
+trailer: QhWzjn3JZVM
+more_soon: false
 ---
 
-**Super Penguin Rescue 64** — Evil Mario threw slippery baby penguins off a cliff! Help our hero catch them before they fall.
-
-### Instructions
-
-1. Use `A` and `D` or the Left / Right arrow keys to move and catch as many penguins as you can!
-
-_Tested on Firefox. Note: this game does not work in Safari._
+Evil Mario threw slippery baby penguins off a cliff! Help our hero catch as many as possible in this casual low-poly survival game, a tribute to Super Mario 64 made with **Godot**.

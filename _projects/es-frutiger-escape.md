@@ -8,7 +8,15 @@ description: Escapa de los horrores Frutiger Aero en este simulador de combate c
 cover: /assets/img/covers/frutiger-escape.webp
 cover_focus: 50% 45%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/frutiger-escape/01-shot.webp
+    alt: Captura 1 de Frutiger Escape
+    width: 1102
+    height: 620
+  - src: /assets/img/screenshots/frutiger-escape/02-shot.webp
+    alt: Captura 2 de Frutiger Escape
+    width: 1102
+    height: 620
 platform:
   - pc
 engine: Godot / Blender
@@ -39,6 +47,14 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/frutiger-escape-es.png
 permalink: /es/projects/frutiger-escape/
+platform_list:
+  - Windows
+  - macOS
+  - Linux
+jams:
+  - name: Monarca Game Jam 2026
+    url: https://itch.io/jam/monarca-game-jam-2026
+more_soon: false
 ---
 
-**Frutiger Escape** — Escapa de los horrores brillantes de Windows, Office y la estética corporativa Frutiger Aero de los años 2000 en este simulador de combate en tercera persona creado en Godot y Blender para la Monarca Game Jam 2026.
+Escapa de los horrores del Frutiger Aero de Windows y Office en este simulador de combate corporativo de los 2000: un shooter en tercera persona estilizado hecho en **Godot** y Blender, con personajes de *Dani: Mi Verdad*.

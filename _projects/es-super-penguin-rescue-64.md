@@ -8,7 +8,19 @@ description: ¡Rescata a los pingüinos bebés arrojados por un acantilado! Hech
 cover: /assets/img/covers/super-penguin-rescue-64.webp
 cover_focus: 50% 70%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/super-penguin-rescue-64/01-shot.webp
+    alt: Captura 1 de Super Penguin Rescue 64
+    width: 640
+    height: 480
+  - src: /assets/img/screenshots/super-penguin-rescue-64/02-shot.webp
+    alt: Captura 2 de Super Penguin Rescue 64
+    width: 1024
+    height: 768
+  - src: /assets/img/screenshots/super-penguin-rescue-64/03-shot.webp
+    alt: Captura 3 de Super Penguin Rescue 64
+    width: 640
+    height: 480
 platform:
   - console
   - browser
@@ -39,12 +51,15 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/super-penguin-rescue-64-es.png
 permalink: /es/projects/super-penguin-rescue-64/
+platform_list:
+  - Navegador (HTML5, escritorio · no Safari)
+jams:
+  - name: bad parody games
+    url: https://itch.io/jam/bad-parody-games
+  - name: Winter Game Jam
+    url: https://itch.io/jam/winter-snow-game-jam
+trailer: QhWzjn3JZVM
+more_soon: false
 ---
 
-**Super Penguin Rescue 64** — ¡El malvado Mario arrojó a unos resbaladizos pingüinos bebés por un acantilado! Ayuda a nuestro héroe a rescatarlos antes de que caigan al vacío.
-
-### Instrucciones
-
-1. ¡Usa `A` y `D` o las flechas para moverte y atrapar tantos pingüinos como puedas!
-
-_Probado en Firefox. Nota: Este juego no funciona en el navegador Safari._
+¡El malvado Mario lanzó pingüinos bebé resbalosos por un acantilado! Ayuda a nuestro héroe a atrapar tantos como puedas en este juego casual de supervivencia low-poly, un tributo a Super Mario 64 hecho con **Godot**.

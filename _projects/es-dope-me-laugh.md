@@ -8,7 +8,23 @@ description: Juego de la Global Game Jam 2024 creado bajo el tema 'Hazme reír'.
 cover: /assets/img/covers/dope-me-laugh.webp
 cover_focus: 50% 50%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/dope-me-laugh/01-shot.webp
+    alt: Captura 1 de Dope Me Laugh
+    width: 1152
+    height: 648
+  - src: /assets/img/screenshots/dope-me-laugh/02-shot.webp
+    alt: Captura 2 de Dope Me Laugh
+    width: 1152
+    height: 648
+  - src: /assets/img/screenshots/dope-me-laugh/03-shot.webp
+    alt: Captura 3 de Dope Me Laugh
+    width: 1152
+    height: 648
+  - src: /assets/img/screenshots/dope-me-laugh/04-shot.webp
+    alt: Captura 4 de Dope Me Laugh
+    width: 1152
+    height: 648
 platform:
   - browser
 engine: Godot
@@ -36,6 +52,14 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/dope-me-laugh-es.png
 permalink: /es/projects/dope-me-laugh/
+platform_list:
+  - Navegador (HTML5)
+jams:
+  - name: Global Game Jam 2024
+    theme: Make Me Laugh
+    url: https://globalgamejam.org/
+trailer: 47jbIY-6xBs
+more_soon: false
 ---
 
-**Dope Me Laugh** — Creado para la Global Game Jam 2024 (_Make me laugh_). Toma el control de un caótico turno nocturno dibujado al carboncillo: elige a cada paciente con las teclas numéricas, escribe las iniciales exactas de su receta y mantén a todos riendo.
+¡Eres la enfermera a cargo del turno de esta noche en el manicomio! Prepara la receta de cada paciente con las pastillas correctas y mantén a todos riendo, o gritarán histéricos. Estilo dibujado a mano con carboncillo, hecho en **Godot** para la Global Game Jam 2024.

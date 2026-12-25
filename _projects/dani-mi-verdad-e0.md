@@ -8,7 +8,19 @@ description: "Episode 0 (Pilot): Behind the Curtain. A 3D visual novel with Día
 cover: /assets/img/covers/dani-mi-verdad-e0.webp
 cover_focus: 45% 45%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/dani-mi-verdad-e0/01-shot.webp
+    alt: "Dani: Mi Verdad - Episode 0 (Pilot) screenshot 1"
+    width: 1280
+    height: 723
+  - src: /assets/img/screenshots/dani-mi-verdad-e0/02-shot.webp
+    alt: "Dani: Mi Verdad - Episode 0 (Pilot) screenshot 2"
+    width: 1280
+    height: 724
+  - src: /assets/img/screenshots/dani-mi-verdad-e0/03-shot.webp
+    alt: "Dani: Mi Verdad - Episode 0 (Pilot) screenshot 3"
+    width: 1280
+    height: 724
 platform:
   - pc
   - browser
@@ -47,15 +59,17 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/dani-mi-verdad-e0-en.png
 permalink: /projects/dani-mi-verdad-e0/
+platform_list:
+  - Browser (HTML5)
+  - Windows
+  - macOS
+  - Linux
+jams:
+  - name: Game Jam Día de Muertos 2025
+    url: https://itch.io/jam/game-jam-dia-de-muertos-2025
+more_soon: false
 ---
 
-**Dani: Mi Verdad** — Dive into an interactive 3D visual novel inspired by classic Mexican soap operas. Experience drama and Día de Muertos themes powered by the custom 3D Novel Engine.
+An interactive visual novel inspired by classic Mexican telenovelas, built with the **3D Novel Engine**, a Godot tool using Dialogic and VRM characters.
 
-### Instructions
-
-**Play in full screen!**
-
-- **Movement**: WASD / Arrows (Keyboard) or Left joystick (Gamepad WIP)
-- **Interaction**: X key (Keyboard) or Left action button (Gamepad WIP)
-- **Camera (Third person)**: Mouse axes or Right joystick (Gamepad WIP)
-- **Jump (WIP)**: Space bar (Keyboard) or Down action button (Gamepad WIP)
+Explore a subway station, a theater and an Olmec maze in this Day of the Dead pilot episode. Best played fullscreen; Spanish with subtitles. Source on [GitHub](https://github.com/Tamal-Rosita/GJDDM2025).

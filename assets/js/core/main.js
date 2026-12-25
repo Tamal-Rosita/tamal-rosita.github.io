@@ -152,6 +152,9 @@ function initPageEnhancements() {
   if (document.querySelector("[data-library]")) {
     void import("../ui/library-filter.js").then((m) => m.initLibraryFilter?.());
   }
+  if (document.querySelector("[data-game-pop]")) {
+    void import("../ui/game-pop.js").then((m) => m.initGamePops?.());
+  }
   if (document.querySelector("[data-share-btn]")) {
     void import("../ui/share.js").then((m) => m.initShare?.());
   }

@@ -8,7 +8,17 @@ description: ¡Atrapa capital espacial antes de que el agujero blanco supermasiv
 cover: /assets/img/covers/supermassive-whitehole.webp
 cover_focus: 42% 50%
 cover_pixel: true
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/supermassive-whitehole/01-shot.webp
+    alt: Captura 1 de Supermassive Whitehole
+    width: 640
+    height: 320
+    pixel: true
+  - src: /assets/img/screenshots/supermassive-whitehole/02-shot.webp
+    alt: Captura 2 de Supermassive Whitehole
+    width: 640
+    height: 320
+    pixel: true
 platform:
   - arduboy
   - browser
@@ -37,6 +47,13 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/supermassive-whitehole-es.png
 permalink: /es/projects/supermassive-whitehole/
+platform_list:
+  - Navegador · escritorio y móvil (Arduboy emulado)
+  - Arduboy (archivo .hex)
+jams:
+  - name: 1-BIT JAM 14
+    url: https://itch.io/jam/1-bit-jam-14
+more_soon: false
 ---
 
-**Supermassive Whitehole** — Juego arcade de supervivencia 1-bit creado para la consola portátil Arduboy (jugable en navegador en escritorio y móvil). Toma impulso, reúne capital espacial, recarga energía con café y escapa del agujero blanco supermasivo.
+Un juego de supervivencia de 1 bit para la consola portátil **Arduboy**, emulada en tu navegador. Corre para ganar impulso, cobra impuestos al capital espacial y evita la comida rápida antes de que el agujero blanco supermasivo te alcance. Recupera energía con café.

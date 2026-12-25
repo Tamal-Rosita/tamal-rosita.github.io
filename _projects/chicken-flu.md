@@ -8,7 +8,11 @@ description: Global Game Jam 2018 entry — Transmission.
 cover: /assets/img/covers/chicken-flu.webp
 cover_focus: 50% 50%
 cover_pixel: false
-screenshots: []
+screenshots:
+  - src: /assets/img/screenshots/chicken-flu/01-shot.webp
+    alt: Chicken Flu! screenshot 1
+    width: 1280
+    height: 709
 platform:
   - pc
 engine: Unity
@@ -38,6 +42,13 @@ itch_only: false
 hidden: false
 og_image: /assets/img/og/chicken-flu-en.png
 permalink: /projects/chicken-flu/
+platform_list:
+  - macOS
+jams:
+  - name: Global Game Jam 2018
+    theme: Transmission
+    url: https://globalgamejam.org/2018/jam-sites/centro-de-cultura-digital-mermelada-de-juegos
+more_soon: false
 ---
 
-**Chicken Flu!** — Created at Centro de Cultura Digital (Mermelada de Juegos) for Global Game Jam 2018 (_Transmission_). Gather up to 4 local players and outrun the infected scientist before the chicken flu spreads!
+Run away from the infected scientist to avoid the spread of the chicken flu! A local multiplayer 3D party platformer for up to 4 players (keyboard and joysticks), made in **Unity** at the Centro de Cultura Digital in Mexico City.
