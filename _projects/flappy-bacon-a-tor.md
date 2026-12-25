@@ -2,39 +2,43 @@
 layout: game
 ref: flappy-bacon-a-tor
 lang: en
-title: "Flappy BACON-A-TOR"
-tagline: "TBD-owner"
-description: "Flappy bird but with an eggy baconator."
+title: Flappy BACON-A-TOR
+tagline: One-button pixel arcade flight across heaven and hell
+description: Flappy bird but with an eggy baconator.
 cover: /assets/img/covers/flappy-bacon-a-tor.webp
-cover_focus: "50% 50%"
+cover_focus: 50% 50%
 cover_pixel: false
 screenshots: []
 platform:
   - browser
-  - mobile
-engine: "Unity"
+  - pc
+engine: Unity
 console: arcade
 type: full
 year: 2023
-jam: null
+jam:
+  name: Lame Jam 21
+  year: 2023
+  theme: Arcade
 status: released
-play_url: "https://tamalrosita.itch.io/flappy-bacon-a-tor"
+play_url: https://tamalrosita.itch.io/flappy-bacon-a-tor
 source_url: null
 featured: false
-order: 999
-players: "TBD-owner"
-controls: "TBD-owner"
+order: 10
+players: "1"
+controls: One button (Keyboard, Mouse, or Touch)
 languages:
-  - TBD-owner
-playtime: "TBD-owner"
+  - en
+playtime: 2–5 min
 accent: "--tr-coral-400"
-credits: []
+credits:
+  - role: Original Music
+    name: Koko Chanel
 license: null
-itch_only: true
-sitemap: false
+itch_only: false
 hidden: false
 og_image: /assets/img/og/flappy-bacon-a-tor-en.png
 permalink: /projects/flappy-bacon-a-tor/
 ---
 
-Flappy bird but with an eggy baconator.
+**Flappy BACON-A-TOR** — BACON-A-TOR is on a quest across surreal pixel-art realms from the depths of fire to the clouds above. Flap your way through with simple one-button arcade controls and original music by Koko Chanel.

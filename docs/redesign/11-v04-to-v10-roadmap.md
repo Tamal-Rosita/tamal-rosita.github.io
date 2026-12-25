@@ -15,7 +15,7 @@ Before tagging `v0.5.0`, remove unused legacy assets and reorganize `docs/` so c
 | ---- | ---: | -------------- | ------------------------- |
 | `assets/naia.png` | 8 KB | Orphan legacy cover from `v0.3.x`; 0 references in templates/CSS/JS | **Delete** |
 | `assets/img/team/_legacy_characters/` | 20 KB | Superseded animated/legacy character sprites isolated by owner | **Move to `_source/legacy/` or delete** |
-| `assets/img/og/*.webp` (32 files) | ~1.2 MB | Never requested by Open Graph crawlers (`og:image` serves `.png` exclusively) | **Delete & remove `.webp` emission from `tools/make-og.mjs`** |
+| `assets/img/og/*.webp` (32 files) | ~1.2 MB | Duplicate WebP OG files _(already cleaned up in `v0.4.0` when rebuilding Hero-matched OG PNGs)_ | **Done in `v0.4.0`** |
 | `assets/img/consoles/` (`console-station-*`, `consoles-sheet.*`, `console-{arcade,dmg}.*`) | 44 KB | Unused on `/console/` after moving to real hardware photo + 2×2 mosaic; verify `0` refs in `_includes/` & `styleguide.html` | **Archive unused files to `_source/legacy/` or delete** |
 | `assets/img/brand/logo-wordmark-{horiz,stacked}-*` | ~6 KB | Multi-scale variants generated in Wave 1; audit which scales are referenced | **Keep referenced scales (`logo-wordmark.*` + active press/nav variants); prune unused** |
 | `assets/img/console/{theme-boot,theme-logo,splash-loading}*` | ~260 KB | EmulationStation theme & loading screens | **KEEP** (per owner request for future Console gallery / press kit) |

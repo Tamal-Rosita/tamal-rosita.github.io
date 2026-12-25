@@ -164,9 +164,12 @@ lib:
 game:
   back_to_library: "← Back to Games"
   play_cta: "Play on itch.io"
+  play_cta_tool: "Open on itch.io"
   play_short: "Play"
   source_cta: "View source"
   itch_only_note: "This cartridge is hosted directly on itch.io."
+  more_soon_badge: "Come back soon for more"
+  more_soon_text: "We are preparing extended notes, screenshots, and custom page artwork tailored to this game's style — play it right now on itch.io!"
   specs_heading: "Spec Sheet"
   spec_platform: "Platform"
   spec_engine: "Engine"

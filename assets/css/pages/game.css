@@ -104,18 +104,124 @@
     font-size: var(--tr-text-sm);
   }
 
-  .tr-game-hero__actions {
+  /* Prominent upper-middle Hero-matched itch.io CTA spotlight */
+  .tr-game-cta-spotlight {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: var(--tr-space-3);
-    padding-top: var(--tr-space-2);
+    margin-top: var(--tr-space-4);
+    padding: var(--tr-space-5) var(--tr-space-4);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--tr-surface) 74%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tr-border) 82%, transparent);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
+    text-align: center;
   }
 
-  .tr-game-play,
+  @media (min-width: 640px) {
+    .tr-game-cta-spotlight {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--tr-space-4);
+    }
+  }
+
+  .tr-game-itch-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    min-height: 62px;
+    width: min(100%, 25rem);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    background: var(--tr-accent);
+    color: var(--tr-on-accent);
+    border: 1px solid color-mix(in srgb, var(--tr-bevel-hi) 42%, transparent);
+    box-shadow:
+      0 6px 22px rgba(231, 136, 137, 0.28),
+      0 2px 10px rgba(0, 0, 0, 0.28);
+    text-decoration: none;
+    transition:
+      transform var(--tr-dur-fast) var(--tr-ease-out),
+      background-color var(--tr-dur-fast) var(--tr-ease-out),
+      box-shadow var(--tr-dur-fast) var(--tr-ease-out);
+    --tr-icon-size: 1.65rem;
+  }
+
+  .tr-game-itch-cta:hover {
+    background: var(--tr-accent-hi);
+    transform: translateY(-2px);
+    box-shadow:
+      0 10px 28px rgba(231, 136, 137, 0.38),
+      0 4px 14px rgba(0, 0, 0, 0.32);
+  }
+
+  .tr-game-itch-cta:active {
+    transform: translateY(0);
+  }
+
+  .tr-game-itch-cta:focus-visible {
+    outline: 2px solid var(--tr-focus);
+    outline-offset: 3px;
+  }
+
+  html[data-theme="day"] .tr-game-itch-cta {
+    border-color: rgba(28, 13, 47, 0.18);
+    box-shadow: 0 6px 18px rgba(154, 63, 88, 0.24);
+  }
+
+  html[data-theme="dmg"] .tr-game-cta-spotlight {
+    border-radius: 0;
+    border: 2px solid #8bac0f;
+    background: #0f380f;
+    box-shadow: none;
+  }
+
+  html[data-theme="dmg"] .tr-game-itch-cta {
+    border-radius: 0;
+    background: #9bbc0f;
+    color: #0f380f;
+    border: 2px solid #0f380f;
+    box-shadow: none;
+  }
+
+  html[data-theme="dmg"] .tr-game-itch-cta:hover {
+    background: #8bac0f;
+  }
+
+  .tr-game-itch-cta__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: start;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .tr-game-itch-cta__label {
+    font-family: var(--tr-font-body);
+    font-size: clamp(1.15rem, 2vw, 1.325rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+  }
+
+  .tr-game-itch-cta__url {
+    font-family: var(--tr-font-body);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.2;
+    opacity: 0.86;
+    overflow-wrap: anywhere;
+  }
+
   .tr-game-source {
-    min-height: 44px;
+    min-height: 50px;
     min-width: 44px;
+    gap: 0.5rem;
   }
 
   /* ── Shared Section Rhythm ─────────────────────────────────────────── */
@@ -208,6 +314,60 @@
     font-size: 0.9em;
     background: var(--tr-surface);
     border: 1px solid var(--tr-border);
+  }
+
+  /* "Come back soon for more" callout banner */
+  .tr-game-more-soon {
+    margin-top: var(--tr-space-6);
+    max-width: 65ch;
+    padding: var(--tr-space-4) var(--tr-space-5);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--tr-surface) 80%, transparent);
+    border: 1px dashed color-mix(in srgb, var(--tr-accent) 60%, var(--tr-border));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--tr-space-2);
+  }
+
+  .tr-game-more-soon__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    background: var(--tr-bg-deep);
+    border: 1px solid var(--tr-accent);
+    font-family: var(--tr-font-ui);
+    font-size: 1.05rem;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: var(--tr-accent);
+  }
+
+  html[data-theme="day"] .tr-game-more-soon__pill {
+    background: var(--tr-surface);
+    color: var(--tr-accent);
+  }
+
+  html[data-theme="dmg"] .tr-game-more-soon {
+    border-radius: 0;
+    border: 2px dashed #8bac0f;
+    background: #0f380f;
+  }
+
+  html[data-theme="dmg"] .tr-game-more-soon__pill {
+    border-radius: 0;
+    background: #0f380f;
+    border-color: #9bbc0f;
+    color: #9bbc0f;
+  }
+
+  .tr-game-more-soon__text {
+    margin: 0;
+    font-family: var(--tr-font-body);
+    font-size: 0.96875rem;
+    line-height: 1.5;
+    color: var(--tr-text-2);
   }
 
   /* ── 4. Screenshots ────────────────────────────────────────────────── */
@@ -408,46 +568,19 @@
     user-select: all;
   }
 
-  /* ── Responsive & Sticky Narrow-Viewport Play Bar ──────────────────── */
+  /* ── Responsive Layout ─────────────────────────────────────────────── */
   @media (max-width: 767px) {
-    html:has(.tr-game-page) {
-      scroll-padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px));
-    }
-
-    @supports not selector(:has(*)) {
-      html {
-        scroll-padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px));
-      }
-    }
-
-    .tr-game-page {
-      padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-    }
-
     .tr-game-hero__grid {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--tr-space-4);
     }
 
-    .tr-game-badges {
-      min-height: 4.5rem;
-      align-content: flex-start;
+    .tr-game-cta-spotlight {
+      padding: var(--tr-space-4);
     }
 
-    .tr-game-hero__actions {
-      position: fixed;
-      inset-inline: 0;
-      bottom: calc(58px + env(safe-area-inset-bottom, 0px));
-      z-index: calc(var(--tr-z-nav) - 1);
-      padding: var(--tr-space-2) var(--tr-gutter);
-      background: var(--tr-surface);
-      border-top: 2px solid var(--tr-border);
-      box-shadow: 0 calc(var(--tr-px) * -1) 0 var(--tr-bg-deep);
-      flex-wrap: nowrap;
-    }
-
-    .tr-game-play {
-      flex: 1 1 auto;
+    .tr-game-itch-cta {
+      width: 100%;
     }
 
     .tr-credits-list__name {
@@ -495,19 +628,15 @@
     }
 
     .tr-game-itch-note,
+    .tr-game-cta-spotlight,
+    .tr-game-itch-cta,
+    .tr-game-more-soon,
     .tr-spec-sheet__row,
     .tr-shot-link,
     .tr-game-license,
     .tr-game-share__url {
       border-color: CanvasText;
       box-shadow: none;
-    }
-
-    @media (max-width: 767px) {
-      .tr-game-hero__actions {
-        border-top: 2px solid CanvasText;
-        box-shadow: none;
-      }
     }
   }
 }

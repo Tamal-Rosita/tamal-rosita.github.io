@@ -2,42 +2,44 @@
 layout: game
 ref: dye-my-roots-hex
 lang: es
-title: "Dye my Roots HEX"
-tagline: "TBD-owner"
-description: "GGJ 2023 — Ayuda a Ms Kelly a teñir las raíces sin tinte."
+title: Dye my Roots HEX
+tagline: Acierta el código HEX exacto de tinte en el salón de Ms. Kelly
+description: GGJ 2023 — Ayuda a Ms Kelly a teñir las raíces sin tinte.
 cover: /assets/img/covers/dye-my-roots-hex.webp
-cover_focus: "50% 50%"
+cover_focus: 50% 50%
 cover_pixel: false
 screenshots: []
 platform:
-  - console
   - browser
-engine: "Godot"
+  - pc
+  - console
+engine: Godot
 console: generic
 type: jam
 year: 2023
 jam:
-  name: "GGJ"
+  name: GGJ
   year: 2023
-  theme: "Raíces"
+  theme: Raíces
 status: jam
-play_url: "https://tamalrosita.itch.io/dye-my-roots-hex"
-source_url: null
+play_url: https://tamalrosita.itch.io/dye-my-roots-hex
+source_url: https://github.com/Aestial/dye-my-roots-hex
 featured: false
-order: 999
-players: "TBD-owner"
-controls: "TBD-owner"
+order: 11
+players: "1"
+controls: Teclado (escribe códigos de color HEX)
 languages:
-  - TBD-owner
-playtime: "TBD-owner"
+  - en
+playtime: 5–10 min
 accent: "--tr-coral-400"
-credits: []
+credits:
+  - role: Diseño de juego
+    name: Sakbe Corona
 license: null
-itch_only: true
-sitemap: false
+itch_only: false
 hidden: false
 og_image: /assets/img/og/dye-my-roots-hex-es.png
 permalink: /es/projects/dye-my-roots-hex/
 ---
 
-GGJ 2023 — Ayuda a Ms. Kelly a emparejar las raíces sin tinte.
+**Dye my Roots HEX** — Creado en Godot y Aseprite para la Global Game Jam 2023 (*Roots*). Entra al salón de Ms. Kelly e introduce el código hexadecimal exacto del tinte que pide cada cliente para cubrir sus raíces.

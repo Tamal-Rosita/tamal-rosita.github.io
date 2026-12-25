@@ -90,48 +90,81 @@ page_css: game
               <p>{{ g_i18n.itch_only_note | default: 'This cartridge is hosted directly on itch.io.' }}</p>
             </div>
           {%- endif -%}
-
-          {%- if page.play_url or page.source_url -%}
-            <div class="tr-game-hero__actions">
-              {%- if page.play_url -%}
-                <a
-                  class="tr-btn tr-btn--primary tr-game-play"
-                  href="{{ page.play_url }}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-outbound="itch"
-                  data-game-slug="{{ page.ref }}"
-                  data-sfx="select"
-                >
-                  <span aria-hidden="true">▶</span>
-                  <span>{{ g_i18n.play_cta | default: 'Play on itch.io' }}</span>
-                  <span class="tr-sr-only"> {{ ext_hint }}</span>
-                </a>
-              {%- endif -%}
-
-              {%- if page.source_url and page.source_url != '' -%}
-                <a
-                  class="tr-btn tr-btn--secondary tr-game-source"
-                  href="{{ page.source_url }}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-outbound="github"
-                  data-game-slug="{{ page.ref }}"
-                  data-sfx="select"
-                >
-                  <span>{{ g_i18n.source_cta | default: 'View source' }}</span>
-                  <span aria-hidden="true">↗</span>
-                  <span class="tr-sr-only"> {{ ext_hint }}</span>
-                </a>
-              {%- endif -%}
-            </div>
-          {%- endif -%}
         </div>
       </div>
+
+      {%- if page.play_url or page.source_url -%}
+        {%- assign cta_label = g_i18n.play_cta | default: 'Play on itch.io' -%}
+        {%- if page.type == 'tool' and g_i18n.play_cta_tool -%}
+          {%- assign cta_label = g_i18n.play_cta_tool -%}
+        {%- endif -%}
+        {%- assign clean_itch_host = page.play_url | replace: 'https://', '' | replace: 'http://', '' -%}
+        <div class="tr-game-cta-spotlight">
+          {%- if page.play_url -%}
+            <a
+              class="tr-game-itch-cta"
+              href="{{ page.play_url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-outbound="itch"
+              data-outbound-placement="game-hero"
+              data-game-slug="{{ page.ref }}"
+              data-sfx="select"
+            >
+              {% include components/icon.html name="itchio" %}
+              <span class="tr-game-itch-cta__copy">
+                <span class="tr-game-itch-cta__label">{{ cta_label }}</span>
+                <span class="tr-game-itch-cta__url">{{ clean_itch_host }} ↗</span>
+              </span>
+              <span class="tr-sr-only"> {{ ext_hint }}</span>
+            </a>
+          {%- endif -%}
+
+          {%- if page.source_url and page.source_url != '' -%}
+            <a
+              class="tr-btn tr-btn--secondary tr-game-source"
+              href="{{ page.source_url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-outbound="github"
+              data-game-slug="{{ page.ref }}"
+              data-sfx="select"
+            >
+              {% include components/icon.html name="github" %}
+              <span>{{ g_i18n.source_cta | default: 'View source' }}</span>
+              <span aria-hidden="true">↗</span>
+              <span class="tr-sr-only"> {{ ext_hint }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
     </div>
   </section>
 
-  {%- comment -%} 2. SPEC SHEET PANEL {%- endcomment -%}
+  {%- comment -%} 2. DESCRIPTION + COME BACK SOON NOTICE {%- endcomment -%}
+  {%- assign show_more_soon = false -%}
+  {%- if page.more_soon == true -%}
+    {%- assign show_more_soon = true -%}
+  {%- elsif page.more_soon != false -%}
+    {%- unless page.screenshots and page.screenshots.size > 0 -%}
+      {%- assign show_more_soon = true -%}
+    {%- endunless -%}
+  {%- endif -%}
+  <section class="tr-container tr-game-section" aria-labelledby="tr-game-desc-head">
+    <h2 class="tr-sr-only" id="tr-game-desc-head">{{ desc_heading }}</h2>
+    <article class="tr-prose tr-game-prose">
+      {{ content }}
+    </article>
+
+    {%- if show_more_soon -%}
+      <aside class="tr-game-more-soon" aria-label="{{ g_i18n.more_soon_badge | default: 'Come back soon for more' | escape }}">
+        <span class="tr-game-more-soon__pill">{{ g_i18n.more_soon_badge | default: 'Come back soon for more' }}</span>
+        <p class="tr-game-more-soon__text">{{ g_i18n.more_soon_text | default: 'Come back soon for more details, screenshots, and custom artwork for this game.' }}</p>
+      </aside>
+    {%- endif -%}
+  </section>
+
+  {%- comment -%} 3. SPEC SHEET PANEL {%- endcomment -%}
   {%- assign spec_platforms = '' -%}
   {%- if page.platform -%}
     {%- for plat in page.platform -%}
@@ -246,14 +279,6 @@ page_css: game
         </dl>
       </div>
     </div>
-  </section>
-
-  {%- comment -%} 3. DESCRIPTION {%- endcomment -%}
-  <section class="tr-container tr-game-section" aria-labelledby="tr-game-desc-head">
-    <h2 class="tr-sr-only" id="tr-game-desc-head">{{ desc_heading }}</h2>
-    <article class="tr-prose tr-game-prose">
-      {{ content }}
-    </article>
   </section>
 
   {%- comment -%} 4. SCREENSHOTS {%- endcomment -%}

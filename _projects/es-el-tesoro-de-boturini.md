@@ -2,34 +2,34 @@
 layout: game
 ref: el-tesoro-de-boturini
 lang: es
-title: "El Tesoro de Boturini"
-tagline: "Una aventura Game Boy sobre la preservación del patrimonio documental"
+title: El Tesoro de Boturini
+tagline: Una aventura Game Boy sobre la preservación del patrimonio documental
 description: "Aventura gráfica hecha en GB Studio para la Mini Game Work Jam 2025: Conservación de Patrimonio Documental."
 cover: /assets/img/covers/el-tesoro-de-boturini.webp
-cover_focus: "45% 50%"
+cover_focus: 45% 50%
 cover_pixel: true
 screenshots: []
 platform:
   - gameboy
   - browser
-engine: "GB Studio"
+engine: GB Studio
 console: gameboy
 type: jam
 year: 2025
 jam:
-  name: "MGWJ"
+  name: MGWJ
   year: 2025
-  theme: "Conservación de Patrimonio Documental"
+  theme: Conservación de Patrimonio Documental
 status: jam
-play_url: "https://tamalrosita.itch.io/el-tesoro-de-boturini"
-source_url: null
+play_url: https://tamalrosita.itch.io/el-tesoro-de-boturini
+source_url: https://github.com/Aestial/MGWJ-2025_El-Tesoro-de-Boturini
 featured: true
 order: 2
 players: "1"
-controls: "Cruceta / Flechas, A/Z para interactuar"
+controls: Cruceta / Flechas, A/Z para interactuar
 languages:
   - es
-playtime: "15–20 min"
+playtime: 15–20 min
 accent: "--tr-husk-400"
 credits: []
 license: null

@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * Per-game & studio Open Graph card generator (TR-D6).
+ * Hero-matched Studio & Per-Game Open Graph Card Generator (v0.4.0).
  *
- * Renders exact 1200x630 Night Arcade cards using Playwright Chromium against
- * the repo's self-hosted WOFF2 fonts (`Jersey 15`, `Atkinson Hyperlegible`,
- * `Press Start 2P`) so glyphs including `áéíóúñ¡¿` render identically with zero
- * system-font fallback, then compresses outputs via `sharp` (PNG-8 palette +
- * WebP) strictly under the 250 KB `check-assets.mjs` ceiling.
+ * Uses the Nano Banana ultra-dark near-black retro night backdrop
+ * (`_source/og/bg-dark-hero.png`), the 100% unmodified original pixel title
+ * logo (`assets/img/brand/logo-wordmark-stacked-light-{1x,3x}.png`) and
+ * original painted tamal mascot (`assets/img/brand/mascot-tamal-*.png`), plus
+ * the exact Hero section fonts (`Jersey 15`, `Atkinson Hyperlegible`), SVG
+ * pixel icons, and rounded button styling (`#4e5bd4` Discord, `#E78889` itch.io).
  *
  * Usage:
  *   node tools/make-og.mjs [--write-frontmatter]
@@ -33,6 +34,14 @@ function b64File(relPath) {
   return fs.readFileSync(abs).toString("base64");
 }
 
+function readSvgInline(relPath, fillColor = "currentColor") {
+  const abs = path.join(ROOT, relPath);
+  if (!fs.existsSync(abs)) return "";
+  return fs
+    .readFileSync(abs, "utf8")
+    .replace(/fill="[^"]*"/g, `fill="${fillColor}"`);
+}
+
 function esc(s) {
   return String(s ?? "")
     .replace(/&/g, "&amp;")
@@ -45,21 +54,24 @@ function esc(s) {
 function buildFontCss() {
   const jLatin = b64File("assets/fonts/jersey-15-latin.woff2");
   const jExt = b64File("assets/fonts/jersey-15-latin-ext.woff2");
-  const aLatin = b64File("assets/fonts/atkinson-hyperlegible-400-latin.woff2");
-  const aExt = b64File(
-    "assets/fonts/atkinson-hyperlegible-400-latin-ext.woff2",
-  );
-  const pLatin = b64File("assets/fonts/press-start-2p-latin.woff2");
+  const a400Latin = b64File("assets/fonts/atkinson-hyperlegible-400-latin.woff2");
+  const a400Ext = b64File("assets/fonts/atkinson-hyperlegible-400-latin-ext.woff2");
+  const a700Latin = b64File("assets/fonts/atkinson-hyperlegible-700-latin.woff2");
+  const a700Ext = b64File("assets/fonts/atkinson-hyperlegible-700-latin-ext.woff2");
+  const range =
+    "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF";
+
   return `
-    @font-face { font-family: 'Jersey 15'; font-style: normal; font-weight: 400; src: url('data:font/woff2;base64,${jExt}') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+    @font-face { font-family: 'Jersey 15'; font-style: normal; font-weight: 400; src: url('data:font/woff2;base64,${jExt}') format('woff2'); unicode-range: ${range}; }
     @font-face { font-family: 'Jersey 15'; font-style: normal; font-weight: 400; src: url('data:font/woff2;base64,${jLatin}') format('woff2'); }
-    @font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; src: url('data:font/woff2;base64,${aExt}') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-    @font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; src: url('data:font/woff2;base64,${aLatin}') format('woff2'); }
-    @font-face { font-family: 'Press Start 2P'; font-style: normal; font-weight: 400; src: url('data:font/woff2;base64,${pLatin}') format('woff2'); }
+    @font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; src: url('data:font/woff2;base64,${a400Ext}') format('woff2'); unicode-range: ${range}; }
+    @font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; src: url('data:font/woff2;base64,${a400Latin}') format('woff2'); }
+    @font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 700; src: url('data:font/woff2;base64,${a700Ext}') format('woff2'); unicode-range: ${range}; }
+    @font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 700; src: url('data:font/woff2;base64,${a700Latin}') format('woff2'); }
   `;
 }
 
-function baseShell(fontCss, innerHtml) {
+function baseShell({ fontCss, bgUri, innerHtml }) {
   return `<!DOCTYPE html>
 <html>
 <head>
@@ -68,89 +80,300 @@ function baseShell(fontCss, innerHtml) {
   ${fontCss}
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    width: 1200px; height: 630px; overflow: hidden;
-    background: linear-gradient(180deg, #150E28 0%, #1C0D2F 58%, #2A1245 100%);
-    color: #FEFEFC;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background-color: #06040a;
+    color: #fefefc;
     font-family: 'Atkinson Hyperlegible', sans-serif;
     position: relative;
+    -webkit-font-smoothing: antialiased;
   }
-  .grid {
-    position: absolute; left: -120px; right: -120px; bottom: -20px; height: 240px;
-    background-image:
-      linear-gradient(to right, rgba(123,63,191,0.34) 2px, transparent 2px),
-      linear-gradient(to bottom, rgba(123,63,191,0.34) 2px, transparent 2px);
-    background-size: 64px 42px;
-    transform: perspective(360px) rotateX(62deg);
-    transform-origin: center top;
+  .bg-art {
+    position: absolute;
+    inset: 0;
+    width: 1200px;
+    height: 630px;
+    object-fit: cover;
+    opacity: 0.88;
   }
-  .horizon {
-    position: absolute; left: 0; right: 0; bottom: 200px; height: 4px;
-    background: linear-gradient(90deg, transparent, rgba(231,136,137,0.75), rgba(123,63,191,0.9), transparent);
+  /* Subtle almost-black top/bottom/edge vignette matching Hero .tr-hero::before */
+  .bg-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 72% 65% at 50% 48%, rgba(16, 9, 28, 0.08) 0%, rgba(5, 3, 9, 0.72) 100%),
+      linear-gradient(180deg, rgba(5, 3, 9, 0.72) 0%, rgba(5, 3, 9, 0.14) 30%, rgba(5, 3, 9, 0.14) 64%, rgba(5, 3, 9, 0.84) 100%);
   }
-  .frame {
-    position: absolute; inset: 24px;
-    border: 4px solid #402563;
-    box-shadow: inset 0 0 0 4px #27183A;
-    padding: 40px 48px;
-    display: flex; align-items: center; gap: 48px;
+  .stage {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
   }
-  .brand-pill {
-    position: absolute; top: 20px; right: 28px;
-    display: flex; align-items: center; gap: 10px;
-    font-family: 'Press Start 2P', monospace; font-size: 13px; color: #E2E6F3;
-    background: #27183A; border: 2px solid #402563; padding: 8px 14px;
+
+  /* ── Default Studio Hero Card (1:1 live Hero layout) ── */
+  .hero-card {
+    width: 100%;
+    height: 100%;
+    padding: 34px 56px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
   }
-  .brand-pill img { width: 32px; height: 18px; object-fit: contain; }
-  .cover-box {
-    width: 420px; height: 378px; flex: 0 0 420px;
-    background: #27183A; border: 6px solid #7B3FBF;
-    box-shadow: 8px 8px 0 #150E28;
-    overflow: hidden; display: flex; align-items: center; justify-content: center;
+  .hero-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
   }
-  .cover-box img { width: 100%; height: 100%; object-fit: cover; }
-  .cover-box img.pixel { image-rendering: pixelated; }
-  .copy { flex: 1; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-  .title {
-    font-family: 'Jersey 15', sans-serif; font-weight: 400;
-    font-size: 76px; line-height: 0.96; color: #FEFEFC;
-    text-shadow: 4px 4px 0 #150E28;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  /* Exact 100% unmodified stacked pixel wordmark at 1:1 integer pixels (294x147) */
+  .hero-wordmark {
+    width: 294px;
+    height: 147px;
+    display: block;
+    image-rendering: pixelated;
   }
-  .desc {
-    font-size: 26px; line-height: 1.35; color: #E2E6F3;
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  .hero-tagline {
+    font-family: 'Jersey 15', sans-serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.12;
+    color: #fefefc;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
   }
-  .pills { display: flex; flex-wrap: wrap; gap: 12px; }
-  .pill {
-    font-family: 'Press Start 2P', monospace; font-size: 13px;
-    padding: 8px 12px; background: #27183A; border: 2px solid #402563; color: #AEB4E8;
+  .hero-mascot-wrap {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
   }
-  .cta {
-    align-self: flex-start;
-    font-family: 'Press Start 2P', monospace; font-size: 15px;
-    padding: 14px 22px; background: #E78889; color: #150E28;
-    border: 3px solid #FEFEFC; box-shadow: 4px 4px 0 #150E28;
-    margin-top: 4px;
+  /* Exact 100% unmodified painted tamal mascot */
+  .hero-mascot {
+    width: 296px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.78));
   }
-  .default-wrap {
-    width: 100%; display: flex; flex-direction: column; align-items: center;
-    justify-content: center; text-align: center; gap: 22px;
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
   }
-  .default-mascot { width: 320px; height: auto; filter: drop-shadow(0 10px 0 rgba(21,14,40,0.9)); }
-  .default-title {
-    font-family: 'Press Start 2P', monospace; font-size: 46px; color: #FEFEFC;
-    text-shadow: 5px 5px 0 #7B3FBF; letter-spacing: 0.04em;
+  .hero-cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
   }
-  .default-sub {
-    font-family: 'Jersey 15', sans-serif; font-size: 44px; color: #E78889;
-    text-shadow: 3px 3px 0 #150E28;
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 6px;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  }
+  .hero-btn svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    flex-shrink: 0;
+  }
+  .hero-btn--discord {
+    background: #4e5bd4;
+    color: #fefefc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .hero-btn--itch {
+    background: #e78889;
+    color: #150e28;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+  }
+  .hero-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .hero-social {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 6px;
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #e6e9f5;
+    background: rgba(24, 15, 38, 0.78);
+    border: 1px solid rgba(110, 84, 148, 0.38);
+  }
+  .hero-social svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  /* ── Per-Game Hero-Harmonized Card ── */
+  .game-card {
+    width: 100%;
+    height: 100%;
+    padding: 46px 58px;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    position: relative;
+  }
+  .game-brand {
+    position: absolute;
+    top: 30px;
+    right: 58px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .game-brand__mascot {
+    width: 48px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+  }
+  /* Exact 100% unmodified original stacked wordmark at 1x integer (98x49) */
+  .game-brand__logo {
+    width: 98px;
+    height: 49px;
+    display: block;
+    image-rendering: pixelated;
+  }
+  .game-cover-wrap {
+    width: 430px;
+    height: 387px;
+    flex: 0 0 430px;
+    border-radius: 12px;
+    background: #0c0714;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 22px 52px rgba(0, 0, 0, 0.78),
+      0 0 0 1px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .game-cover-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .game-cover-wrap img.pixel {
+    image-rendering: pixelated;
+  }
+  .game-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-top: 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .game-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .game-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 6px;
+    background: rgba(28, 17, 44, 0.82);
+    border: 1px solid rgba(132, 102, 176, 0.36);
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #cfd4ec;
+  }
+  .game-title {
+    font-family: 'Jersey 15', sans-serif;
+    font-weight: 400;
+    font-size: 70px;
+    line-height: 0.96;
+    color: #fefefc;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .game-desc {
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 23px;
+    line-height: 1.38;
+    color: #d4d8ea;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .game-cta-row {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .game-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    height: 52px;
+    padding: 0 26px;
+    border-radius: 8px;
+    background: #e78889;
+    color: #150e28;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow: 0 6px 22px rgba(231, 136, 137, 0.25), 0 4px 14px rgba(0, 0, 0, 0.55);
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .game-cta svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+    flex-shrink: 0;
+  }
+  .game-url {
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #9ba2c2;
   }
 </style>
 </head>
 <body>
-  <div class="horizon"></div>
-  <div class="grid"></div>
-  <div class="frame">${innerHtml}</div>
+  <img class="bg-art" src="${bgUri}" alt="" />
+  <div class="bg-vignette"></div>
+  <div class="stage">${innerHtml}</div>
 </body>
 </html>`;
 }
@@ -186,33 +409,67 @@ function upsertOgImageFrontMatter(filePath, ogPath) {
 async function saveCard(page, baseName) {
   const rawPng = await page.screenshot({ type: "png" });
   const pngPath = path.join(OUT_DIR, `${baseName}.png`);
-  const webpPath = path.join(OUT_DIR, `${baseName}.webp`);
 
-  // Prefer standard 24-bit RGB PNG for maximum compatibility across Discord/Slack/Bluesky/iMessage;
-  // fall back to palette quantization only if needed to stay under the 250 KB ceiling.
+  // Standard 24-bit RGB PNG first for best social crawler fidelity; fall back to
+  // high-quality palette PNG only when an illustrated cover pushes raw RGB > 250 KB.
   await sharp(rawPng).png({ compressionLevel: 9 }).toFile(pngPath);
   if (fs.statSync(pngPath).size > MAX_BYTES) {
     await sharp(rawPng)
-      .png({ palette: true, quality: 90, compressionLevel: 9 })
+      .png({ palette: true, quality: 95, effort: 10, compressionLevel: 9 })
       .toFile(pngPath);
   }
-  await sharp(rawPng).webp({ quality: 84 }).toFile(webpPath);
 
   const pngSize = fs.statSync(pngPath).size;
-  const webpSize = fs.statSync(webpPath).size;
-  if (pngSize > MAX_BYTES || webpSize > MAX_BYTES) {
+  if (pngSize > MAX_BYTES) {
     throw new Error(
-      `OG card ${baseName} exceeds 250 KB (png=${pngSize}, webp=${webpSize})`,
+      `OG card ${baseName}.png exceeds 250 KB (${pngSize} B)`,
     );
   }
-  return { pngSize, webpSize };
+  return { pngSize };
 }
+
+const PLATFORM_LABELS = {
+  en: {
+    gameboy: "Game Boy",
+    browser: "Browser",
+    arduboy: "Arduboy",
+    pc: "PC",
+    console: "Tamal Station",
+    mobile: "Mobile",
+    vr: "VR / VRM",
+  },
+  es: {
+    gameboy: "Game Boy",
+    browser: "Navegador",
+    arduboy: "Arduboy",
+    pc: "PC",
+    console: "Tamal Station",
+    mobile: "Móvil",
+    vr: "VR / VRM",
+  },
+};
 
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const fontCss = buildFontCss();
-  const mascotUri = `data:image/png;base64,${b64File("assets/img/brand/mascot-tamal-512.png")}`;
+  const bgB64 = b64File("_source/og/bg-dark-hero.png");
+  if (!bgB64) {
+    throw new Error("Missing _source/og/bg-dark-hero.png backdrop.");
+  }
+  const bgUri = `data:image/png;base64,${bgB64}`;
+
+  // 100% unmodified brand assets
+  const wordmark3xUri = `data:image/png;base64,${b64File("assets/img/brand/logo-wordmark-stacked-light-3x.png")}`;
+  const wordmark1xUri = `data:image/png;base64,${b64File("assets/img/brand/logo-wordmark-stacked-light-1x.png")}`;
+  const mascotHeroUri = `data:image/png;base64,${b64File("assets/img/brand/mascot-tamal-1024.png")}`;
   const mascotBadgeUri = `data:image/png;base64,${b64File("assets/img/brand/mascot-tamal-256.png")}`;
+
+  // Exact Hero SVG pixel icons
+  const discordSvg = readSvgInline("assets/img/ui/icons/discord.svg", "#FEFEFC");
+  const itchDarkSvg = readSvgInline("assets/img/ui/icons/itchio.svg", "#150E28");
+  const blueskySvg = readSvgInline("assets/img/ui/icons/bluesky.svg", "#E6E9F5");
+  const instagramSvg = readSvgInline("assets/img/ui/icons/instagram.svg", "#E6E9F5");
+  const tiktokSvg = readSvgInline("assets/img/ui/icons/tiktok.svg", "#E6E9F5");
 
   const browser = await chromium.launch({
     headless: true,
@@ -227,24 +484,53 @@ async function main() {
       deviceScaleFactor: 1,
     });
 
-    // 1. Default studio cards (EN & ES)
+    // 1. Default studio Hero cards (EN & ES)
     const defaultCards = [
-      { baseName: "default", sub: "Experimental Games for Weird Souls." },
-      { baseName: "default-es", sub: "Juegos Experimentales para Almas Raras." },
+      {
+        baseName: "default",
+        tagline: "Experimental Games for Weird Souls.",
+        discordCta: "Join Discord",
+        itchCta: "Play on itch.io",
+      },
+      {
+        baseName: "default-es",
+        tagline: "Juegos Experimentales para Almas Raras.",
+        discordCta: "Únete a Discord",
+        itchCta: "Jugar en itch.io",
+      },
     ];
+
     for (const card of defaultCards) {
-      const defaultHtml = baseShell(
+      const html = baseShell({
         fontCss,
-        `<div class="default-wrap">
-          <img class="default-mascot" src="${mascotUri}" alt="" />
-          <h1 class="default-title">TAMAL ROSITA</h1>
-          <p class="default-sub">${esc(card.sub)}</p>
-        </div>`,
-      );
-      await page.setContent(defaultHtml, { waitUntil: "load" });
+        bgUri,
+        innerHtml: `
+          <div class="hero-card">
+            <header class="hero-header">
+              <img class="hero-wordmark" src="${wordmark3xUri}" alt="" />
+              <p class="hero-tagline">${esc(card.tagline)}</p>
+            </header>
+            <div class="hero-mascot-wrap">
+              <img class="hero-mascot" src="${mascotHeroUri}" alt="" />
+            </div>
+            <div class="hero-actions">
+              <div class="hero-cta-row">
+                <div class="hero-btn hero-btn--discord">${discordSvg}<span>${esc(card.discordCta)}</span></div>
+                <div class="hero-btn hero-btn--itch">${itchDarkSvg}<span>${esc(card.itchCta)}</span></div>
+              </div>
+              <div class="hero-socials">
+                <div class="hero-social">${blueskySvg}<span>Bluesky</span></div>
+                <div class="hero-social">${instagramSvg}<span>Instagram</span></div>
+                <div class="hero-social">${tiktokSvg}<span>TikTok</span></div>
+              </div>
+            </div>
+          </div>
+        `,
+      });
+      await page.setContent(html, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
       const hasJersey = await page.evaluate(() =>
-        document.fonts.check('48px "Jersey 15"'),
+        document.fonts.check('32px "Jersey 15"'),
       );
       if (!hasJersey) {
         throw new Error(
@@ -255,47 +541,82 @@ async function main() {
       count += 1;
     }
 
-    // 2. Per-game EN/ES cards
+    // 2. Per-game EN/ES Hero-harmonized cards
     const files = fs
       .readdirSync(PROJECTS_DIR)
       .filter((f) => f.endsWith(".md"))
       .sort();
+
     for (const file of files) {
       const parsed = parseProject(path.join(PROJECTS_DIR, file));
       if (!parsed || parsed.data.hidden === true) continue;
       const d = parsed.data;
       const ref = String(d.ref || path.basename(file, ".md")).trim();
-      const lang = String(d.lang || "en").slice(0, 2);
+      const lang = String(d.lang || "en").slice(0, 2) === "es" ? "es" : "en";
       const baseName = `${ref}-${lang}`;
       const coverRel = String(
         d.cover || "/assets/img/covers/placeholder-cover.webp",
       ).replace(/^\//, "");
       const coverAbs = path.join(ROOT, coverRel);
+      const coverExt = path
+        .extname(coverAbs)
+        .slice(1)
+        .toLowerCase()
+        .replace("jpg", "jpeg");
       const coverData = fs.existsSync(coverAbs)
-        ? `data:image/${path.extname(coverAbs).slice(1).toLowerCase().replace("jpg", "jpeg")};base64,${fs.readFileSync(coverAbs).toString("base64")}`
-        : mascotUri;
+        ? `data:image/${coverExt};base64,${fs.readFileSync(coverAbs).toString("base64")}`
+        : mascotHeroUri;
       const focus = esc(d.cover_focus || "50% 50%");
       const pixelClass = d.cover_pixel === true ? "pixel" : "";
-      const platforms = Array.isArray(d.platform) ? d.platform.slice(0, 2) : [];
-      const year = d.year && d.year !== "TBD-owner" ? String(d.year) : "";
-      const pills = [
-        ...platforms.map((p) => String(p).toUpperCase()),
-        year,
-      ].filter(Boolean);
-      const ctaText =
-        lang === "es" ? "▶ Jugar en itch.io" : "▶ Play on itch.io";
 
-      const html = baseShell(
+      const platMap = PLATFORM_LABELS[lang];
+      const platforms = Array.isArray(d.platform)
+        ? d.platform.slice(0, 2).map((p) => platMap[p] || String(p).toUpperCase())
+        : [];
+      const year = d.year && d.year !== "TBD-owner" ? String(d.year) : "";
+      const jamName =
+        d.jam && d.jam.name && d.jam.name !== "TBD-owner"
+          ? String(d.jam.name)
+          : "";
+      const pills = [...platforms, year, jamName].filter(Boolean).slice(0, 4);
+
+      const isTool = d.type === "tool";
+      const ctaText =
+        lang === "es"
+          ? isTool
+            ? "Abrir en itch.io"
+            : "Jugar en itch.io"
+          : isTool
+            ? "Open on itch.io"
+            : "Play on itch.io";
+      const shortUrl = String(d.play_url || "https://tamalrosita.itch.io")
+        .replace(/^https?:\/\//i, "")
+        .replace(/\/$/, "");
+
+      const html = baseShell({
         fontCss,
-        `<div class="brand-pill"><img src="${mascotBadgeUri}" alt="" /><span>TAMAL ROSITA</span></div>
-         <div class="cover-box"><img class="${pixelClass}" src="${coverData}" style="object-position:${focus};" alt="" /></div>
-         <div class="copy">
-           <h1 class="title">${esc(d.title || ref)}</h1>
-           <p class="desc">${esc(d.description || "")}</p>
-           <div class="pills">${pills.map((p) => `<span class="pill">${esc(p)}</span>`).join("")}</div>
-           <div class="cta">${esc(ctaText)}</div>
-         </div>`,
-      );
+        bgUri,
+        innerHtml: `
+          <div class="game-card">
+            <div class="game-brand">
+              <img class="game-brand__mascot" src="${mascotBadgeUri}" alt="" />
+              <img class="game-brand__logo" src="${wordmark1xUri}" alt="" />
+            </div>
+            <div class="game-cover-wrap">
+              <img class="${pixelClass}" src="${coverData}" style="object-position:${focus};" alt="" />
+            </div>
+            <div class="game-copy">
+              <div class="game-pills">${pills.map((p) => `<span class="game-pill">${esc(p)}</span>`).join("")}</div>
+              <h1 class="game-title">${esc(d.title || ref)}</h1>
+              <p class="game-desc">${esc(d.description || "")}</p>
+              <div class="game-cta-row">
+                <div class="game-cta">${itchDarkSvg}<span>${esc(ctaText)}</span></div>
+                <span class="game-url">${esc(shortUrl)}</span>
+              </div>
+            </div>
+          </div>
+        `,
+      });
       await page.setContent(html, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
       await saveCard(page, baseName);
@@ -317,7 +638,7 @@ async function main() {
   }
 
   console.log(
-    `make-og PASS: generated ${count} card pair(s) in assets/img/og/ (${fmUpdated} front-matter updates).`,
+    `make-og PASS: generated ${count} PNG card(s) in assets/img/og/ (${fmUpdated} front-matter updates).`,
   );
 }
 

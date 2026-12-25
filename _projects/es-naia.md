@@ -2,34 +2,34 @@
 layout: game
 ref: naia
 lang: es
-title: "NAIA"
-tagline: "Aventura prehistórica en la península de Yucatán"
-description: "Aventura prehistórica en la península de Yucatán hecha en GB Studio."
+title: NAIA
+tagline: Aventura prehistórica en la península de Yucatán
+description: Aventura prehistórica en la península de Yucatán hecha en GB Studio.
 cover: /assets/img/covers/naia.webp
-cover_focus: "50% 50%"
+cover_focus: 50% 50%
 cover_pixel: true
 screenshots: []
 platform:
   - gameboy
   - browser
-engine: "GB Studio"
+engine: GB Studio
 console: gameboy
 type: jam
 year: 2026
 jam:
-  name: "MGWJ"
+  name: MGWJ
   year: 2026
-  theme: "Conservación del Patrimonio Subacuático"
+  theme: Conservación del Patrimonio Subacuático
 status: jam
-play_url: "https://tamalrosita.itch.io/naia"
-source_url: null
+play_url: https://tamalrosita.itch.io/naia
+source_url: https://github.com/Tamal-Rosita/MGWJ2026-NAIA
 featured: true
 order: 1
 players: "1"
-controls: "Cruceta / Flechas, A/Z para interactuar"
+controls: Cruceta / Flechas, A/Z para interactuar
 languages:
   - es
-playtime: "10–15 min"
+playtime: 10–15 min
 accent: "--tr-plate-300"
 credits: []
 license: null

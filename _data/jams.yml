@@ -79,21 +79,8 @@
   platform: "gameboy"
   cover: "/assets/img/covers/el-tesoro-de-boturini.webp"
 
-- id: 1bit-jam-14-supermassive-whitehole
-  slot: "07"
-  year: 2025
-  jam: "1-BIT JAM 14"
-  jam_full:
-    en: "1-BIT JAM 14"
-    es: "1-BIT JAM 14"
-  game_ref: "supermassive-whitehole"
-  fallback_title: "Supermassive Whitehole"
-  fallback_url: "https://tamalrosita.itch.io/supermassive-whitehole"
-  platform: "arduboy"
-  cover: "/assets/img/covers/supermassive-whitehole.webp"
-
 - id: gjddm-2025-dani-mi-verdad-e0
-  slot: "08"
+  slot: "07"
   year: 2025
   jam: "GJDDM 2025"
   jam_full:
@@ -104,6 +91,19 @@
   fallback_url: "https://tamalrosita.itch.io/dani-mi-verdad-e0"
   platform: "pc"
   cover: "/assets/img/covers/dani-mi-verdad-e0.webp"
+
+- id: 1bit-jam-14-supermassive-whitehole
+  slot: "08"
+  year: 2026
+  jam: "1-BIT JAM 14"
+  jam_full:
+    en: "1-BIT JAM 14"
+    es: "1-BIT JAM 14"
+  game_ref: "supermassive-whitehole"
+  fallback_title: "Supermassive Whitehole"
+  fallback_url: "https://tamalrosita.itch.io/supermassive-whitehole"
+  platform: "arduboy"
+  cover: "/assets/img/covers/supermassive-whitehole.webp"
 
 - id: mgwj-2026-naia
   slot: "09"

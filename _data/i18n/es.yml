@@ -164,9 +164,12 @@ lib:
 game:
   back_to_library: "← Volver a Juegos"
   play_cta: "Jugar en itch.io"
+  play_cta_tool: "Abrir en itch.io"
   play_short: "Jugar"
   source_cta: "Ver código"
   itch_only_note: "Este cartucho vive directamente en itch.io."
+  more_soon_badge: "Vuelve pronto para más"
+  more_soon_text: "Estamos preparando más detalles, capturas y arte especial adaptado al estilo de este juego — ¡mientras tanto juégalo ya en itch.io!"
   specs_heading: "Ficha técnica"
   spec_platform: "Plataforma"
   spec_engine: "Motor"

@@ -2,39 +2,41 @@
 layout: game
 ref: manitas
 lang: es
-title: "Mañitas (Early Access)"
-tagline: "TBD-owner"
+title: Mañitas (Early Access)
+tagline: Acción y comedia 3D con el cazafantasmas más famoso de Popotla
 description: "Mañitas: cazador de fantasmas."
 cover: /assets/img/covers/manitas.webp
-cover_focus: "12% 50%"
+cover_focus: 12% 50%
 cover_pixel: false
 screenshots: []
 platform:
   - pc
+  - browser
   - console
-engine: "Unity"
+engine: Unity
 console: generic
 type: full
 year: 2025
 jam: null
 status: early-access
-play_url: "https://tamalrosita.itch.io/manitas"
+play_url: https://tamalrosita.itch.io/manitas
 source_url: null
 featured: false
-order: 999
-players: "TBD-owner"
-controls: "TBD-owner"
+order: 8
+players: "1"
+controls: WASD + Ratón o mando
 languages:
-  - TBD-owner
-playtime: "TBD-owner"
+  - es
+playtime: 10–15 min
 accent: "--tr-ok-400"
-credits: []
+credits:
+  - role: Cocreadora
+    name: Sakbe Corona
 license: null
-itch_only: true
-sitemap: false
+itch_only: false
 hidden: false
 og_image: /assets/img/og/manitas-es.png
 permalink: /es/projects/manitas/
 ---
 
-Mañitas: cazador de fantasmas.
+**Mañitas: Cazador de Fantasmas (Early Access)** — Aventura satírica de acción, terror y comedia en 3D protagonizada por el cazafantasmas más célebre de Popotla.
