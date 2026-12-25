@@ -54,10 +54,18 @@ function esc(s) {
 function buildFontCss() {
   const jLatin = b64File("assets/fonts/jersey-15-latin.woff2");
   const jExt = b64File("assets/fonts/jersey-15-latin-ext.woff2");
-  const a400Latin = b64File("assets/fonts/atkinson-hyperlegible-400-latin.woff2");
-  const a400Ext = b64File("assets/fonts/atkinson-hyperlegible-400-latin-ext.woff2");
-  const a700Latin = b64File("assets/fonts/atkinson-hyperlegible-700-latin.woff2");
-  const a700Ext = b64File("assets/fonts/atkinson-hyperlegible-700-latin-ext.woff2");
+  const a400Latin = b64File(
+    "assets/fonts/atkinson-hyperlegible-400-latin.woff2",
+  );
+  const a400Ext = b64File(
+    "assets/fonts/atkinson-hyperlegible-400-latin-ext.woff2",
+  );
+  const a700Latin = b64File(
+    "assets/fonts/atkinson-hyperlegible-700-latin.woff2",
+  );
+  const a700Ext = b64File(
+    "assets/fonts/atkinson-hyperlegible-700-latin-ext.woff2",
+  );
   const range =
     "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF";
 
@@ -421,9 +429,7 @@ async function saveCard(page, baseName) {
 
   const pngSize = fs.statSync(pngPath).size;
   if (pngSize > MAX_BYTES) {
-    throw new Error(
-      `OG card ${baseName}.png exceeds 250 KB (${pngSize} B)`,
-    );
+    throw new Error(`OG card ${baseName}.png exceeds 250 KB (${pngSize} B)`);
   }
   return { pngSize };
 }
@@ -465,10 +471,22 @@ async function main() {
   const mascotBadgeUri = `data:image/png;base64,${b64File("assets/img/brand/mascot-tamal-256.png")}`;
 
   // Exact Hero SVG pixel icons
-  const discordSvg = readSvgInline("assets/img/ui/icons/discord.svg", "#FEFEFC");
-  const itchDarkSvg = readSvgInline("assets/img/ui/icons/itchio.svg", "#150E28");
-  const blueskySvg = readSvgInline("assets/img/ui/icons/bluesky.svg", "#E6E9F5");
-  const instagramSvg = readSvgInline("assets/img/ui/icons/instagram.svg", "#E6E9F5");
+  const discordSvg = readSvgInline(
+    "assets/img/ui/icons/discord.svg",
+    "#FEFEFC",
+  );
+  const itchDarkSvg = readSvgInline(
+    "assets/img/ui/icons/itchio.svg",
+    "#150E28",
+  );
+  const blueskySvg = readSvgInline(
+    "assets/img/ui/icons/bluesky.svg",
+    "#E6E9F5",
+  );
+  const instagramSvg = readSvgInline(
+    "assets/img/ui/icons/instagram.svg",
+    "#E6E9F5",
+  );
   const tiktokSvg = readSvgInline("assets/img/ui/icons/tiktok.svg", "#E6E9F5");
 
   const browser = await chromium.launch({
@@ -571,7 +589,9 @@ async function main() {
 
       const platMap = PLATFORM_LABELS[lang];
       const platforms = Array.isArray(d.platform)
-        ? d.platform.slice(0, 2).map((p) => platMap[p] || String(p).toUpperCase())
+        ? d.platform
+            .slice(0, 2)
+            .map((p) => platMap[p] || String(p).toUpperCase())
         : [];
       const year = d.year && d.year !== "TBD-owner" ? String(d.year) : "";
       const jamName =

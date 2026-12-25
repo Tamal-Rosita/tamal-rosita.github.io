@@ -41,4 +41,4 @@ og_image: /assets/img/og/lost-in-the-deep-en.png
 permalink: /projects/lost-in-the-deep/
 ---
 
-**Lost in the Deep** — Global Game Jam 2021 (*Lost and Found*). Stranded on the ocean floor aboard Professor Requin’s submarine with a failing main spotlight, search the dark depths for missing mechanical parts so you can return to the surface.
+**Lost in the Deep** — Global Game Jam 2021 (_Lost and Found_). Stranded on the ocean floor aboard Professor Requin’s submarine with a failing main spotlight, search the dark depths for missing mechanical parts so you can return to the surface.

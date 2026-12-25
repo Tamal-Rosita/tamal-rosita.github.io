@@ -41,4 +41,4 @@ og_image: /assets/img/og/lighter-es.png
 permalink: /es/projects/lighter/
 ---
 
-**Lighter** — Desarrollado en la Ciudad de México durante la Global Game Jam 2019 (*What home means to you*). El hogar está donde hay luz: recorre cada habitación manteniendo las luces encendidas antes de que la Oscuridad consuma la casa hasta el amanecer.
+**Lighter** — Desarrollado en la Ciudad de México durante la Global Game Jam 2019 (_What home means to you_). El hogar está donde hay luz: recorre cada habitación manteniendo las luces encendidas antes de que la Oscuridad consuma la casa hasta el amanecer.

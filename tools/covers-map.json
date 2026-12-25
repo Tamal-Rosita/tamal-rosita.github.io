@@ -148,7 +148,7 @@
     "cover_160": "/assets/img/covers/naia-160.webp",
     "cover_focus": "50% 50%",
     "cover_pixel": true,
-    "source": "assets/naia.png",
+    "source": "_source/covers/NAIA.png",
     "crop": "160x144+0+0",
     "bytes_320": 1720,
     "bytes_160": 1662,

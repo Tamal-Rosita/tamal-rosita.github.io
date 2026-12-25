@@ -41,4 +41,4 @@ og_image: /assets/img/og/lost-in-the-deep-es.png
 permalink: /es/projects/lost-in-the-deep/
 ---
 
-**Lost in the Deep** — Global Game Jam 2021 (*Lost and Found*). Varado en el fondo del océano a bordo del submarino del profesor Requin y sin reflector principal, explora las profundidades en busca de las piezas perdidas para volver a la superficie.
+**Lost in the Deep** — Global Game Jam 2021 (_Lost and Found_). Varado en el fondo del océano a bordo del submarino del profesor Requin y sin reflector principal, explora las profundidades en busca de las piezas perdidas para volver a la superficie.

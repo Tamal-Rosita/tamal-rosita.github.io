@@ -3,12 +3,12 @@
  * TR-F9 — Game Cover Normalisation (10:9 Cartridge Labels, WebP, Focus).
  *
  * Reads all unique game slugs from _projects/*.md, locates local cover masters
- * in _source/covers/ (plus assets/naia.png), computes a 10:9 focal crop per
+ * in _source/covers/, computes a 10:9 focal crop per
  * cover_focus, and exports:
  *   - assets/img/covers/<slug>.webp       (320x288, <= 30 KB)
  *   - assets/img/covers/<slug>-160.webp   (160x144, <= 12 KB)
  *   - assets/img/covers/placeholder-cover-160.webp (160x144, <= 12 KB)
- *   - docs/redesign/approvals/F9-covers-sheet.png
+ *   - docs/99-archive/v0.4-redesign/approvals/F9-covers-sheet.png
  *   - tools/covers-map.json               (M9 handoff mapping)
  *
  * Usage:
@@ -31,7 +31,7 @@ const SOURCE_COVERS_DIR = path.join(ROOT, "_source/covers");
 const OUT_COVERS_DIR = path.join(ROOT, "assets/img/covers");
 const SHEET_PATH = path.join(
   ROOT,
-  "docs/redesign/approvals/F9-covers-sheet.png",
+  "docs/99-archive/v0.4-redesign/approvals/F9-covers-sheet.png",
 );
 const COVERS_MAP_PATH = path.join(ROOT, "tools/covers-map.json");
 
@@ -104,7 +104,7 @@ const COVER_CONFIG = {
     cover_pixel: false,
   },
   naia: {
-    source: ["_source/covers/naia.png", "assets/naia.png"],
+    source: ["_source/covers/NAIA.png", "_source/covers/naia.png"],
     cover_focus: "50% 50%",
     cover_pixel: true,
   },

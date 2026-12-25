@@ -38,4 +38,4 @@ og_image: /assets/img/og/boom-destroy-planets-en.png
 permalink: /projects/boom-destroy-planets/
 ---
 
-**BOOM! Destroy Planets** — Travel across outer space in this musical *Simon-says* memory experiment built in Unity. Repeat cosmic sound sequences accurately to detonate planets across the galaxy! *(Best played in a desktop browser.)*
+**BOOM! Destroy Planets** — Travel across outer space in this musical _Simon-says_ memory experiment built in Unity. Repeat cosmic sound sequences accurately to detonate planets across the galaxy! _(Best played in a desktop browser.)_

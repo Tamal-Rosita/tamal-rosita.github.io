@@ -40,4 +40,4 @@ og_image: /assets/img/og/chicken-flu-en.png
 permalink: /projects/chicken-flu/
 ---
 
-**Chicken Flu!** — Created at Centro de Cultura Digital (Mermelada de Juegos) for Global Game Jam 2018 (*Transmission*). Gather up to 4 local players and outrun the infected scientist before the chicken flu spreads!
+**Chicken Flu!** — Created at Centro de Cultura Digital (Mermelada de Juegos) for Global Game Jam 2018 (_Transmission_). Gather up to 4 local players and outrun the infected scientist before the chicken flu spreads!

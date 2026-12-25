@@ -26,7 +26,7 @@ Official website for **Tamal Rosita**, built with **Jekyll** and hosted on **Git
 | Optimized images, sprites, OG cards, press kit | `assets/img/`, `assets/video/`, `assets/downloads/` |
 | Site URL, GA ID, plugins & excludes            | `_config.yml`                                       |
 
-For full contributor workflows (adding games, themes, shaders, assets, OG cards, and troubleshooting), see [docs/redesign/09-maintenance.md](docs/redesign/09-maintenance.md). For the `95/100` mobile performance & transfer-budget goal, repo cleanup plan, and `v0.4.0 → v1.0.0` roadmap, see [docs/redesign/11-v04-to-v10-roadmap.md](docs/redesign/11-v04-to-v10-roadmap.md).
+For full contributor workflows (adding games, themes, shaders, assets, OG cards, and troubleshooting), see [docs/01-guides/01-developer-guide.md](docs/01-guides/01-developer-guide.md) (or browse the [docs/ index](docs/README.md)). For the `95/100` mobile performance & transfer-budget goal, artist briefs, cartridge redesign plan, and `v0.4.0 → v1.0.0` roadmap, see [docs/03-planning/01-roadmap-v0.4-to-v1.0.md](docs/03-planning/01-roadmap-v0.4-to-v1.0.md).
 
 ## Local Development
 

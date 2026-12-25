@@ -38,4 +38,4 @@ og_image: /assets/img/og/dope-me-laugh-en.png
 permalink: /projects/dope-me-laugh/
 ---
 
-**Dope Me Laugh** — Created for Global Game Jam 2024 (*Make me laugh*). Take charge of tonight’s chaotic night shift in a hand-drawn charcoal puzzle challenge: select each patient by number, type the exact prescription initials, and keep everyone laughing!
+**Dope Me Laugh** — Created for Global Game Jam 2024 (_Make me laugh_). Take charge of tonight’s chaotic night shift in a hand-drawn charcoal puzzle challenge: select each patient by number, type the exact prescription initials, and keep everyone laughing!

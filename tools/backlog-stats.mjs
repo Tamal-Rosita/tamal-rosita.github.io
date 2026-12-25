@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Parses docs/redesign/06-backlog.md §2 Master issue table and verifies
+ * Parses docs/99-archive/v0.4-redesign/06-backlog.md §2 Master issue table and verifies
  * P0/P1/P2 totals, total issue count, status breakdown, and summary line parity.
  * Zero external dependencies (Node stdlib only).
  *
  * Usage:
- *   node tools/backlog-stats.mjs [--file docs/redesign/06-backlog.md]
+ *   node tools/backlog-stats.mjs [--file docs/99-archive/v0.4-redesign/06-backlog.md]
  */
 
 import fs from "node:fs";
@@ -20,7 +20,7 @@ const VALID_PRIORITIES = new Set(["P0", "P1", "P2"]);
 const VALID_STATUSES = new Set(["done", "wip", "review", "blocked", "todo"]);
 
 function parseArgs(argv) {
-  let filePath = path.join(ROOT, "docs/redesign/06-backlog.md");
+  let filePath = path.join(ROOT, "docs/99-archive/v0.4-redesign/06-backlog.md");
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--file" && argv[i + 1]) {

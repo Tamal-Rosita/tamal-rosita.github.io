@@ -8,7 +8,7 @@
  *   - assets/img/cartridges/shells-sheet.{png,webp,json}
  *   - assets/img/consoles/console-{dmg,arcade,station-front,station-3q}.{png,webp}
  *   - assets/img/consoles/consoles-sheet.{png,webp,json}
- *   - docs/redesign/approvals/F3-shells-consoles-sheet.png
+ *   - docs/99-archive/v0.4-redesign/approvals/F3-shells-consoles-sheet.png
  *
  * All pixel art is authored at 1x native resolution on an integer grid,
  * quantised via `magick +dither -remap tools/palettes/extended-night.png PNG8:`,
@@ -31,7 +31,10 @@ const ROOT = path.resolve(__dirname, "..");
 const PALETTE_PATH = path.join(ROOT, "tools/palettes/extended-night.png");
 const CARTRIDGES_DIR = path.join(ROOT, "assets/img/cartridges");
 const CONSOLES_DIR = path.join(ROOT, "assets/img/consoles");
-const APPROVALS_DIR = path.join(ROOT, "docs/redesign/approvals");
+const APPROVALS_DIR = path.join(
+  ROOT,
+  "docs/99-archive/v0.4-redesign/approvals",
+);
 const COVERS_DIR = path.join(ROOT, "assets/img/covers");
 
 const LABEL_WINDOW = { x: 10, y: 26, w: 60, h: 54 };

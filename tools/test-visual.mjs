@@ -6,7 +6,7 @@
  *
  * Usage:
  *   node tools/test-visual.mjs [--dir _site] [--update-baseline] [--diff]
- *                              [--baseline-dir docs/redesign/screenshots/baseline]
+ *                              [--baseline-dir docs/99-archive/v0.4-redesign/screenshots/baseline]
  *                              [--out-dir tools/reports/visual] [--threshold 2]
  */
 
@@ -44,7 +44,10 @@ function parseArgs(argv) {
     dir: path.join(ROOT, "_site"),
     updateBaseline: false,
     diff: false,
-    baselineDir: path.join(ROOT, "docs/redesign/screenshots/baseline"),
+    baselineDir: path.join(
+      ROOT,
+      "docs/99-archive/v0.4-redesign/screenshots/baseline",
+    ),
     outDir: path.join(__dirname, "reports", "visual"),
     thresholdPct: 2,
     tiers: TIERS,
