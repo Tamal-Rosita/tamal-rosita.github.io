@@ -38,4 +38,4 @@ og_image: /assets/img/og/boom-destroy-planets-es.png
 permalink: /es/projects/boom-destroy-planets/
 ---
 
-**BOOM! Destroy Planets** — Viaja por el espacio exterior en este experimento musical de memoria estilo *Simón dice* hecho en Unity. Repite las secuencias sonoras cósmicas para hacer estallar planetas por toda la galaxia. *(Recomendado jugar en navegador de escritorio.)*
+**BOOM! Destroy Planets** — Viaja por el espacio exterior en este experimento musical de memoria estilo _Simón dice_ hecho en Unity. Repite las secuencias sonoras cósmicas para hacer estallar planetas por toda la galaxia. _(Recomendado jugar en navegador de escritorio.)_

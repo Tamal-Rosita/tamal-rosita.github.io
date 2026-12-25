@@ -45,7 +45,10 @@ const RIBBONS_DIR = path.join(UI_DIR, "ribbons");
 const BADGES_DIR = path.join(UI_DIR, "badges");
 const TROPHIES_DIR = path.join(UI_DIR, "trophies");
 const TEAM_DIR = path.join(ROOT, "assets/img/team");
-const APPROVALS_DIR = path.join(ROOT, "docs/99-archive/v0.4-redesign/approvals");
+const APPROVALS_DIR = path.join(
+  ROOT,
+  "docs/99-archive/v0.4-redesign/approvals",
+);
 
 const TMP_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "tr-f4-"));
 

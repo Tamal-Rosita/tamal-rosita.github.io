@@ -69,18 +69,18 @@ tamal-rosita.github.io/
 
 ### Common Edit Cheat Sheet
 
-| I want to… | Where to edit |
-| ---------- | ------------- |
-| Add a game or update a game year / link | `_projects/<slug>.md` **and** `_projects/es-<slug>.md` (§4) |
-| Post a devlog / news update | `_data/news.yml` (§5) |
-| Edit UI strings in English & Spanish | `_data/i18n/en.yml` **and** `_data/i18n/es.yml` |
+| I want to…                                         | Where to edit                                                                                                              |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Add a game or update a game year / link            | `_projects/<slug>.md` **and** `_projects/es-<slug>.md` (§4)                                                                |
+| Post a devlog / news update                        | `_data/news.yml` (§5)                                                                                                      |
+| Edit UI strings in English & Spanish               | `_data/i18n/en.yml` **and** `_data/i18n/es.yml`                                                                            |
 | Update **The Team** or **Artistic Collaborations** | `_data/team.yml` (`assets/img/team/`) or `_data/collaborations.yml` (`assets/img/collabs/`) — static `64×64` lossless WebP |
-| Change studio social URLs | `_data/socials.yml` |
-| Update the game jam timeline | `_data/jams.yml` |
-| Update `/console/` specs or YouTube Shorts | `_data/console.yml` |
-| Reorder Home sections | `_layouts/home.html` (`hero` → `game-select` → `whats-new` → `studio-duo`) |
-| Reorder About sections | `_layouts/about.html` (`story` → `craft` → `team` → `collaborations` → `save-files` → `connect`) |
-| Tune colors, typography, or spacing | `assets/css/tokens.css` and `assets/css/themes/{night,dmg,day}.css` |
+| Change studio social URLs                          | `_data/socials.yml`                                                                                                        |
+| Update the game jam timeline                       | `_data/jams.yml`                                                                                                           |
+| Update `/console/` specs or YouTube Shorts         | `_data/console.yml`                                                                                                        |
+| Reorder Home sections                              | `_layouts/home.html` (`hero` → `game-select` → `whats-new` → `studio-duo`)                                                 |
+| Reorder About sections                             | `_layouts/about.html` (`story` → `craft` → `team` → `collaborations` → `save-files` → `connect`)                           |
+| Tune colors, typography, or spacing                | `assets/css/tokens.css` and `assets/css/themes/{night,dmg,day}.css`                                                        |
 
 ---
 
@@ -95,7 +95,7 @@ Every game has **its own dedicated EN & ES page** (`/projects/<slug>/` and `/es/
    - Place the high-res cover master in `_source/covers/<Name>.png` (10:9 friendly, ≥ `320×288`).
    - Register the cover in `tools/assets.manifest.json` & `tools/covers-map.json`, then run `node tools/optimize-images.mjs` to generate `assets/img/covers/<slug>.webp` and `<slug>-160.webp`.
    - Create `_projects/<slug>.md` (`lang: en`, `permalink: /projects/<slug>/`) and `_projects/es-<slug>.md` (`lang: es`, `permalink: /es/projects/<slug>/`) with matching `ref: <slug>` and shared metadata fields.
-   - Note: While `screenshots: []` is empty (and `more_soon` is not `false`), the game page automatically shows a friendly *"Come back soon for more"* banner below the overview. Once full screenshots and custom page artwork are added, populate `screenshots:` (or set `more_soon: false`) to hide that banner.
+   - Note: While `screenshots: []` is empty (and `more_soon` is not `false`), the game page automatically shows a friendly _"Come back soon for more"_ banner below the overview. Once full screenshots and custom page artwork are added, populate `screenshots:` (or set `more_soon: false`) to hide that banner.
    - Validate and generate Hero-matched `1200×630` Open Graph PNGs:
      ```bash
      node tools/validate-games.mjs
@@ -125,10 +125,10 @@ Every game has **its own dedicated EN & ES page** (`/projects/<slug>/` and `/es/
 
 ## 7. Troubleshooting
 
-| Symptom | Fix |
-| ------- | --- |
+| Symptom                                                     | Fix                                                                                                                                                   |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Liquid syntax error (`Unknown operator =`) after formatting | Never run HTML Prettier on Jekyll templates; `.prettierignore` excludes `_includes/`, `_layouts/`, root HTML templates, `head-boot.js`, and `sfx.js`. |
-| Flash of wrong theme on load | Keep `{% include head-boot.html %}` inline and before CSS in `_includes/head.html` (`< 1024 B`). |
-| WebGL canvas hidden behind section | Ensure parent sections (`#games`) stay `background: transparent` when `html.is-carousel-fx-ready` is set; inspect `?debug=fx`. |
-| Discord shows old Open Graph card | Discord caches embeds aggressively; append `?v=0.4` when testing a freshly deployed URL. |
-| Pixel art looks blurry | Add `.tr-pixel` and scale by integer multiples of the sprite's base dimensions. |
+| Flash of wrong theme on load                                | Keep `{% include head-boot.html %}` inline and before CSS in `_includes/head.html` (`< 1024 B`).                                                      |
+| WebGL canvas hidden behind section                          | Ensure parent sections (`#games`) stay `background: transparent` when `html.is-carousel-fx-ready` is set; inspect `?debug=fx`.                        |
+| Discord shows old Open Graph card                           | Discord caches embeds aggressively; append `?v=0.4` when testing a freshly deployed URL.                                                              |
+| Pixel art looks blurry                                      | Add `.tr-pixel` and scale by integer multiples of the sprite's base dimensions.                                                                       |

@@ -74,7 +74,7 @@ Our painted tamal mascot (`assets/img/brand/mascot-tamal-*`) now powers **five d
 - [ ] **2. Clean Straight-Alpha PNG Master (`2048×2048`):**
   - Transparent background (shadow layer turned off or cleanly alpha-isolated) with zero stray brush specks outside the silhouette.
 - [ ] **3. Pixel-Art Companion Decision (`D-02b`):**
-  - *(Recommended Hybrid)* Keep the **hand-painted mascot** as the signature Hero & Open Graph centerpiece, and create a matching **`32×32` / `64×64` pixel-art mini-tamal** (`.aseprite` + PNG) for tiny favicons, Game Boy DMG mode, and UI badges — **or** confirm keeping the painted mascot everywhere.
+  - _(Recommended Hybrid)_ Keep the **hand-painted mascot** as the signature Hero & Open Graph centerpiece, and create a matching **`32×32` / `64×64` pixel-art mini-tamal** (`.aseprite` + PNG) for tiny favicons, Game Boy DMG mode, and UI badges — **or** confirm keeping the painted mascot everywhere.
 - [ ] **4. Daylight Edge Contrast Approval:**
   - Confirm whether a subtle dark-plum outer stroke (`#150E28`) or soft warm rim shadow looks best when the mascot appears on the `#F5EFE6` `Daylight` background.
 - [ ] **5. Optional Reaction Pose (Stretch):**

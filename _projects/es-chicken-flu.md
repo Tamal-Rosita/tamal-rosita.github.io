@@ -40,4 +40,4 @@ og_image: /assets/img/og/chicken-flu-es.png
 permalink: /es/projects/chicken-flu/
 ---
 
-**Chicken Flu!** — Creado en el Centro de Cultura Digital (Mermelada de Juegos) para la Global Game Jam 2018 (*Transmission*). Reúne hasta 4 jugadores en multijugador local y huye del científico infectado antes de que se transmita la gripe aviar.
+**Chicken Flu!** — Creado en el Centro de Cultura Digital (Mermelada de Juegos) para la Global Game Jam 2018 (_Transmission_). Reúne hasta 4 jugadores en multijugador local y huye del científico infectado antes de que se transmita la gripe aviar.

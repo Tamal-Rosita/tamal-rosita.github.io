@@ -38,4 +38,4 @@ og_image: /assets/img/og/dope-me-laugh-es.png
 permalink: /es/projects/dope-me-laugh/
 ---
 
-**Dope Me Laugh** — Creado para la Global Game Jam 2024 (*Make me laugh*). Toma el control de un caótico turno nocturno dibujado al carboncillo: elige a cada paciente con las teclas numéricas, escribe las iniciales exactas de su receta y mantén a todos riendo.
+**Dope Me Laugh** — Creado para la Global Game Jam 2024 (_Make me laugh_). Toma el control de un caótico turno nocturno dibujado al carboncillo: elige a cada paciente con las teclas numéricas, escribe las iniciales exactas de su receta y mantén a todos riendo.

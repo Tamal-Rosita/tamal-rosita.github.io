@@ -122,6 +122,7 @@
    - When `lang_pair_found == false`, `TR-B1` renders `<a href="{{ lang_pair_url | relative_url }}" hreflang="{{ lang_pair_target }}" lang="{{ lang_pair_target }}" data-untranslated="true">`; upon landing on `?untranslated=1`, `core/main.js` (or `toast.js`) reads the query param, triggers `toast.show(i18n.toast.untranslated)`, and cleans `?untranslated=1` via `history.replaceState`. With no JS, the user still lands cleanly on the target language home page.
 4. **Update all existing root/Spanish pages with `ref:`** (`index.html` & `es/index.html` → `ref: home`; `about.html` & `es/about.html` → `ref: about`; `projects.html` & `es/projects.html` → `ref: projects`).
 5. **Specify `_config.yml` `defaults:` block** (request application via Handoff to `L1 / TR-A1`, owner of `_config.yml`):
+
    ```yaml
    defaults:
      - scope:
@@ -141,6 +142,7 @@
    ```
 
    - _Explicit flat-collection rule_: Because `_projects/es-*.md` files live directly inside `_projects/` (not `_projects/es/`), path-based `defaults` cannot detect `es-` filenames — every `_projects/es-*.md` file **must** retain explicit `lang: es` in its YAML front matter (verified by `tools/validate-games.mjs` in TR-D1).
+
 6. **Create `tools/check-i18n.mjs`** (Node ESM, dev-only):
    - Parses `_data/i18n/en.yml` and `_data/i18n/es.yml`.
    - Recursively verifies identical key paths in both files (reports missing-in-ES and missing-in-EN keys).

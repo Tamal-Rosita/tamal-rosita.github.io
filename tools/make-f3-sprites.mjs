@@ -31,7 +31,10 @@ const ROOT = path.resolve(__dirname, "..");
 const PALETTE_PATH = path.join(ROOT, "tools/palettes/extended-night.png");
 const CARTRIDGES_DIR = path.join(ROOT, "assets/img/cartridges");
 const CONSOLES_DIR = path.join(ROOT, "assets/img/consoles");
-const APPROVALS_DIR = path.join(ROOT, "docs/99-archive/v0.4-redesign/approvals");
+const APPROVALS_DIR = path.join(
+  ROOT,
+  "docs/99-archive/v0.4-redesign/approvals",
+);
 const COVERS_DIR = path.join(ROOT, "assets/img/covers");
 
 const LABEL_WINDOW = { x: 10, y: 26, w: 60, h: 54 };

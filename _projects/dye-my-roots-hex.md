@@ -42,4 +42,4 @@ og_image: /assets/img/og/dye-my-roots-hex-en.png
 permalink: /projects/dye-my-roots-hex/
 ---
 
-**Dye my Roots HEX** — Built in Godot and Aseprite for Global Game Jam 2023 (*Roots*). Step into Ms. Kelly’s salon and type the exact hexadecimal color code each client desires to blend out their roots and earn tips!
+**Dye my Roots HEX** — Built in Godot and Aseprite for Global Game Jam 2023 (_Roots_). Step into Ms. Kelly’s salon and type the exact hexadecimal color code each client desires to blend out their roots and earn tips!

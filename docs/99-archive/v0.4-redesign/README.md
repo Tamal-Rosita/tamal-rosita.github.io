@@ -58,11 +58,11 @@ flowchart TB
 
 Maintained in [06-backlog.md](06-backlog.md#2-master-issue-table) (single source of truth). Wave 1 (`11/11`) and Wave 2 (`41/41`) are complete; Wave 3 implementation, QA reports, legacy cleanup, and documentation are complete on `redesign` (`62` done, `1` wip, `2` review, `1` blocked, `2` deferred/post-launch `todo`).
 
-| Wave                    | Status                                                                                                                                                                               |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0 — Owner prerequisites | ☑ done (2026-12-10)                                                                                                                                                                  |
-| 1 — Foundation          | ☑ done (2026-12-10)                                                                                                                                                                  |
-| 2 — Build-out           | ☑ done (`41/41` done — 2026-12-13)                                                                                                                                                   |
+| Wave                    | Status                                                                                                                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 — Owner prerequisites | ☑ done (2026-12-10)                                                                                                                                                             |
+| 1 — Foundation          | ☑ done (2026-12-10)                                                                                                                                                             |
+| 2 — Build-out           | ☑ done (`41/41` done — 2026-12-13)                                                                                                                                              |
 | 3 — Integrate & cutover | ◐ cutover-ready (`TR-I2`/`I5`/`I6`/`D6`/`G3`/`G5`/`H5`/`E8`/`E9` done; `TR-I4` `wip`; `TR-I3`/`I7` `review`; `TR-F2b` `blocked` on `D-02b`; `TR-E10`/`I8` deferred/post-launch) |
 
 ## 6. Things worth knowing up front

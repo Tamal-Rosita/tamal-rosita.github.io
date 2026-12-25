@@ -39,7 +39,7 @@
    - **N64:** domed/chamfered upper shoulders with side grip grooves.
    - **PC / Web:** sleek 3.5" diskette / jewel-case silhouette with metal shutter accent band.
    - **VR:** chamfered holo module with coral/plate edge trim.
-2. **Recessed label bezel & subtle hover sheen:** `2–3 px` inner shadow around `.tr-cart__label` so cover artwork sits physically *inside* the shell, plus a gentle diagonal sheen on hover/active (`motion === 'full'`).
+2. **Recessed label bezel & subtle hover sheen:** `2–3 px` inner shadow around `.tr-cart__label` so cover artwork sits physically _inside_ the shell, plus a gentle diagonal sheen on hover/active (`motion === 'full'`).
 3. **Mobile sizing & contrast:** Stronger drop shadow against `--tr-bg-deep` and tighter outer padding so covers read larger on `360 px` viewports.
 
 ---
@@ -58,17 +58,17 @@
 
 ## 5. Implementation Phases
 
-| Phase | Scope | Owned Files | Effort |
-| ----- | ----- | ----------- | ------ |
-| **A — 2D Shells** | Per-console silhouettes, recessed bezel, hover sheen, mobile sizing | `_includes/components/cartridge.html`, `assets/css/components/cartridge.css` | ~30 min |
-| **B — 3D Geometry & Shader** | Composite console meshes, stepped plastic/rim GLSL3 shader, contact shadows | `assets/js/fx/scenes/carousel3d.js`, `assets/js/fx/shaders/cart-plastic.glsl.js` | ~60 min |
-| **C — Foil & Sharpness** | Resting cover legibility, wider arc spacing, crisp desktop carousel scale | `assets/js/fx/shaders/foil.glsl.js`, `assets/js/fx/index.js` | ~30 min |
-| **D — Visual & A11y QA** | Playwright captures (`?fx=0..3` × `night`/`dmg`/`day` × `360px`/`1280px`) + `test-fx.mjs` + `test-a11y.mjs` | `tools/test-fx.mjs` | ~20 min |
+| Phase                        | Scope                                                                                                       | Owned Files                                                                      | Effort  |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------- |
+| **A — 2D Shells**            | Per-console silhouettes, recessed bezel, hover sheen, mobile sizing                                         | `_includes/components/cartridge.html`, `assets/css/components/cartridge.css`     | ~30 min |
+| **B — 3D Geometry & Shader** | Composite console meshes, stepped plastic/rim GLSL3 shader, contact shadows                                 | `assets/js/fx/scenes/carousel3d.js`, `assets/js/fx/shaders/cart-plastic.glsl.js` | ~60 min |
+| **C — Foil & Sharpness**     | Resting cover legibility, wider arc spacing, crisp desktop carousel scale                                   | `assets/js/fx/shaders/foil.glsl.js`, `assets/js/fx/index.js`                     | ~30 min |
+| **D — Visual & A11y QA**     | Playwright captures (`?fx=0..3` × `night`/`dmg`/`day` × `360px`/`1280px`) + `test-fx.mjs` + `test-a11y.mjs` | `tools/test-fx.mjs`                                                              | ~20 min |
 
 ---
 
 ## 6. Quick Owner Decisions Before Coding
 
-1. **3D Desktop Sharpness:** Render the 3D carousel at **higher sharpness (`trPx = 2`)** on desktop so cover logos stay super crisp *(Recommended)*, or match the Hero's chunkier `--tr-px: 4` pixelation?
-2. **2D Shell Technique:** Pure **CSS vector/bevel silhouettes** (infinitely sharp at any zoom/DPI and effortless to theme) *(Recommended)*, or bitmap `80×96` PNG-8 shell sprites?
-3. **Daylight Theme Shell Color:** **Tactile dark plum/charcoal shells** (high contrast on `#F5EFE6` cream) *(Recommended)*, or classic light grey/sand handheld plastic?
+1. **3D Desktop Sharpness:** Render the 3D carousel at **higher sharpness (`trPx = 2`)** on desktop so cover logos stay super crisp _(Recommended)_, or match the Hero's chunkier `--tr-px: 4` pixelation?
+2. **2D Shell Technique:** Pure **CSS vector/bevel silhouettes** (infinitely sharp at any zoom/DPI and effortless to theme) _(Recommended)_, or bitmap `80×96` PNG-8 shell sprites?
+3. **Daylight Theme Shell Color:** **Tactile dark plum/charcoal shells** (high contrast on `#F5EFE6` cream) _(Recommended)_, or classic light grey/sand handheld plastic?

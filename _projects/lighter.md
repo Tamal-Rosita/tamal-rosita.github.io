@@ -41,4 +41,4 @@ og_image: /assets/img/og/lighter-en.png
 permalink: /projects/lighter/
 ---
 
-**Lighter** — Developed in Mexico City during Global Game Jam 2019 (*What home means to you*). Home is where the light is: rush from room to room keeping the house lights burning before The Darkness swallows your home — just survive until dawn.
+**Lighter** — Developed in Mexico City during Global Game Jam 2019 (_What home means to you_). Home is where the light is: rush from room to room keeping the house lights burning before The Darkness swallows your home — just survive until dawn.
