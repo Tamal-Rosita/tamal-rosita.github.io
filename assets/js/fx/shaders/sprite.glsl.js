@@ -3,7 +3,7 @@
  * 4-tap alpha edge rim highlight tinted by theme `--tr-accent-2`.
  */
 
-export const name = 'sprite';
+export const name = "sprite";
 
 export const vert = `#version 300 es
 in vec3 position;

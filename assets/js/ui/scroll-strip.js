@@ -9,18 +9,26 @@
 const initializedStrips = new WeakSet();
 
 function isReducedMotion() {
-  if (typeof document !== 'undefined' && document.documentElement?.dataset?.motion === 'reduced') {
+  if (
+    typeof document !== "undefined" &&
+    document.documentElement?.dataset?.motion === "reduced"
+  ) {
     return true;
   }
-  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-    return Boolean(window.matchMedia('(prefers-reduced-motion: reduce)')?.matches);
+  if (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function"
+  ) {
+    return Boolean(
+      window.matchMedia("(prefers-reduced-motion: reduce)")?.matches,
+    );
   }
   return false;
 }
 
 function getScrollStep(track) {
   const firstItem = track.firstElementChild;
-  if (firstItem && typeof firstItem.getBoundingClientRect === 'function') {
+  if (firstItem && typeof firstItem.getBoundingClientRect === "function") {
     const rect = firstItem.getBoundingClientRect();
     if (rect.width > 0) {
       return Math.max(200, Math.round(rect.width + 16));
@@ -33,8 +41,8 @@ function getScrollStep(track) {
 }
 
 function scrollTrackBy(track, delta) {
-  const behavior = isReducedMotion() ? 'auto' : 'smooth';
-  if (typeof track.scrollBy === 'function') {
+  const behavior = isReducedMotion() ? "auto" : "smooth";
+  if (typeof track.scrollBy === "function") {
     try {
       track.scrollBy({ left: delta, behavior });
       return;
@@ -45,17 +53,22 @@ function scrollTrackBy(track, delta) {
   track.scrollLeft = (track.scrollLeft || 0) + delta;
 }
 
-export function initScrollStrips(root = typeof document !== 'undefined' ? document : null) {
-  if (!root || typeof window === 'undefined') {
+export function initScrollStrips(
+  root = typeof document !== "undefined" ? document : null,
+) {
+  if (!root || typeof window === "undefined") {
     return null;
   }
 
   const tracks = [];
-  if (typeof root.matches === 'function' && root.matches('[data-scroll-strip]')) {
+  if (
+    typeof root.matches === "function" &&
+    root.matches("[data-scroll-strip]")
+  ) {
     tracks.push(root);
   }
-  if (typeof root.querySelectorAll === 'function') {
-    for (const el of root.querySelectorAll('[data-scroll-strip]')) {
+  if (typeof root.querySelectorAll === "function") {
+    for (const el of root.querySelectorAll("[data-scroll-strip]")) {
       if (!tracks.includes(el)) {
         tracks.push(el);
       }
@@ -74,12 +87,12 @@ export function initScrollStrips(root = typeof document !== 'undefined' ? docume
     }
 
     const region =
-      track.closest?.('[data-scroll-strip-region]') ||
-      track.closest?.('.tr-section') ||
+      track.closest?.("[data-scroll-strip-region]") ||
+      track.closest?.(".tr-section") ||
       track.parentElement;
 
-    const prevBtn = region?.querySelector?.('[data-scroll-strip-prev]') || null;
-    const nextBtn = region?.querySelector?.('[data-scroll-strip-next]') || null;
+    const prevBtn = region?.querySelector?.("[data-scroll-strip-prev]") || null;
+    const nextBtn = region?.querySelector?.("[data-scroll-strip-next]") || null;
 
     if (!prevBtn && !nextBtn) {
       continue;
@@ -116,20 +129,20 @@ export function initScrollStrips(root = typeof document !== 'undefined' ? docume
     };
 
     if (prevBtn) {
-      prevBtn.addEventListener('click', onPrev);
-      cleanups.push(() => prevBtn.removeEventListener('click', onPrev));
+      prevBtn.addEventListener("click", onPrev);
+      cleanups.push(() => prevBtn.removeEventListener("click", onPrev));
     }
 
     if (nextBtn) {
-      nextBtn.addEventListener('click', onNext);
-      cleanups.push(() => nextBtn.removeEventListener('click', onNext));
+      nextBtn.addEventListener("click", onNext);
+      cleanups.push(() => nextBtn.removeEventListener("click", onNext));
     }
 
-    track.addEventListener('scroll', updateButtons, { passive: true });
-    cleanups.push(() => track.removeEventListener('scroll', updateButtons));
+    track.addEventListener("scroll", updateButtons, { passive: true });
+    cleanups.push(() => track.removeEventListener("scroll", updateButtons));
 
-    window.addEventListener('resize', updateButtons, { passive: true });
-    cleanups.push(() => window.removeEventListener('resize', updateButtons));
+    window.addEventListener("resize", updateButtons, { passive: true });
+    cleanups.push(() => window.removeEventListener("resize", updateButtons));
 
     updateButtons();
   }
@@ -143,6 +156,6 @@ export function initScrollStrips(root = typeof document !== 'undefined' ? docume
       for (const fn of cleanups) {
         fn();
       }
-    }
+    },
   };
 }

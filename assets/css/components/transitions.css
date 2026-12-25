@@ -60,7 +60,11 @@
     0% {
       opacity: 0;
       transform: translateY(var(--tr-space-2, 8px));
-      -webkit-mask-image: linear-gradient(to bottom, #000 0% 50%, transparent 50% 100%);
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0% 50%,
+        transparent 50% 100%
+      );
       mask-image: linear-gradient(to bottom, #000 0% 50%, transparent 50% 100%);
       -webkit-mask-size: 100% 200%;
       mask-size: 100% 200%;
@@ -72,7 +76,11 @@
     100% {
       opacity: 1;
       transform: translateY(0);
-      -webkit-mask-image: linear-gradient(to bottom, #000 0% 50%, transparent 50% 100%);
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0% 50%,
+        transparent 50% 100%
+      );
       mask-image: linear-gradient(to bottom, #000 0% 50%, transparent 50% 100%);
       -webkit-mask-size: 100% 200%;
       mask-size: 100% 200%;
@@ -93,7 +101,11 @@
   html.js[data-motion="full"] [data-reveal="pending"] {
     opacity: 0;
     transform: translateY(var(--tr-space-2, 8px));
-    -webkit-mask-image: linear-gradient(to bottom, #000 0% 50%, transparent 50% 100%);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0% 50%,
+      transparent 50% 100%
+    );
     mask-image: linear-gradient(to bottom, #000 0% 50%, transparent 50% 100%);
     -webkit-mask-size: 100% 200%;
     mask-size: 100% 200%;
@@ -103,7 +115,8 @@
     mask-position: 0 100%;
   }
 
-  html.js[data-motion="full"] [data-reveal="visible"]:not([data-reveal-instant="true"]) {
+  html.js[data-motion="full"]
+    [data-reveal="visible"]:not([data-reveal-instant="true"]) {
     animation-name: tr-reveal-in;
     animation-duration: 320ms;
     animation-timing-function: var(--tr-ease-step, steps(4, end));

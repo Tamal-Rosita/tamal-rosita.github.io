@@ -3,7 +3,7 @@
  * ALU-only fragment shader; colors come from linear-RGB theme uniforms.
  */
 
-export const name = 'grid';
+export const name = "grid";
 
 export const vert = `#version 300 es
 in vec3 position;

@@ -3,7 +3,7 @@
  * ALU-only GLSL3 fragment shader; palette colors come from linear-RGB uniforms.
  */
 
-export const name = 'dither';
+export const name = "dither";
 
 export const vert = `#version 300 es
 in vec3 position;

@@ -5,24 +5,24 @@
  * so static HTML and LCP stay untouched. Zero automatic boot audio (D-26).
  */
 
-const BOOT_SEEN_KEY = 'tr.boot.seen';
+const BOOT_SEEN_KEY = "tr.boot.seen";
 const BEAT_EXIT_DELAY_MS = 2100;
 const EXIT_DURATION_MS = 350;
 const HARD_CLEANUP_MS = 2550;
 
 const DEFAULT_STRINGS = {
-  aria: 'Studio boot screen',
-  typed: 'TAMAL ROSITA',
-  hint: 'Press any key to skip',
-  skip: 'Skip boot'
+  aria: "Studio boot screen",
+  typed: "TAMAL ROSITA",
+  hint: "Press any key to skip",
+  skip: "Skip boot",
 };
 
-const DEFAULT_MASCOT_SRC = '/assets/img/brand/mascot-tamal-256.webp';
-const DEFAULT_WORDMARK_SRC = '/assets/img/brand/logo-wordmark.webp';
+const DEFAULT_MASCOT_SRC = "/assets/img/brand/mascot-tamal-256.webp";
+const DEFAULT_WORDMARK_SRC = "/assets/img/brand/logo-wordmark.webp";
 
 function readAttr(el, attrName, fallback) {
   const value = el?.getAttribute?.(attrName);
-  if (typeof value === 'string' && value.trim().length > 0) {
+  if (typeof value === "string" && value.trim().length > 0) {
     return value.trim();
   }
   return fallback;
@@ -41,15 +41,15 @@ function isEnvironmentGuarded(doc, win) {
   const rootEl = doc?.documentElement;
   if (!rootEl) return true;
 
-  const fx = getRootDatasetValue(rootEl, 'fx');
-  if (String(fx) === '0') return true;
+  const fx = getRootDatasetValue(rootEl, "fx");
+  if (String(fx) === "0") return true;
 
-  const motion = getRootDatasetValue(rootEl, 'motion');
-  if (motion === 'reduced') return true;
+  const motion = getRootDatasetValue(rootEl, "motion");
+  if (motion === "reduced") return true;
 
-  if (typeof win?.matchMedia === 'function') {
+  if (typeof win?.matchMedia === "function") {
     try {
-      if (win.matchMedia('(prefers-reduced-motion: reduce)')?.matches) {
+      if (win.matchMedia("(prefers-reduced-motion: reduce)")?.matches) {
         return true;
       }
     } catch {
@@ -62,8 +62,8 @@ function isEnvironmentGuarded(doc, win) {
 
 function isBootForced(win) {
   try {
-    const search = win?.location?.search || '';
-    return new URLSearchParams(search).get('boot') === '1';
+    const search = win?.location?.search || "";
+    return new URLSearchParams(search).get("boot") === "1";
   } catch {
     return false;
   }
@@ -71,7 +71,7 @@ function isBootForced(win) {
 
 function readBootSeen(win) {
   try {
-    return win?.sessionStorage?.getItem(BOOT_SEEN_KEY) === '1';
+    return win?.sessionStorage?.getItem(BOOT_SEEN_KEY) === "1";
   } catch {
     return false;
   }
@@ -79,7 +79,7 @@ function readBootSeen(win) {
 
 function writeBootSeen(win) {
   try {
-    win?.sessionStorage?.setItem(BOOT_SEEN_KEY, '1');
+    win?.sessionStorage?.setItem(BOOT_SEEN_KEY, "1");
   } catch {
     // Storage may be blocked (private mode / security policy); degrade silently.
   }
@@ -87,31 +87,36 @@ function writeBootSeen(win) {
 
 function addClass(el, token) {
   if (!el) return;
-  if (el.classList && typeof el.classList.add === 'function') {
+  if (el.classList && typeof el.classList.add === "function") {
     el.classList.add(token);
     return;
   }
-  const current = String(el.className || '').split(/\s+/).filter(Boolean);
+  const current = String(el.className || "")
+    .split(/\s+/)
+    .filter(Boolean);
   if (!current.includes(token)) {
     current.push(token);
-    el.className = current.join(' ');
+    el.className = current.join(" ");
   }
 }
 
 function removeNode(node) {
   if (!node) return;
-  if (typeof node.remove === 'function') {
+  if (typeof node.remove === "function") {
     node.remove();
-  } else if (node.parentNode && typeof node.parentNode.removeChild === 'function') {
+  } else if (
+    node.parentNode &&
+    typeof node.parentNode.removeChild === "function"
+  ) {
     node.parentNode.removeChild(node);
   }
 }
 
 function prependToBody(body, node) {
   if (!body || !node) return;
-  if (typeof body.prepend === 'function') {
+  if (typeof body.prepend === "function") {
     body.prepend(node);
-  } else if (typeof body.insertBefore === 'function') {
+  } else if (typeof body.insertBefore === "function") {
     body.insertBefore(node, body.firstChild || null);
   } else {
     body.appendChild(node);
@@ -119,70 +124,74 @@ function prependToBody(body, node) {
 }
 
 function buildOverlayDom(doc, host) {
-  const ariaLabel = readAttr(host, 'data-boot-aria', DEFAULT_STRINGS.aria);
-  const typedText = readAttr(host, 'data-boot-typed', DEFAULT_STRINGS.typed);
-  const hintText = readAttr(host, 'data-boot-hint', DEFAULT_STRINGS.hint);
-  const skipText = readAttr(host, 'data-boot-skip', DEFAULT_STRINGS.skip);
-  const mascotSrc = readAttr(host, 'data-boot-mascot-src', DEFAULT_MASCOT_SRC);
-  const wordmarkSrc = readAttr(host, 'data-boot-wordmark-src', DEFAULT_WORDMARK_SRC);
+  const ariaLabel = readAttr(host, "data-boot-aria", DEFAULT_STRINGS.aria);
+  const typedText = readAttr(host, "data-boot-typed", DEFAULT_STRINGS.typed);
+  const hintText = readAttr(host, "data-boot-hint", DEFAULT_STRINGS.hint);
+  const skipText = readAttr(host, "data-boot-skip", DEFAULT_STRINGS.skip);
+  const mascotSrc = readAttr(host, "data-boot-mascot-src", DEFAULT_MASCOT_SRC);
+  const wordmarkSrc = readAttr(
+    host,
+    "data-boot-wordmark-src",
+    DEFAULT_WORDMARK_SRC,
+  );
 
-  const overlay = doc.createElement('div');
-  overlay.className = 'tr-boot';
-  overlay.setAttribute('role', 'region');
-  overlay.setAttribute('aria-label', ariaLabel);
-  overlay.setAttribute('data-boot-overlay', '');
+  const overlay = doc.createElement("div");
+  overlay.className = "tr-boot";
+  overlay.setAttribute("role", "region");
+  overlay.setAttribute("aria-label", ariaLabel);
+  overlay.setAttribute("data-boot-overlay", "");
 
-  const crtLine = doc.createElement('div');
-  crtLine.className = 'tr-boot__crt-line';
-  crtLine.setAttribute('aria-hidden', 'true');
+  const crtLine = doc.createElement("div");
+  crtLine.className = "tr-boot__crt-line";
+  crtLine.setAttribute("aria-hidden", "true");
 
-  const noise = doc.createElement('div');
-  noise.className = 'tr-boot__noise';
-  noise.setAttribute('aria-hidden', 'true');
+  const noise = doc.createElement("div");
+  noise.className = "tr-boot__noise";
+  noise.setAttribute("aria-hidden", "true");
 
-  const stage = doc.createElement('div');
-  stage.className = 'tr-boot__stage';
+  const stage = doc.createElement("div");
+  stage.className = "tr-boot__stage";
 
-  const mascot = doc.createElement('img');
-  mascot.className = 'tr-boot__mascot';
-  mascot.setAttribute('src', mascotSrc);
-  mascot.setAttribute('width', '256');
-  mascot.setAttribute('height', '143');
-  mascot.setAttribute('alt', '');
-  mascot.setAttribute('aria-hidden', 'true');
-  mascot.setAttribute('decoding', 'async');
+  const mascot = doc.createElement("img");
+  mascot.className = "tr-boot__mascot";
+  mascot.setAttribute("src", mascotSrc);
+  mascot.setAttribute("width", "256");
+  mascot.setAttribute("height", "143");
+  mascot.setAttribute("alt", "");
+  mascot.setAttribute("aria-hidden", "true");
+  mascot.setAttribute("decoding", "async");
 
-  const wordmark = doc.createElement('img');
-  wordmark.className = 'tr-boot__wordmark';
-  wordmark.setAttribute('src', wordmarkSrc);
-  wordmark.setAttribute('width', '196');
-  wordmark.setAttribute('height', '98');
-  wordmark.setAttribute('alt', '');
-  wordmark.setAttribute('aria-hidden', 'true');
-  wordmark.setAttribute('decoding', 'async');
+  const wordmark = doc.createElement("img");
+  wordmark.className = "tr-boot__wordmark";
+  wordmark.setAttribute("src", wordmarkSrc);
+  wordmark.setAttribute("width", "196");
+  wordmark.setAttribute("height", "98");
+  wordmark.setAttribute("alt", "");
+  wordmark.setAttribute("aria-hidden", "true");
+  wordmark.setAttribute("decoding", "async");
 
-  const typed = doc.createElement('p');
-  typed.className = 'tr-boot__typed';
-  typed.setAttribute('aria-hidden', 'true');
+  const typed = doc.createElement("p");
+  typed.className = "tr-boot__typed";
+  typed.setAttribute("aria-hidden", "true");
   typed.textContent = typedText;
 
   stage.appendChild(mascot);
   stage.appendChild(wordmark);
   stage.appendChild(typed);
 
-  const footer = doc.createElement('div');
-  footer.className = 'tr-boot__footer';
+  const footer = doc.createElement("div");
+  footer.className = "tr-boot__footer";
 
-  const hint = doc.createElement('span');
-  hint.className = 'tr-boot__hint';
-  hint.setAttribute('aria-hidden', 'true');
+  const hint = doc.createElement("span");
+  hint.className = "tr-boot__hint";
+  hint.setAttribute("aria-hidden", "true");
   hint.textContent = hintText;
 
-  const skipBtn = doc.createElement('button');
-  skipBtn.setAttribute('type', 'button');
-  skipBtn.className = 'tr-btn tr-btn--secondary tr-boot__skip';
-  skipBtn.setAttribute('data-boot-skip', '');
-  skipBtn.setAttribute('data-sfx', 'select');
+  const skipBtn = doc.createElement("button");
+  skipBtn.setAttribute("type", "button");
+  skipBtn.className = "tr-btn tr-btn--secondary tr-boot__skip";
+  skipBtn.setAttribute("data-boot-skip", "");
+  skipBtn.setAttribute("data-sfx", "select");
   skipBtn.textContent = skipText;
 
   footer.appendChild(hint);
@@ -197,8 +206,9 @@ function buildOverlayDom(doc, host) {
 }
 
 export function initBootOverlay(options = {}) {
-  const doc = options.document || (typeof document !== 'undefined' ? document : null);
-  const win = options.window || (typeof window !== 'undefined' ? window : null);
+  const doc =
+    options.document || (typeof document !== "undefined" ? document : null);
+  const win = options.window || (typeof window !== "undefined" ? window : null);
 
   if (!doc || !win) {
     return null;
@@ -209,7 +219,9 @@ export function initBootOverlay(options = {}) {
   }
 
   const scope = options.root || doc;
-  const host = scope?.querySelector?.('[data-boot-host]') || doc.querySelector?.('[data-boot-host]');
+  const host =
+    scope?.querySelector?.("[data-boot-host]") ||
+    doc.querySelector?.("[data-boot-host]");
   if (!host) {
     return null;
   }
@@ -219,7 +231,7 @@ export function initBootOverlay(options = {}) {
     return null;
   }
 
-  if (doc.querySelector?.('[data-boot-overlay]')) {
+  if (doc.querySelector?.("[data-boot-overlay]")) {
     return null;
   }
 
@@ -246,7 +258,7 @@ export function initBootOverlay(options = {}) {
     if (rafId === null) return;
     if (rafUsesTimeout) {
       win.clearTimeout?.(rafId);
-    } else if (typeof win.cancelAnimationFrame === 'function') {
+    } else if (typeof win.cancelAnimationFrame === "function") {
       win.cancelAnimationFrame(rafId);
     }
     rafId = null;
@@ -270,27 +282,27 @@ export function initBootOverlay(options = {}) {
 
   const detachRuntimeListeners = () => {
     if (loadHandler) {
-      win.removeEventListener?.('load', loadHandler);
+      win.removeEventListener?.("load", loadHandler);
       loadHandler = null;
     }
     if (boundKeyDown) {
-      doc.removeEventListener?.('keydown', boundKeyDown);
+      doc.removeEventListener?.("keydown", boundKeyDown);
       boundKeyDown = null;
     }
     if (boundPointerDown && overlay) {
-      overlay.removeEventListener?.('pointerdown', boundPointerDown);
+      overlay.removeEventListener?.("pointerdown", boundPointerDown);
       boundPointerDown = null;
     }
     if (boundSkipClick && skipBtn) {
-      skipBtn.removeEventListener?.('click', boundSkipClick);
+      skipBtn.removeEventListener?.("click", boundSkipClick);
       boundSkipClick = null;
     }
     if (boundTransitionEnd && overlay) {
-      overlay.removeEventListener?.('transitionend', boundTransitionEnd);
+      overlay.removeEventListener?.("transitionend", boundTransitionEnd);
       boundTransitionEnd = null;
     }
     if (boundSettings) {
-      doc.removeEventListener?.('tr:settings', boundSettings);
+      doc.removeEventListener?.("tr:settings", boundSettings);
       boundSettings = null;
     }
   };
@@ -310,8 +322,8 @@ export function initBootOverlay(options = {}) {
     const activeEl = doc.activeElement;
     const skipHadFocus = Boolean(
       skipBtn &&
-        activeEl &&
-        (activeEl === skipBtn || skipBtn.contains?.(activeEl))
+      activeEl &&
+      (activeEl === skipBtn || skipBtn.contains?.(activeEl)),
     );
 
     if (overlay) {
@@ -321,8 +333,9 @@ export function initBootOverlay(options = {}) {
     }
 
     if (skipHadFocus) {
-      const mainEl = doc.getElementById?.('main') || doc.querySelector?.('#main');
-      if (mainEl && typeof mainEl.focus === 'function') {
+      const mainEl =
+        doc.getElementById?.("main") || doc.querySelector?.("#main");
+      if (mainEl && typeof mainEl.focus === "function") {
         try {
           mainEl.focus({ preventScroll: true });
         } catch {
@@ -331,8 +344,16 @@ export function initBootOverlay(options = {}) {
       }
     }
 
-    if (emitEvent && typeof doc.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
-      doc.dispatchEvent(new CustomEvent('tr:bootdone', { detail: { skipped: Boolean(skipped) } }));
+    if (
+      emitEvent &&
+      typeof doc.dispatchEvent === "function" &&
+      typeof CustomEvent === "function"
+    ) {
+      doc.dispatchEvent(
+        new CustomEvent("tr:bootdone", {
+          detail: { skipped: Boolean(skipped) },
+        }),
+      );
     }
   };
 
@@ -345,7 +366,7 @@ export function initBootOverlay(options = {}) {
     if (destroyed || finalized || exiting || !overlay) return;
     exiting = true;
     writeBootSeen(win);
-    addClass(overlay, 'is-exiting');
+    addClass(overlay, "is-exiting");
     finishTimerId = win.setTimeout(() => {
       finalize({ skipped: false, emitEvent: true });
     }, EXIT_DURATION_MS);
@@ -355,7 +376,7 @@ export function initBootOverlay(options = {}) {
     if (destroyed || finalized) return;
     if (!doc.body || isEnvironmentGuarded(doc, win)) return;
     if (!forceBoot && readBootSeen(win)) return;
-    if (doc.querySelector?.('[data-boot-overlay]')) return;
+    if (doc.querySelector?.("[data-boot-overlay]")) return;
 
     const built = buildOverlayDom(doc, host);
     overlay = built.overlay;
@@ -365,7 +386,7 @@ export function initBootOverlay(options = {}) {
 
     boundKeyDown = (event) => {
       if (!event || event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.key === ' ' || event.key === 'Enter') {
+      if (event.key === " " || event.key === "Enter") {
         event.preventDefault?.();
       }
       dismiss();
@@ -373,7 +394,11 @@ export function initBootOverlay(options = {}) {
 
     boundPointerDown = (event) => {
       const target = event?.target;
-      if (target && skipBtn && (target === skipBtn || target.closest?.('[data-boot-skip]') === skipBtn)) {
+      if (
+        target &&
+        skipBtn &&
+        (target === skipBtn || target.closest?.("[data-boot-skip]") === skipBtn)
+      ) {
         return;
       }
       event?.preventDefault?.();
@@ -387,23 +412,23 @@ export function initBootOverlay(options = {}) {
     boundTransitionEnd = (event) => {
       if (!exiting) return;
       if (event?.target && event.target !== overlay) return;
-      if (event?.propertyName && event.propertyName !== 'transform') return;
+      if (event?.propertyName && event.propertyName !== "transform") return;
       finalize({ skipped: false, emitEvent: true });
     };
 
     boundSettings = (event) => {
       const detail = event?.detail;
       if (!detail) return;
-      if (detail.motion === 'reduced' || Number(detail.fx) === 0) {
+      if (detail.motion === "reduced" || Number(detail.fx) === 0) {
         dismiss();
       }
     };
 
-    doc.addEventListener?.('keydown', boundKeyDown);
-    overlay.addEventListener?.('pointerdown', boundPointerDown);
-    skipBtn.addEventListener?.('click', boundSkipClick);
-    overlay.addEventListener?.('transitionend', boundTransitionEnd);
-    doc.addEventListener?.('tr:settings', boundSettings);
+    doc.addEventListener?.("keydown", boundKeyDown);
+    overlay.addEventListener?.("pointerdown", boundPointerDown);
+    skipBtn.addEventListener?.("click", boundSkipClick);
+    overlay.addEventListener?.("transitionend", boundTransitionEnd);
+    doc.addEventListener?.("tr:settings", boundSettings);
 
     exitTimerId = win.setTimeout(startNaturalExit, BEAT_EXIT_DELAY_MS);
     safetyTimerId = win.setTimeout(() => {
@@ -413,7 +438,7 @@ export function initBootOverlay(options = {}) {
 
   const scheduleAfterPaint = () => {
     if (destroyed) return;
-    if (typeof win.requestAnimationFrame === 'function') {
+    if (typeof win.requestAnimationFrame === "function") {
       rafUsesTimeout = false;
       rafId = win.requestAnimationFrame(() => {
         rafId = null;
@@ -428,14 +453,14 @@ export function initBootOverlay(options = {}) {
     }
   };
 
-  if (doc.readyState === 'complete') {
+  if (doc.readyState === "complete") {
     scheduleAfterPaint();
-  } else if (typeof win.addEventListener === 'function') {
+  } else if (typeof win.addEventListener === "function") {
     loadHandler = () => {
       loadHandler = null;
       scheduleAfterPaint();
     };
-    win.addEventListener('load', loadHandler, { once: true });
+    win.addEventListener("load", loadHandler, { once: true });
   } else {
     scheduleAfterPaint();
   }
@@ -446,6 +471,6 @@ export function initBootOverlay(options = {}) {
       if (destroyed) return;
       destroyed = true;
       finalize({ skipped: false, emitEvent: false });
-    }
+    },
   };
 }

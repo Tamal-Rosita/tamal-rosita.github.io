@@ -1,20 +1,20 @@
 @layer tokens {
   :root {
     /* Core palette (Night default) */
-    --tr-void-900: #150E28;
-    --tr-night-800: #1C0D2F;
-    --tr-panel-700: #27183A;
+    --tr-void-900: #150e28;
+    --tr-night-800: #1c0d2f;
+    --tr-panel-700: #27183a;
     --tr-line-600: #402563;
-    --tr-grid-500: #7B3FBF;
-    --tr-ink-50: #FEFEFC;
-    --tr-lilac-300: #B8A9E0;
-    --tr-muted-400: #A89BC4;
-    --tr-coral-400: #E78889;
-    --tr-coral-600: #BF6C6A;
-    --tr-husk-400: #D19574;
-    --tr-plate-300: #AEB4E8;
-    --tr-coin-400: #E2E6F3;
-    --tr-ok-400: #8BAC0F;
+    --tr-grid-500: #7b3fbf;
+    --tr-ink-50: #fefefc;
+    --tr-lilac-300: #b8a9e0;
+    --tr-muted-400: #a89bc4;
+    --tr-coral-400: #e78889;
+    --tr-coral-600: #bf6c6a;
+    --tr-husk-400: #d19574;
+    --tr-plate-300: #aeb4e8;
+    --tr-coin-400: #e2e6f3;
+    --tr-ok-400: #8bac0f;
 
     /* Semantic tokens (themes override ONLY these) */
     --tr-bg: var(--tr-night-800);
@@ -26,7 +26,7 @@
     --tr-text-3: var(--tr-muted-400);
     --tr-accent: var(--tr-coral-400);
     --tr-accent-press: var(--tr-coral-600);
-    --tr-accent-hi: #F4B1B1;
+    --tr-accent-hi: #f4b1b1;
     --tr-bevel-hi: var(--tr-accent-hi);
     --tr-accent-2: var(--tr-husk-400);
     --tr-info: var(--tr-plate-300);
@@ -35,15 +35,16 @@
     --tr-coin: var(--tr-coin-400);
     --tr-ok: var(--tr-ok-400);
     --tr-grid: var(--tr-grid-500);
-    --tr-sky-horizon: #2A1245;
+    --tr-sky-horizon: #2a1245;
 
     /* Pixel unit */
     --tr-px: 4px;
 
     /* Typography */
-    --tr-font-ui: 'Jersey 15', 'Atkinson Hyperlegible', system-ui, sans-serif;
-    --tr-font-label: 'Press Start 2P', 'Press Start 2P Fallback', ui-monospace, monospace;
-    --tr-font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+    --tr-font-ui: "Jersey 15", "Atkinson Hyperlegible", system-ui, sans-serif;
+    --tr-font-label:
+      "Press Start 2P", "Press Start 2P Fallback", ui-monospace, monospace;
+    --tr-font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
 
     /* Type scale */
     --tr-text-xs: 0.75rem;

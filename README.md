@@ -11,20 +11,20 @@ Official website for **Tamal Rosita**, built with **Jekyll** and hosted on **Git
 
 ## Where Content Lives (Single Source of Truth)
 
-| What you want to edit | File |
-|---|---|
-| Games / projects (15 EN/ES `ref` pairs) | `_projects/*.md` (`layout: game`) |
-| News / devlog + Atom feed (`/feed.xml`) | `_data/news.yml` |
-| Jam timeline | `_data/jams.yml` |
-| Team members | `_data/team.yml` |
-| Artistic collaborations | `_data/collaborations.yml` |
-| Tamal Station console specs & roadmap | `_data/console.yml` |
-| Studio social links | `_data/socials.yml` |
-| Trophies metadata (7 trophies) | `_data/trophies.yml` |
-| UI text & translations (14+ namespaces) | `_data/i18n/en.yml` and `_data/i18n/es.yml` |
-| Ordered CSS & font preload manifest | `_data/assets.yml` |
+| What you want to edit                          | File                                                |
+| ---------------------------------------------- | --------------------------------------------------- |
+| Games / projects (15 EN/ES `ref` pairs)        | `_projects/*.md` (`layout: game`)                   |
+| News / devlog + Atom feed (`/feed.xml`)        | `_data/news.yml`                                    |
+| Jam timeline                                   | `_data/jams.yml`                                    |
+| Team members                                   | `_data/team.yml`                                    |
+| Artistic collaborations                        | `_data/collaborations.yml`                          |
+| Tamal Station console specs & roadmap          | `_data/console.yml`                                 |
+| Studio social links                            | `_data/socials.yml`                                 |
+| Trophies metadata (7 trophies)                 | `_data/trophies.yml`                                |
+| UI text & translations (14+ namespaces)        | `_data/i18n/en.yml` and `_data/i18n/es.yml`         |
+| Ordered CSS & font preload manifest            | `_data/assets.yml`                                  |
 | Optimized images, sprites, OG cards, press kit | `assets/img/`, `assets/video/`, `assets/downloads/` |
-| Site URL, GA ID, plugins & excludes | `_config.yml` |
+| Site URL, GA ID, plugins & excludes            | `_config.yml`                                       |
 
 For full contributor workflows (adding games, themes, shaders, assets, OG cards, and troubleshooting), see [docs/redesign/09-maintenance.md](docs/redesign/09-maintenance.md).
 

@@ -7,56 +7,56 @@
  *   node tools/test-a11y.mjs [--dir _site] [--out tools/reports/a11y.json] [--strict-routes]
  */
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { startServer } from './serve-site.mjs';
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { startServer } from "./serve-site.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, "..");
 
-const THEMES = ['night', 'dmg', 'day'];
+const THEMES = ["night", "dmg", "day"];
 const ROUTE_MATRIX = [
-  { route: '/', required: true },
-  { route: '/projects/', required: true },
-  { route: '/projects/naia/', required: true },
-  { route: '/projects/supermassive-whitehole/', required: false },
-  { route: '/console/', required: false },
-  { route: '/about', required: true },
-  { route: '/news/', required: false },
-  { route: '/404.html', required: false },
-  { route: '/styleguide/', required: false },
-  { route: '/es/', required: true },
-  { route: '/es/projects/', required: true },
-  { route: '/es/projects/naia/', required: true },
-  { route: '/es/projects/supermassive-whitehole/', required: false },
-  { route: '/es/console/', required: false },
-  { route: '/es/about', required: true },
-  { route: '/es/news/', required: false },
+  { route: "/", required: true },
+  { route: "/projects/", required: true },
+  { route: "/projects/naia/", required: true },
+  { route: "/projects/supermassive-whitehole/", required: false },
+  { route: "/console/", required: false },
+  { route: "/about", required: true },
+  { route: "/news/", required: false },
+  { route: "/404.html", required: false },
+  { route: "/styleguide/", required: false },
+  { route: "/es/", required: true },
+  { route: "/es/projects/", required: true },
+  { route: "/es/projects/naia/", required: true },
+  { route: "/es/projects/supermassive-whitehole/", required: false },
+  { route: "/es/console/", required: false },
+  { route: "/es/about", required: true },
+  { route: "/es/news/", required: false },
 ];
 
 function parseArgs(argv) {
   const opts = {
-    dir: path.join(ROOT, '_site'),
-    out: path.join(__dirname, 'reports', 'a11y.json'),
+    dir: path.join(ROOT, "_site"),
+    out: path.join(__dirname, "reports", "a11y.json"),
     strictRoutes: false,
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === '--dir' && argv[i + 1]) {
+    if (arg === "--dir" && argv[i + 1]) {
       const raw = argv[++i];
       opts.dir = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
-    } else if (arg.startsWith('--dir=')) {
-      const raw = arg.slice('--dir='.length);
+    } else if (arg.startsWith("--dir=")) {
+      const raw = arg.slice("--dir=".length);
       opts.dir = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
-    } else if (arg === '--out' && argv[i + 1]) {
+    } else if (arg === "--out" && argv[i + 1]) {
       const raw = argv[++i];
       opts.out = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
-    } else if (arg.startsWith('--out=')) {
-      const raw = arg.slice('--out='.length);
+    } else if (arg.startsWith("--out=")) {
+      const raw = arg.slice("--out=".length);
       opts.out = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
-    } else if (arg === '--strict-routes') {
+    } else if (arg === "--strict-routes") {
       opts.strictRoutes = true;
     }
   }
@@ -64,12 +64,13 @@ function parseArgs(argv) {
 }
 
 function routeExistsOnDisk(siteDir, route) {
-  const clean = route.replace(/^\/+/, '');
-  if (clean === '') return fs.existsSync(path.join(siteDir, 'index.html'));
-  if (route.endsWith('/')) return fs.existsSync(path.join(siteDir, clean, 'index.html'));
+  const clean = route.replace(/^\/+/, "");
+  if (clean === "") return fs.existsSync(path.join(siteDir, "index.html"));
+  if (route.endsWith("/"))
+    return fs.existsSync(path.join(siteDir, clean, "index.html"));
   if (fs.existsSync(path.join(siteDir, clean))) return true;
   if (fs.existsSync(path.join(siteDir, `${clean}.html`))) return true;
-  return fs.existsSync(path.join(siteDir, clean, 'index.html'));
+  return fs.existsSync(path.join(siteDir, clean, "index.html"));
 }
 
 async function loadDeps() {
@@ -78,28 +79,37 @@ async function loadDeps() {
   let AxeBuilder = null;
 
   try {
-    playwright = await import('playwright');
+    playwright = await import("playwright");
   } catch {
-    missing.push('playwright');
+    missing.push("playwright");
   }
 
   try {
-    const axeMod = await import('@axe-core/playwright');
+    const axeMod = await import("@axe-core/playwright");
     AxeBuilder = axeMod.default || axeMod.AxeBuilder;
   } catch {
-    missing.push('@axe-core/playwright');
+    missing.push("@axe-core/playwright");
   }
 
   if (missing.length > 0) {
-    console.error(`[MISSING DEP] test-a11y requires: ${missing.join(', ')}`);
-    console.error('Install in tools/ (offline-safe if cached in ~/.npm/_cacache):');
-    console.error('  npm --prefix tools install --no-save --prefer-offline playwright @axe-core/playwright');
-    console.error('Or run when online:');
-    console.error('  npm --prefix tools install --no-save playwright @axe-core/playwright');
+    console.error(`[MISSING DEP] test-a11y requires: ${missing.join(", ")}`);
+    console.error(
+      "Install in tools/ (offline-safe if cached in ~/.npm/_cacache):",
+    );
+    console.error(
+      "  npm --prefix tools install --no-save --prefer-offline playwright @axe-core/playwright",
+    );
+    console.error("Or run when online:");
+    console.error(
+      "  npm --prefix tools install --no-save playwright @axe-core/playwright",
+    );
     process.exit(1);
   }
 
-  return { chromium: playwright.chromium || playwright.default?.chromium, AxeBuilder };
+  return {
+    chromium: playwright.chromium || playwright.default?.chromium,
+    AxeBuilder,
+  };
 }
 
 async function main() {
@@ -117,7 +127,9 @@ async function main() {
     if (exists) {
       activeRoutes.push(entry.route);
     } else if (entry.required || opts.strictRoutes) {
-      console.error(`[FAIL] Required route missing in ${opts.dir}: ${entry.route}`);
+      console.error(
+        `[FAIL] Required route missing in ${opts.dir}: ${entry.route}`,
+      );
       process.exit(1);
     } else {
       console.log(`[SKIP] Optional route not yet built: ${entry.route}`);
@@ -131,17 +143,19 @@ async function main() {
   let blockingViolations = 0;
 
   try {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+    });
     const page = await context.newPage();
 
     for (const route of activeRoutes) {
       for (const theme of THEMES) {
-        const sep = route.includes('?') ? '&' : '?';
+        const sep = route.includes("?") ? "&" : "?";
         const targetUrl = `${srv.url}${route}${sep}theme=${theme}&fx=0`;
-        await page.goto(targetUrl, { waitUntil: 'networkidle' });
+        await page.goto(targetUrl, { waitUntil: "networkidle" });
 
         const axeResults = await new AxeBuilder({ page })
-          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+          .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
           .analyze();
 
         const violations = axeResults.violations.map((v) => ({
@@ -153,7 +167,7 @@ async function main() {
         }));
 
         const seriousOrCritical = violations.filter(
-          (v) => v.impact === 'serious' || v.impact === 'critical'
+          (v) => v.impact === "serious" || v.impact === "critical",
         );
         blockingViolations += seriousOrCritical.length;
 
@@ -166,9 +180,9 @@ async function main() {
           violations,
         });
 
-        const tag = seriousOrCritical.length > 0 ? 'FAIL' : 'PASS';
+        const tag = seriousOrCritical.length > 0 ? "FAIL" : "PASS";
         console.log(
-          `[${tag}] ${route} (theme=${theme}): ${violations.length} violation(s), ${seriousOrCritical.length} serious/critical`
+          `[${tag}] ${route} (theme=${theme}): ${violations.length} violation(s), ${seriousOrCritical.length} serious/critical`,
         );
       }
     }
@@ -190,33 +204,38 @@ async function main() {
         results,
       },
       null,
-      2
-    )
+      2,
+    ),
   );
 
-  const mdPath = opts.out.replace(/\.json$/i, '.md');
+  const mdPath = opts.out.replace(/\.json$/i, ".md");
   const mdLines = [
-    '# Accessibility (axe-core WCAG 2.2 AA) Report',
-    '',
+    "# Accessibility (axe-core WCAG 2.2 AA) Report",
+    "",
     `- Generated: ${new Date().toISOString()}`,
     `- Site dir: \`${opts.dir}\``,
     `- Combinations checked: ${results.length}`,
     `- Serious/critical violations: ${blockingViolations}`,
-    '',
-    '| Route | Theme | Total Violations | Serious/Critical |',
-    '|---|---|---:|---:|',
+    "",
+    "| Route | Theme | Total Violations | Serious/Critical |",
+    "|---|---|---:|---:|",
     ...results.map(
-      (r) => `| \`${r.route}\` | \`${r.theme}\` | ${r.violationCount} | ${r.seriousOrCriticalCount} |`
+      (r) =>
+        `| \`${r.route}\` | \`${r.theme}\` | ${r.violationCount} | ${r.seriousOrCriticalCount} |`,
     ),
   ];
-  fs.writeFileSync(mdPath, `${mdLines.join('\n')}\n`);
+  fs.writeFileSync(mdPath, `${mdLines.join("\n")}\n`);
 
   if (blockingViolations > 0) {
-    console.error(`\ntest-a11y FAILED with ${blockingViolations} serious/critical violation(s). Report: ${opts.out}`);
+    console.error(
+      `\ntest-a11y FAILED with ${blockingViolations} serious/critical violation(s). Report: ${opts.out}`,
+    );
     process.exit(1);
   }
 
-  console.log(`\ntest-a11y PASS: ${results.length} route/theme checks passed. Report: ${opts.out}`);
+  console.log(
+    `\ntest-a11y PASS: ${results.length} route/theme checks passed. Report: ${opts.out}`,
+  );
 }
 
 main().catch((err) => {

@@ -30,7 +30,8 @@
     display: flex;
     flex-direction: column;
     gap: calc(var(--tr-px) * 1.5);
-    padding: calc(var(--tr-px) * 3) calc(var(--tr-px) * 2.5) calc(var(--tr-px) * 4);
+    padding: calc(var(--tr-px) * 3) calc(var(--tr-px) * 2.5)
+      calc(var(--tr-px) * 4);
     background: var(--tr-cart-shell);
     border: 2px solid var(--tr-cart-shell-hi);
     box-shadow:
@@ -100,9 +101,9 @@
 
   /* ── Shell 1: Game Boy ─────────────────────────────────────────────── */
   .tr-cart--gameboy {
-    --tr-cart-shell: #8E929E;
-    --tr-cart-shell-hi: #C0C4CF;
-    --tr-cart-shell-lo: #4D505C;
+    --tr-cart-shell: #8e929e;
+    --tr-cart-shell-hi: #c0c4cf;
+    --tr-cart-shell-lo: #4d505c;
     --tr-cart-trim: var(--tr-accent);
   }
 
@@ -123,7 +124,13 @@
     margin-inline: calc(var(--tr-px) * -0.5);
     padding-inline: calc(var(--tr-px) * 2);
     background:
-      linear-gradient(90deg, transparent 22%, var(--tr-cart-shell) 22%, var(--tr-cart-shell) 78%, transparent 78%),
+      linear-gradient(
+        90deg,
+        transparent 22%,
+        var(--tr-cart-shell) 22%,
+        var(--tr-cart-shell) 78%,
+        transparent 78%
+      ),
       repeating-linear-gradient(
         180deg,
         var(--tr-cart-shell-lo) 0,
@@ -151,8 +158,8 @@
 
   /* ── Shell 2: Arcade PCB / Cart ────────────────────────────────────── */
   .tr-cart--arcade {
-    --tr-cart-shell: #2B2640;
-    --tr-cart-shell-hi: #594D82;
+    --tr-cart-shell: #2b2640;
+    --tr-cart-shell-hi: #594d82;
     --tr-cart-shell-lo: #141022;
     --tr-cart-trim: var(--tr-accent);
   }
@@ -185,8 +192,8 @@
   /* ── Shell 3: N64 ──────────────────────────────────────────────────── */
   .tr-cart--n64 {
     --tr-cart-shell: #454354;
-    --tr-cart-shell-hi: #77748F;
-    --tr-cart-shell-lo: #23212E;
+    --tr-cart-shell-hi: #77748f;
+    --tr-cart-shell-lo: #23212e;
     --tr-cart-trim: var(--tr-plate-300);
   }
 
@@ -228,9 +235,9 @@
 
   /* ── Shell 4: PC Floppy / Jewel Hybrid ─────────────────────────────── */
   .tr-cart--pc {
-    --tr-cart-shell: #333B57;
-    --tr-cart-shell-hi: #6C78A6;
-    --tr-cart-shell-lo: #191E30;
+    --tr-cart-shell: #333b57;
+    --tr-cart-shell-hi: #6c78a6;
+    --tr-cart-shell-lo: #191e30;
     --tr-cart-trim: var(--tr-info);
   }
 
@@ -250,11 +257,11 @@
     margin-inline: auto;
     background: linear-gradient(
       90deg,
-      #A4AECC 0,
-      #A4AECC 58%,
+      #a4aecc 0,
+      #a4aecc 58%,
       var(--tr-cart-shell-lo) 58%,
       var(--tr-cart-shell-lo) 82%,
-      #A4AECC 82%
+      #a4aecc 82%
     );
     border: 2px solid var(--tr-cart-shell-lo);
   }
@@ -276,9 +283,9 @@
 
   /* ── Shell 5: VR / Holo Cartridge ──────────────────────────────────── */
   .tr-cart--vr {
-    --tr-cart-shell: #211D3B;
+    --tr-cart-shell: #211d3b;
     --tr-cart-shell-hi: var(--tr-info);
-    --tr-cart-shell-lo: #0F0B20;
+    --tr-cart-shell-lo: #0f0b20;
     --tr-cart-trim: var(--tr-accent);
   }
 
@@ -331,41 +338,61 @@
   /* ── Theme adaptations (DMG & Day) ─────────────────────────────────── */
   html[data-theme="dmg"] .tr-cart {
     --tr-cart-shell: #306230;
-    --tr-cart-shell-hi: #8BAC0F;
-    --tr-cart-shell-lo: #0F380F;
-    --tr-cart-trim: #9BBC0F;
+    --tr-cart-shell-hi: #8bac0f;
+    --tr-cart-shell-lo: #0f380f;
+    --tr-cart-trim: #9bbc0f;
   }
 
   html[data-theme="dmg"] .tr-cart--arcade,
   html[data-theme="dmg"] .tr-cart--vr {
-    --tr-cart-shell: #0F380F;
+    --tr-cart-shell: #0f380f;
   }
 
   html[data-theme="dmg"] .tr-cart--gameboy .tr-cart__grip {
     background:
-      linear-gradient(90deg, transparent 22%, #306230 22%, #306230 78%, transparent 78%),
-      repeating-linear-gradient(180deg, #0F380F 0, #0F380F 2px, #8BAC0F 2px, #8BAC0F 4px);
+      linear-gradient(
+        90deg,
+        transparent 22%,
+        #306230 22%,
+        #306230 78%,
+        transparent 78%
+      ),
+      repeating-linear-gradient(
+        180deg,
+        #0f380f 0,
+        #0f380f 2px,
+        #8bac0f 2px,
+        #8bac0f 4px
+      );
   }
 
   html[data-theme="dmg"] .tr-cart--pc .tr-cart__grip {
-    background: linear-gradient(90deg, #9BBC0F 0, #9BBC0F 58%, #0F380F 58%, #0F380F 82%, #9BBC0F 82%);
+    background: linear-gradient(
+      90deg,
+      #9bbc0f 0,
+      #9bbc0f 58%,
+      #0f380f 58%,
+      #0f380f 82%,
+      #9bbc0f 82%
+    );
   }
 
   html[data-theme="day"] .tr-cart--gameboy {
-    --tr-cart-shell: #C8C4BC;
-    --tr-cart-shell-hi: #ECE8E0;
-    --tr-cart-shell-lo: #6D6860;
+    --tr-cart-shell: #c8c4bc;
+    --tr-cart-shell-hi: #ece8e0;
+    --tr-cart-shell-lo: #6d6860;
   }
 
   html[data-theme="day"] .tr-cart--generic {
     --tr-cart-shell: var(--tr-surface);
     --tr-cart-shell-hi: var(--tr-border);
-    --tr-cart-shell-lo: #B7A48D;
+    --tr-cart-shell-lo: #b7a48d;
   }
 
   /* ── Stepped idle bob (carousel / featured) ────────────────────────── */
   @keyframes tr-cart-bob {
-    0%, 100% {
+    0%,
+    100% {
       transform: translateY(0);
     }
     50% {

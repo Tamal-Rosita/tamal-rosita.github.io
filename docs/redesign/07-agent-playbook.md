@@ -7,13 +7,13 @@
 1. **Read in this order (≈ 15 min):** `README.md` → `04-technical-architecture.md` (contracts) → `03-art-direction.md` → your workstream file in `issues/` → the issue you claim.
 2. **Claim before working:** set the issue `Status: wip` (in both `06-backlog.md` table and the issue block) in a tiny commit/PR first. Don't take an issue whose dependencies aren't `done`/`review` unless the issue says "soft".
 3. **Stay in your lane.** Edit only files you own (`06-backlog.md §5`). Need something elsewhere? Add a **Handoff request** under your issue (template below) and continue with a stub/mock.
-4. **Contracts are frozen after Wave 1.** Do not rename tokens, attributes, storage keys, events, hooks, or APIs. Extending (adding a new token/event) is allowed *if* you document it in `04-…` and `10-decisions.md` in the same PR.
+4. **Contracts are frozen after Wave 1.** Do not rename tokens, attributes, storage keys, events, hooks, or APIs. Extending (adding a new token/event) is allowed _if_ you document it in `04-…` and `10-decisions.md` in the same PR.
 5. **DOM-first, effects second.** Everything must work at Tier 0 (no JS, no WebGL) before you add enhancement. Test with `?fx=0`, then 1, then 2.
 6. **No new runtime dependencies, CDNs or fonts.** Dev-only tools go in `tools/` (never deployed). Any third-party asset → `assets/CREDITS.md` with licence.
 7. **No hard-coded copy.** All user-visible strings → `_data/i18n/{en,es}.yml` in your namespace, **both languages** (ES can be a first draft; H1 polishes).
 8. **No secrets, no tracking additions, no external requests on first paint.**
 9. **Never commit** masters/large binaries (`.kra`, `.psd`, `.aseprite`, videos > 1 MB, images > 250 KB) outside `_source/`.
-10. **Respect the owner's art.** Do not restyle, recolour or pixelate the painted mascot or the owner's covers. AI-generated art is *proposal-only* until approved (see `03 §9`, D-02).
+10. **Respect the owner's art.** Do not restyle, recolour or pixelate the painted mascot or the owner's covers. AI-generated art is _proposal-only_ until approved (see `03 §9`, D-02).
 
 ## 2. Workflow
 
@@ -52,6 +52,7 @@ An issue is **done** when: acceptance boxes are ticked **and** evidenced; PR mer
 
 ```md
 **Handoff note — <ID> — <agent/provider> — <date>**
+
 - What changed: (files, 3–6 bullets)
 - Public API / hooks added or used: (names)
 - How to verify: (URLs, params, commands)
@@ -64,6 +65,7 @@ An issue is **done** when: acceptance boxes are ticked **and** evidenced; PR mer
 
 ```md
 **Handoff request — from <ID> to <lane/issue> — <date>**
+
 - Need: (exact file/API/asset)
 - Why: (what is blocked)
 - Interim stub: (what I used meanwhile and where, so it can be replaced)
@@ -78,24 +80,24 @@ An issue is **done** when: acceptance boxes are ticked **and** evidenced; PR mer
 
 ## 7. Quality bars worth memorising
 
-| Topic | Bar |
-|---|---|
-| Fallbacks | Every effect has a defined lower-tier equivalent; the lowest tier is full content. |
-| Motion | Anything that moves has a reduced-motion equivalent (static or ≤ 100 ms fade). Nothing flashes > 3 Hz. |
-| Text | Body copy never in a pixel font; ≥ 16 px; contrast ≥ 4.5:1; max line length 65ch. |
-| Pixels | Integer scaling only; `image-rendering: pixelated` only on `.tr-pixel`. |
-| Weight | First load ≤ 250 KB (Tier 0/1); FX chunk ≤ 200 KB gz and lazy. |
-| Layout | No horizontal scroll at 320 px; no layout shift (CLS ≤ 0.05); tap targets ≥ 44 px on touch. |
-| Code | Vanilla ES modules, no globals, no frameworks, no `innerHTML` with unsanitised data, try/catch around storage. |
-| Docs | If a maintainer would wonder "why?", write it down in the issue block or `09-maintenance.md`. |
+| Topic     | Bar                                                                                                            |
+| --------- | -------------------------------------------------------------------------------------------------------------- |
+| Fallbacks | Every effect has a defined lower-tier equivalent; the lowest tier is full content.                             |
+| Motion    | Anything that moves has a reduced-motion equivalent (static or ≤ 100 ms fade). Nothing flashes > 3 Hz.         |
+| Text      | Body copy never in a pixel font; ≥ 16 px; contrast ≥ 4.5:1; max line length 65ch.                              |
+| Pixels    | Integer scaling only; `image-rendering: pixelated` only on `.tr-pixel`.                                        |
+| Weight    | First load ≤ 250 KB (Tier 0/1); FX chunk ≤ 200 KB gz and lazy.                                                 |
+| Layout    | No horizontal scroll at 320 px; no layout shift (CLS ≤ 0.05); tap targets ≥ 44 px on touch.                    |
+| Code      | Vanilla ES modules, no globals, no frameworks, no `innerHTML` with unsanitised data, try/catch around storage. |
+| Docs      | If a maintainer would wonder "why?", write it down in the issue block or `09-maintenance.md`.                  |
 
 ## 8. Using multiple providers/agents effectively
 
 - **Shape work by lane, not by file.** One lane = one agent at a time. Different providers can own different lanes.
 - **Strongest agents on the critical path** (A1 → A2 → A5 → D1 → D4 → C3 → C8 → I2 → I7).
 - **Visual work needs visual feedback.** Agents in L4/L5/L6 must run the site and look at screenshots (headless Playwright screenshot is fine) — not just write CSS blind.
-- **Image generation agents (L6)**: use the *generation briefs* in `issues/WS-F-art-assets.md`; always post a **contact sheet** (all candidates in one PNG) for owner approval; never overwrite approved assets.
-- **Rebase often** on `redesign`; resolve conflicts in *your* files only; if conflict is in someone else's file, stop and file a handoff request.
+- **Image generation agents (L6)**: use the _generation briefs_ in `issues/WS-F-art-assets.md`; always post a **contact sheet** (all candidates in one PNG) for owner approval; never overwrite approved assets.
+- **Rebase often** on `redesign`; resolve conflicts in _your_ files only; if conflict is in someone else's file, stop and file a handoff request.
 - **Parallel safety checks:** shared files (`_data/i18n/*.yml`, `_data/assets.yml`) are append-only within your namespace/section.
 - **Review loop:** each wave ends with L8 smoke-test + owner screenshot review (≤ 15 min). Fix list becomes a "Bugs" section in the relevant workstream file.
 
@@ -120,6 +122,7 @@ Report back with: issues completed, handoff notes, screenshots, blockers.
 `ruby` (`3.4.13`) and `ruby-bundler` are installed natively on the host with `github-pages` gems vendored in `vendor/bundle/` (`gem "erb"` is included in `Gemfile` for Ruby 3.4 compatibility). Host CLI tools already available natively: `node` v20.19.6, `npm`, `python3`, `git`, `magick` (WebP + AVIF), `ffmpeg` (`libvpx`, `libx264`, `libaom-av1`), `avifenc`, `woff2_compress`.
 
 **Option A — Native Jekyll (active host workflow):**
+
 ```bash
 BUNDLE_PATH=vendor/bundle bundle install
 BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/_site
@@ -127,6 +130,7 @@ BUNDLE_PATH=vendor/bundle bundle exec jekyll serve --livereload   # http://local
 ```
 
 **Option B — Docker workflow (if using containers):**
+
 1. Verify and start the Docker daemon under `runit` (Artix service name is **`docker`**, not `dockerd`):
    ```bash
    sudo sv status docker

@@ -2,7 +2,7 @@
  * foil.glsl.js — Cartridge label sampler + holographic foil sheen for featured games (TR-E5).
  */
 
-export const name = 'foil';
+export const name = "foil";
 
 export const vert = `#version 300 es
 in vec3 position;

@@ -103,7 +103,8 @@
     box-shadow: none;
   }
 
-  html[data-theme="dmg"] .tr-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  html[data-theme="dmg"]
+    .tr-btn:hover:not(:disabled):not([aria-disabled="true"]) {
     box-shadow: none;
   }
 
@@ -137,8 +138,10 @@
     transition: none;
   }
 
-  html[data-motion="reduced"] .tr-btn:hover:not(:disabled):not([aria-disabled="true"]),
-  html[data-motion="reduced"] .tr-btn:active:not(:disabled):not([aria-disabled="true"]) {
+  html[data-motion="reduced"]
+    .tr-btn:hover:not(:disabled):not([aria-disabled="true"]),
+  html[data-motion="reduced"]
+    .tr-btn:active:not(:disabled):not([aria-disabled="true"]) {
     transform: none;
   }
 

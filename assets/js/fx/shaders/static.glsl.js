@@ -2,7 +2,7 @@
  * static.glsl.js — Optional <=250ms TV channel-change static burst shader (TR-E8).
  */
 
-export const name = 'static';
+export const name = "static";
 
 export const vert = `#version 300 es
 in vec3 position;

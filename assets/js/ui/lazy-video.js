@@ -6,23 +6,29 @@
  */
 
 function isMotionReduced() {
-  if (typeof document === 'undefined' || typeof window === 'undefined') return true;
-  if (document.documentElement?.dataset?.motion === 'reduced') return true;
-  return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+  if (typeof document === "undefined" || typeof window === "undefined")
+    return true;
+  if (document.documentElement?.dataset?.motion === "reduced") return true;
+  return Boolean(
+    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches,
+  );
 }
 
 function isSaveData() {
-  if (typeof navigator === 'undefined') return false;
-  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (typeof navigator === "undefined") return false;
+  const conn =
+    navigator.connection ||
+    navigator.mozConnection ||
+    navigator.webkitConnection;
   return Boolean(conn?.saveData);
 }
 
 export function initLazyVideos() {
-  if (typeof document === 'undefined' || typeof window === 'undefined') {
+  if (typeof document === "undefined" || typeof window === "undefined") {
     return null;
   }
 
-  const videos = Array.from(document.querySelectorAll('[data-lazy-video]'));
+  const videos = Array.from(document.querySelectorAll("[data-lazy-video]"));
   if (videos.length === 0) {
     return null;
   }
@@ -32,13 +38,14 @@ export function initLazyVideos() {
 
   for (const video of videos) {
     const frame =
-      video.closest('[data-lazy-video-frame]') ||
-      video.closest('.tr-crt-frame') ||
+      video.closest("[data-lazy-video-frame]") ||
+      video.closest(".tr-crt-frame") ||
       video.parentElement;
-    const section = video.closest('.tr-station, .tr-section') || frame?.parentElement;
+    const section =
+      video.closest(".tr-station, .tr-section") || frame?.parentElement;
     const toggleBtn =
-      section?.querySelector('[data-video-toggle]') ||
-      frame?.parentElement?.querySelector('[data-video-toggle]');
+      section?.querySelector("[data-video-toggle]") ||
+      frame?.parentElement?.querySelector("[data-video-toggle]");
 
     let hydrated = false;
     let userPaused = false;
@@ -47,11 +54,11 @@ export function initLazyVideos() {
 
     const updateToggle = (paused) => {
       if (!toggleBtn) return;
-      toggleBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      toggleBtn.setAttribute("aria-pressed", paused ? "true" : "false");
       const nextLabel = paused
-        ? toggleBtn.dataset.labelPlay || 'Play clip'
-        : toggleBtn.dataset.labelPause || 'Pause clip';
-      const labelEl = toggleBtn.querySelector('[data-video-toggle-label]');
+        ? toggleBtn.dataset.labelPlay || "Play clip"
+        : toggleBtn.dataset.labelPause || "Pause clip";
+      const labelEl = toggleBtn.querySelector("[data-video-toggle-label]");
       if (labelEl) {
         labelEl.textContent = nextLabel;
       } else {
@@ -61,26 +68,26 @@ export function initLazyVideos() {
 
     const hydrate = () => {
       if (hydrated) return;
-      const sources = video.querySelectorAll('source[data-src]');
+      const sources = video.querySelectorAll("source[data-src]");
       for (const srcEl of sources) {
-        if (srcEl.dataset.src && !srcEl.getAttribute('src')) {
-          srcEl.setAttribute('src', srcEl.dataset.src);
+        if (srcEl.dataset.src && !srcEl.getAttribute("src")) {
+          srcEl.setAttribute("src", srcEl.dataset.src);
         }
       }
-      if (typeof video.load === 'function') {
+      if (typeof video.load === "function") {
         video.load();
       }
       hydrated = true;
-      frame?.classList.add('has-video-ready');
-      video.classList.add('has-video-ready');
+      frame?.classList.add("has-video-ready");
+      video.classList.add("has-video-ready");
     };
 
     const tryPlay = ({ force = false } = {}) => {
       if (!hydrated || document.hidden) return;
       if (!force && (userPaused || isMotionReduced())) return;
-      if (typeof video.play === 'function') {
+      if (typeof video.play === "function") {
         const result = video.play();
-        if (result && typeof result.catch === 'function') {
+        if (result && typeof result.catch === "function") {
           result.catch(() => {});
         }
       }
@@ -89,7 +96,7 @@ export function initLazyVideos() {
     const startObserving = () => {
       if (observing) return;
       observing = true;
-      if (typeof window.IntersectionObserver === 'function') {
+      if (typeof window.IntersectionObserver === "function") {
         const observer = new window.IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
@@ -100,13 +107,13 @@ export function initLazyVideos() {
                 tryPlay();
               } else {
                 inView = false;
-                if (hydrated && typeof video.pause === 'function') {
+                if (hydrated && typeof video.pause === "function") {
                   video.pause();
                 }
               }
             }
           },
-          { rootMargin: '200px' }
+          { rootMargin: "200px" },
         );
         observer.observe(video);
         cleanups.push(() => observer.disconnect());
@@ -126,23 +133,25 @@ export function initLazyVideos() {
 
     const onVisibilityChange = () => {
       if (document.hidden) {
-        if (hydrated && typeof video.pause === 'function') {
+        if (hydrated && typeof video.pause === "function") {
           video.pause();
         }
       } else if (inView) {
         tryPlay();
       }
     };
-    document.addEventListener('visibilitychange', onVisibilityChange);
-    cleanups.push(() => document.removeEventListener('visibilitychange', onVisibilityChange));
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    cleanups.push(() =>
+      document.removeEventListener("visibilitychange", onVisibilityChange),
+    );
 
     const onSettingsChange = (event) => {
-      if (event?.detail?.motion === 'reduced') {
-        if (hydrated && typeof video.pause === 'function') {
+      if (event?.detail?.motion === "reduced") {
+        if (hydrated && typeof video.pause === "function") {
           video.pause();
         }
-        frame?.classList.remove('has-video-ready');
-        video.classList.remove('has-video-ready');
+        frame?.classList.remove("has-video-ready");
+        video.classList.remove("has-video-ready");
         updateToggle(true);
       } else if (!isSaveData()) {
         if (!observing) {
@@ -150,16 +159,18 @@ export function initLazyVideos() {
           updateToggle(false);
           startObserving();
         } else if (hydrated && !userPaused) {
-          frame?.classList.add('has-video-ready');
-          video.classList.add('has-video-ready');
+          frame?.classList.add("has-video-ready");
+          video.classList.add("has-video-ready");
           if (inView) {
             tryPlay();
           }
         }
       }
     };
-    document.addEventListener('tr:settings', onSettingsChange);
-    cleanups.push(() => document.removeEventListener('tr:settings', onSettingsChange));
+    document.addEventListener("tr:settings", onSettingsChange);
+    cleanups.push(() =>
+      document.removeEventListener("tr:settings", onSettingsChange),
+    );
 
     if (toggleBtn) {
       const onToggleClick = () => {
@@ -176,14 +187,16 @@ export function initLazyVideos() {
           updateToggle(false);
         } else {
           userPaused = true;
-          if (typeof video.pause === 'function') {
+          if (typeof video.pause === "function") {
             video.pause();
           }
           updateToggle(true);
         }
       };
-      toggleBtn.addEventListener('click', onToggleClick);
-      cleanups.push(() => toggleBtn.removeEventListener('click', onToggleClick));
+      toggleBtn.addEventListener("click", onToggleClick);
+      cleanups.push(() =>
+        toggleBtn.removeEventListener("click", onToggleClick),
+      );
     }
   }
 
@@ -192,6 +205,6 @@ export function initLazyVideos() {
       for (const fn of cleanups) {
         fn();
       }
-    }
+    },
   };
 }

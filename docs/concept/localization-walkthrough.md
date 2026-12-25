@@ -3,19 +3,24 @@
 ## What Was Improved
 
 ### 🖱️ 1. Desktop Scroll Fixed
+
 The bug preventing mouse scrolling on desktop has been resolved. I changed `overflow: hidden` to `overflow-x: hidden` globally, and enabled proper scrolling on the About, Projects, and Project Detail pages.
 
 ### 🏠 2. Home Page Redesign
+
 Removed the "Under Construction" progress bar. Replaced it with a cleaner "**Find Us**" section featuring pixel-art inline SVG icons for your social platforms:
+
 - **TikTok** (`@tamal.rosita`)
 - **Instagram** (`@tamalrositagames`)
 - **itch.io**
 
 ### 📱 3. Mobile-First Optimization
+
 - **Navigation Menu:** Increased padding and tap targets inside the mobile burger menu to ensure each link is easily clickable and compliant with accessibility standards (min 48px height).
 - **Cartridge Sizes:** Cartridges on the home page gallery and the `Projects` grid now scale much larger on portrait mobile screens, filling up the available horizontal space for better visibility.
 
 ### 🌍 4. English & Spanish Localization (i18n)
+
 The site now fully supports **English** and **Spanish** via Jekyll data files (`_data/i18n/en.yml` and `es.yml`). No heavy plugins were needed!
 
 - A language switcher (**EN / ES**) has been added to the navigation bar.
@@ -40,6 +45,7 @@ All HTML templates automatically read from these files using `site.data.i18n[pag
 When adding a new game, you need to create **two** markdown files in the `_projects/` folder:
 
 1. `_projects/my-game.md` (English)
+
    ```markdown
    ---
    layout: project
@@ -66,5 +72,6 @@ When adding a new game, you need to create **two** markdown files in the `_proje
 ---
 
 ## Verification & Next Steps
+
 - The Jekyll site is currently running on `http://localhost:4000` with the `G-JF510QX21V` Google Analytics tag intact.
 - The project is fully functional and ready to be pushed to GitHub to update `tamalrosita.com`! 🚀

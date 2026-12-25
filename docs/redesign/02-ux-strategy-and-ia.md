@@ -4,28 +4,28 @@
 
 ## 1. Goals
 
-| # | Goal | How the redesign serves it |
-|---|---|---|
-| G1 | **First 5 seconds communicate "retro arcade / Game Boy indie studio"** and give one obvious next action. | Title-screen hero with the tamal mascot, tagline, a blinking `▶ START` CTA. |
-| G2 | **Visitors stay a few more seconds, then a few more minutes.** | Game-select carousel (playful, tactile), jam timeline, console showcase, tiny toys. |
-| G3 | **Visitors return.** | "What's new" strip, local profile with trophies, welcome-back greeting, devlog + feed, a 30-second mini-game with a persistent high score. |
-| G4 | **Every game is findable, playable and shareable.** | Full 15-game catalog, filters, "Play now" CTA to itch.io, per-game OG images. |
-| G5 | **Tell the custom-console story** (Raspberry Pi, EmulationStation theme). | Dedicated `/console/` page + home teaser. |
-| G6 | **Never exclude anyone.** The beautiful version must degrade to a fast, readable, accessible one. | Tiered rendering (`04-…`), DOM-first, effect settings, reduced motion. |
+| #   | Goal                                                                                                     | How the redesign serves it                                                                                                                 |
+| --- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| G1  | **First 5 seconds communicate "retro arcade / Game Boy indie studio"** and give one obvious next action. | Title-screen hero with the tamal mascot, tagline, a blinking `▶ START` CTA.                                                                |
+| G2  | **Visitors stay a few more seconds, then a few more minutes.**                                           | Game-select carousel (playful, tactile), jam timeline, console showcase, tiny toys.                                                        |
+| G3  | **Visitors return.**                                                                                     | "What's new" strip, local profile with trophies, welcome-back greeting, devlog + feed, a 30-second mini-game with a persistent high score. |
+| G4  | **Every game is findable, playable and shareable.**                                                      | Full 15-game catalog, filters, "Play now" CTA to itch.io, per-game OG images.                                                              |
+| G5  | **Tell the custom-console story** (Raspberry Pi, EmulationStation theme).                                | Dedicated `/console/` page + home teaser.                                                                                                  |
+| G6  | **Never exclude anyone.** The beautiful version must degrade to a fast, readable, accessible one.        | Tiered rendering (`04-…`), DOM-first, effect settings, reduced motion.                                                                     |
 
 ### Audience (proxy personas)
 
-| Persona | Arrives from | Wants | Design implication |
-|---|---|---|---|
-| **Jam player "Ana"** | itch.io, jam page | Quickly find *something to play for 5 minutes* | Games above the fold; "Play" CTA ≤ 2 clicks; no engine jargon. |
-| **Retro fan "Marco"** | Instagram/TikTok video | Aesthetic, nostalgia, hardware | Hero + console page; shareable moments; theme switcher (DMG green). |
-| **Peer dev / press "Lena"** | Search, social | Credits, team, contact, press assets | About page, press kit, clear contact/social. |
-| **Low-end phone user "Luis"** | Link in chat app | Page loads fast, text readable | Tier-0 baseline < 250 KB, big tap targets. |
-| **Assistive-tech user "Sam"** | Any | Navigate and read everything | Semantic HTML, focus order, no motion traps. |
+| Persona                       | Arrives from           | Wants                                          | Design implication                                                  |
+| ----------------------------- | ---------------------- | ---------------------------------------------- | ------------------------------------------------------------------- |
+| **Jam player "Ana"**          | itch.io, jam page      | Quickly find _something to play for 5 minutes_ | Games above the fold; "Play" CTA ≤ 2 clicks; no engine jargon.      |
+| **Retro fan "Marco"**         | Instagram/TikTok video | Aesthetic, nostalgia, hardware                 | Hero + console page; shareable moments; theme switcher (DMG green). |
+| **Peer dev / press "Lena"**   | Search, social         | Credits, team, contact, press assets           | About page, press kit, clear contact/social.                        |
+| **Low-end phone user "Luis"** | Link in chat app       | Page loads fast, text readable                 | Tier-0 baseline < 250 KB, big tap targets.                          |
+| **Assistive-tech user "Sam"** | Any                    | Navigate and read everything                   | Semantic HTML, focus order, no motion traps.                        |
 
 ## 2. Core concept — "Boot into the Tamal Station"
 
-The website *is* the studio's own handheld/console booting up. This unifies the three existing brand surfaces (itch.io profile, EmulationStation theme, website) under one metaphor, replacing the unrelated "room with lamps" metaphor (F-08).
+The website _is_ the studio's own handheld/console booting up. This unifies the three existing brand surfaces (itch.io profile, EmulationStation theme, website) under one metaphor, replacing the unrelated "room with lamps" metaphor (F-08).
 
 ```mermaid
 flowchart LR
@@ -45,17 +45,17 @@ flowchart LR
 
 Vocabulary (use consistently in UI copy and class names; EN / ES):
 
-| Concept | EN label | ES label | Notes |
-|---|---|---|---|
-| Home hero | Title Screen | Pantalla de título | CTA: `▶ START` / `▶ INICIAR` |
-| Games list | Games / Game Select | Juegos / Selección de juego | Nav label "Games" (URL stays `/projects/`) |
-| Custom hardware | Console / Tamal Station* | Consola / Tamal Station* | *working name, see D-03 |
-| Team | Player Select | Selección de jugador | |
-| Jams | Save Files | Partidas guardadas | Timeline of jam entries |
-| News | What's New | Novedades | |
-| Settings | Options | Opciones | |
-| 404 | GAME OVER — Continue? | GAME OVER — ¿Continuar? | |
-| Social CTA | Insert Coin | Inserta moneda | |
+| Concept         | EN label                  | ES label                    | Notes                                      |
+| --------------- | ------------------------- | --------------------------- | ------------------------------------------ |
+| Home hero       | Title Screen              | Pantalla de título          | CTA: `▶ START` / `▶ INICIAR`               |
+| Games list      | Games / Game Select       | Juegos / Selección de juego | Nav label "Games" (URL stays `/projects/`) |
+| Custom hardware | Console / Tamal Station\* | Consola / Tamal Station\*   | \*working name, see D-03                   |
+| Team            | Player Select             | Selección de jugador        |                                            |
+| Jams            | Save Files                | Partidas guardadas          | Timeline of jam entries                    |
+| News            | What's New                | Novedades                   |                                            |
+| Settings        | Options                   | Opciones                    |                                            |
+| 404             | GAME OVER — Continue?     | GAME OVER — ¿Continuar?     |                                            |
+| Social CTA      | Insert Coin               | Inserta moneda              |                                            |
 
 ## 3. Site map
 
@@ -97,7 +97,7 @@ FOOTER                         tagline, © year, links, Options, privacy note
 ### Hero (S1) content spec
 
 - Wordmark: bitmap logo image (never retyped in a font — see `03-art-direction.md` §Typography).
-- Tagline: *Experimental Games for Weird Souls.* (already in i18n `footer.tagline` → promote to `home.tagline`).
+- Tagline: _Experimental Games for Weird Souls._ (already in i18n `footer.tagline` → promote to `home.tagline`).
 - Sub-line (confirmed, D-04): "Arcade-style & Game Boy games made in Mexico. Now running on our own consoles and handhelds." (EN; ES translated by H1).
 - CTAs: primary `▶ START` (smooth-scroll to S2, `#games`), secondary `Play on itch.io ↗`.
 - A "press any key" hint: any key / tap = skip the boot overlay and scroll to S2.
@@ -164,15 +164,15 @@ FOOTER                         tagline, © year, links, Options, privacy note
 
 No dark patterns: nothing forces, nags, or gates content. All persistence is local (`localStorage`), explained in the Options dialog, and clearable with one button.
 
-| System | Behaviour | Storage | Issue |
-|---|---|---|---|
-| **Welcome back** | On 2nd+ visit show a small toast: "Welcome back, Player 1. 2 new things since 12 Dec." Auto-dismiss 6 s. | `tr.profile.v1.lastVisit` | TR-G5 |
-| **What's New** | News strip items newer than lastVisit get a `NEW` badge. | same | TR-G4/G5 |
-| **Trophies** | Cosmetic achievements: *First Boot*, *Theme Hopper* (tried all 3 themes), *Cart Collector* (viewed 5 games), *Night Owl* (visited 00:00–05:00 local), *Konami*, *High Scorer*. A trophy shelf in the Options dialog. | `tr.profile.v1.trophies` | TR-G1/G3 |
-| **Mini-game "Tamal Catch"** | One-button, 30 s, catch falling tamales on the plate; high score saved. Launch from footer "Insert coin" and 404. Canvas 2D, works on all tiers. | `tr.profile.v1.hiscores` | TR-G2 |
-| **Easter eggs** | Konami code → temporary rainbow CRT; click mascot → steam puff + blip; `?` key opens "Cheat codes" list. | – | TR-G3 |
-| **Feed / devlog** | Atom feed so people can follow without social media. | – | TR-G4 |
-| **Share cards** | Per-game OG images (1200×630) so each game link looks great in chats. | – | TR-D6 |
+| System                      | Behaviour                                                                                                                                                                                                            | Storage                   | Issue    |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | -------- |
+| **Welcome back**            | On 2nd+ visit show a small toast: "Welcome back, Player 1. 2 new things since 12 Dec." Auto-dismiss 6 s.                                                                                                             | `tr.profile.v1.lastVisit` | TR-G5    |
+| **What's New**              | News strip items newer than lastVisit get a `NEW` badge.                                                                                                                                                             | same                      | TR-G4/G5 |
+| **Trophies**                | Cosmetic achievements: _First Boot_, _Theme Hopper_ (tried all 3 themes), _Cart Collector_ (viewed 5 games), _Night Owl_ (visited 00:00–05:00 local), _Konami_, _High Scorer_. A trophy shelf in the Options dialog. | `tr.profile.v1.trophies`  | TR-G1/G3 |
+| **Mini-game "Tamal Catch"** | One-button, 30 s, catch falling tamales on the plate; high score saved. Launch from footer "Insert coin" and 404. Canvas 2D, works on all tiers.                                                                     | `tr.profile.v1.hiscores`  | TR-G2    |
+| **Easter eggs**             | Konami code → temporary rainbow CRT; click mascot → steam puff + blip; `?` key opens "Cheat codes" list.                                                                                                             | –                         | TR-G3    |
+| **Feed / devlog**           | Atom feed so people can follow without social media.                                                                                                                                                                 | –                         | TR-G4    |
+| **Share cards**             | Per-game OG images (1200×630) so each game link looks great in chats.                                                                                                                                                | –                         | TR-D6    |
 
 ## 8. Content rules
 
@@ -183,12 +183,12 @@ No dark patterns: nothing forces, nags, or gates content. All persistence is loc
 
 ## 9. Success metrics (proposed — baseline from GA4 first, see audit §4)
 
-| Metric | Source | Proposed target (relative to baseline) |
-|---|---|---|
-| Avg. engagement time per session | GA4 | +50 % |
-| Pages / session | GA4 | +40 % |
-| Returning-user rate (30 d) | GA4 | +25 % |
-| Outbound click-through to itch.io | GA4 event `itch_click` (TR-I6) | +60 % |
-| LCP (mobile p75) | Lighthouse/CrUX | ≤ 2.0 s (Tier 0 path) |
-| Accessibility score | Lighthouse | ≥ 95 |
-| Effects-off usage | `tr.settings` event (anonymous count) | Monitor only (signals if effects are too heavy) |
+| Metric                            | Source                                | Proposed target (relative to baseline)          |
+| --------------------------------- | ------------------------------------- | ----------------------------------------------- |
+| Avg. engagement time per session  | GA4                                   | +50 %                                           |
+| Pages / session                   | GA4                                   | +40 %                                           |
+| Returning-user rate (30 d)        | GA4                                   | +25 %                                           |
+| Outbound click-through to itch.io | GA4 event `itch_click` (TR-I6)        | +60 %                                           |
+| LCP (mobile p75)                  | Lighthouse/CrUX                       | ≤ 2.0 s (Tier 0 path)                           |
+| Accessibility score               | Lighthouse                            | ≥ 95                                            |
+| Effects-off usage                 | `tr.settings` event (anonymous count) | Monitor only (signals if effects are too heavy) |

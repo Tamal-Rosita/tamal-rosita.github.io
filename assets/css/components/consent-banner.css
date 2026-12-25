@@ -2,7 +2,9 @@
   .tr-consent {
     position: fixed;
     inset-inline: var(--tr-gutter, 1rem);
-    bottom: calc(64px + env(safe-area-inset-bottom, 0px) + var(--tr-space-2, 0.5rem));
+    bottom: calc(
+      64px + env(safe-area-inset-bottom, 0px) + var(--tr-space-2, 0.5rem)
+    );
     z-index: calc(var(--tr-z-toast, 90) - 5);
     max-width: 42rem;
     margin-inline: auto;

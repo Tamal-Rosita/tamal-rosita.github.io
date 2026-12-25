@@ -4,14 +4,50 @@
  * over consecutive 5s slow windows unless the user forced an explicit override.
  */
 
-export const GOVERNOR_STORAGE_KEY = 'tr.fx.governorLevel';
+export const GOVERNOR_STORAGE_KEY = "tr.fx.governorLevel";
 
 export const LEVELS = Object.freeze({
-  4: Object.freeze({ level: 4, tier: 3, bloom: true, scale: 2, particlesScale: 1, crt: true }),
-  3: Object.freeze({ level: 3, tier: 2, bloom: false, scale: 1, particlesScale: 1, crt: true }),
-  2: Object.freeze({ level: 2, tier: 2, bloom: false, scale: 0.75, particlesScale: 0.5, crt: true }),
-  1: Object.freeze({ level: 1, tier: 2, bloom: false, scale: 0.75, particlesScale: 0.5, crt: false }),
-  0: Object.freeze({ level: 0, tier: 1, bloom: false, scale: 1, particlesScale: 0, crt: false, fxOff: true })
+  4: Object.freeze({
+    level: 4,
+    tier: 3,
+    bloom: true,
+    scale: 2,
+    particlesScale: 1,
+    crt: true,
+  }),
+  3: Object.freeze({
+    level: 3,
+    tier: 2,
+    bloom: false,
+    scale: 1,
+    particlesScale: 1,
+    crt: true,
+  }),
+  2: Object.freeze({
+    level: 2,
+    tier: 2,
+    bloom: false,
+    scale: 0.75,
+    particlesScale: 0.5,
+    crt: true,
+  }),
+  1: Object.freeze({
+    level: 1,
+    tier: 2,
+    bloom: false,
+    scale: 0.75,
+    particlesScale: 0.5,
+    crt: false,
+  }),
+  0: Object.freeze({
+    level: 0,
+    tier: 1,
+    bloom: false,
+    scale: 1,
+    particlesScale: 0,
+    crt: false,
+    fxOff: true,
+  }),
 });
 
 const WARMUP_MS = 1000;
@@ -24,7 +60,7 @@ function readSavedLevel(storage) {
   if (!storage) return null;
   try {
     const raw = storage.getItem(GOVERNOR_STORAGE_KEY);
-    if (raw === null || raw === '') return null;
+    if (raw === null || raw === "") return null;
     const n = Number.parseInt(raw, 10);
     return Number.isFinite(n) && n >= 0 && n <= 4 ? n : null;
   } catch {
@@ -44,10 +80,10 @@ function writeSavedLevel(storage, level) {
 export function createGovernor({
   initialTier = 2,
   isOverridden = false,
-  storage = typeof sessionStorage !== 'undefined' ? sessionStorage : null,
+  storage = typeof sessionStorage !== "undefined" ? sessionStorage : null,
   startTimeMs = 0,
   onApplyLevel,
-  onFxOff
+  onFxOff,
 } = {}) {
   const maxLevel = initialTier >= 3 ? 4 : 3;
   let level = maxLevel;
@@ -66,7 +102,7 @@ export function createGovernor({
   let hasDowngraded = false;
   let hasSteppedUp = false;
 
-  function applyLevel(nextLevel, reason = 'governor') {
+  function applyLevel(nextLevel, reason = "governor") {
     const clamped = Math.max(0, Math.min(4, nextLevel));
     if (clamped === level) return LEVELS[level];
     level = clamped;
@@ -110,7 +146,7 @@ export function createGovernor({
       hasDowngraded = true;
       slowStreak = 0;
       fastStreak = 0;
-      return applyLevel(level - 1, 'debug');
+      return applyLevel(level - 1, "debug");
     },
 
     recordFrame(dtMs, nowMs) {
@@ -135,7 +171,7 @@ export function createGovernor({
         if (slowStreak >= 3 && !isOverridden) {
           slowStreak = 0;
           hasDowngraded = true;
-          return applyLevel(level - 1, 'perf');
+          return applyLevel(level - 1, "perf");
         }
       } else if (ema < FAST_MS) {
         fastStreak += 1;
@@ -149,7 +185,7 @@ export function createGovernor({
         ) {
           fastStreak = 0;
           hasSteppedUp = true;
-          return applyLevel(level + 1, 'headroom');
+          return applyLevel(level + 1, "headroom");
         }
       } else {
         slowStreak = 0;
@@ -157,6 +193,6 @@ export function createGovernor({
       }
 
       return LEVELS[level];
-    }
+    },
   };
 }

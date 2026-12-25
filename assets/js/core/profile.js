@@ -10,18 +10,18 @@
  *   dispatches `tr:profile-reset`.
  */
 
-export const STORAGE_KEY = 'tr.profile.v1';
-const SESSION_ACTIVE_KEY = 'tr.session.active';
-const SESSION_PREV_KEY = 'tr.session.prevVisit';
+export const STORAGE_KEY = "tr.profile.v1";
+const SESSION_ACTIVE_KEY = "tr.session.active";
+const SESSION_PREV_KEY = "tr.session.prevVisit";
 
-const VALID_THEMES = new Set(['night', 'dmg', 'day']);
+const VALID_THEMES = new Set(["night", "dmg", "day"]);
 
 function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
 function clampIsoTimestamp(rawValue, nowMs = Date.now()) {
-  if (typeof rawValue !== 'string' || rawValue.trim().length === 0) {
+  if (typeof rawValue !== "string" || rawValue.trim().length === 0) {
     return null;
   }
   const parsed = Date.parse(rawValue);
@@ -41,7 +41,7 @@ function createEmptyProfile(nowMs = Date.now(), visits = 0) {
     trophies: {},
     seen: {},
     themes: {},
-    sections: {}
+    sections: {},
   };
 }
 
@@ -53,7 +53,7 @@ function cloneProfile(profile) {
     trophies: { ...profile.trophies },
     seen: { ...profile.seen },
     themes: { ...profile.themes },
-    sections: { ...profile.sections }
+    sections: { ...profile.sections },
   };
 }
 
@@ -90,7 +90,8 @@ function normalizeProfile(raw, nowMs = Date.now()) {
   const firstVisit = clampIsoTimestamp(raw.firstVisit, nowMs) || nowIso;
   const lastVisit = clampIsoTimestamp(raw.lastVisit, nowMs) || nowIso;
   const rawVisits = Number(raw.visits);
-  const visits = Number.isFinite(rawVisits) && rawVisits >= 0 ? Math.floor(rawVisits) : 0;
+  const visits =
+    Number.isFinite(rawVisits) && rawVisits >= 0 ? Math.floor(rawVisits) : 0;
 
   return {
     firstVisit,
@@ -99,13 +100,13 @@ function normalizeProfile(raw, nowMs = Date.now()) {
     trophies: sanitizeTrophies(raw.trophies, nowMs),
     seen: sanitizeBoolMap(raw.seen),
     themes: sanitizeBoolMap(raw.themes),
-    sections: sanitizeBoolMap(raw.sections)
+    sections: sanitizeBoolMap(raw.sections),
   };
 }
 
 function getLocalStorage() {
   try {
-    if (typeof window !== 'undefined' && window.localStorage) {
+    if (typeof window !== "undefined" && window.localStorage) {
       return window.localStorage;
     }
   } catch {
@@ -116,7 +117,7 @@ function getLocalStorage() {
 
 function getSessionStorage() {
   try {
-    if (typeof window !== 'undefined' && window.sessionStorage) {
+    if (typeof window !== "undefined" && window.sessionStorage) {
       return window.sessionStorage;
     }
   } catch {
@@ -176,7 +177,7 @@ function writeSessionFlag(key, value) {
   const ss = getSessionStorage();
   if (!ss) return false;
   try {
-    if (value === null || value === undefined || value === '') {
+    if (value === null || value === undefined || value === "") {
       ss.removeItem(key);
     } else {
       ss.setItem(key, String(value));
@@ -193,7 +194,7 @@ function ensureInitialized() {
 
   const nowMs = Date.now();
   const nowIso = new Date(nowMs).toISOString();
-  const sessionActive = readSessionFlag(SESSION_ACTIVE_KEY) === '1';
+  const sessionActive = readSessionFlag(SESSION_ACTIVE_KEY) === "1";
   const stored = readStoredProfileRaw();
 
   if (!sessionActive) {
@@ -208,14 +209,17 @@ function ensureInitialized() {
       memoryProfile = createEmptyProfile(nowMs, 1);
     }
 
-    writeSessionFlag(SESSION_ACTIVE_KEY, '1');
-    writeSessionFlag(SESSION_PREV_KEY, previousVisitSnapshot || '');
+    writeSessionFlag(SESSION_ACTIVE_KEY, "1");
+    writeSessionFlag(SESSION_PREV_KEY, previousVisitSnapshot || "");
     writeProfileToStorage(memoryProfile);
     return;
   }
 
   // Already active session (e.g. intra-session navigation).
-  previousVisitSnapshot = clampIsoTimestamp(readSessionFlag(SESSION_PREV_KEY), nowMs);
+  previousVisitSnapshot = clampIsoTimestamp(
+    readSessionFlag(SESSION_PREV_KEY),
+    nowMs,
+  );
   if (stored.exists && stored.raw) {
     memoryProfile = normalizeProfile(stored.raw, nowMs);
     if (memoryProfile.visits < 1) {
@@ -228,17 +232,22 @@ function ensureInitialized() {
 }
 
 function dispatchProfileReset() {
-  if (typeof document === 'undefined' || typeof document.dispatchEvent !== 'function') return;
+  if (
+    typeof document === "undefined" ||
+    typeof document.dispatchEvent !== "function"
+  )
+    return;
   const EventCtor =
-    typeof CustomEvent === 'function'
+    typeof CustomEvent === "function"
       ? CustomEvent
-      : typeof window !== 'undefined' && typeof window.CustomEvent === 'function'
+      : typeof window !== "undefined" &&
+          typeof window.CustomEvent === "function"
         ? window.CustomEvent
         : null;
   if (EventCtor) {
-    document.dispatchEvent(new EventCtor('tr:profile-reset'));
-  } else if (typeof Event === 'function') {
-    document.dispatchEvent(new Event('tr:profile-reset'));
+    document.dispatchEvent(new EventCtor("tr:profile-reset"));
+  } else if (typeof Event === "function") {
+    document.dispatchEvent(new Event("tr:profile-reset"));
   }
 }
 
@@ -264,7 +273,7 @@ export function getPreviousVisit() {
  */
 export function recordTheme(theme) {
   ensureInitialized();
-  if (typeof theme !== 'string' || !VALID_THEMES.has(theme)) {
+  if (typeof theme !== "string" || !VALID_THEMES.has(theme)) {
     return cloneProfile(memoryProfile);
   }
   if (memoryProfile.themes[theme] !== true) {
@@ -279,7 +288,7 @@ export function recordTheme(theme) {
  */
 export function recordGameSeen(slug) {
   ensureInitialized();
-  const clean = typeof slug === 'string' ? slug.trim() : '';
+  const clean = typeof slug === "string" ? slug.trim() : "";
   if (!clean) {
     return cloneProfile(memoryProfile);
   }
@@ -295,7 +304,7 @@ export function recordGameSeen(slug) {
  */
 export function recordSectionSeen(section) {
   ensureInitialized();
-  const clean = typeof section === 'string' ? section.trim() : '';
+  const clean = typeof section === "string" ? section.trim() : "";
   if (!clean) {
     return cloneProfile(memoryProfile);
   }
@@ -311,9 +320,12 @@ export function recordSectionSeen(section) {
  */
 export function unlockTrophy(id) {
   ensureInitialized();
-  const cleanId = typeof id === 'string' ? id.trim() : '';
+  const cleanId = typeof id === "string" ? id.trim() : "";
   if (!cleanId) return false;
-  if (typeof memoryProfile.trophies[cleanId] === 'string' && memoryProfile.trophies[cleanId]) {
+  if (
+    typeof memoryProfile.trophies[cleanId] === "string" &&
+    memoryProfile.trophies[cleanId]
+  ) {
     return false;
   }
   memoryProfile.trophies[cleanId] = new Date().toISOString();
@@ -350,8 +362,12 @@ export function resetProfile() {
 }
 
 function bindSettingsResetSync() {
-  if (typeof document === 'undefined' || typeof document.addEventListener !== 'function') return;
-  document.addEventListener('tr:settings-reset', (event) => {
+  if (
+    typeof document === "undefined" ||
+    typeof document.addEventListener !== "function"
+  )
+    return;
+  document.addEventListener("tr:settings-reset", (event) => {
     if (isResetting || event?.detail?.all !== true) return;
     resetProfile();
   });

@@ -18,21 +18,21 @@
  *   node tools/make-f3-sprites.mjs
  */
 
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, "..");
 
-const PALETTE_PATH = path.join(ROOT, 'tools/palettes/extended-night.png');
-const CARTRIDGES_DIR = path.join(ROOT, 'assets/img/cartridges');
-const CONSOLES_DIR = path.join(ROOT, 'assets/img/consoles');
-const APPROVALS_DIR = path.join(ROOT, 'docs/redesign/approvals');
-const COVERS_DIR = path.join(ROOT, 'assets/img/covers');
+const PALETTE_PATH = path.join(ROOT, "tools/palettes/extended-night.png");
+const CARTRIDGES_DIR = path.join(ROOT, "assets/img/cartridges");
+const CONSOLES_DIR = path.join(ROOT, "assets/img/consoles");
+const APPROVALS_DIR = path.join(ROOT, "docs/redesign/approvals");
+const COVERS_DIR = path.join(ROOT, "assets/img/covers");
 
 const LABEL_WINDOW = { x: 10, y: 26, w: 60, h: 54 };
 const MAX_SINGLE_BYTES = 8192;
@@ -40,26 +40,26 @@ const MAX_SHEET_BYTES = 30720;
 
 // Exact 16-color Night Arcade extended palette (tools/palettes/extended-night.png)
 const PAL = {
-  VOID: '#150E28',       // 0: outlines / deepest shadow
-  NIGHT: '#1C0D2F',      // 1: dark shadow / night bg
-  PANEL: '#27183A',      // 2: dark plum body
-  SKY: '#2A1245',        // 3: plum mid-dark
-  LINE: '#402563',       // 4: indigo midtone / grooves
-  GRID: '#7B3FBF',       // 5: synthwave purple accent
-  INK: '#FEFEFC',        // 6: pure white specular
-  LILAC: '#B8A9E0',      // 7: light grey-lilac highlight
-  MUTED: '#A89BC4',      // 8: cool grey-lilac body
-  CORAL: '#E78889',      // 9: primary coral accent
-  CORAL_DARK: '#BF6C6A', // 10: coral shadow
-  CORAL_HI: '#F4B1B1',   // 11: coral bevel highlight
-  HUSK: '#D19574',       // 12: warm corn husk / gold pins
-  PLATE: '#AEB4E8',      // 13: slate / plate blue
-  COIN: '#E2E6F3',       // 14: silver-platinum bright
-  OK: '#8BAC0F',         // 15: DMG green / power LED
+  VOID: "#150E28", // 0: outlines / deepest shadow
+  NIGHT: "#1C0D2F", // 1: dark shadow / night bg
+  PANEL: "#27183A", // 2: dark plum body
+  SKY: "#2A1245", // 3: plum mid-dark
+  LINE: "#402563", // 4: indigo midtone / grooves
+  GRID: "#7B3FBF", // 5: synthwave purple accent
+  INK: "#FEFEFC", // 6: pure white specular
+  LILAC: "#B8A9E0", // 7: light grey-lilac highlight
+  MUTED: "#A89BC4", // 8: cool grey-lilac body
+  CORAL: "#E78889", // 9: primary coral accent
+  CORAL_DARK: "#BF6C6A", // 10: coral shadow
+  CORAL_HI: "#F4B1B1", // 11: coral bevel highlight
+  HUSK: "#D19574", // 12: warm corn husk / gold pins
+  PLATE: "#AEB4E8", // 13: slate / plate blue
+  COIN: "#E2E6F3", // 14: silver-platinum bright
+  OK: "#8BAC0F", // 15: DMG green / power LED
 };
 
 function hexToRgba(hex) {
-  const clean = hex.replace('#', '');
+  const clean = hex.replace("#", "");
   return [
     parseInt(clean.slice(0, 2), 16),
     parseInt(clean.slice(2, 4), 16),
@@ -88,9 +88,9 @@ class PixelCanvas {
     if (!this.inBounds(x, y)) return null;
     const idx = (y * this.w + x) * 4;
     if (this.data[idx + 3] === 0) return null;
-    const r = this.data[idx].toString(16).padStart(2, '0');
-    const g = this.data[idx + 1].toString(16).padStart(2, '0');
-    const b = this.data[idx + 2].toString(16).padStart(2, '0');
+    const r = this.data[idx].toString(16).padStart(2, "0");
+    const g = this.data[idx + 1].toString(16).padStart(2, "0");
+    const b = this.data[idx + 2].toString(16).padStart(2, "0");
     return `#${r}${g}${b}`.toUpperCase();
   }
 
@@ -237,30 +237,30 @@ class PixelCanvas {
    */
   drawTinyText(x, y, text, hex, spacing = 1) {
     const FONT = {
-      A: ['010', '101', '111', '101', '101'],
-      B: ['110', '101', '110', '101', '110'],
-      C: ['011', '100', '100', '100', '011'],
-      D: ['110', '101', '101', '101', '110'],
-      E: ['111', '100', '110', '100', '111'],
-      F: ['111', '100', '110', '100', '100'],
-      G: ['111', '100', '101', '101', '111'],
-      H: ['101', '101', '111', '101', '101'],
-      I: ['111', '010', '010', '010', '111'],
-      K: ['101', '101', '110', '101', '101'],
-      L: ['100', '100', '100', '100', '111'],
-      M: ['101', '111', '111', '101', '101'],
-      N: ['101', '111', '111', '111', '101'],
-      O: ['111', '101', '101', '101', '111'],
-      P: ['111', '101', '111', '100', '100'],
-      R: ['110', '101', '110', '101', '101'],
-      S: ['011', '100', '010', '001', '110'],
-      T: ['111', '010', '010', '010', '010'],
-      U: ['101', '101', '101', '101', '111'],
-      V: ['101', '101', '101', '101', '010'],
-      '3': ['111', '001', '111', '001', '111'],
-      '4': ['101', '101', '111', '001', '001'],
-      '6': ['111', '100', '111', '101', '111'],
-      ' ': ['000', '000', '000', '000', '000'],
+      A: ["010", "101", "111", "101", "101"],
+      B: ["110", "101", "110", "101", "110"],
+      C: ["011", "100", "100", "100", "011"],
+      D: ["110", "101", "101", "101", "110"],
+      E: ["111", "100", "110", "100", "111"],
+      F: ["111", "100", "110", "100", "100"],
+      G: ["111", "100", "101", "101", "111"],
+      H: ["101", "101", "111", "101", "101"],
+      I: ["111", "010", "010", "010", "111"],
+      K: ["101", "101", "110", "101", "101"],
+      L: ["100", "100", "100", "100", "111"],
+      M: ["101", "111", "111", "101", "101"],
+      N: ["101", "111", "111", "111", "101"],
+      O: ["111", "101", "101", "101", "111"],
+      P: ["111", "101", "111", "100", "100"],
+      R: ["110", "101", "110", "101", "101"],
+      S: ["011", "100", "010", "001", "110"],
+      T: ["111", "010", "010", "010", "010"],
+      U: ["101", "101", "101", "101", "111"],
+      V: ["101", "101", "101", "101", "010"],
+      3: ["111", "001", "111", "001", "111"],
+      4: ["101", "101", "111", "001", "001"],
+      6: ["111", "100", "111", "101", "111"],
+      " ": ["000", "000", "000", "000", "000"],
     };
     let cx = x;
     for (const ch of text.toUpperCase()) {
@@ -268,7 +268,7 @@ class PixelCanvas {
       if (glyph) {
         for (let row = 0; row < glyph.length; row++) {
           for (let col = 0; col < glyph[row].length; col++) {
-            if (glyph[row][col] === '1') {
+            if (glyph[row][col] === "1") {
               this.set(cx + col, y + row, hex);
             }
           }
@@ -282,9 +282,14 @@ class PixelCanvas {
     const seen = new Set();
     for (let i = 0; i < this.data.length; i += 4) {
       if (this.data[i + 3] === 0) continue;
-      const hex = `#${this.data[i].toString(16).padStart(2, '0')}${this.data[i + 1]
+      const hex = `#${this.data[i].toString(16).padStart(2, "0")}${this.data[
+        i + 1
+      ]
         .toString(16)
-        .padStart(2, '0')}${this.data[i + 2].toString(16).padStart(2, '0')}`.toUpperCase();
+        .padStart(
+          2,
+          "0",
+        )}${this.data[i + 2].toString(16).padStart(2, "0")}`.toUpperCase();
       seen.add(hex);
     }
     return Array.from(seen);
@@ -418,7 +423,7 @@ function drawArcadeFront() {
   // Accent side ticks on marquee
   c.rect(9, 10, 6, 5, PAL.GRID);
   c.rect(65, 10, 6, 5, PAL.GRID);
-  c.drawTinyText(28, 10, 'ARCADE', PAL.INK, 1);
+  c.drawTinyText(28, 10, "ARCADE", PAL.INK, 1);
 
   // Side grip ribs on main cart body
   for (let y = 26; y <= 78; y += 4) {
@@ -494,7 +499,7 @@ function drawN64Front() {
   c.rect(18, 9, 44, 8, PAL.PANEL);
   c.hline(19, 9, 42, PAL.NIGHT);
   c.hline(19, 16, 42, PAL.PLATE);
-  c.drawTinyText(32, 11, 'N64', PAL.CORAL, 1);
+  c.drawTinyText(32, 11, "N64", PAL.CORAL, 1);
 
   // Side grip wing ribs (left & right)
   for (let y = 46; y <= 82; y += 4) {
@@ -617,7 +622,7 @@ function drawVrFront() {
   // Visor optical sensor dots
   c.rect(10, 14, 4, 4, PAL.COIN);
   c.rect(66, 14, 4, 4, PAL.COIN);
-  c.drawTinyText(35, 13, 'VR', PAL.INK, 1);
+  c.drawTinyText(35, 13, "VR", PAL.INK, 1);
 
   // Side neon trace lines
   c.vline(5, 24, 58, PAL.GRID);
@@ -689,7 +694,7 @@ function drawGenericFront() {
   // Bottom studio pill badge
   c.rect(28, 84, 24, 6, PAL.SKY);
   c.hline(29, 85, 22, PAL.HUSK);
-  c.drawTinyText(36, 84, 'TR', PAL.COIN, 1);
+  c.drawTinyText(36, 84, "TR", PAL.COIN, 1);
 
   c.applyOutline(PAL.VOID);
   finishLabelWindow(c, { hi: PAL.HUSK, mid: PAL.LINE, dark: PAL.NIGHT });
@@ -840,7 +845,7 @@ function drawConsoleArcade() {
       [104, 24],
       [24, 24],
     ],
-    PAL.PANEL
+    PAL.PANEL,
   );
   // Upper CRT hood & side wings (x=27..100, y=24..64)
   c.rect(27, 24, 74, 40, PAL.PANEL);
@@ -852,7 +857,7 @@ function drawConsoleArcade() {
       [108, 75],
       [20, 75],
     ],
-    PAL.LINE
+    PAL.LINE,
   );
   c.rect(20, 75, 88, 6, PAL.PANEL);
 
@@ -871,7 +876,7 @@ function drawConsoleArcade() {
   c.hline(32, 19, 64, PAL.CORAL_DARK);
   c.rect(34, 12, 10, 7, PAL.GRID);
   c.rect(84, 12, 10, 7, PAL.GRID);
-  c.drawTinyText(54, 13, 'TAMAL', PAL.INK, 1);
+  c.drawTinyText(54, 13, "TAMAL", PAL.INK, 1);
 
   // Recessed CRT screen bezel
   c.rect(34, 27, 60, 32, PAL.NIGHT);
@@ -965,7 +970,7 @@ function drawConsoleStationFront() {
   c.vline(77, 46, 31, PAL.LINE);
   c.hline(18, 76, 60, PAL.LINE);
   // Coral "GAME 3 Pi" emblem & accent rule on door (matching the red print in photo)
-  c.drawTinyText(23, 53, 'GAME 3 PI', PAL.CORAL, 1);
+  c.drawTinyText(23, 53, "GAME 3 PI", PAL.CORAL, 1);
   c.hline(23, 60, 49, PAL.CORAL_DARK);
   c.hline(23, 62, 40, PAL.CORAL);
   // Bottom pull-tab latch under door
@@ -1018,7 +1023,7 @@ function drawConsoleStation3q() {
       [48, 106],
       [16, 80],
     ],
-    PAL.PANEL
+    PAL.PANEL,
   );
   // Right-side base lighter plane
   c.fillPoly(
@@ -1028,7 +1033,7 @@ function drawConsoleStation3q() {
       [111, 80],
       [48, 106],
     ],
-    PAL.LINE
+    PAL.LINE,
   );
 
   // 2. Main upper shell sides
@@ -1040,7 +1045,7 @@ function drawConsoleStation3q() {
       [48, 89],
       [14, 62],
     ],
-    PAL.MUTED
+    PAL.MUTED,
   );
   // Right-front wall
   c.fillPoly(
@@ -1050,7 +1055,7 @@ function drawConsoleStation3q() {
       [113, 64],
       [48, 89],
     ],
-    PAL.LILAC
+    PAL.LILAC,
   );
 
   // 3. Top deck plane
@@ -1061,7 +1066,7 @@ function drawConsoleStation3q() {
       [48, 68],
       [14, 42],
     ],
-    PAL.COIN
+    PAL.COIN,
   );
 
   // Subtle top bevel & edge separation
@@ -1079,7 +1084,7 @@ function drawConsoleStation3q() {
       [101, 48],
       [84, 54],
     ],
-    PAL.LILAC
+    PAL.LILAC,
   );
   // Louver ribs along the band
   for (let i = 0; i < 9; i++) {
@@ -1099,7 +1104,7 @@ function drawConsoleStation3q() {
       [101, 68],
       [85, 75],
     ],
-    PAL.PANEL
+    PAL.PANEL,
   );
   c.fillPoly(
     [
@@ -1108,7 +1113,7 @@ function drawConsoleStation3q() {
       [101, 47],
       [85, 53],
     ],
-    PAL.LINE
+    PAL.LINE,
   );
 
   // 5. Raised hinged front flap ("GAME 3 Pi" door on front-right face)
@@ -1119,7 +1124,7 @@ function drawConsoleStation3q() {
       [83, 76],
       [50, 88],
     ],
-    PAL.COIN
+    PAL.COIN,
   );
   // Flap top lip
   c.fillPoly(
@@ -1129,7 +1134,7 @@ function drawConsoleStation3q() {
       [83, 54],
       [50, 66],
     ],
-    PAL.INK
+    PAL.INK,
   );
   c.line(50, 66, 50, 88, PAL.LILAC);
   c.line(50, 88, 83, 76, PAL.LINE);
@@ -1148,7 +1153,7 @@ function drawConsoleStation3q() {
       [33, 73],
       [21, 64],
     ],
-    PAL.VOID
+    PAL.VOID,
   );
   c.line(23, 60, 31, 66, PAL.PLATE);
 
@@ -1160,7 +1165,7 @@ function drawConsoleStation3q() {
       [44, 94],
       [35, 87],
     ],
-    PAL.VOID
+    PAL.VOID,
   );
   c.set(37, 85, PAL.OK);
   c.set(38, 86, PAL.OK);
@@ -1174,20 +1179,20 @@ function drawConsoleStation3q() {
  * ========================================================================== */
 
 async function quantisePng8WithAlpha(inPng, outPng) {
-  execFileSync('magick', [
+  execFileSync("magick", [
     inPng,
-    '(',
+    "(",
     PALETTE_PATH,
-    'xc:none',
-    '+append',
-    '-write',
-    'mpr:pal',
-    '+delete',
-    ')',
-    '+dither',
-    '-remap',
-    'mpr:pal',
-    '-strip',
+    "xc:none",
+    "+append",
+    "-write",
+    "mpr:pal",
+    "+delete",
+    ")",
+    "+dither",
+    "-remap",
+    "mpr:pal",
+    "-strip",
     `PNG8:${outPng}`,
   ]);
 }
@@ -1195,7 +1200,7 @@ async function quantisePng8WithAlpha(inPng, outPng) {
 async function exportQuantisedPair(canvas, outPng, outWebp) {
   const tmpPng = path.join(
     os.tmpdir(),
-    `tr-f3-${process.pid}-${Date.now()}-${path.basename(outPng)}`
+    `tr-f3-${process.pid}-${Date.now()}-${path.basename(outPng)}`,
   );
   await sharp(canvas.data, {
     raw: { width: canvas.w, height: canvas.h, channels: 4 },
@@ -1212,13 +1217,13 @@ async function exportQuantisedPair(canvas, outPng, outWebp) {
     throw new Error(`${outPng} lost alpha channel during PNG8 quantisation`);
   }
   const idInfo = execFileSync(
-    'magick',
-    ['identify', '-format', '%[channels] %k', outPng],
-    { encoding: 'utf8' }
+    "magick",
+    ["identify", "-format", "%[channels] %k", outPng],
+    { encoding: "utf8" },
   ).trim();
   const [channels, colorCountStr] = idInfo.split(/\s+/);
   const colorCount = Number(colorCountStr);
-  if (!channels.includes('a')) {
+  if (!channels.includes("a")) {
     throw new Error(`${outPng} is not sRGBA (${idInfo})`);
   }
   if (colorCount > 16) {
@@ -1226,9 +1231,7 @@ async function exportQuantisedPair(canvas, outPng, outWebp) {
   }
 
   // Export lossless WebP directly from the quantised PNG8 so palette matches 1:1
-  await sharp(outPng)
-    .webp({ lossless: true, effort: 6 })
-    .toFile(outWebp);
+  await sharp(outPng).webp({ lossless: true, effort: 6 }).toFile(outWebp);
 
   const pngBytes = fs.statSync(outPng).size;
   const webpBytes = fs.statSync(outWebp).size;
@@ -1239,7 +1242,9 @@ function assertRectNoOverlap(rects, sheetW, sheetH, label) {
   for (let i = 0; i < rects.length; i++) {
     const a = rects[i];
     if (a.x < 0 || a.y < 0 || a.x + a.w > sheetW || a.y + a.h > sheetH) {
-      throw new Error(`[${label}] Rect ${a.name} (${JSON.stringify(a)}) out of bounds ${sheetW}x${sheetH}`);
+      throw new Error(
+        `[${label}] Rect ${a.name} (${JSON.stringify(a)}) out of bounds ${sheetW}x${sheetH}`,
+      );
     }
     for (let j = i + 1; j < rects.length; j++) {
       const b = rects[j];
@@ -1262,7 +1267,7 @@ async function generateApprovalSheet(shells, consoles) {
 
   // Background in Night Arcade #150E28
   const bg = await sharp({
-    create: { width: W, height: H, channels: 4, background: '#150E28' },
+    create: { width: W, height: H, channels: 4, background: "#150E28" },
   })
     .png()
     .toBuffer();
@@ -1282,12 +1287,12 @@ async function generateApprovalSheet(shells, consoles) {
 
   // Section 1: Cartridges (3 columns x 2 rows)
   const sampleCovers = [
-    'naia-160.webp',
-    'el-tesoro-de-boturini-160.webp',
-    'super-penguin-rescue-64-160.webp',
-    'frutiger-escape-160.webp',
-    'dani-mi-verdad-e0-160.webp',
-    'supermassive-whitehole-160.webp',
+    "naia-160.webp",
+    "el-tesoro-de-boturini-160.webp",
+    "super-penguin-rescue-64-160.webp",
+    "frutiger-escape-160.webp",
+    "dani-mi-verdad-e0-160.webp",
+    "supermassive-whitehole-160.webp",
   ];
 
   const colW = 400;
@@ -1334,23 +1339,33 @@ async function generateApprovalSheet(shells, consoles) {
     composites.push({ input: side2x, left: cx + 180, top: cy + 34 });
 
     // 2x Composite preview: sample 10:9 cover scaled to 120x108 behind front2x at (10*2, 26*2) = (20, 52)
-    const coverPath = path.join(COVERS_DIR, sampleCovers[i % sampleCovers.length]);
+    const coverPath = path.join(
+      COVERS_DIR,
+      sampleCovers[i % sampleCovers.length],
+    );
     if (fs.existsSync(coverPath)) {
       const coverBuf = await sharp(coverPath)
         .ensureAlpha()
-        .resize(120, 108, { fit: 'cover' })
+        .resize(120, 108, { fit: "cover" })
         .png()
         .toBuffer();
-      composites.push({ input: coverBuf, left: cx + 214 + 20, top: cy + 34 + 52 });
+      composites.push({
+        input: coverBuf,
+        left: cx + 214 + 20,
+        top: cy + 34 + 52,
+      });
     }
     composites.push({ input: front2x, left: cx + 214, top: cy + 34 });
 
     // Palette swatches at bottom + label
     const swatchRects = s.palette
-      .map((hex, k) => `<rect x="${k * 16}" y="2" width="14" height="14" fill="${hex}" stroke="#402563" stroke-width="1"/>`)
-      .join('');
+      .map(
+        (hex, k) =>
+          `<rect x="${k * 16}" y="2" width="14" height="14" fill="${hex}" stroke="#402563" stroke-width="1"/>`,
+      )
+      .join("");
     const swSvg = Buffer.from(
-      `<svg width="364" height="18" xmlns="http://www.w3.org/2000/svg">${swatchRects}<text x="${s.palette.length * 16 + 6}" y="13" font-family="monospace" font-size="11" fill="#A89BC4">${s.palette.length}c + alpha</text></svg>`
+      `<svg width="364" height="18" xmlns="http://www.w3.org/2000/svg">${swatchRects}<text x="${s.palette.length * 16 + 6}" y="13" font-family="monospace" font-size="11" fill="#A89BC4">${s.palette.length}c + alpha</text></svg>`,
     );
     composites.push({ input: swSvg, left: cx + 18, top: cy + 236 });
   }
@@ -1369,9 +1384,9 @@ async function generateApprovalSheet(shells, consoles) {
     const con = consoles[i];
     const cx = 32 + i * (conW + 13);
     const cy = conStartY + 42;
-    const isProvisional = con.id.startsWith('console-station');
-    const tag = isProvisional ? 'PROVISIONAL (D-05)' : 'FINAL CANDIDATE';
-    const tagColor = isProvisional ? '#D19574' : '#8BAC0F';
+    const isProvisional = con.id.startsWith("console-station");
+    const tag = isProvisional ? "PROVISIONAL (D-05)" : "FINAL CANDIDATE";
+    const tagColor = isProvisional ? "#D19574" : "#8BAC0F";
 
     // Night, DMG, Day tri-band backdrop behind 2x sprite (256x256)
     const conCardSvg = Buffer.from(`
@@ -1405,8 +1420,11 @@ async function generateApprovalSheet(shells, consoles) {
     composites.push({ input: con4x, left: cx + 19, top: cy + 322 });
   }
 
-  const sheetOut = path.join(APPROVALS_DIR, 'F3-shells-consoles-sheet.png');
-  await sharp(bg).composite(composites).png({ compressionLevel: 9 }).toFile(sheetOut);
+  const sheetOut = path.join(APPROVALS_DIR, "F3-shells-consoles-sheet.png");
+  await sharp(bg)
+    .composite(composites)
+    .png({ compressionLevel: 9 })
+    .toFile(sheetOut);
   return sheetOut;
 }
 
@@ -1416,20 +1434,22 @@ async function main() {
   fs.mkdirSync(APPROVALS_DIR, { recursive: true });
 
   const shellSpecs = [
-    { id: 'gameboy', drawFront: drawGameboyFront, drawSide: drawGameboySide },
-    { id: 'arcade', drawFront: drawArcadeFront, drawSide: drawArcadeSide },
-    { id: 'n64', drawFront: drawN64Front, drawSide: drawN64Side },
-    { id: 'pc', drawFront: drawPcFront, drawSide: drawPcSide },
-    { id: 'vr', drawFront: drawVrFront, drawSide: drawVrSide },
-    { id: 'generic', drawFront: drawGenericFront, drawSide: drawGenericSide },
+    { id: "gameboy", drawFront: drawGameboyFront, drawSide: drawGameboySide },
+    { id: "arcade", drawFront: drawArcadeFront, drawSide: drawArcadeSide },
+    { id: "n64", drawFront: drawN64Front, drawSide: drawN64Side },
+    { id: "pc", drawFront: drawPcFront, drawSide: drawPcSide },
+    { id: "vr", drawFront: drawVrFront, drawSide: drawVrSide },
+    { id: "generic", drawFront: drawGenericFront, drawSide: drawGenericSide },
   ];
 
   const shellResults = [];
   for (const spec of shellSpecs) {
     const front = spec.drawFront();
     const side = spec.drawSide();
-    if (front.w !== 80 || front.h !== 96) throw new Error(`${spec.id} front wrong dims`);
-    if (side.w !== 10 || side.h !== 96) throw new Error(`${spec.id} side wrong dims`);
+    if (front.w !== 80 || front.h !== 96)
+      throw new Error(`${spec.id} front wrong dims`);
+    if (side.w !== 10 || side.h !== 96)
+      throw new Error(`${spec.id} side wrong dims`);
 
     const frontPng = path.join(CARTRIDGES_DIR, `${spec.id}.png`);
     const frontWebp = path.join(CARTRIDGES_DIR, `${spec.id}.webp`);
@@ -1452,12 +1472,22 @@ async function main() {
 
     // Verify 60x54+10+26 mean alpha == 0 via magick
     const alphaCheck = execFileSync(
-      'magick',
-      [frontPng, '-crop', '60x54+10+26', '+repage', '-format', '%[fx:mean.a]', 'info:'],
-      { encoding: 'utf8' }
+      "magick",
+      [
+        frontPng,
+        "-crop",
+        "60x54+10+26",
+        "+repage",
+        "-format",
+        "%[fx:mean.a]",
+        "info:",
+      ],
+      { encoding: "utf8" },
     ).trim();
     if (Number(alphaCheck) !== 0) {
-      throw new Error(`${spec.id}.png labelWindow mean alpha expected 0, got ${alphaCheck}`);
+      throw new Error(
+        `${spec.id}.png labelWindow mean alpha expected 0, got ${alphaCheck}`,
+      );
     }
 
     shellResults.push({
@@ -1513,9 +1543,12 @@ async function main() {
       palette: s.palette,
     };
   }
-  assertRectNoOverlap(shellRects, sheetW, sheetH, 'shells-sheet');
+  assertRectNoOverlap(shellRects, sheetW, sheetH, "shells-sheet");
 
-  const shellsRawPng = path.join(os.tmpdir(), `tr-f3-shells-sheet-${process.pid}.png`);
+  const shellsRawPng = path.join(
+    os.tmpdir(),
+    `tr-f3-shells-sheet-${process.pid}.png`,
+  );
   await sharp({
     create: {
       width: sheetW,
@@ -1528,14 +1561,20 @@ async function main() {
     .png()
     .toFile(shellsRawPng);
 
-  const shellsSheetPng = path.join(CARTRIDGES_DIR, 'shells-sheet.png');
-  const shellsSheetWebp = path.join(CARTRIDGES_DIR, 'shells-sheet.webp');
-  const shellsSheetJson = path.join(CARTRIDGES_DIR, 'shells-sheet.json');
+  const shellsSheetPng = path.join(CARTRIDGES_DIR, "shells-sheet.png");
+  const shellsSheetWebp = path.join(CARTRIDGES_DIR, "shells-sheet.webp");
+  const shellsSheetJson = path.join(CARTRIDGES_DIR, "shells-sheet.json");
 
   await quantisePng8WithAlpha(shellsRawPng, shellsSheetPng);
   fs.unlinkSync(shellsRawPng);
-  await sharp(shellsSheetPng).webp({ lossless: true, effort: 6 }).toFile(shellsSheetWebp);
-  fs.writeFileSync(shellsSheetJson, JSON.stringify(shellsMeta, null, 2) + '\n', 'utf8');
+  await sharp(shellsSheetPng)
+    .webp({ lossless: true, effort: 6 })
+    .toFile(shellsSheetWebp);
+  fs.writeFileSync(
+    shellsSheetJson,
+    JSON.stringify(shellsMeta, null, 2) + "\n",
+    "utf8",
+  );
 
   const shellsSheetPngSize = fs.statSync(shellsSheetPng).size;
   if (shellsSheetPngSize > MAX_SHEET_BYTES) {
@@ -1544,23 +1583,33 @@ async function main() {
 
   // Consoles (4x 128x128)
   const consoleSpecs = [
-    { id: 'console-dmg', draw: drawConsoleDmg, provisional: false },
-    { id: 'console-arcade', draw: drawConsoleArcade, provisional: false },
-    { id: 'console-station-front', draw: drawConsoleStationFront, provisional: true },
-    { id: 'console-station-3q', draw: drawConsoleStation3q, provisional: true },
+    { id: "console-dmg", draw: drawConsoleDmg, provisional: false },
+    { id: "console-arcade", draw: drawConsoleArcade, provisional: false },
+    {
+      id: "console-station-front",
+      draw: drawConsoleStationFront,
+      provisional: true,
+    },
+    { id: "console-station-3q", draw: drawConsoleStation3q, provisional: true },
   ];
 
   const consoleResults = [];
   for (const spec of consoleSpecs) {
     const canvas = spec.draw();
-    if (canvas.w !== 128 || canvas.h !== 128) throw new Error(`${spec.id} wrong dims`);
+    if (canvas.w !== 128 || canvas.h !== 128)
+      throw new Error(`${spec.id} wrong dims`);
 
     const pngPath = path.join(CONSOLES_DIR, `${spec.id}.png`);
     const webpPath = path.join(CONSOLES_DIR, `${spec.id}.webp`);
     const sizes = await exportQuantisedPair(canvas, pngPath, webpPath);
 
-    if (sizes.pngBytes > MAX_SINGLE_BYTES || sizes.webpBytes > MAX_SINGLE_BYTES) {
-      throw new Error(`${spec.id} exceeded 8 KB budget: PNG=${sizes.pngBytes}, WebP=${sizes.webpBytes}`);
+    if (
+      sizes.pngBytes > MAX_SINGLE_BYTES ||
+      sizes.webpBytes > MAX_SINGLE_BYTES
+    ) {
+      throw new Error(
+        `${spec.id} exceeded 8 KB budget: PNG=${sizes.pngBytes}, WebP=${sizes.webpBytes}`,
+      );
     }
 
     consoleResults.push({
@@ -1600,9 +1649,12 @@ async function main() {
       provisional: con.provisional,
     };
   }
-  assertRectNoOverlap(conRects, cSheetW, cSheetH, 'consoles-sheet');
+  assertRectNoOverlap(conRects, cSheetW, cSheetH, "consoles-sheet");
 
-  const conRawPng = path.join(os.tmpdir(), `tr-f3-consoles-sheet-${process.pid}.png`);
+  const conRawPng = path.join(
+    os.tmpdir(),
+    `tr-f3-consoles-sheet-${process.pid}.png`,
+  );
   await sharp({
     create: {
       width: cSheetW,
@@ -1615,35 +1667,48 @@ async function main() {
     .png()
     .toFile(conRawPng);
 
-  const consolesSheetPng = path.join(CONSOLES_DIR, 'consoles-sheet.png');
-  const consolesSheetWebp = path.join(CONSOLES_DIR, 'consoles-sheet.webp');
-  const consolesSheetJson = path.join(CONSOLES_DIR, 'consoles-sheet.json');
+  const consolesSheetPng = path.join(CONSOLES_DIR, "consoles-sheet.png");
+  const consolesSheetWebp = path.join(CONSOLES_DIR, "consoles-sheet.webp");
+  const consolesSheetJson = path.join(CONSOLES_DIR, "consoles-sheet.json");
 
   await quantisePng8WithAlpha(conRawPng, consolesSheetPng);
   fs.unlinkSync(conRawPng);
-  await sharp(consolesSheetPng).webp({ lossless: true, effort: 6 }).toFile(consolesSheetWebp);
-  fs.writeFileSync(consolesSheetJson, JSON.stringify(conMeta, null, 2) + '\n', 'utf8');
+  await sharp(consolesSheetPng)
+    .webp({ lossless: true, effort: 6 })
+    .toFile(consolesSheetWebp);
+  fs.writeFileSync(
+    consolesSheetJson,
+    JSON.stringify(conMeta, null, 2) + "\n",
+    "utf8",
+  );
 
-  const approvalPath = await generateApprovalSheet(shellResults, consoleResults);
+  const approvalPath = await generateApprovalSheet(
+    shellResults,
+    consoleResults,
+  );
 
-  console.log('TR-F3 generated all cartridge shells, console sprites, sheets, and approval sheet:');
+  console.log(
+    "TR-F3 generated all cartridge shells, console sprites, sheets, and approval sheet:",
+  );
   for (const s of shellResults) {
     console.log(
-      `  - ${s.id}: PNG ${s.fSizes.pngBytes} B / WebP ${s.fSizes.webpBytes} B | side: PNG ${s.sSizes.pngBytes} B / WebP ${s.sSizes.webpBytes} B (${s.palette.length} colors)`
+      `  - ${s.id}: PNG ${s.fSizes.pngBytes} B / WebP ${s.fSizes.webpBytes} B | side: PNG ${s.sSizes.pngBytes} B / WebP ${s.sSizes.webpBytes} B (${s.palette.length} colors)`,
     );
   }
   console.log(
-    `  - shells-sheet: PNG ${shellsSheetPngSize} B / WebP ${fs.statSync(shellsSheetWebp).size} B (${sheetW}x${sheetH})`
+    `  - shells-sheet: PNG ${shellsSheetPngSize} B / WebP ${fs.statSync(shellsSheetWebp).size} B (${sheetW}x${sheetH})`,
   );
   for (const c of consoleResults) {
     console.log(
-      `  - ${c.id}: PNG ${c.sizes.pngBytes} B / WebP ${c.sizes.webpBytes} B (${c.palette.length} colors)${c.provisional ? ' [provisional D-05]' : ''}`
+      `  - ${c.id}: PNG ${c.sizes.pngBytes} B / WebP ${c.sizes.webpBytes} B (${c.palette.length} colors)${c.provisional ? " [provisional D-05]" : ""}`,
     );
   }
   console.log(
-    `  - consoles-sheet: PNG ${fs.statSync(consolesSheetPng).size} B / WebP ${fs.statSync(consolesSheetWebp).size} B (${cSheetW}x${cSheetH})`
+    `  - consoles-sheet: PNG ${fs.statSync(consolesSheetPng).size} B / WebP ${fs.statSync(consolesSheetWebp).size} B (${cSheetW}x${cSheetH})`,
   );
-  console.log(`  - approval sheet: ${path.relative(ROOT, approvalPath)} (${fs.statSync(approvalPath).size} B)`);
+  console.log(
+    `  - approval sheet: ${path.relative(ROOT, approvalPath)} (${fs.statSync(approvalPath).size} B)`,
+  );
 }
 
 main().catch((err) => {

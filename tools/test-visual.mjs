@@ -10,104 +10,126 @@
  *                              [--out-dir tools/reports/visual] [--threshold 2]
  */
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
-import { startServer } from './serve-site.mjs';
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+import { startServer } from "./serve-site.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, "..");
 
 const VIEWPORTS = [
-  { name: '360x740', width: 360, height: 740 },
-  { name: '768x1024', width: 768, height: 1024 },
-  { name: '1280x800', width: 1280, height: 800 },
-  { name: '1920x1080', width: 1920, height: 1080 },
+  { name: "360x740", width: 360, height: 740 },
+  { name: "768x1024", width: 768, height: 1024 },
+  { name: "1280x800", width: 1280, height: 800 },
+  { name: "1920x1080", width: 1920, height: 1080 },
 ];
-const THEMES = ['night', 'dmg', 'day'];
-const TIERS = ['0', '1', '2'];
+const THEMES = ["night", "dmg", "day"];
+const TIERS = ["0", "1", "2"];
 const ROUTES = [
-  '/',
-  '/projects/',
-  '/projects/naia/',
-  '/console/',
-  '/about',
-  '/news/',
-  '/404.html',
-  '/styleguide/',
+  "/",
+  "/projects/",
+  "/projects/naia/",
+  "/console/",
+  "/about",
+  "/news/",
+  "/404.html",
+  "/styleguide/",
 ];
 
 function parseArgs(argv) {
   const opts = {
-    dir: path.join(ROOT, '_site'),
+    dir: path.join(ROOT, "_site"),
     updateBaseline: false,
     diff: false,
-    baselineDir: path.join(ROOT, 'docs/redesign/screenshots/baseline'),
-    outDir: path.join(__dirname, 'reports', 'visual'),
+    baselineDir: path.join(ROOT, "docs/redesign/screenshots/baseline"),
+    outDir: path.join(__dirname, "reports", "visual"),
     thresholdPct: 2,
     tiers: TIERS,
     themes: THEMES,
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === '--dir' && argv[i + 1]) {
+    if (arg === "--dir" && argv[i + 1]) {
       const raw = argv[++i];
       opts.dir = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
-    } else if (arg.startsWith('--dir=')) {
-      const raw = arg.slice('--dir='.length);
+    } else if (arg.startsWith("--dir=")) {
+      const raw = arg.slice("--dir=".length);
       opts.dir = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
-    } else if (arg === '--update-baseline') {
+    } else if (arg === "--update-baseline") {
       opts.updateBaseline = true;
-    } else if (arg === '--diff') {
+    } else if (arg === "--diff") {
       opts.diff = true;
-    } else if (arg === '--baseline-dir' && argv[i + 1]) {
+    } else if (arg === "--baseline-dir" && argv[i + 1]) {
       const raw = argv[++i];
-      opts.baselineDir = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
-    } else if (arg.startsWith('--baseline-dir=')) {
-      const raw = arg.slice('--baseline-dir='.length);
-      opts.baselineDir = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
-    } else if (arg === '--out-dir' && argv[i + 1]) {
+      opts.baselineDir = path.isAbsolute(raw)
+        ? raw
+        : path.resolve(process.cwd(), raw);
+    } else if (arg.startsWith("--baseline-dir=")) {
+      const raw = arg.slice("--baseline-dir=".length);
+      opts.baselineDir = path.isAbsolute(raw)
+        ? raw
+        : path.resolve(process.cwd(), raw);
+    } else if (arg === "--out-dir" && argv[i + 1]) {
       const raw = argv[++i];
-      opts.outDir = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
-    } else if (arg.startsWith('--out-dir=')) {
-      const raw = arg.slice('--out-dir='.length);
-      opts.outDir = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
-    } else if (arg === '--threshold' && argv[i + 1]) {
+      opts.outDir = path.isAbsolute(raw)
+        ? raw
+        : path.resolve(process.cwd(), raw);
+    } else if (arg.startsWith("--out-dir=")) {
+      const raw = arg.slice("--out-dir=".length);
+      opts.outDir = path.isAbsolute(raw)
+        ? raw
+        : path.resolve(process.cwd(), raw);
+    } else if (arg === "--threshold" && argv[i + 1]) {
       opts.thresholdPct = Number(argv[++i]);
-    } else if (arg.startsWith('--threshold=')) {
-      opts.thresholdPct = Number(arg.slice('--threshold='.length));
-    } else if (arg === '--tiers' && argv[i + 1]) {
-      opts.tiers = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
-    } else if (arg === '--themes' && argv[i + 1]) {
-      opts.themes = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
+    } else if (arg.startsWith("--threshold=")) {
+      opts.thresholdPct = Number(arg.slice("--threshold=".length));
+    } else if (arg === "--tiers" && argv[i + 1]) {
+      opts.tiers = argv[++i]
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+    } else if (arg === "--themes" && argv[i + 1]) {
+      opts.themes = argv[++i]
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
     }
   }
   return opts;
 }
 
 function routeExistsOnDisk(siteDir, route) {
-  const clean = route.replace(/^\/+/, '');
-  if (clean === '') return fs.existsSync(path.join(siteDir, 'index.html'));
-  if (route.endsWith('/')) return fs.existsSync(path.join(siteDir, clean, 'index.html'));
+  const clean = route.replace(/^\/+/, "");
+  if (clean === "") return fs.existsSync(path.join(siteDir, "index.html"));
+  if (route.endsWith("/"))
+    return fs.existsSync(path.join(siteDir, clean, "index.html"));
   if (fs.existsSync(path.join(siteDir, clean))) return true;
   if (fs.existsSync(path.join(siteDir, `${clean}.html`))) return true;
-  return fs.existsSync(path.join(siteDir, clean, 'index.html'));
+  return fs.existsSync(path.join(siteDir, clean, "index.html"));
 }
 
 function slugForRoute(route) {
-  if (route === '/') return 'home';
-  return route.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '-');
+  if (route === "/") return "home";
+  return route.replace(/^\/+|\/+$/g, "").replace(/[^a-z0-9]+/gi, "-");
 }
 
 /**
  * Pixel-level RGBA diff using sharp (no pixelmatch/pngjs required).
  * Returns { diffPixels, totalPixels, diffPct, dimensionMismatch }.
  */
-export async function diffPngWithSharp(baselinePath, actualPath, diffOutPath = null) {
+export async function diffPngWithSharp(
+  baselinePath,
+  actualPath,
+  diffOutPath = null,
+) {
   const [baseImg, actImg] = await Promise.all([
-    sharp(baselinePath).ensureAlpha().raw().toBuffer({ resolveWithObject: true }),
+    sharp(baselinePath)
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true }),
     sharp(actualPath).ensureAlpha().raw().toBuffer({ resolveWithObject: true }),
   ]);
 
@@ -182,14 +204,20 @@ export async function diffPngWithSharp(baselinePath, actualPath, diffOutPath = n
 
 async function loadPlaywright() {
   try {
-    const mod = await import('playwright');
+    const mod = await import("playwright");
     return mod.chromium || mod.default?.chromium;
   } catch {
-    console.error('[MISSING DEP] test-visual requires: playwright (pixel diffing uses bundled sharp)');
-    console.error('Install in tools/ (offline-safe if cached in ~/.npm/_cacache):');
-    console.error('  npm --prefix tools install --no-save --prefer-offline playwright');
-    console.error('Or run when online:');
-    console.error('  npm --prefix tools install --no-save playwright');
+    console.error(
+      "[MISSING DEP] test-visual requires: playwright (pixel diffing uses bundled sharp)",
+    );
+    console.error(
+      "Install in tools/ (offline-safe if cached in ~/.npm/_cacache):",
+    );
+    console.error(
+      "  npm --prefix tools install --no-save --prefer-offline playwright",
+    );
+    console.error("Or run when online:");
+    console.error("  npm --prefix tools install --no-save playwright");
     process.exit(1);
   }
 }
@@ -210,14 +238,14 @@ async function main() {
   });
 
   if (activeRoutes.length === 0) {
-    console.error('[FAIL] No routes found to capture.');
+    console.error("[FAIL] No routes found to capture.");
     process.exit(1);
   }
 
   const srv = await startServer({ dir: opts.dir, port: 0, gzip: true });
   const browser = await chromium.launch({
     headless: true,
-    args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'],
+    args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"],
   });
 
   fs.mkdirSync(opts.outDir, { recursive: true });
@@ -235,7 +263,7 @@ async function main() {
       });
       await context.addInitScript(() => {
         try {
-          window.sessionStorage.setItem('tr.boot.seen', '1');
+          window.sessionStorage.setItem("tr.boot.seen", "1");
         } catch {
           // Ignore storage errors.
         }
@@ -247,21 +275,30 @@ async function main() {
         for (const theme of opts.themes) {
           for (const tier of opts.tiers) {
             const url = `${srv.url}${route}?fx=${tier}&theme=${theme}&debug=fx&t=0`;
-            await page.goto(url, { waitUntil: 'networkidle' });
-            if (route === '/' && (tier === '1' || tier === '2')) {
+            await page.goto(url, { waitUntil: "networkidle" });
+            if (route === "/" && (tier === "1" || tier === "2")) {
               await page
-                .waitForSelector('[data-boot-overlay]', { state: 'detached', timeout: 3500 })
+                .waitForSelector("[data-boot-overlay]", {
+                  state: "detached",
+                  timeout: 3500,
+                })
                 .catch(() => {});
             }
-            if (tier === '2') {
+            if (tier === "2") {
               const hasFxCanvas = await page
-                .evaluate(() => Boolean(document.querySelector('[data-fx-canvas]')))
+                .evaluate(() =>
+                  Boolean(document.querySelector("[data-fx-canvas]")),
+                )
                 .catch(() => false);
               if (hasFxCanvas) {
                 await page
-                  .waitForFunction(() => document.documentElement.hasAttribute('data-fx-ready'), {
-                    timeout: 2500,
-                  })
+                  .waitForFunction(
+                    () =>
+                      document.documentElement.hasAttribute("data-fx-ready"),
+                    {
+                      timeout: 2500,
+                    },
+                  )
                   .catch(() => {});
               }
             }
@@ -282,11 +319,14 @@ async function main() {
                 diffFailures.push(`Missing baseline: ${fileName}`);
                 diffResult = { missingBaseline: true };
               } else {
-                const diffOut = path.join(opts.outDir, 'diffs', fileName);
+                const diffOut = path.join(opts.outDir, "diffs", fileName);
                 diffResult = await diffPngWithSharp(basePath, outPath, diffOut);
-                if (diffResult.dimensionMismatch || diffResult.diffPct > opts.thresholdPct) {
+                if (
+                  diffResult.dimensionMismatch ||
+                  diffResult.diffPct > opts.thresholdPct
+                ) {
                   diffFailures.push(
-                    `${fileName}: diff ${diffResult.diffPct}% > ${opts.thresholdPct}%`
+                    `${fileName}: diff ${diffResult.diffPct}% > ${opts.thresholdPct}%`,
                   );
                 }
               }
@@ -311,7 +351,7 @@ async function main() {
     await srv.close();
   }
 
-  const summaryPath = path.join(opts.outDir, 'visual-report.json');
+  const summaryPath = path.join(opts.outDir, "visual-report.json");
   fs.writeFileSync(
     summaryPath,
     JSON.stringify(
@@ -324,20 +364,22 @@ async function main() {
         entries: reportEntries,
       },
       null,
-      2
-    )
+      2,
+    ),
   );
 
   if (diffFailures.length > 0) {
     for (const f of diffFailures) {
       console.error(`[FAIL] ${f}`);
     }
-    console.error(`\ntest-visual FAILED (${diffFailures.length} regression(s)). Report: ${summaryPath}`);
+    console.error(
+      `\ntest-visual FAILED (${diffFailures.length} regression(s)). Report: ${summaryPath}`,
+    );
     process.exit(1);
   }
 
   console.log(
-    `test-visual PASS: ${reportEntries.length} screenshots captured (${opts.diff ? `all <= ${opts.thresholdPct}% diff` : 'diff disabled'}). Report: ${summaryPath}`
+    `test-visual PASS: ${reportEntries.length} screenshots captured (${opts.diff ? `all <= ${opts.thresholdPct}% diff` : "diff disabled"}). Report: ${summaryPath}`,
   );
 }
 

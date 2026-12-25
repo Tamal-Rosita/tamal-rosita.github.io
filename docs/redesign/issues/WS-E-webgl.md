@@ -7,14 +7,16 @@
 ## Issues
 
 ### TR-E1 — FX infrastructure: vendor three.js, renderer, low-res target, palette bridge, debug overlay
+
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-A4, TR-A5 | **Closes:** F-14, F-16
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Establish the lazy-loaded Tier 2+ WebGL2 foundation—vendored `three.js`, shared renderer, `--tr-px` low-res render-target pipeline, live CSS-to-linear-RGB palette bridge, scene orchestrator, and `?debug=fx` overlay—with strict cleanup and shader compile error reporting.
 
 **Context.** `../04-technical-architecture.md §2, §4.4–4.5, §5, §7, §9, §12` and `../03-art-direction.md §2.2, §4, §10`. GitHub Pages has no CI bundler, so `three.js` must be pinned locally as ES modules with no import map and loaded only after `load` + `requestIdleCallback` at `tier >= 2`. Keeping one renderer/canvas per page avoids context exhaustion on mobile Safari.
 
 **Do.**
+
 1. **Vendor pinned `three.js` ES module build (`assets/vendor/three/`)**:
    - In a temporary scratch directory under `tools/` (never committed), run `npm view three version` to confirm latest stable, then `npm pack three@<version>` and unpack the tarball.
    - Copy `package/build/three.module.min.js` → `assets/vendor/three/three.module.min.js`. If that version splits core exports (true for `three >= r171`, where `three.module.min.js` starts with `import * as THREE from "./three.core.min.js"`), also copy `package/build/three.core.min.js` → `assets/vendor/three/three.core.min.js`. Delete the temporary unpacked files/tarball in `tools/`.
@@ -51,9 +53,10 @@
    - **`destroy()`**: Cancel rAF, disconnect observers/listeners (`resize`, `visibilitychange`, `tr:settings`, context events), call `scene.dispose()` on all mounted scenes, `pipeline.dispose()`, `paletteBridge.dispose()`, `renderer.dispose()`, remove `<canvas>` + `.tr-fx-debug`, clear `data-fx-ready` / `is-hero-fx-ready` / `is-carousel-fx-ready`, un-hide `[data-fx-fallback]`.
 
 **Files (owns).** `assets/vendor/three/three.module.min.js`, `assets/vendor/three/three.core.min.js` (if split by pinned version), `assets/vendor/three/LICENSE`, `assets/vendor/three/VERSION.md`, `assets/js/fx/index.js`, `assets/js/fx/util/renderer.js`, `assets/js/fx/util/lowres-target.js`, `assets/js/fx/util/palette.js`, `assets/js/fx/util/textures.js`, `assets/css/fx.css` (create; register in `_data/assets.yml` `fx` layer).
-*Reads:* `assets/js/core/settings.js`, `assets/js/core/capabilities.js`, `assets/css/tokens.css`, `assets/css/themes/*.css`.
+_Reads:_ `assets/js/core/settings.js`, `assets/js/core/capabilities.js`, `assets/css/tokens.css`, `assets/css/themes/*.css`.
 
 **Acceptance.**
+
 - [ ] `assets/vendor/three/VERSION.md` records pinned `three` version, SHA-256 checksums, gzipped size, MIT licence copy at `assets/vendor/three/LICENSE`, and relative-import check (no import map in HTML).
 - [ ] `import('/assets/js/fx/index.js')` does NOT execute on `?fx=0` or `?fx=1` (Network tab shows zero `three` requests).
 - [ ] `?debug=fx` renders the debug overlay showing `--tr-px`-scaled internal resolution (e.g. `480×270` at `1920×1080`), `renderer.info` counts, and exposes `window.TR.fx`. Without `?debug=fx`/`?debug=1`, `window.TR` is undefined.
@@ -68,6 +71,7 @@
 **Handoff.** Exposes `mount()` (`../04-technical-architecture.md §4.4`), `createShaderMaterial`, `createLowResPipeline`, `createPaletteBridge`, and `loadPixelTexture` for `TR-E2..E9`. Flag `assets/vendor/three/*.js` allowlist request to `TR-I1` (`tools/check-assets.mjs`).
 
 **Handoff note — TR-E1 — 2026-12-12**
+
 - Vendored `three@0.187.0` (`assets/vendor/three/three.module.min.js` + `assets/vendor/three/three.core.js`, minified with `esbuild`, 195,008 B combined gzip <= 200 KB cap, plus `LICENSE` and `VERSION.md`), recorded in `assets/CREDITS.md`.
 - Implemented `assets/js/fx/util/{renderer,lowres-target,palette,textures}.js`, `assets/js/fx/index.js` (`mount` + `window.TR.fx` + `?debug=fx`), and shared `.tr-fx-canvas`/`.tr-fx-debug` styles in `assets/css/fx.css`.
 - Added unit tests in `tools/test-fx.mjs`.
@@ -75,17 +79,20 @@
 ---
 
 ### TR-E2 — Hero scene: sky, stars, perspective-grid shader
+
 - **Priority:** P0 | **Size:** L | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-E1, TR-F5 | **Closes:** F-08, F-14
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Render the "Night Arcade" hero backdrop—vertical sky gradient, horizon glow, stepped-twinkle starfield, and infinite perspective synthwave grid—on the shared `--tr-px` low-res target, reactive to scroll velocity, pointer parallax, and theme tokens.
 
 **Context.** `../03-art-direction.md §2.3, §7` and `../04-technical-architecture.md §7, §8.1`. Replaces the legacy beige room (`F-08`) with an ALU-only horizon grid and `Points` starfield matching the EmulationStation splash screens across `night`, `dmg`, and `day` themes.
 
 **Do.**
+
 1. **Create `assets/js/fx/shaders/grid.glsl.js`** exporting `{ name: 'grid', vert, frag }`:
    - Uniforms (`../04-technical-architecture.md §7`): `uTime` (`0`), `uSpeed` (`0.6`, scroll-linked), `uScrollOffset` (`0`, integrated in JS as `scrollOffset += uSpeed * dt` so velocity changes never reverse phase), `uLineColor` (`tokens.linear.grid`), `uGlowColor` (`tokens.linear.grid`), `uBgTop` (`tokens.linear.bgDeep`), `uBgHorizon` (`tokens.linear.skyHorizon`), `uHorizon` (`0.45` in GLSL bottom-up Y = 55% from top), `uResolution` (`vec2`), `uPointer` (`vec2`, `0..0`), `uGridScale` (`12.0`).
    - Pseudo-GLSL fragment algorithm (`#version 300 es`):
+
      ```glsl
      #version 300 es
      precision mediump float;
@@ -121,6 +128,7 @@
        fragColor = vec4(floorBase + uGlowColor * hGlow + uLineColor * line * fade, 1.0);
      }
      ```
+
 2. **Create `assets/js/fx/shaders/stars.glsl.js`** exporting `{ name: 'stars', vert, frag }`:
    - Uniforms: `uTime`, `uPointer` (`vec2`), `uColor` (`tokens.linear.text2`), `uAccent` (`tokens.linear.accent2`), `uCount` (`400` Tier 2, scaled by `particlesScale`).
    - Vertex attributes: `position` (`x ∈ [-1, 1]`, `y ∈ [-0.08, 1.0]` sky band above horizon, `z ∈ [0.2, 1.0]` parallax depth), `aSeed` (`[0, 1]`), `aSize` (`1.0` or `2.0` art px).
@@ -135,9 +143,10 @@
 4. **Wire into `assets/js/fx/index.js`** whenever `[data-fx-canvas="hero"]` exists in DOM.
 
 **Files (owns).** `assets/js/fx/scenes/hero.js`, `assets/js/fx/shaders/grid.glsl.js`, `assets/js/fx/shaders/stars.glsl.js`, `assets/js/fx/index.js` (modify).
-*Reads:* `../05-assets.md` (`E-01`–`E-03` hero fallback image layout), `_includes/home/hero.html`.
+_Reads:_ `../05-assets.md` (`E-01`–`E-03` hero fallback image layout), `_includes/home/hero.html`.
 
 **Acceptance.**
+
 - [ ] Hero displays sky gradient, 55% horizon glow, perspective scrolling grid, and 4 fps stepped-twinkle stars in `night`, `dmg` (strictly 4 greens), and `day` themes.
 - [ ] Scrolling down increases grid speed smoothly with zero backward jump; moving pointer on desktop shifts stars/grid by `±3` art px.
 - [ ] `?motion=reduced` freezes grid scroll, star twinkle, and parallax cleanly after initial draw.
@@ -151,19 +160,22 @@
 **Handoff.** Exposes `hero.js` scene layer hooks (`scene`, `camera`, `pointer`, `motion`) for `TR-E3` to add the mascot and steam sprites, and particle-count scaling hook for `TR-E7` / `TR-E9`.
 
 **Handoff note — TR-E2 — 2026-12-12**
+
 - Implemented `assets/js/fx/shaders/{grid,stars}.glsl.js` (GLSL3, theme uniform colors, stepped star twinkle, horizon glow, anti-aliased perspective grid) and `assets/js/fx/scenes/hero.js` (`create`).
 
 ---
 
 ### TR-E3 — Mascot billboard + steam particles
+
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-E2, TR-F2 | **Closes:** F-10, F-14
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Add the painted tamal mascot billboard and 6–10 rising steam sprites into the Hero WebGL scene with soft painterly filtering, warm rim lighting, stepped pixel bob, and scroll downscale.
 
 **Context.** `../03-art-direction.md §6, §7, §9.1` and `../04-technical-architecture.md §7, §8.1`. Preserving the soft painterly mascot inside the pixel grid (`F-10`, D-22) is the studio's signature visual contrast.
 
 **Do.**
+
 1. **Create `assets/js/fx/shaders/sprite.glsl.js`** exporting `{ name: 'sprite', vert, frag }`:
    - Uniforms (`../04-technical-architecture.md §7`): `uMap` (`sampler2D`), `uRim` (`vec3` linear = `tokens.linear.accent2`, `#D19574` warm husk in Night, `#9BBC0F` in DMG), `uTime` (`float`), `uRimStrength` (`float`, `0.35` on mascot, `0.0` on steam), `uOpacity` (`float`), `uTexelSize` (`vec2`).
    - Fragment (`#version 300 es`, `transparent: true`, `depthWrite: false`, `NormalBlending`): sample `vec4 tex = texture(uMap, vUv)` (hardware-decoded linear in WebGL2 from `SRGBColorSpace` texture), compute 4-tap alpha edge gradient (`abs(aR - aL) + abs(aU - aD)`) scaled by `uTexelSize`, add `uRim * edge * uRimStrength * tex.a`, output `vec4(col, tex.a * uOpacity)`.
@@ -179,9 +191,10 @@
 4. **Cleanup**: Ensure `mascotTexture.dispose()`, `steamTexture.dispose()`, and steam/mascot geometries + materials are disposed in `hero.dispose()`.
 
 **Files (owns).** `assets/js/fx/shaders/sprite.glsl.js`, `assets/js/fx/scenes/hero.js` (modify).
-*Reads:* `assets/img/brand/mascot-tamal-*.webp` (`TR-F2`), `_includes/home/hero.html`.
+_Reads:_ `assets/img/brand/mascot-tamal-*.webp` (`TR-F2`), `_includes/home/hero.html`.
 
 **Acceptance.**
+
 - [ ] Painted mascot renders crisp and smooth-edged (no blocky nearest-neighbour aliasing on the mascot texture itself) with a subtle warm rim highlight on `--tr-accent-2`.
 - [ ] Mascot bobs 2 art px (`≤ 2 Hz`), scales down 15% as hero scrolls out of view, and 6–10 steam puffs rise and recycle smoothly in 1 draw call.
 - [ ] `[data-fx-fallback]` remains visible until mascot texture loads **and** the first WebGL frame with mascot renders cleanly (or if mascot fetch fails, triggers `tr:fxfail` cleanly without blank hero).
@@ -195,22 +208,26 @@
 **Handoff.** Provides complete `hero.js` layer stack for `TR-E4` CRT post-process and `TR-E9` Tier 3 bloom rim target.
 
 **Handoff note — TR-E3 — 2026-12-12**
+
 - Added `LinearFilter` mascot billboard (`/assets/img/mascot-tamal.webp`, stepped 2 art-px bob, scroll downscale) and single-draw-call `InstancedBufferGeometry` 10-quad steam pool via `assets/js/fx/shaders/sprite.glsl.js`.
 
 ---
 
 ### TR-E4 — CRT post-process shader + strength control
+
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-E1, TR-A6 | **Closes:** F-08, F-11, F-14
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Implement the canvas-only CRT post-process shader (barrel distortion, chromatic aberration, scanlines, RGB aperture-grille mask, vignette, noise, and ≤ 2% flicker) wired live to the Options CRT strength slider (`0–100`).
 
 **Context.** `../01-audit.md` (`F-11`), `../03-art-direction.md §6, §7`, and `../04-technical-architecture.md §4.1–4.3, §7`. Legacy `style.css` forced `.scanlines` over text (`z-index: 999`); here CRT runs exclusively on the WebGL canvas and can be scaled smoothly to `0` (off).
 
 **Do.**
+
 1. **Create `assets/js/fx/shaders/crt.glsl.js`** exporting `{ name: 'crt', vert, frag }`:
    - Uniforms (`../04-technical-architecture.md §7`): `uMap` (`sampler2D` low-res RT), `uResolution` (`vec2` internal RT dims), `uTime` (`float`), `uCurve` (`0.03`), `uScan` (`0.25`), `uMask` (`0.15`), `uAberr` (`0.0015`), `uNoise` (`0.04`), `uVignette` (`0.35`), `uFlicker` (`0.02`), `uStrength` (`0.0..1.0`, from `settings.crt / 100`), `uReducedMotion` (`0.0` or `1.0`).
    - Pseudo-GLSL fragment algorithm (`#version 300 es`, **1 texture fetch per channel = 3 total**, no `discard`):
+
      ```glsl
      #version 300 es
      precision mediump float;
@@ -258,6 +275,7 @@
        fragColor = vec4(col, 1.0);
      }
      ```
+
 2. **Integrate into `assets/js/fx/util/lowres-target.js` and `assets/js/fx/index.js`**:
    - Construct the CRT `RawShaderMaterial` via `createShaderMaterial` and bind it via `pipeline.setPostMaterial(crtMat)` on Hero/Carousel scenes (never applied over DOM text).
    - Listen to `tr:settings`: update `uStrength = clamp((settings.crt ?? 60) / 100, 0, 1)` and `uReducedMotion = settings.motion === 'reduced' ? 1 : 0` (`04 §12 A-05`).
@@ -265,9 +283,10 @@
    - Dispose `crtMat` cleanly in `fx/index.js` `destroy()`.
 
 **Files (owns).** `assets/js/fx/shaders/crt.glsl.js`, `assets/js/fx/util/lowres-target.js` (modify), `assets/js/fx/index.js` (modify).
-*Reads:* `assets/js/core/settings.js` (`tr:settings`, `crt` 0..100 slider in `TR-A6`).
+_Reads:_ `assets/js/core/settings.js` (`tr:settings`, `crt` 0..100 slider in `TR-A6`).
 
 **Acceptance.**
+
 - [ ] CRT curvature, RGB aberration, scanlines, aperture mask, vignette, and subtle noise appear exclusively on the WebGL canvas; DOM copy (`h1`, body, buttons) stays razor-sharp with zero overlay on top.
 - [ ] Moving the Options CRT slider (`0` → `100`) updates `uStrength` live without re-mounting; at `0`, `crt.glsl.js` is bypassed cleanly.
 - [ ] Flicker stays `<= 2%` luminance at `< 3 Hz` (`1.5 Hz`) and is disabled completely (`uReducedMotion = 1`) under `motion=reduced`.
@@ -280,19 +299,22 @@
 **Handoff.** Exposes `pipeline.setPostMaterial` toggle for `TR-E7` governor CRT-off downgrade and `uBloomMap` composite hook for `TR-E9`.
 
 **Handoff note — TR-E4 — 2026-12-12**
+
 - Implemented `assets/js/fx/shaders/crt.glsl.js` (barrel curve capped at `0.06`, horizontal scanlines, RGB grille, vignette, grain, `<= 2%` flicker, `uBloomMap` stub) wired live to `settings.crt` / `tr:settings`.
 
 ---
 
 ### TR-E5 — 3D cartridge carousel scene (+ foil shader)
+
 - **Priority:** P1 | **Size:** L | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-E1, TR-C3, TR-F3 | **Closes:** F-14
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Mirror the accessible DOM Game Select carousel in 3D on the shared Hero/Carousel canvas using a zero-extra-request cover texture atlas, critically damped 60 Hz arc springs, and pointer-tilted holographic foil on featured cartridges.
 
 **Context.** `../02-ux-strategy-and-ia.md §4` and `../04-technical-architecture.md §4.3, §4.5, §5, §8.2`. The DOM `<ul>` remains the accessible source of truth; the 3D scene shares the single page WebGLRenderer/canvas to avoid extra WebGL contexts.
 
 **Do.**
+
 1. **Complete `buildCoverAtlas` in `assets/js/fx/util/textures.js`**:
    - Accept DOM `imgEls` collected from `[data-carousel] [data-game-card] img`.
    - Compute compact grid `(cols, rows)` and cell size `(cellW, cellH)` (default `320×288` matching 10:9 covers `C-04`, downscaled proportionally if `cols * cellW > 2048` or `rows * cellH > 2048` so atlas never exceeds `2048²`).
@@ -301,6 +323,7 @@
 2. **Create `assets/js/fx/shaders/foil.glsl.js`** exporting `{ name: 'foil', vert, frag }`:
    - Uniforms (`../04-technical-architecture.md §7`): `uTilt` (`vec2`), `uMap` (`sampler2D` cover atlas), `uUvRect` (`vec4(u0, v0, uw, vh)`), `uFoilColor` (`vec3` linear = `tokens.linear.accent2`), `uFeatured` (`float`, `0.0` or `1.0`), `uTime` (`float`).
    - Pseudo-GLSL fragment sketch (`#version 300 es`):
+
      ```glsl
      #version 300 es
      precision mediump float;
@@ -326,6 +349,7 @@
        fragColor = vec4(base + sheen * band * strength * uFeatured, 1.0);
      }
      ```
+
 3. **Create `assets/js/fx/scenes/carousel3d.js`**:
    - Export `create({ renderer, size, theme, data })` (`data.carouselEl` = `[data-carousel]`).
    - Read `[data-game-card]` children (`data-slug`, `data-console`, `data-accent`, `data-featured` / `[data-featured]` defaulting to `true` when omitted inside the `#games` featured strip, `[aria-current="true"]` or `.is-selected`).
@@ -336,9 +360,10 @@
    - **Dispose**: Dispose atlas `CanvasTexture`, `BoxGeometry`, `PlaneGeometry`, all materials, and remove `tr:select` / pointer listeners.
 
 **Files (owns).** `assets/js/fx/scenes/carousel3d.js`, `assets/js/fx/shaders/foil.glsl.js`, `assets/js/fx/util/textures.js` (modify), `assets/js/fx/index.js` (modify).
-*Reads:* `assets/js/ui/carousel.js` (`TR-C3`), `_includes/home/game-select.html`, `assets/img/covers/*`.
+_Reads:_ `assets/js/ui/carousel.js` (`TR-C3`), `_includes/home/game-select.html`, `assets/img/covers/*`.
 
 **Acceptance.**
+
 - [x] Hero and 3D carousel share **1 WebGL context and 1 `<canvas>`** (verified in `fx/index.js` DOM & `?debug=fx`).
 - [x] Cover atlas canvas stays `<= 2048×2048` and triggers **0 duplicate network requests** for cover images in Network tab.
 - [x] Pressing `←` / `→` in the DOM carousel emits `tr:select`, smoothly rotating/scaling the 3D cartridges with zero overshoot; featured cartridges shimmer with rainbow/accent foil on pointer tilt.
@@ -353,23 +378,27 @@
 **Handoff.** Confirm `carousel.select(i)` attachment point with L4 (`TR-C3`) and `data-featured` attribute on `[data-game-card]` (see Contract Gaps).
 
 **Handoff note — TR-E5 — 2026-12-13**
+
 - Implemented `assets/js/fx/shaders/foil.glsl.js`, `buildCoverAtlas` in `assets/js/fx/util/textures.js`, `assets/js/fx/scenes/carousel3d.js` (critically damped 60 Hz arc springs, console shell tints + 4-stop DMG quantization, tilt-driven holographic foil on featured cartridges), and shared-canvas viewport/scissor rendering + `is-carousel-fx-ready` + multi-scene `IntersectionObserver` in `assets/js/fx/index.js`.
 - Verified via `node tools/test-fx.mjs` (12/12 passing), `node tools/test-core.mjs` (16/16), Jekyll build + `check-links`/`check-assets`, and Playwright SwiftShader (`/?fx=2&debug=fx` across `night`/`dmg`/`day`: 1 shared `.tr-fx-canvas`, `Scene: hero+carousel`, `0` duplicate cover requests, `ArrowRight` + `pointermove` pixel change, `?motion=reduced` instant snap, `?fx=0` cleanup, 0 console/page errors).
 
 ---
 
 ### TR-E6 — Dithered palette background shader (sub-pages)
+
 - **Priority:** P1 | **Size:** M | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-E1 | **Closes:** F-14
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Render an animated 4×4 Bayer ordered-dither palette-mapped background at 1/4 CSS resolution behind Library, Game, Console, About, and 404 pages, synced live to theme tokens and scroll position.
 
 **Context.** `../03-art-direction.md §7` and `../04-technical-architecture.md §7, §8.3`. Gives sub-pages cohesive arcade texture without distracting from readable Atkinson Hyperlegible body text.
 
 **Do.**
+
 1. **Create `assets/js/fx/shaders/dither.glsl.js`** exporting `{ name: 'dither', vert, frag }`:
    - Uniforms (`../04-technical-architecture.md §7`): `uTime` (`float`), `uPalette[6]` (`vec3[6]` linear from `palette.js`), `uLevels` (`float`: `5.0` Night, `4.0` DMG, `4.0` Day), `uScroll` (`float`), `uResolution` (`vec2`).
    - Pseudo-GLSL fragment sketch (`#version 300 es`, ALU-only, zero texture reads, zero loops):
+
      ```glsl
      #version 300 es
      precision mediump float;
@@ -409,6 +438,7 @@
        fragColor = vec4(col, 1.0);
      }
      ```
+
 2. **Create `assets/js/fx/scenes/bg-dither.js`** and wire `[data-fx-canvas="bg"]` in `assets/js/fx/index.js`:
    - Forces `scale = 1` with `trPx = 4` (or `cssW / 4 × cssH / 4` per `../04-technical-architecture.md §8.3`) and skips CRT pass (or uses passthrough linear→sRGB copy) so sub-page backdrops stay crisp and ultra-cheap (1 draw call).
    - Passive `scroll` updates `uScroll = window.scrollY * 0.0005` (`0` in reduced motion).
@@ -416,9 +446,10 @@
    - `setTheme(tokens)` updates `uPalette` and `uLevels` in-place; `dispose()` cleans up quad, shader, and scroll listener.
 
 **Files (owns).** `assets/js/fx/scenes/bg-dither.js`, `assets/js/fx/shaders/dither.glsl.js`, `assets/js/fx/index.js` (modify).
-*Reads:* `../05-assets.md` (`E-04` static Bayer PNG fallback in `TR-F5`).
+_Reads:_ `../05-assets.md` (`E-04` static Bayer PNG fallback in `TR-F5`).
 
 **Acceptance.**
+
 - [x] Sub-pages (`/projects/`, `/projects/naia/`, `/about`, `/console/`) render the 4×4 Bayer ordered-dither pattern at `1/4` CSS resolution behind content.
 - [x] Switching themes (`night` → `dmg` → `day`) immediately remaps dither colours (4 Game Boy greens in `dmg`) with zero material rebuild.
 - [x] Switching tabs pauses rAF (`?debug=fx` frame count freezes); `?motion=reduced` draws a crisp static dithered frame with zero rAF loop.
@@ -431,20 +462,23 @@
 **Handoff.** Ready for sub-page templates (`TR-D2`, `TR-D3`, `TR-H3`, `TR-H4`) as soon as they include `[data-fx-canvas="bg"]`.
 
 **Handoff note — TR-E6 — 2026-12-13**
+
 - Implemented `assets/js/fx/shaders/dither.glsl.js` (ALU-only 4×4 Bayer ordered dither, zero hex literals) and `assets/js/fx/scenes/bg-dither.js`, added `.tr-fx-bg[data-fx-canvas="bg"]` in `_layouts/base.html` (non-home layouts) + `assets/css/fx.css`, and wired 1/4-resolution (`trPx = 4, scale = 1`) passthrough rendering + live theme/motion propagation in `assets/js/fx/index.js`.
 - Verified via `node tools/test-fx.mjs` (9/9 passing), `node tools/test-core.mjs` (16/16), Jekyll build + `check-links`/`check-assets`, and Playwright SwiftShader (`/projects/`, `/projects/naia/`, `/about`, `/console/` at `1280×800` & `360×740`: `Internal: 320x200 @ 4px`, `Calls: 1`, `Scene: bg`, `<= 4` quantized colors per theme including 4 DMG greens, live theme switch without reload, `document.hidden` + `?motion=reduced` pause, `?fx=0` cleanup, `/` unaffected with `Scene: hero`).
 
 ---
 
 ### TR-E7 — Performance governor, context-loss & fallback handoff
+
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-E1 | **Closes:** –
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Guarantee smooth frame pacing and resilient recovery by stepping down WebGL quality automatically when frame time EMA degrades, and cleanly handing off to Tier 1 on fatal GPU/shader/context errors.
 
 **Context.** `../04-technical-architecture.md §2.2, §6, §9` and `../08-qa-a11y-perf.md` (`FB-5`, `FB-7`, `FB-11`, `FB-12`). Prevents jank on weak GPUs and guarantees zero stuck/blank canvases if a browser reclaims or loses the WebGL context.
 
 **Do.**
+
 1. **Create `assets/js/fx/governor.js`**:
    - Define the 5 governor levels (`../04-technical-architecture.md §6`):
      - `4`: `{ level: 4, tier: 3, bloom: true, scale: 2, particlesScale: 1, crt: true }`
@@ -466,9 +500,10 @@
    - Debug helper in `?debug=fx`: expose `window.TR.fx.forceDowngrade()` and `window.TR.fx.loseContext()` (`WEBGL_lose_context`) for deterministic QA testing.
 
 **Files (owns).** `assets/js/fx/governor.js`, `assets/js/fx/index.js` (modify), `assets/js/fx/util/renderer.js` (modify).
-*Reads:* `assets/js/core/fx-loader.js`, `assets/js/ui/toast.js`, `../08-qa-a11y-perf.md`.
+_Reads:_ `assets/js/core/fx-loader.js`, `assets/js/ui/toast.js`, `../08-qa-a11y-perf.md`.
 
 **Acceptance.**
+
 - [ ] Under sustained slow frames (`> 22 ms` EMA for 3× 5 s windows), governor steps down `4 → 3 → 2 → 1 → 0`, persists level in `sessionStorage`, and switches cleanly to Tier 1 at `level 0` with toast shown.
 - [ ] Explicit `?fx=2` or Options tier override prevents automatic downgrade (`isOverridden === true`), while still catching `webglcontextlost`.
 - [ ] Triggering `WEBGL_lose_context.loseContext()` restores `[data-fx-fallback]` within 1 frame, sets `data-fx="1"`, fires `tr:fxfail { reason: 'contextlost' }`, and leaves zero uncaught errors.
@@ -482,19 +517,22 @@
 **Handoff.** Confirm `fx-loader.js` (`L2`) listens to `tr:fxfail` to invoke Tier 1 `fallback2d.js` and exposes retry on Options.
 
 **Handoff note — TR-E7 — 2026-12-12**
+
 - Implemented `assets/js/fx/governor.js` (1s warm-up, 60-frame EMA, 5s evaluation windows, 3 slow windows step-down, `sessionStorage tr.fx.governorLevel`, manual override lock) and wired `webglcontextlost`/`restored`, `pagehide`/`pageshow`, and `tr:fxfail` Tier 1 handoff in `assets/js/fx/index.js`.
 
 ---
 
 ### TR-E8 — Channel-change transition overlay
+
 - **Priority:** P2 | **Size:** S | **Wave:** 3 | **Lane:** L5 | **Depends:** TR-E1, TR-B4 | **Closes:** F-14
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Add an optional ≤ 250 ms TV channel-change static burst transition between internal pages on browsers without native View Transitions API support.
 
 **Context.** `../03-art-direction.md §6, §7` and `../04-technical-architecture.md §4.3, §7, §8.4`. Enhances navigation feel without blocking fast links or duplicating CSS `@view-transition`.
 
 **Do.**
+
 1. **Create `assets/js/fx/shaders/static.glsl.js`** exporting `{ name: 'static', vert, frag }`:
    - Uniforms (`../04-technical-architecture.md §7`): `uProgress` (`0→1`), `uTime` (`float`), `uResolution` (`vec2`), `uColor` (`tokens.linear.text`), `uAccent` (`tokens.linear.accent`).
    - Fragment (`#version 300 es`): computes crisp TV snow (`hash`), horizontal scan tear (`sin(uv.y * 90.0 + uTime * 30.0) * 0.08 * sin(uProgress * 3.14159)`), and brief center-line CRT flash (`exp(-abs(uv.y - 0.5) * 14.0) * sin(uProgress * 3.14159)`), outputting linear → sRGB with `alpha = sin(uProgress * 3.14159) * 0.92` (`<= 250 ms` total duration).
@@ -506,9 +544,10 @@
      - Disabled completely in `motion === 'reduced'` or Tier ≤ 1.
 
 **Files (owns).** `assets/js/fx/scenes/transition.js`, `assets/js/fx/shaders/static.glsl.js`, `assets/js/fx/index.js` (modify).
-*Reads:* `assets/css/pages/transitions` / `TR-B4`, `../04-technical-architecture.md §4.3, §8.4`.
+_Reads:_ `assets/css/pages/transitions` / `TR-B4`, `../04-technical-architecture.md §4.3, §8.4`.
 
 **Acceptance.**
+
 - [ ] On browsers supporting `@view-transition`, `transition.js` stays inactive (no double animation with `TR-B4`).
 - [ ] Without `@view-transition` at Tier 2 + full motion, internal navigation plays 120 ms static-in → page load → 120 ms static-out (total `<= 250 ms` active overlay).
 - [ ] Failsafe navigates within 180 ms even if WebGL pauses; `?motion=reduced` skips transition instantaneously.
@@ -523,14 +562,16 @@
 ---
 
 ### TR-E9 — Tier 3: bloom + higher render scale
+
 - **Priority:** P2 | **Size:** S | **Wave:** 3 | **Lane:** L5 | **Depends:** TR-E2, TR-E7 | **Closes:** –
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Enable Tier 3 visual polish—2× internal render resolution (`--tr-px / 2`), denser hero particles, and a two-pass separable bloom highlight on the mascot rim, horizon glow, and featured foil—automatically gated by capability detection and `governor.js`.
 
 **Context.** `../03-art-direction.md §7` and `../04-technical-architecture.md §2, §5, §6, §7`. Bloom and higher render density are reserved strictly for Tier 3 so mobile/low-end devices never pay extra render-target bandwidth.
 
 **Do.**
+
 1. **Create `assets/js/fx/shaders/bloom.glsl.js`** exporting threshold + separable 5-tap blur shader specs `{ threshold: { name: 'bloom-threshold', vert, frag }, blur: { name: 'bloom-blur', vert, frag } }`:
    - Uniforms (`../04-technical-architecture.md §7`): `uMap` (`sampler2D`), `uTexelSize` (`vec2`), `uThreshold` (`0.72`), `uIntensity` (`0.45`), `uDirection` (`vec2`: `[1,0]` or `[0,1]`).
    - Threshold shader extracts RGB above `uThreshold` with soft knee (`smoothstep`) and downsamples 2× cleanly; blur shader runs fixed unrolled 5-tap Gaussian weights (`[0.227, 0.1946, 0.1216, 0.054, 0.016]` — zero dynamic loops!).
@@ -543,9 +584,10 @@
    - When governor steps down `4 → 3` (`bloom: false, scale: 1`), immediately dispose/bypass `bloomRT_A/B`, zero `uBloomIntensity`, and revert RT scale.
 
 **Files (owns).** `assets/js/fx/shaders/bloom.glsl.js`, `assets/js/fx/util/lowres-target.js` (modify), `assets/js/fx/shaders/crt.glsl.js` (modify), `assets/js/fx/scenes/hero.js` (modify), `assets/js/fx/index.js` (modify).
-*Reads:* `assets/js/fx/governor.js`.
+_Reads:_ `assets/js/fx/governor.js`.
 
 **Acceptance.**
+
 - [ ] `?fx=3&debug=fx` displays `scale=2` internal resolution (`960×540` at `1920×1080`, `--tr-px: 4`), `600` stars, `10` steam sprites, and visible warm glow bloom around mascot rim & horizon.
 - [ ] Dropping to `?fx=2` or governor Level 3 disposes `bloomRT_A/B` (`renderer.info.memory.textures` drops accordingly) with zero leaks.
 - [ ] Total hero frame draw calls stay `<= 30` and textures `<= 12` (`../08-qa-a11y-perf.md §4`).
@@ -560,14 +602,16 @@
 ---
 
 ### TR-E10 — Tree-shaken FX bundle build (local esbuild, committed output)
+
 - **Priority:** P2 | **Size:** S | **Wave:** 3 | **Lane:** L5 | **Depends:** TR-E1, TR-E2, TR-E3, TR-E4, TR-E5, TR-E6, TR-E7 | **Closes:** –
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** todo <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Produce a committed, tree-shaken ES module FX bundle via a local `esbuild` script so Tier 2+ downloads stay well below the ≤ 120 KB gzipped target without adding a CI build step.
 
 **Context.** `../04-technical-architecture.md §5, §9` and `../10-decisions.md` (`D-13`, `D-19`). Aligned with `../04-technical-architecture.md §5` (synced in M0): `TR-E10` is the authoritative build outputting `assets/js/fx/fx.bundle.js`.
 
 **Do.**
+
 1. **Add dev-only `esbuild` script (`tools/build-fx.mjs`)**:
    - Ensure `esbuild` is installed as a devDependency in `tools/package.json` (excluded from Jekyll build via `_config.yml`).
    - Configure `esbuild.build({ entryPoints: ['assets/js/fx/index.js'], outfile: 'assets/js/fx/fx.bundle.js', bundle: true, format: 'esm', minify: true, treeShaking: true, sourcemap: false, target: ['es2022'], metafile: true, logLevel: 'info' })`.
@@ -579,9 +623,10 @@
    - Handoff to L8 (`tools/check-assets.mjs`): allowlist `assets/js/fx/fx.bundle.js` if raw size approaches 250 KB (gzipped must pass `< 120 KB`).
 
 **Files (owns).** `tools/build-fx.mjs`, `assets/js/fx/fx.bundle.js` (committed output), `tools/package.json` (add `"build:fx"` script if owned/shared with L1/L8).
-*Reads:* `assets/js/fx/index.js` and all `scenes/*`, `shaders/*`, `util/*`, `assets/vendor/three/*`.
+_Reads:_ `assets/js/fx/index.js` and all `scenes/*`, `shaders/*`, `util/*`, `assets/vendor/three/*`.
 
 **Acceptance.**
+
 - [ ] `node tools/build-fx.mjs` succeeds cleanly with exit code `0`, zero unresolved imports, and **gzipped bundle size `<= 120 KB`** (`122,880` bytes).
 - [ ] Forcing the threshold below actual size in a dry check causes `tools/build-fx.mjs` to exit non-zero (size gate verified).
 - [ ] Importing `assets/js/fx/fx.bundle.js` in a headless browser renders identical Hero, CRT, Carousel, and Dither scenes as unbundled `assets/js/fx/index.js`.
@@ -596,14 +641,16 @@
 ---
 
 ### TR-E11 — Tier 1 fallback: canvas-2D starfield + CSS steam/CRT overlay
+
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L5 | **Depends:** TR-A4, TR-A5, TR-F5 | **Closes:** F-08, F-11, F-14
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Deliver the zero-WebGL Tier 1 experience—a lightweight 4 fps pixel-snapped Canvas-2D starfield, CSS `steps()` steam sprite, and user-controllable behind-text CSS CRT vignette/scanlines—that pauses when hidden and simplifies cleanly under reduced motion.
 
 **Context.** `../03-art-direction.md §7, §10`, `../04-technical-architecture.md §2, §4.5`, and `../08-qa-a11y-perf.md` (`FB-2`, `FB-3`, `FB-12`). Note: `../06-backlog.md` table correctly specifies `Depends: A4, A5, F5` (ignore the stale `E1 → E11` edge in the mermaid graph—Tier 1 must never depend on `three.js`!).
 
 **Do.**
+
 1. **Create `assets/js/fx/fallback2d.js` (strictly ZERO imports from `three` or WebGL scenes)**:
    - Export `export function mountTier1({ root = document, settings } = {})` returning `{ destroy(), setTheme(), setMotion(motion), setCrt(val), resize() }`. Idempotent if called twice (never appends duplicate `<canvas>`).
    - **Canvas-2D Starfield**:
@@ -619,14 +666,15 @@
    - Scale opacity via `--tr-crt-strength`: `opacity: calc(var(--tr-crt-strength, 0.5) * 0.45);`. Set `display: none` whenever `html[data-crt="0"]`, `html[data-fx="0"]`, `@media print`, or `@media (forced-colors: active)`, and suppress on WebGL-rendered pages once `html[data-fx-ready="true"]` is active (avoiding double-CRT on Hero Tier 2).
 
 **Files (owns).** `assets/js/fx/fallback2d.js`, `assets/css/fx.css` (modify).
-*Reads:* `assets/js/core/settings.js`, `assets/js/core/fx-loader.js`, `assets/css/tokens.css`, `_includes/home/hero.html`.
+_Reads:_ `assets/js/core/settings.js`, `assets/js/core/fx-loader.js`, `assets/css/tokens.css`, `_includes/home/hero.html`.
 
 **Acceptance.**
+
 - [x] At `?fx=1` or under `--disable-webgl`, Network tab makes **0 requests** to `assets/vendor/three/*` or WebGL scenes (`FB-2`).
 - [x] Canvas-2D starfield renders `--tr-px`-snapped stars in theme colours, updates at ~4 fps (`250 ms` steps), and pauses completely when tab is hidden or hero scrolls off-screen (`FB-12`).
 - [x] CSS steam animates smoothly with `steps(4, end)` in Tier 1 full motion and stops/hides in `motion=reduced` (`FB-3`).
 - [x] `.tr-crt-overlay` sits strictly behind all content (`z-index < --tr-z-content`), scales smoothly with `data-crt` `0..100`, and hides cleanly at `data-crt="0"`, `data-fx="0"`, print (`FB-9`), and `forced-colors` (`FB-10`).
-- [ ] **Test recipe (manual + Playwright):** Run Playwright Chromium with `--disable-webgl` (and separately `/?fx=1`): assert zero `three` network requests, zero console errors, `.tr-fx-stars2d` has non-transparent star pixels in upper 55%, computed `z-index` of `.tr-crt-overlay` `<` computed `z-index` of `main`, setting `data-crt="0"` sets `display: none` on `.tr-crt-overlay`, and `?fx=1&motion=reduced` executes zero star-redraw ticks over 1 s. *(Pending `TR-C2`/`TR-C8` hero `[data-fx-canvas="hero"]` wiring + Wave 3 Playwright run.)*
+- [ ] **Test recipe (manual + Playwright):** Run Playwright Chromium with `--disable-webgl` (and separately `/?fx=1`): assert zero `three` network requests, zero console errors, `.tr-fx-stars2d` has non-transparent star pixels in upper 55%, computed `z-index` of `.tr-crt-overlay` `<` computed `z-index` of `main`, setting `data-crt="0"` sets `display: none` on `.tr-crt-overlay`, and `?fx=1&motion=reduced` executes zero star-redraw ticks over 1 s. _(Pending `TR-C2`/`TR-C8` hero `[data-fx-canvas="hero"]` wiring + Wave 3 Playwright run.)_
 
 **Fallback / a11y notes.** Tier 0 (`data-fx="0"` / no JS) hides `.tr-fx-stars2d`, `.tr-steam`, and `.tr-crt-overlay`, showing static Hero `E-01` cleanly. Closes `F-11` and `F-14`.
 
@@ -635,6 +683,7 @@
 **Handoff.** Ready for L2 (`core/fx-loader.js`) to invoke `mountTier1` on `tier === 1` and on `tr:fxfail`, and for L4 (`TR-C2`) to ensure Hero `[data-fx-fallback]` / background layering lets `.tr-fx-stars2d` remain visible behind the mascot in Tier 1.
 
 **Handoff note — TR-E11 — Wave 2 M5 + M9 Integration — 2026-12-11**
+
 - Delivered `assets/js/fx/fallback2d.js` (`mountTier1`), `assets/css/fx.css` (registered in `_data/assets.yml` `[slot: fx]`), and wired dynamic Tier 1 + `tr:fxfail` fallback in `assets/js/core/fx-loader.js` (`04 §12 A-01`).
 - Verified via `node tools/test-core.mjs` (test #14 asserts `tier === 0` returns `null`, `tier === 1` mounts `.tr-crt-overlay` & `--tr-crt-strength`, and `tier >= 2` failure fires `tr:fxfail`, sets `data-fx="1"`, and mounts Tier 1).
 - Marked `review` awaiting `[data-fx-canvas="hero"]` (`TR-C2`/`TR-C8`) and Playwright Chromium `--disable-webgl` verification in Wave 3 `TR-I2`. Note: `TR-E1` (`three.js` vendoring) remains deferred (`todo`) due to offline npm registry constraints in the sandbox.

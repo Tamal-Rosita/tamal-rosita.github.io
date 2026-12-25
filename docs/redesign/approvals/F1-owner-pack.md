@@ -12,6 +12,7 @@
 ## 2. Verified Night, DMG & Day Sub-Tokens (`SPEC.md §4.3`)
 
 ### Night (`tools/palettes/night.png` `14×1` + `extended-night.png` `16×1`)
+
 - Base 14 colors: `#150E28`, `#1C0D2F`, `#27183A`, `#402563`, `#7B3FBF`, `#FEFEFC`, `#B8A9E0`, `#A89BC4`, `#E78889`, `#BF6C6A`, `#D19574`, `#AEB4E8`, `#E2E6F3`, `#8BAC0F`.
 - Extended +2 stops (`extended-night.png`): `#F4B1B1` (`--tr-accent-hi` / `--tr-bevel-hi`), `#2A1245` (`--tr-sky-horizon`).
 - Non-text / decorative classifications:
@@ -20,11 +21,13 @@
   - `--tr-coral-600` (`#BF6C6A`, `4.85:1` with `#1C0D2F`): button-fill / pressed bevel only.
 
 ### DMG (`tools/palettes/dmg.png` `4×1`)
+
 - Strictly 4 colors: `#0F380F`, `#306230`, `#8BAC0F`, `#9BBC0F`.
 - `--tr-surface` is pinned to **`#0F380F`** so body text `#9BBC0F` (`6.02:1`) and secondary/border `#8BAC0F` (`5.03:1`) pass WCAG AA `>= 4.5:1`.
 - `#306230` (vs `#9BBC0F` = `3.29:1`) is restricted to decorative fills, grid lines, and large/button-fill-only surfaces.
 
 ### Day (`tools/palettes/day.png` `9×1` + Semantic Overrides)
+
 - Core & verified sub-tokens in `day.png`:
   - `--tr-bg`: `#F6EEE3`
   - `--tr-surface`: `#EADFD0`

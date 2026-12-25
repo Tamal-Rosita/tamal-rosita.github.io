@@ -25,6 +25,18 @@
   logo: /assets/img/collabs/david-astronomo.webp
   accent: "#AEB4E8"
 
+- name: Gary Roberts
+  initials: "GR"
+  role:
+    en: "3D Environment Artist & Stylized Generalist"
+    es: "Artista de Entornos 3D y Generalista Estilizado"
+  bio:
+    en: "Stylized 3D environments and worlds for games. Credits include Orcs Must Die! Deathtrap, Mythforce, and Soundfall."
+    es: "Entornos y mundos 3D estilizados para videojuegos. Créditos en Orcs Must Die! Deathtrap, Mythforce y Soundfall."
+  url: https://www.artstation.com/garmn
+  logo: /assets/img/collabs/gary-roberts.webp
+  accent: "#7CC4BF"
+
 - name: Koko Chanel
   initials: "KC"
   role:
@@ -48,15 +60,3 @@
   url: https://tramario.com/
   logo: /assets/img/collabs/tramario.webp
   accent: "#E2E6F3"
-
-- name: Gary Roberts
-  initials: "GR"
-  role:
-    en: "3D Environment Artist & Stylized Generalist"
-    es: "Artista de Entornos 3D y Generalista Estilizado"
-  bio:
-    en: "Stylized 3D environments and worlds for games. Credits include Orcs Must Die! Deathtrap, Mythforce, and Soundfall."
-    es: "Entornos y mundos 3D estilizados para videojuegos. Créditos en Orcs Must Die! Deathtrap, Mythforce y Soundfall."
-  url: https://www.artstation.com/garmn
-  logo: /assets/img/collabs/gary-roberts.webp
-  accent: "#7CC4BF"

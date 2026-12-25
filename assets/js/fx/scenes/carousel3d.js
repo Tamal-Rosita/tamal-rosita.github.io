@@ -3,11 +3,11 @@
  * and holographic foil labels (TR-E5).
  */
 
-import * as THREE from '../../../vendor/three/three.module.min.js';
-import { createShaderMaterial, precompileScene } from '../util/renderer.js';
-import { buildCoverAtlas } from '../util/textures.js';
-import { cssColorToLinearVec3 } from '../util/palette.js';
-import foilShader from '../shaders/foil.glsl.js';
+import * as THREE from "../../../vendor/three/three.module.min.js";
+import { createShaderMaterial, precompileScene } from "../util/renderer.js";
+import { buildCoverAtlas } from "../util/textures.js";
+import { cssColorToLinearVec3 } from "../util/palette.js";
+import foilShader from "../shaders/foil.glsl.js";
 
 const FIXED_DT = 1 / 60;
 const MAX_SUBSTEPS = 4;
@@ -16,31 +16,31 @@ const SPRING_ZETA = 1.0;
 
 // Shell base colors mapped from assets/img/cartridges/shells-sheet.json
 const CONSOLE_SHELL_HEX = {
-  gameboy: '#B8A9E0',
-  arcade: '#7B3FBF',
-  n64: '#AEB4E8',
-  pc: '#E2E6F3',
-  vr: '#F4B1B1',
-  generic: '#402563'
+  gameboy: "#B8A9E0",
+  arcade: "#7B3FBF",
+  n64: "#AEB4E8",
+  pc: "#E2E6F3",
+  vr: "#F4B1B1",
+  generic: "#402563",
 };
 
 // Strictly quantized 4-color DMG palette for Game Boy mode
 const DMG_SHELL_HEX = {
-  gameboy: '#306230',
-  arcade: '#0F380F',
-  n64: '#306230',
-  pc: '#8BAC0F',
-  vr: '#0F380F',
-  generic: '#306230'
+  gameboy: "#306230",
+  arcade: "#0F380F",
+  n64: "#306230",
+  pc: "#8BAC0F",
+  vr: "#0F380F",
+  generic: "#306230",
 };
 
 const DAY_SHELL_HEX = {
-  gameboy: '#C8C4BC',
-  arcade: '#8D5CA8',
-  n64: '#495287',
-  pc: '#EADFD0',
-  vr: '#9A3F58',
-  generic: '#8C7760'
+  gameboy: "#C8C4BC",
+  arcade: "#8D5CA8",
+  n64: "#495287",
+  pc: "#EADFD0",
+  vr: "#9A3F58",
+  generic: "#8C7760",
 };
 
 function clamp(v, min, max) {
@@ -48,23 +48,31 @@ function clamp(v, min, max) {
 }
 
 function readAttr(el, dataKey, attrName) {
-  if (!el) return '';
-  if (el.dataset && dataKey in el.dataset && el.dataset[dataKey] !== undefined) {
+  if (!el) return "";
+  if (
+    el.dataset &&
+    dataKey in el.dataset &&
+    el.dataset[dataKey] !== undefined
+  ) {
     return String(el.dataset[dataKey]);
   }
-  return el.getAttribute?.(attrName) || '';
+  return el.getAttribute?.(attrName) || "";
 }
 
 function resolveInitialIndex(carouselEl, cardEls) {
   const fromCtrl = carouselEl?._trCarousel?.getState?.()?.index;
-  if (Number.isInteger(fromCtrl) && fromCtrl >= 0 && fromCtrl < cardEls.length) {
+  if (
+    Number.isInteger(fromCtrl) &&
+    fromCtrl >= 0 &&
+    fromCtrl < cardEls.length
+  ) {
     return fromCtrl;
   }
   const domIdx = cardEls.findIndex((card) => {
-    const item = card.closest?.('.tr-carousel__item');
+    const item = card.closest?.(".tr-carousel__item");
     return (
-      card.classList?.contains?.('is-selected') ||
-      item?.classList?.contains?.('is-selected') ||
+      card.classList?.contains?.("is-selected") ||
+      item?.classList?.contains?.("is-selected") ||
       Boolean(card.querySelector?.('[aria-current="true"]'))
     );
   });
@@ -81,7 +89,7 @@ function computeTarget(index, selected) {
     y: 0,
     z: -Math.abs(d) * 0.45,
     scale: 1.0,
-    rotY: clamp(-d * 0.436, -0.436, 0.436)
+    rotY: clamp(-d * 0.436, -0.436, 0.436),
   };
 }
 
@@ -96,10 +104,15 @@ function stepSpringAxis(axis, target, dt) {
 export function create({ renderer, size, theme, data = {} } = {}) {
   const carouselEl = data?.carouselEl || null;
   const stageEl = data?.stageEl || carouselEl || null;
-  const cardEls = Array.from(carouselEl?.querySelectorAll?.('[data-game-card]') || []);
+  const cardEls = Array.from(
+    carouselEl?.querySelectorAll?.("[data-game-card]") || [],
+  );
 
   const scene = new THREE.Scene();
-  const aspect = Math.max(0.25, (size?.width || 480) / Math.max(1, size?.height || 270));
+  const aspect = Math.max(
+    0.25,
+    (size?.width || 480) / Math.max(1, size?.height || 270),
+  );
   const camera = new THREE.PerspectiveCamera(38, aspect, 0.1, 40);
   camera.position.set(0, 0.1, 4.2);
   camera.lookAt(0, 0, 0);
@@ -109,7 +122,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
   dirLight.position.set(2.2, 3.0, 4.5);
   scene.add(ambientLight, dirLight);
 
-  let motion = data?.motion === 'reduced' ? 'reduced' : 'full';
+  let motion = data?.motion === "reduced" ? "reduced" : "full";
   let disposed = false;
   let targetIdx = resolveInitialIndex(carouselEl, cardEls);
   let hoveredIdx = targetIdx;
@@ -125,7 +138,10 @@ export function create({ renderer, size, theme, data = {} } = {}) {
   const tmpColorVec = new THREE.Vector3();
 
   const imgEls = cardEls.map(
-    (card) => card.querySelector?.('.tr-cart__img') || card.querySelector?.('img') || null
+    (card) =>
+      card.querySelector?.(".tr-cart__img") ||
+      card.querySelector?.("img") ||
+      null,
   );
   const atlas = buildCoverAtlas(imgEls);
 
@@ -134,15 +150,16 @@ export function create({ renderer, size, theme, data = {} } = {}) {
 
   const hitTargets = [];
   const cards = cardEls.map((cardEl, index) => {
-    const consoleType = readAttr(cardEl, 'console', 'data-console') || 'generic';
-    const featuredAttr = readAttr(cardEl, 'featured', 'data-featured');
-    const featured = featuredAttr === '' ? true : featuredAttr === 'true';
+    const consoleType =
+      readAttr(cardEl, "console", "data-console") || "generic";
+    const featuredAttr = readAttr(cardEl, "featured", "data-featured");
+    const featured = featuredAttr === "" ? true : featuredAttr === "true";
     const rect = atlas.rects[index] || { u0: 0, v0: 0, uw: 1, vh: 1 };
 
     const shellMat = new THREE.MeshLambertMaterial({
       color: 0x402563,
       depthTest: true,
-      depthWrite: true
+      depthWrite: true,
     });
 
     const labelUniforms = {
@@ -150,8 +167,8 @@ export function create({ renderer, size, theme, data = {} } = {}) {
       uUvRect: { value: new THREE.Vector4(rect.u0, rect.v0, rect.uw, rect.vh) },
       uTilt: { value: new THREE.Vector2(0, 0) },
       uFoilColor: { value: foilColor },
-      uFeatured: { value: motion === 'reduced' || !featured ? 0.0 : 1.0 },
-      uTime: { value: 0 }
+      uFeatured: { value: motion === "reduced" || !featured ? 0.0 : 1.0 },
+      uTime: { value: 0 },
     };
 
     const labelMat = createShaderMaterial({
@@ -161,7 +178,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
       uniforms: labelUniforms,
       transparent: false,
       depthTest: true,
-      depthWrite: true
+      depthWrite: true,
     });
 
     const group = new THREE.Group();
@@ -184,7 +201,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
       y: { val: initTarget.y, vel: 0 },
       z: { val: initTarget.z, vel: 0 },
       scale: { val: initTarget.scale, vel: 0 },
-      rotY: { val: initTarget.rotY, vel: 0 }
+      rotY: { val: initTarget.rotY, vel: 0 },
     };
 
     return {
@@ -196,7 +213,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
       shellMat,
       labelMat,
       labelUniforms,
-      springs
+      springs,
     };
   });
 
@@ -242,9 +259,13 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     if (tokens.linear?.accent2) {
       foilColor.copy(tokens.linear.accent2);
     }
-    const mode = tokens.theme || 'night';
+    const mode = tokens.theme || "night";
     const paletteMap =
-      mode === 'dmg' ? DMG_SHELL_HEX : mode === 'day' ? DAY_SHELL_HEX : CONSOLE_SHELL_HEX;
+      mode === "dmg"
+        ? DMG_SHELL_HEX
+        : mode === "day"
+          ? DAY_SHELL_HEX
+          : CONSOLE_SHELL_HEX;
 
     for (const card of cards) {
       const hex = paletteMap[card.consoleType] || paletteMap.generic;
@@ -254,10 +275,11 @@ export function create({ renderer, size, theme, data = {} } = {}) {
   }
 
   function syncFoilState(t) {
-    const isReduced = motion === 'reduced';
+    const isReduced = motion === "reduced";
     for (const card of cards) {
       card.labelUniforms.uTime.value = isReduced ? 0 : t;
-      card.labelUniforms.uFeatured.value = !isReduced && card.featured ? 1.0 : 0.0;
+      card.labelUniforms.uFeatured.value =
+        !isReduced && card.featured ? 1.0 : 0.0;
       if (isReduced) {
         card.labelUniforms.uTilt.value.set(0, 0);
       } else if (card.index === hoveredIdx || card.index === targetIdx) {
@@ -280,15 +302,16 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     if (disposed || cards.length === 0) return;
     const idx = event?.detail?.index;
     if (!Number.isFinite(idx)) return;
-    targetIdx = ((Math.trunc(idx) % cards.length) + cards.length) % cards.length;
+    targetIdx =
+      ((Math.trunc(idx) % cards.length) + cards.length) % cards.length;
     hoveredIdx = targetIdx;
-    if (motion === 'reduced') {
+    if (motion === "reduced") {
       snapSprings();
     }
   };
 
   const onPointerMove = (event) => {
-    if (disposed || motion === 'reduced') return;
+    if (disposed || motion === "reduced") return;
     const host = stageEl || carouselEl;
     const rect = host?.getBoundingClientRect?.();
     if (!rect || rect.width <= 0 || rect.height <= 0) return;
@@ -297,9 +320,11 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     const ny = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
     tiltTarget.set(clamp(nx, -1, 1), clamp(ny, -1, 1));
 
-    const itemEl = event.target?.closest?.('.tr-carousel__item');
+    const itemEl = event.target?.closest?.(".tr-carousel__item");
     if (itemEl) {
-      const idx = cards.findIndex((c) => c.cardEl.closest?.('.tr-carousel__item') === itemEl);
+      const idx = cards.findIndex(
+        (c) => c.cardEl.closest?.(".tr-carousel__item") === itemEl,
+      );
       if (idx >= 0) hoveredIdx = idx;
     } else {
       hoveredIdx = targetIdx;
@@ -314,7 +339,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
   const onClick = (event) => {
     if (disposed || event.defaultPrevented) return;
     // carousel.js already handles clicks inside .tr-carousel__item
-    if (event.target?.closest?.('.tr-carousel__item')) return;
+    if (event.target?.closest?.(".tr-carousel__item")) return;
     const host = stageEl || carouselEl;
     const rect = host?.getBoundingClientRect?.();
     if (!rect || rect.width <= 0 || rect.height <= 0) return;
@@ -326,18 +351,25 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     if (hits.length > 0) {
       const hitIdx = hits[0].object?.userData?.cardIndex;
       if (Number.isInteger(hitIdx) && hitIdx >= 0 && hitIdx < cards.length) {
-        carouselEl?._trCarousel?.select?.(hitIdx, 'pointer');
+        carouselEl?._trCarousel?.select?.(hitIdx, "pointer");
       }
     }
   };
 
-  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
-    document.addEventListener('tr:select', onSelect);
+  if (
+    typeof document !== "undefined" &&
+    typeof document.addEventListener === "function"
+  ) {
+    document.addEventListener("tr:select", onSelect);
   }
-  if (carouselEl && typeof carouselEl.addEventListener === 'function') {
-    carouselEl.addEventListener('pointermove', onPointerMove, { passive: true });
-    carouselEl.addEventListener('pointerleave', onPointerLeave, { passive: true });
-    carouselEl.addEventListener('click', onClick);
+  if (carouselEl && typeof carouselEl.addEventListener === "function") {
+    carouselEl.addEventListener("pointermove", onPointerMove, {
+      passive: true,
+    });
+    carouselEl.addEventListener("pointerleave", onPointerLeave, {
+      passive: true,
+    });
+    carouselEl.addEventListener("click", onClick);
   }
 
   return {
@@ -348,7 +380,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     update(t = 0, dt = 0) {
       if (disposed) return;
 
-      if (motion === 'reduced') {
+      if (motion === "reduced") {
         accumulator = 0;
         tiltTarget.set(0, 0);
         tiltSmooth.set(0, 0);
@@ -409,8 +441,8 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     },
 
     setMotion(nextMotion) {
-      motion = nextMotion === 'reduced' ? 'reduced' : 'full';
-      if (motion === 'reduced') {
+      motion = nextMotion === "reduced" ? "reduced" : "full";
+      if (motion === "reduced") {
         accumulator = 0;
         tiltTarget.set(0, 0);
         tiltSmooth.set(0, 0);
@@ -422,13 +454,16 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     dispose() {
       if (disposed) return;
       disposed = true;
-      if (typeof document !== 'undefined' && typeof document.removeEventListener === 'function') {
-        document.removeEventListener('tr:select', onSelect);
+      if (
+        typeof document !== "undefined" &&
+        typeof document.removeEventListener === "function"
+      ) {
+        document.removeEventListener("tr:select", onSelect);
       }
-      if (carouselEl && typeof carouselEl.removeEventListener === 'function') {
-        carouselEl.removeEventListener('pointermove', onPointerMove);
-        carouselEl.removeEventListener('pointerleave', onPointerLeave);
-        carouselEl.removeEventListener('click', onClick);
+      if (carouselEl && typeof carouselEl.removeEventListener === "function") {
+        carouselEl.removeEventListener("pointermove", onPointerMove);
+        carouselEl.removeEventListener("pointerleave", onPointerLeave);
+        carouselEl.removeEventListener("click", onClick);
       }
       for (const card of cards) {
         scene.remove(card.group);
@@ -439,6 +474,6 @@ export function create({ renderer, size, theme, data = {} } = {}) {
       shellGeo.dispose();
       labelGeo.dispose();
       atlas.dispose();
-    }
+    },
   };
 }

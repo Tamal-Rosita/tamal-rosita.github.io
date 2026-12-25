@@ -2,7 +2,7 @@
  * stars.glsl.js — Points starfield with 4 fps stepped twinkle and depth parallax.
  */
 
-export const name = 'stars';
+export const name = "stars";
 
 export const vert = `#version 300 es
 in vec3 position;

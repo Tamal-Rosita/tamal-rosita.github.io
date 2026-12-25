@@ -2,17 +2,18 @@
 layout: base
 page_css: home
 ---
-{% assign lang = page.lang | default: 'en' %}
-{% assign i18n = site.data.i18n[lang] | default: site.data.i18n.en %}
 
-<div class="tr-home"
-     data-boot-host
-     data-boot-aria="{{ i18n.home.boot.aria | default: 'Studio boot screen' | escape }}"
-     data-boot-typed="{{ i18n.home.boot.typed | default: 'TAMAL ROSITA' | escape }}"
-     data-boot-hint="{{ i18n.home.boot.hint | default: 'Press any key to skip' | escape }}"
-     data-boot-skip="{{ i18n.home.boot.skip | default: 'Skip boot' | escape }}">
-  {% include home/hero.html %}
-  {% include home/game-select.html %}
-  {% include home/whats-new.html %}
-  {% include home/studio-duo.html %}
+{% assign lang = page.lang | default: 'en' %} {% assign i18n =
+site.data.i18n[lang] | default: site.data.i18n.en %}
+
+<div
+  class="tr-home"
+  data-boot-host
+  data-boot-aria="{{ i18n.home.boot.aria | default: 'Studio boot screen' | escape }}"
+  data-boot-typed="{{ i18n.home.boot.typed | default: 'TAMAL ROSITA' | escape }}"
+  data-boot-hint="{{ i18n.home.boot.hint | default: 'Press any key to skip' | escape }}"
+  data-boot-skip="{{ i18n.home.boot.skip | default: 'Skip boot' | escape }}"
+>
+  {% include home/hero.html %} {% include home/game-select.html %} {% include
+  home/whats-new.html %} {% include home/studio-duo.html %}
 </div>

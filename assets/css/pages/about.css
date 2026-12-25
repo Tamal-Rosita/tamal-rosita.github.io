@@ -55,7 +55,11 @@
     align-items: center;
     justify-content: center;
     background:
-      radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--tr-grid) 35%, transparent), transparent 70%),
+      radial-gradient(
+        circle at 50% 55%,
+        color-mix(in srgb, var(--tr-grid) 35%, transparent),
+        transparent 70%
+      ),
       var(--tr-bg-deep);
     border: 2px solid var(--tr-border);
   }
@@ -435,7 +439,11 @@
     align-items: center;
     justify-content: center;
     border-style: dashed;
-    border-color: color-mix(in srgb, var(--player-accent, var(--tr-border)) 65%, var(--tr-border));
+    border-color: color-mix(
+      in srgb,
+      var(--player-accent, var(--tr-border)) 65%,
+      var(--tr-border)
+    );
   }
 
   .tr-player-tile__avatar--logo:has(.tr-player-tile__logo-img) {

@@ -6,7 +6,7 @@
 
 - Hosting: **GitHub Pages**, branch deploy, `github-pages` gem (Jekyll 3.x). Only the whitelisted plugins work; **no Node/build runs in CI**. Anything compiled must be built locally and committed.
 - Therefore: **plain modern CSS** (custom properties, `@layer`, nesting-free for safety) and **native ES modules**. No Sass, no bundler required for v1.
-- Local dev: Docker (`docker compose up`) → `http://localhost:4000`. Node is allowed for *dev tooling only* (image scripts, optional bundle build).
+- Local dev: Docker (`docker compose up`) → `http://localhost:4000`. Node is allowed for _dev tooling only_ (image scripts, optional bundle build).
 - Bilingual (EN/ES) via `_data/i18n/*.yml`. Keep it.
 - The live site must never be left half-redesigned: all work happens on branch `redesign` (per-issue branches `tr/<ID>-<slug>`); merge only after Wave 3 sign-off (see `07-agent-playbook.md`).
 
@@ -14,12 +14,12 @@
 
 The page is built **DOM-first**: all content and all controls are real HTML. Canvas/WebGL layers are `aria-hidden` decoration/enhancement that mirror the DOM, never replace it.
 
-| Tier | `data-fx` | Name | What the user gets | Requirements | JS needed |
-|---|---|---|---|---|---|
-| **0** | `0` | **Baseline** | Full content & navigation. Static art: hero is a pre-rendered image (grid + stars + mascot), CSS-only cartridge list (scroll-snap), CSS theme colours, CSS hover/focus. No animation except opt-in CSS if motion allowed. | Any browser, **no JS**, no WebGL | No |
-| **1** | `1` | **Lite** | Tier 0 + settings dialog, themes, boot overlay (CSS), canvas-2D starfield, CSS steam sprite, CSS CRT vignette, WebAudio blips, gamepad/keyboard nav, trophies, mini-game (canvas 2D). | JS enabled | Yes, no WebGL |
-| **2** | `2` | **Full** | Tier 1 + three.js hero scene (grid shader, stars, mascot billboard, steam particles), CRT post-process on hero canvas, 3D cartridge carousel, dither background shader on sub-pages, channel-change transition. | WebGL2, ≥ ~4 GB RAM, no Save-Data | Yes (+ lazy FX bundle) |
-| **3** | `3` | **Ultra** | Tier 2 + bloom, higher internal resolution (render scale ×2), richer particles. | Tier 2 + fast GPU probe passes | Yes |
+| Tier  | `data-fx` | Name         | What the user gets                                                                                                                                                                                                        | Requirements                      | JS needed              |
+| ----- | --------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ---------------------- |
+| **0** | `0`       | **Baseline** | Full content & navigation. Static art: hero is a pre-rendered image (grid + stars + mascot), CSS-only cartridge list (scroll-snap), CSS theme colours, CSS hover/focus. No animation except opt-in CSS if motion allowed. | Any browser, **no JS**, no WebGL  | No                     |
+| **1** | `1`       | **Lite**     | Tier 0 + settings dialog, themes, boot overlay (CSS), canvas-2D starfield, CSS steam sprite, CSS CRT vignette, WebAudio blips, gamepad/keyboard nav, trophies, mini-game (canvas 2D).                                     | JS enabled                        | Yes, no WebGL          |
+| **2** | `2`       | **Full**     | Tier 1 + three.js hero scene (grid shader, stars, mascot billboard, steam particles), CRT post-process on hero canvas, 3D cartridge carousel, dither background shader on sub-pages, channel-change transition.           | WebGL2, ≥ ~4 GB RAM, no Save-Data | Yes (+ lazy FX bundle) |
+| **3** | `3`       | **Ultra**    | Tier 2 + bloom, higher internal resolution (render scale ×2), richer particles.                                                                                                                                           | Tier 2 + fast GPU probe passes    | Yes                    |
 
 ### 2.1 Tier selection algorithm (`capabilities.js`)
 
@@ -43,17 +43,17 @@ else:
 
 ### 2.2 Fallback behaviours (must all be tested — see `08-qa-a11y-perf.md`)
 
-| Situation | Behaviour |
-|---|---|
-| No JS | Tier 0 page; `<noscript>` not needed beyond hiding JS-only controls (`.js-only {display:none}` unless `html.js`). All links work. Theme from CSS `prefers-color-scheme`. |
-| JS but no WebGL | Tier 1. FX module never downloaded. |
-| WebGL context lost | `webglcontextlost` → destroy scene, set `data-fx="1"`, show static hero image, dispatch `tr:fxfail {reason:'contextlost'}`. Offer "Retry" in Options. |
-| Shader compile/link error | Same as above; log once to console with shader name. |
-| FX chunk fails to load (offline/CDN) | Same; no uncaught promise rejection. |
-| Slow device (governor) | Step down: Tier 3→2 (drop bloom/scale) → Tier 2 lower internal resolution → disable CRT pass → Tier 1. Toast: "Effects lowered for smoother play. Change in Options." |
-| Tab hidden / canvas off-screen | Render loop paused (`visibilitychange`, `IntersectionObserver`). |
-| Print | `@media print` hides canvases/overlays/HUD; black on white. |
-| `forced-colors` | Decoration off; borders kept. |
+| Situation                            | Behaviour                                                                                                                                                                |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| No JS                                | Tier 0 page; `<noscript>` not needed beyond hiding JS-only controls (`.js-only {display:none}` unless `html.js`). All links work. Theme from CSS `prefers-color-scheme`. |
+| JS but no WebGL                      | Tier 1. FX module never downloaded.                                                                                                                                      |
+| WebGL context lost                   | `webglcontextlost` → destroy scene, set `data-fx="1"`, show static hero image, dispatch `tr:fxfail {reason:'contextlost'}`. Offer "Retry" in Options.                    |
+| Shader compile/link error            | Same as above; log once to console with shader name.                                                                                                                     |
+| FX chunk fails to load (offline/CDN) | Same; no uncaught promise rejection.                                                                                                                                     |
+| Slow device (governor)               | Step down: Tier 3→2 (drop bloom/scale) → Tier 2 lower internal resolution → disable CRT pass → Tier 1. Toast: "Effects lowered for smoother play. Change in Options."    |
+| Tab hidden / canvas off-screen       | Render loop paused (`visibilitychange`, `IntersectionObserver`).                                                                                                         |
+| Print                                | `@media print` hides canvases/overlays/HUD; black on white.                                                                                                              |
+| `forced-colors`                      | Decoration off; borders kept.                                                                                                                                            |
 
 ## 3. Repository layout (target)
 
@@ -93,40 +93,49 @@ else:
 ├─ style.css main.js   ← legacy; deleted at cutover (TR-I7)
 ```
 
-`_config.yml` additions (TR-A1): `exclude: [_source/, tools/, node_modules/, package.json, package-lock.json, docs/]`, `plugins: [jekyll-seo-tag?, jekyll-sitemap, jekyll-feed]` *(verify each is available in the pinned `github-pages` version; if not, hand-write)*, `defaults` for `lang` by path.
+`_config.yml` additions (TR-A1): `exclude: [_source/, tools/, node_modules/, package.json, package-lock.json, docs/]`, `plugins: [jekyll-seo-tag?, jekyll-sitemap, jekyll-feed]` _(verify each is available in the pinned `github-pages` version; if not, hand-write)_, `defaults` for `lang` by path.
 
 ## 4. Contracts between modules
 
 ### 4.1 `<html>` state attributes (set before first paint by `head-boot.js`)
 
 ```html
-<html lang="en" class="js"? data-theme="night|dmg|day" data-fx="0|1|2|3" data-motion="full|reduced"
-      data-sound="on|off" data-text="pixel|readable" data-crt="0..100">
+<html
+  lang="en"
+  class="js"
+  ?
+  data-theme="night|dmg|day"
+  data-fx="0|1|2|3"
+  data-motion="full|reduced"
+  data-sound="on|off"
+  data-text="pixel|readable"
+  data-crt="0..100"
+></html>
 ```
 
 CSS must key off these attributes (e.g. `html[data-fx="0"] .fx-canvas{display:none}`, `html[data-motion="reduced"] *{animation:none!important}`), **never** off UA sniffing.
 
 ### 4.2 Storage (all `localStorage`, versioned, JSON, try/catch-wrapped — storage may be blocked)
 
-| Key | Shape | Owner |
-|---|---|---|
-| `tr.settings.v1` | `{theme:'auto'|'night'|'dmg'|'day', fx:'auto'|0|1|2|3, motion:'auto'|'full'|'reduced', sound:bool, volume:0..1, text:'pixel'|'readable', crt:0..100}` | `settings.js` |
-| `tr.profile.v1` | `{firstVisit:ISO, lastVisit:ISO, visits:int, trophies:{id:ISO}, hiscores:{tamalCatch:int}, seen:{gameSlug:true}}` | `profile.js` |
-| `sessionStorage tr.boot.seen` | `'1'` | `boot-overlay.js` |
+| Key                           | Shape                                                                                                             | Owner             |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------- | ----- | ---------------- | --- | --- | --- | ---------------- | ------ | ------------------------------------------------ | ------------------------ | ------------- |
+| `tr.settings.v1`              | `{theme:'auto'                                                                                                    | 'night'           | 'dmg' | 'day', fx:'auto' | 0   | 1   | 2   | 3, motion:'auto' | 'full' | 'reduced', sound:bool, volume:0..1, text:'pixel' | 'readable', crt:0..100}` | `settings.js` |
+| `tr.profile.v1`               | `{firstVisit:ISO, lastVisit:ISO, visits:int, trophies:{id:ISO}, hiscores:{tamalCatch:int}, seen:{gameSlug:true}}` | `profile.js`      |
+| `sessionStorage tr.boot.seen` | `'1'`                                                                                                             | `boot-overlay.js` |
 
 `Options → "Reset local data"` clears all `tr.*` keys. Nothing here is sent anywhere.
 
 ### 4.3 Events (on `document`, `CustomEvent`)
 
-| Event | `detail` | Fired by → consumed by |
-|---|---|---|
-| `tr:settings` | full resolved settings | `settings.js` → everything (CSS attrs, shaders, sfx) |
-| `tr:fxready` | `{tier, scene}` | `fx/index.js` → analytics, trophies |
-| `tr:fxfail` | `{reason}` | `fx/*` → `fx-loader.js` (fallback), toast |
-| `tr:select` | `{slug, index, source:'pointer'|'key'|'pad'}` | `carousel.js` → `carousel3d.js`, info panel |
-| `tr:navigate` | `{href}` | nav links → `transition.js` |
-| `tr:trophy` | `{id}` | `trophies.js` → toast, `sfx.js` |
-| `tr:konami` | – | `konami.js` → CSS/FX |
+| Event         | `detail`                        | Fired by → consumed by                               |
+| ------------- | ------------------------------- | ---------------------------------------------------- | ------- | ------------------------------------------- |
+| `tr:settings` | full resolved settings          | `settings.js` → everything (CSS attrs, shaders, sfx) |
+| `tr:fxready`  | `{tier, scene}`                 | `fx/index.js` → analytics, trophies                  |
+| `tr:fxfail`   | `{reason}`                      | `fx/*` → `fx-loader.js` (fallback), toast            |
+| `tr:select`   | `{slug, index, source:'pointer' | 'key'                                                | 'pad'}` | `carousel.js` → `carousel3d.js`, info panel |
+| `tr:navigate` | `{href}`                        | nav links → `transition.js`                          |
+| `tr:trophy`   | `{id}`                          | `trophies.js` → toast, `sfx.js`                      |
+| `tr:konami`   | –                               | `konami.js` → CSS/FX                                 |
 
 ### 4.4 JS module APIs (ES modules, no globals; one `window.TR` debug object only when `?debug=1`)
 
@@ -154,16 +163,16 @@ export function play(name)  // 'move'|'select'|'back'|'coin'|'error'|'boot' — 
 
 ### 4.5 DOM hooks (data-attributes, so JS and CSS are decoupled from class names)
 
-| Hook | Meaning |
-|---|---|
-| `[data-carousel]` | list root enhanced by `carousel.js`; children `[data-game-card]` with `data-slug`, `data-cover`, `data-console`, `data-accent` |
-| `[data-fx-canvas="hero|bg|transition"]` | where FX scenes mount (container, canvas created by JS) |
-| `[data-fx-fallback]` | static element shown when canvas not active (img/CSS) — hidden by JS when FX ready |
-| `[data-settings-open]` / `[data-settings-dialog]` | open/dialog for Options |
-| `[data-sfx="select"]` | element plays that sfx on activation |
-| `[data-trophy="id"]` | element that unlocks the trophy when it becomes visible/clicked |
-| `[data-reveal]` | block that animates in when scrolled into view |
-| `.js-only` / `.no-js-only` | visibility toggled by `html.js` |
+| Hook                                              | Meaning                                                                                                                        |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------- | ------------------------------------------------------- |
+| `[data-carousel]`                                 | list root enhanced by `carousel.js`; children `[data-game-card]` with `data-slug`, `data-cover`, `data-console`, `data-accent` |
+| `[data-fx-canvas="hero                            | bg                                                                                                                             | transition"]` | where FX scenes mount (container, canvas created by JS) |
+| `[data-fx-fallback]`                              | static element shown when canvas not active (img/CSS) — hidden by JS when FX ready                                             |
+| `[data-settings-open]` / `[data-settings-dialog]` | open/dialog for Options                                                                                                        |
+| `[data-sfx="select"]`                             | element plays that sfx on activation                                                                                           |
+| `[data-trophy="id"]`                              | element that unlocks the trophy when it becomes visible/clicked                                                                |
+| `[data-reveal]`                                   | block that animates in when scrolled into view                                                                                 |
+| `.js-only` / `.no-js-only`                        | visibility toggled by `html.js`                                                                                                |
 
 ### 4.6 CSS architecture
 
@@ -189,53 +198,57 @@ export function play(name)  // 'move'|'select'|'back'|'coin'|'error'|'boot' — 
 - Thresholds: avg > 22 ms (≈ < 45 fps) for 3 consecutive windows → step down one level; avg < 10 ms for 10 windows and user hasn't been downgraded before → allow step up (max once per session).
 - Levels (highest → lowest): `bloom on, scale ×2` → `bloom off, scale ×1` → `scale ×0.75, particles ×0.5` → `CRT pass off` → `FX off (Tier 1)`.
 - Dispatches `tr:fxready` / `tr:fxfail` and records the final level in `sessionStorage` to avoid re-probing on every page.
-- Honors `?fx=` and user setting **always** (user override disables the governor’s *downgrade* but keeps context-loss safety).
+- Honors `?fx=` and user setting **always** (user override disables the governor’s _downgrade_ but keeps context-loss safety).
 
 ## 7. Shader specifications
 
 All GLSL is in `fx/shaders/*.glsl.js` exporting `{ vert, frag }` template strings, WebGL2 (`#version 300 es`), `precision mediump float` unless noted. Colour uniforms come from the theme (`palette.js` reads CSS custom properties → `vec3` linear).
 
-| Shader | Purpose | Key uniforms | Cost note |
-|---|---|---|---|
-| `grid.glsl.js` | Infinite perspective grid floor without geometry: line mask from `fract`/`fwidth` on world-plane UVs, fades to the horizon, scrolls toward the camera; horizon glow | `uTime`, `uSpeed`(scroll-linked), `uLineColor`, `uGlowColor`, `uHorizon` | full-screen quad, ALU only |
-| `stars.glsl.js` | `Points` starfield; size & stepped twinkle (`floor(time*4)`), parallax by pointer | `uTime`, `uPointer`, `uColor`, `uCount≈300–600` | trivial |
-| `sprite.glsl.js` | Billboard quads for mascot and steam with alpha + optional rim light (bright edge from alpha gradient) | `uMap`, `uRim`, `uTime` | trivial |
-| `crt.glsl.js` | Post pass: barrel distortion, aperture-grille mask, scanlines, chromatic aberration, vignette, film noise, ±2 % flicker, phosphor glow-lite. **Applied to canvases only.** | `uCurve .03`, `uScan .25`, `uMask .15`, `uAberr .0015`, `uNoise .04`, `uVignette .35`, `uFlicker .02`, `uStrength` (Options slider 0–1, scales all) | 1 texture fetch ×3 |
-| `dither.glsl.js` | Sub-page background: animated low-frequency noise/plasma quantised through a **4×4 Bayer ordered dither** into 4–6 palette colours (night: void→panel→line→grid; DMG: 4 greens) | `uTime`, `uPalette[6]`, `uLevels`, `uScroll` | ALU only, run at 1/4 res |
-| `foil.glsl.js` | Holographic foil on featured cartridges: view-angle dependent hue band on the label | `uTilt`(pointer), `uMap`, `uFoilColor` | trivial |
-| `static.glsl.js` | Channel-change/transition: noise + horizontal tear + brightness pulse, `uProgress 0→1` | `uProgress` | trivial |
-| `bloom` (Tier 3) | Two-pass downsample + blur + add, threshold on bright pixels | `uThreshold`, `uIntensity` | extra RTs → Tier 3 only |
+| Shader           | Purpose                                                                                                                                                                         | Key uniforms                                                                                                                                        | Cost note                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| `grid.glsl.js`   | Infinite perspective grid floor without geometry: line mask from `fract`/`fwidth` on world-plane UVs, fades to the horizon, scrolls toward the camera; horizon glow             | `uTime`, `uSpeed`(scroll-linked), `uLineColor`, `uGlowColor`, `uHorizon`                                                                            | full-screen quad, ALU only |
+| `stars.glsl.js`  | `Points` starfield; size & stepped twinkle (`floor(time*4)`), parallax by pointer                                                                                               | `uTime`, `uPointer`, `uColor`, `uCount≈300–600`                                                                                                     | trivial                    |
+| `sprite.glsl.js` | Billboard quads for mascot and steam with alpha + optional rim light (bright edge from alpha gradient)                                                                          | `uMap`, `uRim`, `uTime`                                                                                                                             | trivial                    |
+| `crt.glsl.js`    | Post pass: barrel distortion, aperture-grille mask, scanlines, chromatic aberration, vignette, film noise, ±2 % flicker, phosphor glow-lite. **Applied to canvases only.**      | `uCurve .03`, `uScan .25`, `uMask .15`, `uAberr .0015`, `uNoise .04`, `uVignette .35`, `uFlicker .02`, `uStrength` (Options slider 0–1, scales all) | 1 texture fetch ×3         |
+| `dither.glsl.js` | Sub-page background: animated low-frequency noise/plasma quantised through a **4×4 Bayer ordered dither** into 4–6 palette colours (night: void→panel→line→grid; DMG: 4 greens) | `uTime`, `uPalette[6]`, `uLevels`, `uScroll`                                                                                                        | ALU only, run at 1/4 res   |
+| `foil.glsl.js`   | Holographic foil on featured cartridges: view-angle dependent hue band on the label                                                                                             | `uTilt`(pointer), `uMap`, `uFoilColor`                                                                                                              | trivial                    |
+| `static.glsl.js` | Channel-change/transition: noise + horizontal tear + brightness pulse, `uProgress 0→1`                                                                                          | `uProgress`                                                                                                                                         | trivial                    |
+| `bloom` (Tier 3) | Two-pass downsample + blur + add, threshold on bright pixels                                                                                                                    | `uThreshold`, `uIntensity`                                                                                                                          | extra RTs → Tier 3 only    |
 
 Shader rules: no dynamic loops with unbounded iterations; no `discard` in hot paths; no texture reads in loops; precision `mediump` except UV math; all constants documented; compile errors must surface the shader name. Provide a `?debug=fx` overlay (FPS, tier, internal resolution, draw calls) built into `fx/index.js`.
 
 ## 8. Scenes
 
 ### 8.1 Hero scene (`scenes/hero.js`)
+
 Orthographic camera, layers back→front: sky gradient quad → `stars` points → `grid` floor (horizon at 55 % height) → mascot billboard (painted texture, 2 art-px stepped bob) → steam sprites (6–10, rise + wobble, recycle) → foreground vignette. Pointer parallax ±3 art px per layer (disabled in reduced motion). Scroll linked: `uSpeed` ramps with scroll velocity; mascot scales down 15 % as the hero leaves viewport. Fallback `[data-fx-fallback]` image = pre-render of this scene (TR-F5).
 
 ### 8.2 Carousel scene (`scenes/carousel3d.js`)
+
 Perspective camera, cartridges as `BoxGeometry` slabs (label front texture = cover; shell colour per console; thickness ≈ 0.12×width), arranged on a shallow arc; selected one scales ×1.25 and faces camera, others rotate ±25° and recede; spring-damped (critically damped, fixed 60 Hz step, no overshoot in reduced motion). Pointer hover tilts card toward pointer (foil on `featured`). Reads state from DOM via `tr:select`, writes selection back by calling the DOM carousel API (`carousel.select(i)`). Texture atlas of covers (≤ 2048², built at runtime from the already-loaded `<img>` elements via canvas to avoid new requests).
 
 ### 8.3 Background scene (`scenes/bg-dither.js`)
+
 Full-screen quad with `dither.glsl.js` behind content on Library/Game/About; 1/4 CSS resolution; paused when tab hidden; static PNG pattern fallback (TR-F5).
 
 ### 8.4 Transition (`scenes/transition.js`)
+
 Optional overlay canvas on internal link navigation: 120 ms in → `location.assign` → (next page) boot-free 120 ms out via `sessionStorage` flag. Where the **View Transitions API** (`@view-transition { navigation: auto }`) is supported, prefer CSS-only `::view-transition-*` animations and skip the canvas.
 
 ## 9. Performance budgets
 
-| Budget | Tier 0/1 path | Tier 2/3 path |
-|---|---|---|
-| HTML (home, gz) | ≤ 20 KB | same |
-| Critical CSS+fonts (gz) | ≤ 90 KB total (CSS ≤ 25 KB gz; fonts ≤ 60 KB: Jersey + Atkinson regular subset) | same |
-| Hero image (LCP) | ≤ 80 KB WebP, `fetchpriority=high`, preloaded | same |
-| JS core (gz) | ≤ 25 KB | ≤ 25 KB |
-| FX chunk (gz) | not loaded | ≤ 200 KB (target 120 KB) |
-| **Total first load, home, mobile, Tier 0/1** | **≤ 250 KB** (excluding below-the-fold lazy images) | ≤ 500 KB incl. FX, loaded after `load` |
-| LCP / CLS / INP (mobile, p75) | ≤ 2.0 s / ≤ 0.05 / ≤ 150 ms | LCP unchanged (FX never blocks) |
-| Frame time | – | ≤ 16.7 ms on integrated GPU @ 1080p; governor protects |
-| Images | `loading=lazy` below fold, explicit `width/height`, WebP/AVIF | same |
-| Third-party requests | 0 on first paint (analytics deferred; fonts self-hosted) | same |
+| Budget                                       | Tier 0/1 path                                                                   | Tier 2/3 path                                          |
+| -------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| HTML (home, gz)                              | ≤ 20 KB                                                                         | same                                                   |
+| Critical CSS+fonts (gz)                      | ≤ 90 KB total (CSS ≤ 25 KB gz; fonts ≤ 60 KB: Jersey + Atkinson regular subset) | same                                                   |
+| Hero image (LCP)                             | ≤ 80 KB WebP, `fetchpriority=high`, preloaded                                   | same                                                   |
+| JS core (gz)                                 | ≤ 25 KB                                                                         | ≤ 25 KB                                                |
+| FX chunk (gz)                                | not loaded                                                                      | ≤ 200 KB (target 120 KB)                               |
+| **Total first load, home, mobile, Tier 0/1** | **≤ 250 KB** (excluding below-the-fold lazy images)                             | ≤ 500 KB incl. FX, loaded after `load`                 |
+| LCP / CLS / INP (mobile, p75)                | ≤ 2.0 s / ≤ 0.05 / ≤ 150 ms                                                     | LCP unchanged (FX never blocks)                        |
+| Frame time                                   | –                                                                               | ≤ 16.7 ms on integrated GPU @ 1080p; governor protects |
+| Images                                       | `loading=lazy` below fold, explicit `width/height`, WebP/AVIF                   | same                                                   |
+| Third-party requests                         | 0 on first paint (analytics deferred; fonts self-hosted)                        | same                                                   |
 
 ## 10. Accessibility architecture
 
@@ -253,36 +266,36 @@ Optional overlay canvas on internal link navigation: 120 ms in → `location.ass
 
 ## 12. Amendments after issue-spec review (binding; supersede earlier text)
 
-| # | Amendment |
-|---|---|
-| A-01 | **`maybeLoadFX(ctx)`** also owns Tier-1: when tier is 1, or after `tr:fxfail`, it dynamically imports `fx/fallback2d.js` (≈3 KB) instead of the three.js chunk. Options "Retry effects" calls `maybeLoadFX({force:true})` / dispatches `tr:fxretry`. |
-| A-02 | **`initCarousel(root)` returns** `{ select(i), next(), prev(), getState(), destroy() }` and also sets `root._trCarousel`. `getCarousel(root)` is exported. `[data-game-card]` additionally carries `data-featured="true|false"`. |
-| A-03 | **One shared canvas.** `fx/index.js` creates a single fixed, full-viewport `<canvas class="tr-fx-canvas" aria-hidden>` appended to `<body>` (`z-index: 0`, content layer `--tr-z-content: 1` above it; never negative z-index). `[data-fx-canvas="hero|carousel|bg|transition"]` elements are **layout placeholders** whose bounding rects define viewport/scissor regions; sections must not use `overflow: clip/hidden` on ancestors of the placeholder if that would clip the canvas region (canvas is outside the section). |
-| A-04 | **Pre-paint script source of truth** = inline `<script>` inside `_includes/head-boot.html` (< 1024 bytes). `assets/js/head-boot.js` is a mirror used only by tests. |
-| A-05 | **`settings.get()`** returns resolved fields `{theme, fx, motion, sound, volume, text, crt, debug}` plus `raw` (stored values incl. `'auto'`). Defaults: `theme:'auto', fx:'auto', motion:'auto', sound:false, volume:0.6, text:'pixel', crt:60`. `reset({all:true})` clears every `tr.*` key. |
-| A-06 | **`tr.profile.v1`** gains `themes:{night:true,…}` (themes tried) and `sections:{id:true}` (sections visited) for trophies. |
-| A-07 | **Debug hook:** `window.TR` and the FX overlay appear with `?debug=fx` or `?debug=1`. |
-| A-08 | **News feed:** `jekyll-feed` cannot read `_data`; `/feed.xml` is a Liquid-rendered Atom file over `_data/news.yml` (TR-G4), and `jekyll-feed` is **not** enabled to avoid overwriting it. |
-| A-09 | **Touch target vs pixel unit:** `--tr-nav-h: max(48px, calc(var(--tr-px) * 12))`; all interactive HUD controls have a ≥ 44 px hit area regardless of `--tr-px`. |
-| A-10 | **Mobile HUD:** logo · sound toggle · language · Options (top); the 4-tab bottom bar carries Home/Games/Console/About. Sound toggle therefore stays within 2 Tab stops of page start. |
-| A-11 | **Inline style exception:** `style="--icon: url(…)"` on `.tr-icon` is allowed alongside `[data-game-card]` custom properties (custom-property-only inline styles are OK; no property declarations). |
-| A-12 | **Tokens added** (TR-A2): `--tr-text-xs…4xl`, `--tr-space-1…16`, `--tr-bevel-hi: #F4B1B1`, `--tr-z-toast: 90`, `--tr-sky-horizon`, `--tr-grid` (per theme; needed by shaders), plus complete `dmg`/`day` semantic mappings incl. border and secondary-text. |
-| A-13 | **Asset allowlist** in `tools/check-assets.mjs`: vendored `assets/vendor/three/*`, `assets/video/*` (≤ 600 KB each), `press-kit.zip`. Everything else ≤ 250 KB. |
-| A-14 | **Event for analytics** `fx_tier` is emitted on `tr:fxready`; settings changes emit `theme_change`. (`02 §9` "tr.settings" wording means this.) |
-| A-15 | **`tr:navigate`** is cancelable (`preventDefault` ⇒ transition code lets the browser navigate normally); TR-B4 and TR-E8 share this contract. |
-| A-16 | **Reduced motion vs tier:** `prefers-reduced-motion` caps the *auto* tier at 1 but Options may raise it with Motion = Full. |
-| A-17 | **New i18n namespaces:** `error404.*`, `news.*`, `footer.*`, `press.*`, `trophy.*`, `toast.*`, `options.*`, `fx.*`, `common.*`; `nav.skip_to_content`. |
+| #    | Amendment                                                                                                                                                                                                                                                                                                                              |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A-01 | **`maybeLoadFX(ctx)`** also owns Tier-1: when tier is 1, or after `tr:fxfail`, it dynamically imports `fx/fallback2d.js` (≈3 KB) instead of the three.js chunk. Options "Retry effects" calls `maybeLoadFX({force:true})` / dispatches `tr:fxretry`.                                                                                   |
+| A-02 | **`initCarousel(root)` returns** `{ select(i), next(), prev(), getState(), destroy() }` and also sets `root._trCarousel`. `getCarousel(root)` is exported. `[data-game-card]` additionally carries `data-featured="true                                                                                                                | false"`. |
+| A-03 | **One shared canvas.** `fx/index.js` creates a single fixed, full-viewport `<canvas class="tr-fx-canvas" aria-hidden>` appended to `<body>` (`z-index: 0`, content layer `--tr-z-content: 1` above it; never negative z-index). `[data-fx-canvas="hero                                                                                 | carousel | bg  | transition"]`elements are **layout placeholders** whose bounding rects define viewport/scissor regions; sections must not use`overflow: clip/hidden` on ancestors of the placeholder if that would clip the canvas region (canvas is outside the section). |
+| A-04 | **Pre-paint script source of truth** = inline `<script>` inside `_includes/head-boot.html` (< 1024 bytes). `assets/js/head-boot.js` is a mirror used only by tests.                                                                                                                                                                    |
+| A-05 | **`settings.get()`** returns resolved fields `{theme, fx, motion, sound, volume, text, crt, debug}` plus `raw` (stored values incl. `'auto'`). Defaults: `theme:'auto', fx:'auto', motion:'auto', sound:false, volume:0.6, text:'pixel', crt:60`. `reset({all:true})` clears every `tr.*` key.                                         |
+| A-06 | **`tr.profile.v1`** gains `themes:{night:true,…}` (themes tried) and `sections:{id:true}` (sections visited) for trophies.                                                                                                                                                                                                             |
+| A-07 | **Debug hook:** `window.TR` and the FX overlay appear with `?debug=fx` or `?debug=1`.                                                                                                                                                                                                                                                  |
+| A-08 | **News feed:** `jekyll-feed` cannot read `_data`; `/feed.xml` is a Liquid-rendered Atom file over `_data/news.yml` (TR-G4), and `jekyll-feed` is **not** enabled to avoid overwriting it.                                                                                                                                              |
+| A-09 | **Touch target vs pixel unit:** `--tr-nav-h: max(48px, calc(var(--tr-px) * 12))`; all interactive HUD controls have a ≥ 44 px hit area regardless of `--tr-px`.                                                                                                                                                                        |
+| A-10 | **Mobile HUD:** logo · sound toggle · language · Options (top); the 4-tab bottom bar carries Home/Games/Console/About. Sound toggle therefore stays within 2 Tab stops of page start.                                                                                                                                                  |
+| A-11 | **Inline style exception:** `style="--icon: url(…)"` on `.tr-icon` is allowed alongside `[data-game-card]` custom properties (custom-property-only inline styles are OK; no property declarations).                                                                                                                                    |
+| A-12 | **Tokens added** (TR-A2): `--tr-text-xs…4xl`, `--tr-space-1…16`, `--tr-bevel-hi: #F4B1B1`, `--tr-z-toast: 90`, `--tr-sky-horizon`, `--tr-grid` (per theme; needed by shaders), plus complete `dmg`/`day` semantic mappings incl. border and secondary-text.                                                                            |
+| A-13 | **Asset allowlist** in `tools/check-assets.mjs`: vendored `assets/vendor/three/*`, `assets/video/*` (≤ 600 KB each), `press-kit.zip`. Everything else ≤ 250 KB.                                                                                                                                                                        |
+| A-14 | **Event for analytics** `fx_tier` is emitted on `tr:fxready`; settings changes emit `theme_change`. (`02 §9` "tr.settings" wording means this.)                                                                                                                                                                                        |
+| A-15 | **`tr:navigate`** is cancelable (`preventDefault` ⇒ transition code lets the browser navigate normally); TR-B4 and TR-E8 share this contract.                                                                                                                                                                                          |
+| A-16 | **Reduced motion vs tier:** `prefers-reduced-motion` caps the _auto_ tier at 1 but Options may raise it with Motion = Full.                                                                                                                                                                                                            |
+| A-17 | **New i18n namespaces:** `error404.*`, `news.*`, `footer.*`, `press.*`, `trophy.*`, `toast.*`, `options.*`, `fx.*`, `common.*`; `nav.skip_to_content`.                                                                                                                                                                                 |
 | A-18 | **Ownership clarifications:** `assets/js/core/sfx.js` → L7 (TR-F8); `manifest.webmanifest` → L6 (TR-F7) with L1 (TR-B6) editing only `theme_color/background_color`; `assets/css/fx.css` → L5 (TR-E11); `_includes/seo.html` → L1 (TR-B6); `assets/js/ui/{nav,toast,reveals,outbound}.js` → the issue that creates them (B1/A6/B4/G6). |
-| A-19 | `_projects` entries with `itch_only: true` must **not** emit indexable pages: either `published: false` pages with cards linking out, or `<meta name="robots" content="noindex">` + excluded from sitemap (TR-D1 decides, default: no page generated). |
-| A-20 | Trophy count is **8** (`02 §7` lists the headline six; `_data/trophies.yml` has all eight). |
+| A-19 | `_projects` entries with `itch_only: true` must **not** emit indexable pages: either `published: false` pages with cards linking out, or `<meta name="robots" content="noindex">` + excluded from sitemap (TR-D1 decides, default: no page generated).                                                                                 |
+| A-20 | Trophy count is **8** (`02 §7` lists the headline six; `_data/trophies.yml` has all eight).                                                                                                                                                                                                                                            |
 
 ## 13. Testing hooks
 
-| URL param | Effect |
-|---|---|
-| `?fx=0|1|2|3` | force tier (persisted for session) |
-| `?theme=night|dmg|day` | force theme |
-| `?motion=reduced` | force reduced motion |
+| URL param                      | Effect                                                                          |
+| ------------------------------ | ------------------------------------------------------------------------------- | ---- | ----------- | ---------------------------------- |
+| `?fx=0                         | 1                                                                               | 2    | 3`          | force tier (persisted for session) |
+| `?theme=night                  | dmg                                                                             | day` | force theme |
+| `?motion=reduced`              | force reduced motion                                                            |
 | `?debug=fx` (alias `?debug=1`) | show FX overlay + `window.TR`; add `&t=0` to freeze shader time for screenshots |
-| `?boot=1` | force boot overlay |
-| `?lang` not used (path-based) | – |
+| `?boot=1`                      | force boot overlay                                                              |
+| `?lang` not used (path-based)  | –                                                                               |

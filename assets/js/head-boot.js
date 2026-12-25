@@ -9,8 +9,8 @@
  *   { theme: 'auto', fx: 'auto', motion: 'auto', sound: false, volume: 0.6, text: 'pixel', crt: 60 }
  */
 
-const SETTINGS_KEY = 'tr.settings.v1';
-const FX_SESSION_KEY = 'tr.fx.session';
+const SETTINGS_KEY = "tr.settings.v1";
+const FX_SESSION_KEY = "tr.fx.session";
 const THEME_RE = /^(night|dmg|day)$/;
 const MOTION_RE = /^(full|reduced)$/;
 const FX_RE = /^[0-3]$/;
@@ -24,27 +24,27 @@ const FX_RE = /^[0-3]$/;
  * @returns {{ theme: string, fx: string, motion: string, sound: string, text: string, crt: string }}
  */
 export function runHeadBoot(
-  rootEl = typeof document !== 'undefined' ? document.documentElement : null,
-  win = typeof window !== 'undefined' ? window : null
+  rootEl = typeof document !== "undefined" ? document.documentElement : null,
+  win = typeof window !== "undefined" ? window : null,
 ) {
   if (!rootEl || !win) {
     return null;
   }
 
-  rootEl.classList.remove('no-js');
-  rootEl.classList.add('js');
+  rootEl.classList.remove("no-js");
+  rootEl.classList.add("js");
 
   let params = null;
   let stored = {};
 
   try {
-    params = new URLSearchParams(win.location?.search || '');
+    params = new URLSearchParams(win.location?.search || "");
     stored = JSON.parse(win.localStorage.getItem(SETTINGS_KEY)) || {};
   } catch {
     // Storage may be blocked in private mode; continue with defaults/URL params.
   }
 
-  if (typeof stored !== 'object' || Array.isArray(stored)) {
+  if (typeof stored !== "object" || Array.isArray(stored)) {
     stored = {};
   }
 
@@ -53,16 +53,16 @@ export function runHeadBoot(
   const pick = (key, re, fallback) => {
     const paramVal = getParam(key);
     if (re.test(paramVal)) return paramVal;
-    if (paramVal !== 'auto' && re.test(stored[key])) return String(stored[key]);
+    if (paramVal !== "auto" && re.test(stored[key])) return String(stored[key]);
     return fallback;
   };
 
-  const fxParam = getParam('fx');
-  let fxChoice = FX_RE.test(fxParam) ? fxParam : fxParam === 'auto' && 'auto';
+  const fxParam = getParam("fx");
+  let fxChoice = FX_RE.test(fxParam) ? fxParam : fxParam === "auto" && "auto";
 
   try {
     const session = win.sessionStorage;
-    if (fxChoice === 'auto') {
+    if (fxChoice === "auto") {
       session.removeItem(FX_SESSION_KEY);
     } else if (fxChoice) {
       session.setItem(FX_SESSION_KEY, fxChoice);
@@ -74,15 +74,15 @@ export function runHeadBoot(
   }
 
   const theme = pick(
-    'theme',
+    "theme",
     THEME_RE,
-    matchesMedia('(prefers-color-scheme: light)') ? 'day' : 'night'
+    matchesMedia("(prefers-color-scheme: light)") ? "day" : "night",
   );
 
   const motion = pick(
-    'motion',
+    "motion",
     MOTION_RE,
-    matchesMedia('(prefers-reduced-motion: reduce)') ? 'reduced' : 'full'
+    matchesMedia("(prefers-reduced-motion: reduce)") ? "reduced" : "full",
   );
 
   const nav = win.navigator || {};
@@ -90,22 +90,24 @@ export function runHeadBoot(
   let fx;
   if (FX_RE.test(fxChoice)) {
     fx = fxChoice;
-  } else if (fxChoice !== 'auto' && FX_RE.test(stored.fx)) {
+  } else if (fxChoice !== "auto" && FX_RE.test(stored.fx)) {
     fx = String(stored.fx);
   } else {
     const constrained =
-      motion === 'reduced' ||
+      motion === "reduced" ||
       Boolean(conn?.saveData) ||
       /2g/.test(conn?.effectiveType) ||
       Boolean(nav.deviceMemory && nav.deviceMemory < 4);
-    fx = constrained ? '1' : '2';
+    fx = constrained ? "1" : "2";
   }
 
-  const sound = stored.sound === true ? 'on' : 'off';
-  const text = stored.text === 'readable' ? 'readable' : 'pixel';
+  const sound = stored.sound === true ? "on" : "off";
+  const text = stored.text === "readable" ? "readable" : "pixel";
   const rawCrt = stored.crt;
   const crt = String(
-    Number.isFinite(rawCrt) ? Math.max(0, Math.min(100, Math.round(rawCrt))) : 60
+    Number.isFinite(rawCrt)
+      ? Math.max(0, Math.min(100, Math.round(rawCrt)))
+      : 60,
   );
 
   const attrs = rootEl.dataset;
@@ -119,6 +121,6 @@ export function runHeadBoot(
   return { theme, fx, motion, sound, text, crt };
 }
 
-if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+if (typeof document !== "undefined" && typeof window !== "undefined") {
   runHeadBoot(document.documentElement, window);
 }

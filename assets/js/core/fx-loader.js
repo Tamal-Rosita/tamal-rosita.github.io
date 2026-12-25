@@ -11,7 +11,7 @@
  *   dispatch `tr:fxfail` with zero uncaught rejections.
  */
 
-import * as settings from './settings.js';
+import * as settings from "./settings.js";
 
 let activeFx = null;
 let activeTier1 = null;
@@ -23,10 +23,10 @@ let fxLoadFailed = false;
 let lastRawFx;
 
 function showFallbackElements() {
-  if (typeof document === 'undefined') return;
-  const fallbacks = document.querySelectorAll('[data-fx-fallback]');
+  if (typeof document === "undefined") return;
+  const fallbacks = document.querySelectorAll("[data-fx-fallback]");
   for (const el of fallbacks) {
-    el.removeAttribute('hidden');
+    el.removeAttribute("hidden");
   }
 }
 
@@ -74,11 +74,15 @@ async function mountTier1Fallback(resolvedSettings, providedRoot = null) {
 
   tier1LoadingPromise = (async () => {
     try {
-      const { mountTier1 } = await import('../fx/fallback2d.js');
-      if (desiredTier === 0 || (desiredTier !== null && desiredTier >= 2 && activeFx)) {
+      const { mountTier1 } = await import("../fx/fallback2d.js");
+      if (
+        desiredTier === 0 ||
+        (desiredTier !== null && desiredTier >= 2 && activeFx)
+      ) {
         return null;
       }
-      const root = providedRoot ?? (typeof document !== 'undefined' ? document : null);
+      const root =
+        providedRoot ?? (typeof document !== "undefined" ? document : null);
       activeTier1 = mountTier1({ root, settings: resolvedSettings }) || null;
       return activeTier1;
     } catch {
@@ -92,14 +96,14 @@ async function mountTier1Fallback(resolvedSettings, providedRoot = null) {
 }
 
 function dispatchFxFail(reason) {
-  if (typeof document === 'undefined') return;
-  document.documentElement.dataset.fx = '1';
+  if (typeof document === "undefined") return;
+  document.documentElement.dataset.fx = "1";
   showFallbackElements();
-  document.dispatchEvent(new CustomEvent('tr:fxfail', { detail: { reason } }));
+  document.dispatchEvent(new CustomEvent("tr:fxfail", { detail: { reason } }));
 }
 
 function attachRuntimeListeners() {
-  if (listenersAttached || typeof document === 'undefined') return;
+  if (listenersAttached || typeof document === "undefined") return;
   listenersAttached = true;
   lastRawFx = settings.get()?.raw?.fx;
 
@@ -124,7 +128,7 @@ function attachRuntimeListeners() {
     if (nextTier === 1 || (fxLoadFailed && !rawFxChanged)) {
       desiredTier = 1;
       destroyFx();
-      document.documentElement.dataset.fx = '1';
+      document.documentElement.dataset.fx = "1";
       showFallbackElements();
       void mountTier1Fallback(next, null);
       return;
@@ -144,17 +148,17 @@ function attachRuntimeListeners() {
     }
   });
 
-  document.addEventListener('tr:fxretry', () => {
+  document.addEventListener("tr:fxretry", () => {
     fxLoadFailed = false;
     void maybeLoadFX({ force: true });
   });
 
-  document.addEventListener('tr:fxfail', (event) => {
-    if (event?.detail?.reason === 'load-failed') return;
+  document.addEventListener("tr:fxfail", (event) => {
+    if (event?.detail?.reason === "load-failed") return;
     fxLoadFailed = true;
     desiredTier = 1;
     destroyFx();
-    document.documentElement.dataset.fx = '1';
+    document.documentElement.dataset.fx = "1";
     showFallbackElements();
     void mountTier1Fallback(settings.get(), null);
   });
@@ -196,8 +200,8 @@ export async function maybeLoadFX(ctx = {}) {
     if (activeFx) {
       destroyFx();
     }
-    if (fxLoadFailed && typeof document !== 'undefined') {
-      document.documentElement.dataset.fx = '1';
+    if (fxLoadFailed && typeof document !== "undefined") {
+      document.documentElement.dataset.fx = "1";
     }
     showFallbackElements();
     return mountTier1Fallback(resolvedSettings, ctx?.root ?? null);
@@ -221,7 +225,7 @@ export async function maybeLoadFX(ctx = {}) {
 
   loadingPromise = (async () => {
     try {
-      const fxMod = await import('../fx/index.js');
+      const fxMod = await import("../fx/index.js");
       if (desiredTier === 0) {
         destroyFx();
         destroyTier1();
@@ -234,11 +238,13 @@ export async function maybeLoadFX(ctx = {}) {
       destroyTier1();
       const root =
         ctx?.root ??
-        (typeof document !== 'undefined' ? document.querySelector('[data-fx-canvas]') : null);
+        (typeof document !== "undefined"
+          ? document.querySelector("[data-fx-canvas]")
+          : null);
       const mounted = await fxMod.mount({
         root,
         tier,
-        settings: resolvedSettings
+        settings: resolvedSettings,
       });
       if (desiredTier === 0) {
         try {
@@ -271,7 +277,7 @@ export async function maybeLoadFX(ctx = {}) {
       }
       fxLoadFailed = true;
       desiredTier = 1;
-      dispatchFxFail('load-failed');
+      dispatchFxFail("load-failed");
       return mountTier1Fallback(resolvedSettings, ctx?.root ?? null);
     } finally {
       loadingPromise = null;

@@ -47,4 +47,4 @@ permalink: /es/projects/super-penguin-rescue-64/
 
 1. ¡Usa `A` y `D` o las flechas para moverte y atrapar tantos pingüinos como puedas!
 
-*Probado en Firefox. Nota: Este juego no funciona en el navegador Safari.*
+_Probado en Firefox. Nota: Este juego no funciona en el navegador Safari._

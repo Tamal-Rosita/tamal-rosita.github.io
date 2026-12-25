@@ -1,106 +1,84 @@
-{% assign lang = page.lang | default: 'en' -%}
-{% assign t = site.data.i18n[lang] -%}
-{% assign opt = t.options -%}
-{% assign fx_t = t.fx -%}
-{% assign common_t = t.common -%}
-{% assign trophy_t = t.trophy -%}
-{% assign toast_t = t.toast -%}
+{% assign lang = page.lang | default: 'en' -%} {% assign t =
+site.data.i18n[lang] -%} {% assign opt = t.options -%} {% assign fx_t = t.fx -%}
+{% assign common_t = t.common -%} {% assign trophy_t = t.trophy -%} {% assign
+toast_t = t.toast -%} {% if lang == 'es' %} {% assign fallback_title =
+'Opciones' %} {% assign fallback_close = 'Cerrar' %} {% assign fallback_theme =
+'Tema' %} {% assign fallback_theme_auto = 'Auto' %} {% assign
+fallback_theme_night = 'Noche Arcade' %} {% assign fallback_theme_dmg = 'Game
+Boy (DMG)' %} {% assign fallback_theme_day = 'Día' %} {% assign fallback_fx =
+'Efectos' %} {% assign fallback_fx_auto = 'Auto' %} {% assign fallback_fx_0 = '0
+— Apagado' %} {% assign fallback_fx_1 = '1 — 2D Retro' %} {% assign
+fallback_fx_2 = '2 — Arcade 3D' %} {% assign fallback_fx_3 = '3 — CRT + Brillo'
+%} {% assign fallback_fx_fail = 'El video se reinició; cambiamos al modo
+seguro.' %} {% assign fallback_fx_retry = 'Reintentar efectos' %} {% assign
+fallback_motion = 'Movimiento' %} {% assign fallback_motion_auto = 'Auto' %} {%
+assign fallback_motion_full = 'Completo' %} {% assign fallback_motion_reduced =
+'Reducido' %} {% assign fallback_sound = 'Sonido' %} {% assign fallback_sound_on
+= 'Activado' %} {% assign fallback_sound_off = 'Desactivado' %} {% assign
+fallback_volume = 'Volumen' %} {% assign fallback_text = 'Texto' %} {% assign
+fallback_text_pixel = 'Pixel (Arcade)' %} {% assign fallback_text_readable =
+'Legible (Atkinson)' %} {% assign fallback_crt = 'Líneas CRT' %} {% assign
+fallback_trophies = 'Vitrina de trofeos' %} {% assign fallback_stored_summary =
+'Qué se guarda' %} {% assign fallback_stored_note = 'Solo almacenamiento local
+del navegador; nunca se transmite.' %} {% assign fallback_stored_settings =
+'Preferencias de tema, efectos, movimiento, sonido y CRT.' %} {% assign
+fallback_stored_profile = 'Progreso local: trofeos desbloqueados y visitas.' %}
+{% assign fallback_stored_boot = 'Recuerda si ya viste la pantalla de arranque
+en esta sesión.' %} {% assign fallback_reset_btn = 'Borrar datos locales' %} {%
+assign fallback_reset_confirm = '¿Borrar preferencias y trofeos guardados?' %}
+{% assign fallback_reset_confirm_btn = 'Confirmar borrado' %} {% assign
+fallback_reset_cancel = 'Cancelar' %} {% assign fallback_reset_done = 'Datos
+locales borrados.' %} {% else %} {% assign fallback_title = 'Options' %} {%
+assign fallback_close = 'Close' %} {% assign fallback_theme = 'Theme' %} {%
+assign fallback_theme_auto = 'Auto' %} {% assign fallback_theme_night = 'Night
+Arcade' %} {% assign fallback_theme_dmg = 'Game Boy (DMG)' %} {% assign
+fallback_theme_day = 'Daylight' %} {% assign fallback_fx = 'Effects' %} {%
+assign fallback_fx_auto = 'Auto' %} {% assign fallback_fx_0 = '0 — Off' %} {%
+assign fallback_fx_1 = '1 — Retro 2D' %} {% assign fallback_fx_2 = '2 — Arcade
+3D' %} {% assign fallback_fx_3 = '3 — Full CRT + Bloom' %} {% assign
+fallback_fx_fail = 'Graphics reset — switched to safe mode.' %} {% assign
+fallback_fx_retry = 'Retry effects' %} {% assign fallback_motion = 'Motion' %}
+{% assign fallback_motion_auto = 'Auto' %} {% assign fallback_motion_full =
+'Full' %} {% assign fallback_motion_reduced = 'Reduced' %} {% assign
+fallback_sound = 'Sound' %} {% assign fallback_sound_on = 'On' %} {% assign
+fallback_sound_off = 'Off' %} {% assign fallback_volume = 'Volume' %} {% assign
+fallback_text = 'Text' %} {% assign fallback_text_pixel = 'Pixel (Arcade)' %} {%
+assign fallback_text_readable = 'Readable (Atkinson)' %} {% assign fallback_crt
+= 'CRT Scanlines' %} {% assign fallback_trophies = 'Trophy Shelf' %} {% assign
+fallback_stored_summary = "What's stored" %} {% assign fallback_stored_note =
+'Local browser storage only; never transmitted.' %} {% assign
+fallback_stored_settings = 'Your theme, effects, motion, sound, and CRT
+preferences.' %} {% assign fallback_stored_profile = 'Local progress: unlocked
+trophies and visits.' %} {% assign fallback_stored_boot = 'Remembers whether the
+studio boot screen already played this session.' %} {% assign fallback_reset_btn
+= 'Reset local data' %} {% assign fallback_reset_confirm = 'Reset all saved
+preferences and trophies?' %} {% assign fallback_reset_confirm_btn = 'Confirm
+reset' %} {% assign fallback_reset_cancel = 'Cancel' %} {% assign
+fallback_reset_done = 'Local data cleared.' %} {% endif %} {% assign lbl_title =
+opt.title | default: fallback_title %} {% assign lbl_close = common_t.close |
+default: fallback_close %} {% assign lbl_reset_btn = opt.reset_btn | default:
+fallback_reset_btn %} {% assign lbl_reset_confirm = opt.reset_confirm | default:
+fallback_reset_confirm %} {% assign lbl_reset_confirm_btn =
+opt.reset_confirm_btn | default: fallback_reset_confirm_btn %} {% assign
+lbl_reset_cancel = opt.reset_cancel | default: fallback_reset_cancel %} {%
+assign lbl_reset_done = toast_t.data_reset | default: fallback_reset_done %} {%
+assign lbl_sound_on = opt.sound_on | default: fallback_sound_on %} {% assign
+lbl_sound_off = opt.sound_off | default: fallback_sound_off %}
 
-{% if lang == 'es' %}
-  {% assign fallback_title = 'Opciones' %}
-  {% assign fallback_close = 'Cerrar' %}
-  {% assign fallback_theme = 'Tema' %}
-  {% assign fallback_theme_auto = 'Auto' %}
-  {% assign fallback_theme_night = 'Noche Arcade' %}
-  {% assign fallback_theme_dmg = 'Game Boy (DMG)' %}
-  {% assign fallback_theme_day = 'Día' %}
-  {% assign fallback_fx = 'Efectos' %}
-  {% assign fallback_fx_auto = 'Auto' %}
-  {% assign fallback_fx_0 = '0 — Apagado' %}
-  {% assign fallback_fx_1 = '1 — 2D Retro' %}
-  {% assign fallback_fx_2 = '2 — Arcade 3D' %}
-  {% assign fallback_fx_3 = '3 — CRT + Brillo' %}
-  {% assign fallback_fx_fail = 'El video se reinició; cambiamos al modo seguro.' %}
-  {% assign fallback_fx_retry = 'Reintentar efectos' %}
-  {% assign fallback_motion = 'Movimiento' %}
-  {% assign fallback_motion_auto = 'Auto' %}
-  {% assign fallback_motion_full = 'Completo' %}
-  {% assign fallback_motion_reduced = 'Reducido' %}
-  {% assign fallback_sound = 'Sonido' %}
-  {% assign fallback_sound_on = 'Activado' %}
-  {% assign fallback_sound_off = 'Desactivado' %}
-  {% assign fallback_volume = 'Volumen' %}
-  {% assign fallback_text = 'Texto' %}
-  {% assign fallback_text_pixel = 'Pixel (Arcade)' %}
-  {% assign fallback_text_readable = 'Legible (Atkinson)' %}
-  {% assign fallback_crt = 'Líneas CRT' %}
-  {% assign fallback_trophies = 'Vitrina de trofeos' %}
-  {% assign fallback_stored_summary = 'Qué se guarda' %}
-  {% assign fallback_stored_note = 'Solo almacenamiento local del navegador; nunca se transmite.' %}
-  {% assign fallback_stored_settings = 'Preferencias de tema, efectos, movimiento, sonido y CRT.' %}
-  {% assign fallback_stored_profile = 'Progreso local: trofeos desbloqueados y visitas.' %}
-  {% assign fallback_stored_boot = 'Recuerda si ya viste la pantalla de arranque en esta sesión.' %}
-  {% assign fallback_reset_btn = 'Borrar datos locales' %}
-  {% assign fallback_reset_confirm = '¿Borrar preferencias y trofeos guardados?' %}
-  {% assign fallback_reset_confirm_btn = 'Confirmar borrado' %}
-  {% assign fallback_reset_cancel = 'Cancelar' %}
-  {% assign fallback_reset_done = 'Datos locales borrados.' %}
-{% else %}
-  {% assign fallback_title = 'Options' %}
-  {% assign fallback_close = 'Close' %}
-  {% assign fallback_theme = 'Theme' %}
-  {% assign fallback_theme_auto = 'Auto' %}
-  {% assign fallback_theme_night = 'Night Arcade' %}
-  {% assign fallback_theme_dmg = 'Game Boy (DMG)' %}
-  {% assign fallback_theme_day = 'Daylight' %}
-  {% assign fallback_fx = 'Effects' %}
-  {% assign fallback_fx_auto = 'Auto' %}
-  {% assign fallback_fx_0 = '0 — Off' %}
-  {% assign fallback_fx_1 = '1 — Retro 2D' %}
-  {% assign fallback_fx_2 = '2 — Arcade 3D' %}
-  {% assign fallback_fx_3 = '3 — Full CRT + Bloom' %}
-  {% assign fallback_fx_fail = 'Graphics reset — switched to safe mode.' %}
-  {% assign fallback_fx_retry = 'Retry effects' %}
-  {% assign fallback_motion = 'Motion' %}
-  {% assign fallback_motion_auto = 'Auto' %}
-  {% assign fallback_motion_full = 'Full' %}
-  {% assign fallback_motion_reduced = 'Reduced' %}
-  {% assign fallback_sound = 'Sound' %}
-  {% assign fallback_sound_on = 'On' %}
-  {% assign fallback_sound_off = 'Off' %}
-  {% assign fallback_volume = 'Volume' %}
-  {% assign fallback_text = 'Text' %}
-  {% assign fallback_text_pixel = 'Pixel (Arcade)' %}
-  {% assign fallback_text_readable = 'Readable (Atkinson)' %}
-  {% assign fallback_crt = 'CRT Scanlines' %}
-  {% assign fallback_trophies = 'Trophy Shelf' %}
-  {% assign fallback_stored_summary = "What's stored" %}
-  {% assign fallback_stored_note = 'Local browser storage only; never transmitted.' %}
-  {% assign fallback_stored_settings = 'Your theme, effects, motion, sound, and CRT preferences.' %}
-  {% assign fallback_stored_profile = 'Local progress: unlocked trophies and visits.' %}
-  {% assign fallback_stored_boot = 'Remembers whether the studio boot screen already played this session.' %}
-  {% assign fallback_reset_btn = 'Reset local data' %}
-  {% assign fallback_reset_confirm = 'Reset all saved preferences and trophies?' %}
-  {% assign fallback_reset_confirm_btn = 'Confirm reset' %}
-  {% assign fallback_reset_cancel = 'Cancel' %}
-  {% assign fallback_reset_done = 'Local data cleared.' %}
-{% endif %}
-
-{% assign lbl_title = opt.title | default: fallback_title %}
-{% assign lbl_close = common_t.close | default: fallback_close %}
-{% assign lbl_reset_btn = opt.reset_btn | default: fallback_reset_btn %}
-{% assign lbl_reset_confirm = opt.reset_confirm | default: fallback_reset_confirm %}
-{% assign lbl_reset_confirm_btn = opt.reset_confirm_btn | default: fallback_reset_confirm_btn %}
-{% assign lbl_reset_cancel = opt.reset_cancel | default: fallback_reset_cancel %}
-{% assign lbl_reset_done = toast_t.data_reset | default: fallback_reset_done %}
-{% assign lbl_sound_on = opt.sound_on | default: fallback_sound_on %}
-{% assign lbl_sound_off = opt.sound_off | default: fallback_sound_off %}
-
-<dialog class="tr-dialog tr-panel js-only" data-settings-dialog aria-labelledby="tr-options-title">
+<dialog
+  class="tr-dialog tr-panel js-only"
+  data-settings-dialog
+  aria-labelledby="tr-options-title"
+>
   <div class="tr-dialog__frame">
     <header class="tr-dialog__header">
       <h2 id="tr-options-title" class="tr-dialog__title">{{ lbl_title }}</h2>
-      <button type="button" class="tr-btn tr-btn--secondary tr-btn--sm tr-dialog__close" data-settings-close aria-label="{{ lbl_close | escape }}">
+      <button
+        type="button"
+        class="tr-btn tr-btn--secondary tr-btn--sm tr-dialog__close"
+        data-settings-close
+        aria-label="{{ lbl_close | escape }}"
+      >
         {% include components/icon.html name="close" %}
         <span>{{ lbl_close }}</span>
       </button>
@@ -109,72 +87,183 @@
     <div class="tr-panel__body tr-dialog__body tr-stack">
       <form class="tr-options__form tr-stack" data-settings-form novalidate>
         <fieldset class="tr-options__group">
-          <legend class="tr-options__legend">{{ opt.theme_label | default: fallback_theme }}</legend>
+          <legend class="tr-options__legend">
+            {{ opt.theme_label | default: fallback_theme }}
+          </legend>
           <div class="tr-options__choices">
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-theme" data-setting="theme" value="auto">
-              <span class="tr-options__chip">{{ opt.theme_auto | default: fallback_theme_auto }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-theme"
+                data-setting="theme"
+                value="auto"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.theme_auto | default: fallback_theme_auto }}</span
+              >
             </label>
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-theme" data-setting="theme" value="night">
-              <span class="tr-options__chip">{{ opt.theme_night | default: fallback_theme_night }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-theme"
+                data-setting="theme"
+                value="night"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.theme_night | default: fallback_theme_night }}</span
+              >
             </label>
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-theme" data-setting="theme" value="dmg">
-              <span class="tr-options__chip">{{ opt.theme_dmg | default: fallback_theme_dmg }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-theme"
+                data-setting="theme"
+                value="dmg"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.theme_dmg | default: fallback_theme_dmg }}</span
+              >
             </label>
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-theme" data-setting="theme" value="day">
-              <span class="tr-options__chip">{{ opt.theme_day | default: fallback_theme_day }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-theme"
+                data-setting="theme"
+                value="day"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.theme_day | default: fallback_theme_day }}</span
+              >
             </label>
           </div>
         </fieldset>
 
         <fieldset class="tr-options__group">
-          <legend class="tr-options__legend">{{ opt.fx_label | default: fallback_fx }}</legend>
+          <legend class="tr-options__legend">
+            {{ opt.fx_label | default: fallback_fx }}
+          </legend>
           <div class="tr-options__choices">
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-fx" data-setting="fx" value="auto">
-              <span class="tr-options__chip">{{ opt.fx_auto | default: fallback_fx_auto }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-fx"
+                data-setting="fx"
+                value="auto"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.fx_auto | default: fallback_fx_auto }}</span
+              >
             </label>
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-fx" data-setting="fx" value="0">
-              <span class="tr-options__chip">{{ opt.fx_0 | default: fallback_fx_0 }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-fx"
+                data-setting="fx"
+                value="0"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.fx_0 | default: fallback_fx_0 }}</span
+              >
             </label>
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-fx" data-setting="fx" value="1">
-              <span class="tr-options__chip">{{ opt.fx_1 | default: fallback_fx_1 }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-fx"
+                data-setting="fx"
+                value="1"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.fx_1 | default: fallback_fx_1 }}</span
+              >
             </label>
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-fx" data-setting="fx" value="2">
-              <span class="tr-options__chip">{{ opt.fx_2 | default: fallback_fx_2 }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-fx"
+                data-setting="fx"
+                value="2"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.fx_2 | default: fallback_fx_2 }}</span
+              >
             </label>
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-fx" data-setting="fx" value="3">
-              <span class="tr-options__chip">{{ opt.fx_3 | default: fallback_fx_3 }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-fx"
+                data-setting="fx"
+                value="3"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.fx_3 | default: fallback_fx_3 }}</span
+              >
             </label>
           </div>
 
           <div class="tr-options__banner" data-fx-retry hidden>
-            <p class="tr-options__banner-text">{{ fx_t.context_lost | default: fallback_fx_fail }}</p>
-            <button type="button" class="tr-btn tr-btn--secondary tr-btn--sm" data-fx-retry-btn>{{ fx_t.retry | default: fallback_fx_retry }}</button>
+            <p class="tr-options__banner-text">
+              {{ fx_t.context_lost | default: fallback_fx_fail }}
+            </p>
+            <button
+              type="button"
+              class="tr-btn tr-btn--secondary tr-btn--sm"
+              data-fx-retry-btn
+            >
+              {{ fx_t.retry | default: fallback_fx_retry }}
+            </button>
           </div>
         </fieldset>
 
         <fieldset class="tr-options__group">
-          <legend class="tr-options__legend">{{ opt.motion_label | default: fallback_motion }}</legend>
+          <legend class="tr-options__legend">
+            {{ opt.motion_label | default: fallback_motion }}
+          </legend>
           <div class="tr-options__choices">
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-motion" data-setting="motion" value="auto">
-              <span class="tr-options__chip">{{ opt.motion_auto | default: fallback_motion_auto }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-motion"
+                data-setting="motion"
+                value="auto"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.motion_auto | default: fallback_motion_auto }}</span
+              >
             </label>
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-motion" data-setting="motion" value="full">
-              <span class="tr-options__chip">{{ opt.motion_full | default: fallback_motion_full }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-motion"
+                data-setting="motion"
+                value="full"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.motion_full | default: fallback_motion_full }}</span
+              >
             </label>
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-motion" data-setting="motion" value="reduced">
-              <span class="tr-options__chip">{{ opt.motion_reduced | default: fallback_motion_reduced }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-motion"
+                data-setting="motion"
+                value="reduced"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.motion_reduced | default: fallback_motion_reduced
+                }}</span
+              >
             </label>
           </div>
         </fieldset>
@@ -182,55 +271,136 @@
         <div class="tr-options__group tr-options__audio">
           <div class="tr-options__row">
             <label class="tr-options__toggle" for="tr-opt-sound">
-              <input type="checkbox" id="tr-opt-sound" class="tr-options__checkbox" data-setting="sound">
-              <span class="tr-options__legend">{{ opt.sound_label | default: fallback_sound }}</span>
+              <input
+                type="checkbox"
+                id="tr-opt-sound"
+                class="tr-options__checkbox"
+                data-setting="sound"
+              />
+              <span class="tr-options__legend"
+                >{{ opt.sound_label | default: fallback_sound }}</span
+              >
             </label>
-            <span class="tr-badge" data-setting-output="sound" data-on-label="{{ lbl_sound_on | escape }}" data-off-label="{{ lbl_sound_off | escape }}">{{ lbl_sound_off }}</span>
+            <span
+              class="tr-badge"
+              data-setting-output="sound"
+              data-on-label="{{ lbl_sound_on | escape }}"
+              data-off-label="{{ lbl_sound_off | escape }}"
+              >{{ lbl_sound_off }}</span
+            >
           </div>
 
           <div class="tr-options__slider-row">
-            <label class="tr-options__sublabel" for="tr-opt-volume">{{ opt.volume_label | default: fallback_volume }}</label>
-            <input type="range" id="tr-opt-volume" class="tr-options__range" data-setting="volume" min="0" max="100" step="5" value="60">
-            <output class="tr-options__output" for="tr-opt-volume" data-setting-output="volume">60%</output>
+            <label class="tr-options__sublabel" for="tr-opt-volume"
+              >{{ opt.volume_label | default: fallback_volume }}</label
+            >
+            <input
+              type="range"
+              id="tr-opt-volume"
+              class="tr-options__range"
+              data-setting="volume"
+              min="0"
+              max="100"
+              step="5"
+              value="60"
+            />
+            <output
+              class="tr-options__output"
+              for="tr-opt-volume"
+              data-setting-output="volume"
+              >60%</output
+            >
           </div>
         </div>
 
         <fieldset class="tr-options__group">
-          <legend class="tr-options__legend">{{ opt.text_label | default: fallback_text }}</legend>
+          <legend class="tr-options__legend">
+            {{ opt.text_label | default: fallback_text }}
+          </legend>
           <div class="tr-options__choices">
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-text" data-setting="text" value="pixel">
-              <span class="tr-options__chip">{{ opt.text_pixel | default: fallback_text_pixel }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-text"
+                data-setting="text"
+                value="pixel"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.text_pixel | default: fallback_text_pixel }}</span
+              >
             </label>
             <label class="tr-options__choice">
-              <input type="radio" class="tr-options__radio" name="tr-opt-text" data-setting="text" value="readable">
-              <span class="tr-options__chip">{{ opt.text_readable | default: fallback_text_readable }}</span>
+              <input
+                type="radio"
+                class="tr-options__radio"
+                name="tr-opt-text"
+                data-setting="text"
+                value="readable"
+              />
+              <span class="tr-options__chip"
+                >{{ opt.text_readable | default: fallback_text_readable }}</span
+              >
             </label>
           </div>
         </fieldset>
 
         <div class="tr-options__group">
           <div class="tr-options__slider-row">
-            <label class="tr-options__legend" for="tr-opt-crt">{{ opt.crt_label | default: fallback_crt }}</label>
-            <input type="range" id="tr-opt-crt" class="tr-options__range" data-setting="crt" min="0" max="100" step="5" value="60">
-            <output class="tr-options__output" for="tr-opt-crt" data-setting-output="crt">60%</output>
+            <label class="tr-options__legend" for="tr-opt-crt"
+              >{{ opt.crt_label | default: fallback_crt }}</label
+            >
+            <input
+              type="range"
+              id="tr-opt-crt"
+              class="tr-options__range"
+              data-setting="crt"
+              min="0"
+              max="100"
+              step="5"
+              value="60"
+            />
+            <output
+              class="tr-options__output"
+              for="tr-opt-crt"
+              data-setting-output="crt"
+              >60%</output
+            >
           </div>
         </div>
       </form>
 
-      <section class="tr-options__trophies" data-trophy-shelf aria-label="{{ trophy_t.shelf_heading | default: fallback_trophies | escape }}">
+      <section
+        class="tr-options__trophies"
+        data-trophy-shelf
+        aria-label="{{ trophy_t.shelf_heading | default: fallback_trophies | escape }}"
+      >
         {% include components/trophy-shelf.html %}
       </section>
 
       <details class="tr-options__stored">
-        <summary class="tr-options__stored-summary">{{ opt.stored_summary | default: fallback_stored_summary }}</summary>
+        <summary class="tr-options__stored-summary">
+          {{ opt.stored_summary | default: fallback_stored_summary }}
+        </summary>
         <div class="tr-options__stored-body">
           <p>{{ opt.stored_note | default: fallback_stored_note }}</p>
           <ul class="tr-options__stored-list">
-            <li><code>tr.settings.v1</code> — {{ opt.stored_settings_desc | default: fallback_stored_settings }}</li>
-            <li><code>tr.profile.v1</code> — {{ opt.stored_profile_desc | default: fallback_stored_profile }}</li>
-            <li><code>tr.boot.seen</code> — {{ opt.stored_boot_desc | default: fallback_stored_boot }}</li>
-            <li><code>tr.consent.v1</code> — {{ opt.stored_consent_desc | default: 'Stores your analytics preference (accepted or declined).' }}</li>
+            <li>
+              <code>tr.settings.v1</code> — {{ opt.stored_settings_desc |
+              default: fallback_stored_settings }}
+            </li>
+            <li>
+              <code>tr.profile.v1</code> — {{ opt.stored_profile_desc | default:
+              fallback_stored_profile }}
+            </li>
+            <li>
+              <code>tr.boot.seen</code> — {{ opt.stored_boot_desc | default:
+              fallback_stored_boot }}
+            </li>
+            <li>
+              <code>tr.consent.v1</code> — {{ opt.stored_consent_desc | default:
+              'Stores your analytics preference (accepted or declined).' }}
+            </li>
           </ul>
         </div>
       </details>
@@ -245,10 +415,24 @@
             data-confirm-label="{{ lbl_reset_confirm_btn | escape }}"
             data-confirm-message="{{ lbl_reset_confirm | escape }}"
             data-done-message="{{ lbl_reset_done | escape }}"
-          >{{ lbl_reset_btn }}</button>
-          <button type="button" class="tr-btn tr-btn--ghost tr-btn--sm" data-settings-reset-cancel hidden>{{ lbl_reset_cancel }}</button>
+          >
+            {{ lbl_reset_btn }}
+          </button>
+          <button
+            type="button"
+            class="tr-btn tr-btn--ghost tr-btn--sm"
+            data-settings-reset-cancel
+            hidden
+          >
+            {{ lbl_reset_cancel }}
+          </button>
         </div>
-        <p class="tr-options__status" data-settings-status role="status" aria-live="polite"></p>
+        <p
+          class="tr-options__status"
+          data-settings-status
+          role="status"
+          aria-live="polite"
+        ></p>
       </div>
     </div>
   </div>

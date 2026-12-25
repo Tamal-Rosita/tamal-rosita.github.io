@@ -3,76 +3,95 @@
  * Standard Gamepad API navigation (`TR-B3`).
  */
 
-import { getCarousel } from './carousel.js';
-import { play as defaultPlaySfx } from '../core/sfx.js';
-import { showToast as defaultShowToast } from './toast.js';
+import { getCarousel } from "./carousel.js";
+import { play as defaultPlaySfx } from "../core/sfx.js";
+import { showToast as defaultShowToast } from "./toast.js";
 
 export const DEADZONE = 0.35;
 export const REPEAT_DELAY = 360;
 export const REPEAT_INTERVAL = 110;
 
-const CAROUSEL_SELECTOR = '[data-carousel-region], [data-carousel]';
+const CAROUSEL_SELECTOR = "[data-carousel-region], [data-carousel]";
 const FOCUSABLE_SELECTOR = [
-  'a[href]',
-  'button:not([disabled])',
-  'input:not([disabled])',
-  'select:not([disabled])',
-  'textarea:not([disabled])',
-  'summary',
-  '[tabindex]:not([tabindex="-1"])'
-].join(', ');
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "summary",
+  '[tabindex]:not([tabindex="-1"])',
+].join(", ");
 
 const DEFAULT_PAD_TOAST = {
-  en: 'Controller connected — use D-pad to navigate.',
-  es: 'Mando conectado — usa la cruceta para navegar.'
+  en: "Controller connected — use D-pad to navigate.",
+  es: "Mando conectado — usa la cruceta para navegar.",
 };
 
 function isReducedMotion() {
-  if (typeof document !== 'undefined' && document.documentElement?.dataset?.motion === 'reduced') {
+  if (
+    typeof document !== "undefined" &&
+    document.documentElement?.dataset?.motion === "reduced"
+  ) {
     return true;
   }
-  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-    return Boolean(window.matchMedia('(prefers-reduced-motion: reduce)')?.matches);
+  if (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function"
+  ) {
+    return Boolean(
+      window.matchMedia("(prefers-reduced-motion: reduce)")?.matches,
+    );
   }
   return false;
 }
 
 function isButtonPressed(btn) {
   if (!btn) return false;
-  if (typeof btn === 'object') {
-    return Boolean(btn.pressed) || (typeof btn.value === 'number' && btn.value > 0.5);
+  if (typeof btn === "object") {
+    return (
+      Boolean(btn.pressed) || (typeof btn.value === "number" && btn.value > 0.5)
+    );
   }
   return Boolean(btn);
 }
 
 function getTopOpenDialog() {
-  if (typeof document === 'undefined') return null;
-  const dialogs = Array.from(document.querySelectorAll('dialog[open]'));
+  if (typeof document === "undefined") return null;
+  const dialogs = Array.from(document.querySelectorAll("dialog[open]"));
   return dialogs.length > 0 ? dialogs[dialogs.length - 1] : null;
 }
 
 function isVisibleFocusable(el) {
   if (!el || el.hidden) return false;
   if (el.disabled) return false;
-  if (typeof el.getAttribute === 'function' && el.getAttribute('aria-disabled') === 'true') {
+  if (
+    typeof el.getAttribute === "function" &&
+    el.getAttribute("aria-disabled") === "true"
+  ) {
     return false;
   }
-  if (typeof el.closest === 'function') {
+  if (typeof el.closest === "function") {
     if (el.closest('[hidden], [inert], [aria-hidden="true"]')) return false;
-    const closedDetails = el.closest('details:not([open])');
-    if (closedDetails && el.tagName !== 'SUMMARY') return false;
+    const closedDetails = el.closest("details:not([open])");
+    if (closedDetails && el.tagName !== "SUMMARY") return false;
   }
-  if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+  if (
+    typeof window !== "undefined" &&
+    typeof window.getComputedStyle === "function"
+  ) {
     try {
       const style = window.getComputedStyle(el);
-      if (style && (style.display === 'none' || style.visibility === 'hidden')) {
+      if (
+        style &&
+        (style.display === "none" || style.visibility === "hidden")
+      ) {
         return false;
       }
     } catch {
       // Ignore partial getComputedStyle mocks.
     }
   }
-  if (typeof el.getClientRects === 'function') {
+  if (typeof el.getClientRects === "function") {
     const rects = el.getClientRects();
     if (rects && rects.length === 0) return false;
   }
@@ -80,36 +99,44 @@ function isVisibleFocusable(el) {
 }
 
 function getFocusableElements(scopeRoot) {
-  if (!scopeRoot || typeof scopeRoot.querySelectorAll !== 'function') return [];
+  if (!scopeRoot || typeof scopeRoot.querySelectorAll !== "function") return [];
   const candidates = Array.from(scopeRoot.querySelectorAll(FOCUSABLE_SELECTOR));
   return candidates.filter(isVisibleFocusable);
 }
 
 function isCarouselElement(el) {
-  return Boolean(el && typeof el.closest === 'function' && el.closest(CAROUSEL_SELECTOR));
+  return Boolean(
+    el && typeof el.closest === "function" && el.closest(CAROUSEL_SELECTOR),
+  );
 }
 
 function getNow() {
-  if (typeof performance !== 'undefined' && typeof performance.now === 'function') {
+  if (
+    typeof performance !== "undefined" &&
+    typeof performance.now === "function"
+  ) {
     return performance.now();
   }
   return Date.now();
 }
 
 function dispatchArrowFallback(target, key) {
-  if (!target || typeof target.dispatchEvent !== 'function') return;
+  if (!target || typeof target.dispatchEvent !== "function") return;
   const Ctor =
-    typeof KeyboardEvent === 'function'
+    typeof KeyboardEvent === "function"
       ? KeyboardEvent
-      : typeof window !== 'undefined' && typeof window.KeyboardEvent === 'function'
+      : typeof window !== "undefined" &&
+          typeof window.KeyboardEvent === "function"
         ? window.KeyboardEvent
         : null;
   if (Ctor) {
-    target.dispatchEvent(new Ctor('keydown', { key, bubbles: true, cancelable: true }));
+    target.dispatchEvent(
+      new Ctor("keydown", { key, bubbles: true, cancelable: true }),
+    );
     return;
   }
-  if (typeof Event === 'function') {
-    const ev = new Event('keydown', { bubbles: true, cancelable: true });
+  if (typeof Event === "function") {
+    const ev = new Event("keydown", { bubbles: true, cancelable: true });
     ev.key = key;
     target.dispatchEvent(ev);
   }
@@ -117,29 +144,32 @@ function dispatchArrowFallback(target, key) {
 
 function closeDialogCleanly(dialog) {
   if (!dialog) return;
-  if (typeof dialog.close === 'function') {
+  if (typeof dialog.close === "function") {
     dialog.close();
     return;
   }
-  dialog.removeAttribute?.('open');
-  if (typeof Event === 'function' && typeof dialog.dispatchEvent === 'function') {
-    dialog.dispatchEvent(new Event('close'));
+  dialog.removeAttribute?.("open");
+  if (
+    typeof Event === "function" &&
+    typeof dialog.dispatchEvent === "function"
+  ) {
+    dialog.dispatchEvent(new Event("close"));
   }
 }
 
 function activateElement(el) {
   if (!el) return;
-  if (typeof el.click === 'function') {
+  if (typeof el.click === "function") {
     el.click();
     return;
   }
-  if (typeof el.dispatchEvent === 'function' && typeof Event === 'function') {
-    el.dispatchEvent(new Event('click', { bubbles: true, cancelable: true }));
+  if (typeof el.dispatchEvent === "function" && typeof Event === "function") {
+    el.dispatchEvent(new Event("click", { bubbles: true, cancelable: true }));
   }
 }
 
 function getConnectedPads(nav) {
-  if (!nav || typeof nav.getGamepads !== 'function') return [];
+  if (!nav || typeof nav.getGamepads !== "function") return [];
   let raw;
   try {
     raw = nav.getGamepads();
@@ -179,8 +209,10 @@ function readPadInputs(pads) {
     const dUp = isButtonPressed(buttons[12]);
     const dDown = isButtonPressed(buttons[13]);
 
-    const ax = typeof axes[0] === 'number' && Number.isFinite(axes[0]) ? axes[0] : 0;
-    const ay = typeof axes[1] === 'number' && Number.isFinite(axes[1]) ? axes[1] : 0;
+    const ax =
+      typeof axes[0] === "number" && Number.isFinite(axes[0]) ? axes[0] : 0;
+    const ay =
+      typeof axes[1] === "number" && Number.isFinite(axes[1]) ? axes[1] : 0;
     const absX = Math.abs(ax);
     const absY = Math.abs(ay);
 
@@ -226,15 +258,19 @@ function readPadInputs(pads) {
  * @returns {{ destroy: Function } | null}
  */
 export function initGamepadNav(options = {}) {
-  if (typeof document === 'undefined' || typeof window === 'undefined') {
+  if (typeof document === "undefined" || typeof window === "undefined") {
     return null;
   }
 
-  const nav = typeof navigator !== 'undefined' ? navigator : window.navigator;
-  const playSfx = typeof options.playSfx === 'function' ? options.playSfx : defaultPlaySfx;
-  const showToast = typeof options.showToast === 'function' ? options.showToast : defaultShowToast;
+  const nav = typeof navigator !== "undefined" ? navigator : window.navigator;
+  const playSfx =
+    typeof options.playSfx === "function" ? options.playSfx : defaultPlaySfx;
+  const showToast =
+    typeof options.showToast === "function"
+      ? options.showToast
+      : defaultShowToast;
 
-  const hasGamepadApi = Boolean(nav && typeof nav.getGamepads === 'function');
+  const hasGamepadApi = Boolean(nav && typeof nav.getGamepads === "function");
 
   let destroyed = false;
   let rafId = null;
@@ -245,13 +281,13 @@ export function initGamepadNav(options = {}) {
     left: { held: false, nextAt: 0 },
     right: { held: false, nextAt: 0 },
     up: { held: false, nextAt: 0 },
-    down: { held: false, nextAt: 0 }
+    down: { held: false, nextAt: 0 },
   };
 
   const prevButtons = {
     a: false,
     b: false,
-    start: false
+    start: false,
   };
 
   function safePlay(cue) {
@@ -263,16 +299,16 @@ export function initGamepadNav(options = {}) {
   }
 
   function getHintsEl() {
-    return document.querySelector('[data-button-hints]');
+    return document.querySelector("[data-button-hints]");
   }
 
   function setHintsVisible(visible) {
     const hintsEl = getHintsEl();
     if (!hintsEl) return;
     if (hintsEl.dataset) {
-      hintsEl.dataset.visible = visible ? 'true' : 'false';
+      hintsEl.dataset.visible = visible ? "true" : "false";
     } else {
-      hintsEl.setAttribute('data-visible', visible ? 'true' : 'false');
+      hintsEl.setAttribute("data-visible", visible ? "true" : "false");
     }
   }
 
@@ -304,12 +340,12 @@ export function initGamepadNav(options = {}) {
     const focusables = getFocusableElements(scopeRoot);
 
     if (focusables.length === 0) {
-      if (!openDialog && typeof window.scrollBy === 'function') {
+      if (!openDialog && typeof window.scrollBy === "function") {
         window.scrollBy({
           top: delta * 240,
-          behavior: isReducedMotion() ? 'auto' : 'smooth'
+          behavior: isReducedMotion() ? "auto" : "smooth",
         });
-        safePlay('move');
+        safePlay("move");
       }
       return;
     }
@@ -326,18 +362,18 @@ export function initGamepadNav(options = {}) {
 
     const nextEl = focusables[nextIdx];
     nextEl?.focus?.();
-    if (typeof nextEl?.scrollIntoView === 'function') {
+    if (typeof nextEl?.scrollIntoView === "function") {
       try {
         nextEl.scrollIntoView({
-          block: 'nearest',
-          inline: 'nearest',
-          behavior: isReducedMotion() ? 'auto' : 'smooth'
+          block: "nearest",
+          inline: "nearest",
+          behavior: isReducedMotion() ? "auto" : "smooth",
         });
       } catch {
         nextEl.scrollIntoView(false);
       }
     }
-    safePlay('move');
+    safePlay("move");
   }
 
   function handleHorizontal(dir) {
@@ -347,30 +383,35 @@ export function initGamepadNav(options = {}) {
       const carouselRoot = active?.closest?.(CAROUSEL_SELECTOR);
       if (carouselRoot) {
         const ctrl = getCarousel(carouselRoot);
-        if (ctrl && typeof (dir < 0 ? ctrl.prev : ctrl.next) === 'function') {
-          const prevState = typeof ctrl.getState === 'function' ? ctrl.getState() : null;
+        if (ctrl && typeof (dir < 0 ? ctrl.prev : ctrl.next) === "function") {
+          const prevState =
+            typeof ctrl.getState === "function" ? ctrl.getState() : null;
           if (dir < 0) {
-            ctrl.prev('pad');
+            ctrl.prev("pad");
           } else {
-            ctrl.next('pad');
+            ctrl.next("pad");
           }
-          const nextState = typeof ctrl.getState === 'function' ? ctrl.getState() : null;
+          const nextState =
+            typeof ctrl.getState === "function" ? ctrl.getState() : null;
 
-          if (active.closest?.('.tr-carousel__item')) {
+          if (active.closest?.(".tr-carousel__item")) {
             const selectedLink = carouselRoot.querySelector(
-              '.tr-carousel__item.is-selected .tr-game-card__link, .tr-carousel__item.is-selected a[href]'
+              ".tr-carousel__item.is-selected .tr-game-card__link, .tr-carousel__item.is-selected a[href]",
             );
             selectedLink?.focus?.({ preventScroll: true });
           }
 
           if (prevState && nextState && prevState.index === nextState.index) {
-            safePlay('move');
+            safePlay("move");
           }
           return;
         }
 
-        dispatchArrowFallback(active || carouselRoot, dir < 0 ? 'ArrowLeft' : 'ArrowRight');
-        safePlay('move');
+        dispatchArrowFallback(
+          active || carouselRoot,
+          dir < 0 ? "ArrowLeft" : "ArrowRight",
+        );
+        safePlay("move");
         return;
       }
     }
@@ -379,7 +420,7 @@ export function initGamepadNav(options = {}) {
   }
 
   function handleActionA() {
-    safePlay('select');
+    safePlay("select");
     const openDialog = getTopOpenDialog();
     const active = document.activeElement;
 
@@ -392,15 +433,21 @@ export function initGamepadNav(options = {}) {
       return;
     }
 
-    if (!active || active === document.body || active === document.documentElement) {
+    if (
+      !active ||
+      active === document.body ||
+      active === document.documentElement
+    ) {
       return;
     }
 
-    if (!openDialog && active.closest?.('[data-carousel]')) {
+    if (!openDialog && active.closest?.("[data-carousel]")) {
       const selectedLink = active
-        .closest('[data-carousel]')
-        .querySelector('.tr-carousel__item.is-selected .tr-game-card__link, .tr-carousel__item.is-selected a[href]');
-      if (selectedLink && active.closest('.tr-carousel__track') === active) {
+        .closest("[data-carousel]")
+        .querySelector(
+          ".tr-carousel__item.is-selected .tr-game-card__link, .tr-carousel__item.is-selected a[href]",
+        );
+      if (selectedLink && active.closest(".tr-carousel__track") === active) {
         activateElement(selectedLink);
         return;
       }
@@ -410,7 +457,7 @@ export function initGamepadNav(options = {}) {
   }
 
   function handleActionB() {
-    safePlay('back');
+    safePlay("back");
     const openDialog = getTopOpenDialog();
     if (openDialog) {
       closeDialogCleanly(openDialog);
@@ -425,30 +472,41 @@ export function initGamepadNav(options = {}) {
     }
 
     const hist = window.history;
-    if (hist && typeof hist.back === 'function' && (hist.length == null || hist.length > 1)) {
+    if (
+      hist &&
+      typeof hist.back === "function" &&
+      (hist.length == null || hist.length > 1)
+    ) {
       hist.back();
     }
   }
 
   function handleActionStart() {
-    safePlay('select');
-    const settingsDialog = document.querySelector('[data-settings-dialog]');
-    if (settingsDialog && (settingsDialog.open || settingsDialog.hasAttribute?.('open'))) {
+    safePlay("select");
+    const settingsDialog = document.querySelector("[data-settings-dialog]");
+    if (
+      settingsDialog &&
+      (settingsDialog.open || settingsDialog.hasAttribute?.("open"))
+    ) {
       closeDialogCleanly(settingsDialog);
       return;
     }
 
-    const trigger = document.querySelector('[data-settings-open]');
-    if (trigger && !trigger.disabled && trigger.getAttribute?.('aria-disabled') !== 'true') {
+    const trigger = document.querySelector("[data-settings-open]");
+    if (
+      trigger &&
+      !trigger.disabled &&
+      trigger.getAttribute?.("aria-disabled") !== "true"
+    ) {
       activateElement(trigger);
       return;
     }
 
     if (settingsDialog) {
-      if (typeof settingsDialog.showModal === 'function') {
+      if (typeof settingsDialog.showModal === "function") {
         settingsDialog.showModal();
       } else {
-        settingsDialog.setAttribute?.('open', '');
+        settingsDialog.setAttribute?.("open", "");
       }
     }
   }
@@ -475,7 +533,7 @@ export function initGamepadNav(options = {}) {
   }
 
   function stopPolling() {
-    if (rafId !== null && typeof window.cancelAnimationFrame === 'function') {
+    if (rafId !== null && typeof window.cancelAnimationFrame === "function") {
       window.cancelAnimationFrame(rafId);
     }
     rafId = null;
@@ -496,13 +554,13 @@ export function initGamepadNav(options = {}) {
     }
 
     knownConnected = pads.length;
-    const now = typeof ts === 'number' && Number.isFinite(ts) ? ts : getNow();
+    const now = typeof ts === "number" && Number.isFinite(ts) ? ts : getNow();
     const input = readPadInputs(pads);
 
-    processDirection('left', input.left, now, () => handleHorizontal(-1));
-    processDirection('right', input.right, now, () => handleHorizontal(1));
-    processDirection('up', input.up, now, () => stepFocus(-1));
-    processDirection('down', input.down, now, () => stepFocus(1));
+    processDirection("left", input.left, now, () => handleHorizontal(-1));
+    processDirection("right", input.right, now, () => handleHorizontal(1));
+    processDirection("up", input.up, now, () => stepFocus(-1));
+    processDirection("down", input.down, now, () => stepFocus(1));
 
     if (input.a && !prevButtons.a) {
       handleActionA();
@@ -518,14 +576,19 @@ export function initGamepadNav(options = {}) {
     prevButtons.b = input.b;
     prevButtons.start = input.start;
 
-    if (!destroyed && !document.hidden && typeof window.requestAnimationFrame === 'function') {
+    if (
+      !destroyed &&
+      !document.hidden &&
+      typeof window.requestAnimationFrame === "function"
+    ) {
       rafId = window.requestAnimationFrame(pollFrame);
     }
   }
 
   function startPolling() {
-    if (destroyed || !hasGamepadApi || document.hidden || rafId !== null) return;
-    if (typeof window.requestAnimationFrame === 'function') {
+    if (destroyed || !hasGamepadApi || document.hidden || rafId !== null)
+      return;
+    if (typeof window.requestAnimationFrame === "function") {
       rafId = window.requestAnimationFrame(pollFrame);
     }
   }
@@ -544,8 +607,8 @@ export function initGamepadNav(options = {}) {
     }
   };
 
-  document.addEventListener('focusin', onFocusIn);
-  document.addEventListener('focusout', onFocusOut);
+  document.addEventListener("focusin", onFocusIn);
+  document.addEventListener("focusout", onFocusOut);
 
   let onGamepadConnected = null;
   let onGamepadDisconnected = null;
@@ -554,16 +617,19 @@ export function initGamepadNav(options = {}) {
   if (hasGamepadApi) {
     onGamepadConnected = () => {
       const polled = getConnectedPads(nav).length;
-      knownConnected = Math.max(polled, knownConnected + (polled === 0 ? 1 : 0));
+      knownConnected = Math.max(
+        polled,
+        knownConnected + (polled === 0 ? 1 : 0),
+      );
       setHintsVisible(true);
 
       if (!hasShownConnectToast) {
         hasShownConnectToast = true;
         const hintsEl = getHintsEl();
-        const lang = (document.documentElement?.lang || 'en').slice(0, 2);
+        const lang = (document.documentElement?.lang || "en").slice(0, 2);
         const msg =
           hintsEl?.dataset?.padConnectedMsg ||
-          hintsEl?.getAttribute?.('data-pad-connected-msg') ||
+          hintsEl?.getAttribute?.("data-pad-connected-msg") ||
           DEFAULT_PAD_TOAST[lang] ||
           DEFAULT_PAD_TOAST.en;
         try {
@@ -597,9 +663,9 @@ export function initGamepadNav(options = {}) {
       }
     };
 
-    window.addEventListener('gamepadconnected', onGamepadConnected);
-    window.addEventListener('gamepaddisconnected', onGamepadDisconnected);
-    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener("gamepadconnected", onGamepadConnected);
+    window.addEventListener("gamepaddisconnected", onGamepadDisconnected);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     const initialPads = getConnectedPads(nav);
     if (initialPads.length > 0) {
@@ -617,17 +683,20 @@ export function initGamepadNav(options = {}) {
       destroyed = true;
       stopPolling();
       resetInputState();
-      document.removeEventListener('focusin', onFocusIn);
-      document.removeEventListener('focusout', onFocusOut);
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
       if (onGamepadConnected) {
-        window.removeEventListener('gamepadconnected', onGamepadConnected);
+        window.removeEventListener("gamepadconnected", onGamepadConnected);
       }
       if (onGamepadDisconnected) {
-        window.removeEventListener('gamepaddisconnected', onGamepadDisconnected);
+        window.removeEventListener(
+          "gamepaddisconnected",
+          onGamepadDisconnected,
+        );
       }
       if (onVisibilityChange) {
-        document.removeEventListener('visibilitychange', onVisibilityChange);
+        document.removeEventListener("visibilitychange", onVisibilityChange);
       }
-    }
+    },
   };
 }

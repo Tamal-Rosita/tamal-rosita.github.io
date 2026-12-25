@@ -42,23 +42,27 @@
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background: linear-gradient(180deg,
-        color-mix(in srgb, var(--tr-bg-deep) 68%, transparent) 0%,
-        color-mix(in srgb, var(--tr-bg-deep) 24%, transparent) 22%,
-        transparent 34%,
-        transparent 64%,
-        color-mix(in srgb, var(--tr-bg-deep) 68%, transparent) 80%,
-        color-mix(in srgb, var(--tr-bg-deep) 90%, transparent) 100%);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--tr-bg-deep) 68%, transparent) 0%,
+      color-mix(in srgb, var(--tr-bg-deep) 24%, transparent) 22%,
+      transparent 34%,
+      transparent 64%,
+      color-mix(in srgb, var(--tr-bg-deep) 68%, transparent) 80%,
+      color-mix(in srgb, var(--tr-bg-deep) 90%, transparent) 100%
+    );
   }
 
   html[data-theme="day"] .tr-hero::before {
-    background: linear-gradient(180deg,
-        color-mix(in srgb, var(--tr-bg) 78%, transparent) 0%,
-        color-mix(in srgb, var(--tr-bg) 32%, transparent) 24%,
-        transparent 36%,
-        transparent 64%,
-        color-mix(in srgb, var(--tr-bg) 76%, transparent) 80%,
-        color-mix(in srgb, var(--tr-bg) 94%, transparent) 100%);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--tr-bg) 78%, transparent) 0%,
+      color-mix(in srgb, var(--tr-bg) 32%, transparent) 24%,
+      transparent 36%,
+      transparent 64%,
+      color-mix(in srgb, var(--tr-bg) 76%, transparent) 80%,
+      color-mix(in srgb, var(--tr-bg) 94%, transparent) 100%
+    );
   }
 
   .tr-hero__canvas,
@@ -165,14 +169,15 @@
   }
 
   @media (prefers-color-scheme: light) {
-
     html.no-js:not([data-theme="dmg"]) .tr-hero__wordmark--light,
-    :root:not([data-theme="night"]):not([data-theme="dmg"]) .tr-hero__wordmark--light {
+    :root:not([data-theme="night"]):not([data-theme="dmg"])
+      .tr-hero__wordmark--light {
       display: none;
     }
 
     html.no-js:not([data-theme="dmg"]) .tr-hero__wordmark--dark,
-    :root:not([data-theme="night"]):not([data-theme="dmg"]) .tr-hero__wordmark--dark {
+    :root:not([data-theme="night"]):not([data-theme="dmg"])
+      .tr-hero__wordmark--dark {
       display: block;
     }
   }
@@ -262,25 +267,25 @@
 
   /* Discord community button — subtle rich indigo */
   .tr-hero-btn--discord {
-    background: #4E5BD4;
-    color: #FEFEFC;
+    background: #4e5bd4;
+    color: #fefefc;
     border-color: rgba(255, 255, 255, 0.18);
   }
 
   .tr-hero-btn--discord:hover {
-    background: #5B68E3;
+    background: #5b68e3;
     border-color: rgba(255, 255, 255, 0.3);
   }
 
   html[data-theme="day"] .tr-hero-btn--discord {
-    background: #3F4BB8;
-    color: #FEFEFC;
+    background: #3f4bb8;
+    color: #fefefc;
     border-color: rgba(28, 13, 47, 0.16);
     box-shadow: 0 2px 8px rgba(42, 26, 51, 0.14);
   }
 
   html[data-theme="day"] .tr-hero-btn--discord:hover {
-    background: #4B57CA;
+    background: #4b57ca;
   }
 
   /* Play on itch.io button — studio warm accent */
@@ -301,25 +306,25 @@
 
   /* Game Boy DMG 4-color theme harmony */
   html[data-theme="dmg"] .tr-hero-btn--discord {
-    background: #9BBC0F;
-    color: #0F380F;
-    border: 2px solid #0F380F;
+    background: #9bbc0f;
+    color: #0f380f;
+    border: 2px solid #0f380f;
     box-shadow: none;
   }
 
   html[data-theme="dmg"] .tr-hero-btn--discord:hover {
-    background: #8BAC0F;
+    background: #8bac0f;
   }
 
   html[data-theme="dmg"] .tr-hero-btn--itch {
     background: #306230;
-    color: #9BBC0F;
-    border: 2px solid #9BBC0F;
+    color: #9bbc0f;
+    border: 2px solid #9bbc0f;
     box-shadow: none;
   }
 
   html[data-theme="dmg"] .tr-hero-btn--itch:hover {
-    background: #0F380F;
+    background: #0f380f;
   }
 
   /* Bottom social buttons — clean pill backgrounds + brand hover colors */
@@ -384,17 +389,17 @@
   /* Brand-exact hover fills (Night & Day themes) */
   .tr-hero-social--bluesky:hover,
   .tr-hero-social--bluesky:focus-visible {
-    background: #0085FF;
-    border-color: #4BA9FF;
-    color: #FFFFFF;
+    background: #0085ff;
+    border-color: #4ba9ff;
+    color: #ffffff;
     box-shadow: 0 4px 16px rgba(0, 133, 255, 0.38);
   }
 
   .tr-hero-social--instagram:hover,
   .tr-hero-social--instagram:focus-visible {
-    background: linear-gradient(135deg, #F58529 0%, #DD2A7B 52%, #8134AF 100%);
+    background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%);
     border-color: rgba(255, 255, 255, 0.32);
-    color: #FFFFFF;
+    color: #ffffff;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
     box-shadow: 0 4px 16px rgba(221, 42, 123, 0.38);
   }
@@ -402,28 +407,28 @@
   .tr-hero-social--tiktok:hover,
   .tr-hero-social--tiktok:focus-visible {
     background: #010101;
-    border-color: #FE2C55;
-    color: #FFFFFF;
+    border-color: #fe2c55;
+    color: #ffffff;
     box-shadow:
-      -2px 0 0 #25F4EE,
-      2px 0 0 #FE2C55,
+      -2px 0 0 #25f4ee,
+      2px 0 0 #fe2c55,
       0 4px 16px rgba(254, 44, 85, 0.28);
   }
 
   /* Game Boy DMG strict 4-color harmony */
   html[data-theme="dmg"] .tr-hero-social {
-    background: #0F380F;
-    border: 2px solid #8BAC0F;
-    color: #9BBC0F;
+    background: #0f380f;
+    border: 2px solid #8bac0f;
+    color: #9bbc0f;
     box-shadow: none;
     backdrop-filter: none;
   }
 
   html[data-theme="dmg"] .tr-hero-social:hover,
   html[data-theme="dmg"] .tr-hero-social:focus-visible {
-    background: #9BBC0F;
-    border-color: #0F380F;
-    color: #0F380F;
+    background: #9bbc0f;
+    border-color: #0f380f;
+    color: #0f380f;
     text-shadow: none;
     box-shadow: none;
   }
@@ -512,7 +517,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-
     .tr-hero__fallback,
     .tr-hero-btn,
     .tr-hero-social,
@@ -543,7 +547,6 @@
   }
 
   @media (forced-colors: active) {
-
     .tr-hero::before,
     .tr-hero__fallback {
       display: none;
@@ -703,7 +706,8 @@
   }
 
   .tr-whats-new__item:has(.tr-whats-new__link):hover .tr-whats-new__link,
-  .tr-whats-new__item:has(.tr-whats-new__link):focus-within .tr-whats-new__link {
+  .tr-whats-new__item:has(.tr-whats-new__link):focus-within
+    .tr-whats-new__link {
     color: var(--tr-accent);
   }
 
@@ -729,7 +733,6 @@
   }
 
   @media (forced-colors: active) {
-
     .tr-whats-new__item,
     .tr-whats-new__empty {
       border: 2px solid CanvasText;
@@ -783,7 +786,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 45%;
+    object-position: center 82.5%;
   }
 
   .tr-duo-card__media--crew {
@@ -821,12 +824,21 @@
     min-height: 0;
     padding: 0;
     overflow: hidden;
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--player-accent, var(--tr-surface)) 24%, var(--tr-bg-deep)) 0%,
-        color-mix(in srgb, var(--player-accent, var(--tr-surface)) 12%, var(--tr-surface)) 100%
-      );
+    background: linear-gradient(
+      180deg,
+      color-mix(
+          in srgb,
+          var(--player-accent, var(--tr-surface)) 24%,
+          var(--tr-bg-deep)
+        )
+        0%,
+      color-mix(
+          in srgb,
+          var(--player-accent, var(--tr-surface)) 12%,
+          var(--tr-surface)
+        )
+        100%
+    );
   }
 
   .tr-duo-card__avatar img {
@@ -894,7 +906,6 @@
   }
 
   @media (forced-colors: active) {
-
     .tr-duo-card,
     .tr-duo-card__media,
     .tr-duo-card__avatar {
@@ -908,19 +919,19 @@
   }
 
   /* ── TR-C8: Home composition, band rhythm, anchors, print & forced-colors ── */
-  .tr-home>.tr-section {
+  .tr-home > .tr-section {
     max-width: none;
     padding-inline: max(var(--tr-gutter), calc((100% - var(--tr-max)) / 2));
     padding-block: clamp(2.5rem, 7vh, 5rem);
     border-top: var(--tr-px) solid var(--tr-border);
   }
 
-  .tr-home>.tr-section:nth-of-type(even) {
+  .tr-home > .tr-section:nth-of-type(even) {
     background: color-mix(in srgb, var(--tr-surface) 38%, var(--tr-bg));
   }
 
   /* Keep #games transparent when the shared WebGL carousel canvas (z-index: 0) is active */
-  html.is-carousel-fx-ready .tr-home>.tr-section#games {
+  html.is-carousel-fx-ready .tr-home > .tr-section#games {
     background: transparent;
   }
 
@@ -935,11 +946,11 @@
   }
 
   @media (forced-colors: active) {
-    .tr-home>.tr-section:nth-of-type(even) {
+    .tr-home > .tr-section:nth-of-type(even) {
       background: Canvas;
     }
 
-    .tr-home>.tr-section {
+    .tr-home > .tr-section {
       border-top-color: CanvasText;
     }
 
@@ -951,7 +962,7 @@
   }
 
   @media print {
-    .tr-home>.tr-section {
+    .tr-home > .tr-section {
       background: transparent !important;
       border-top: 1px solid #000;
       padding-block: 1.5rem;

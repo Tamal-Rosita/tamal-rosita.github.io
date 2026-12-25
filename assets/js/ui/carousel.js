@@ -9,7 +9,7 @@
  *   click-to-select vs click-selected-to-navigate, and debounced scroll/swipe sync.
  */
 
-import { play as playSfx } from '../core/sfx.js';
+import { play as playSfx } from "../core/sfx.js";
 
 const CAROUSEL_MAP = new WeakMap();
 const SCROLL_DEBOUNCE_MS = 120;
@@ -17,32 +17,41 @@ const PROGRAMMATIC_SCROLL_LOCK_MS = 450;
 const MAX_HOOK_CHARS = 280;
 
 function clampHook(text) {
-  const clean = String(text || '').trim();
+  const clean = String(text || "").trim();
   if (clean.length <= MAX_HOOK_CHARS) return clean;
   return `${clean.slice(0, MAX_HOOK_CHARS - 1).trimEnd()}…`;
 }
 
 function isReducedMotion() {
-  if (typeof document !== 'undefined' && document.documentElement?.dataset?.motion === 'reduced') {
+  if (
+    typeof document !== "undefined" &&
+    document.documentElement?.dataset?.motion === "reduced"
+  ) {
     return true;
   }
-  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-    return Boolean(window.matchMedia('(prefers-reduced-motion: reduce)')?.matches);
+  if (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function"
+  ) {
+    return Boolean(
+      window.matchMedia("(prefers-reduced-motion: reduce)")?.matches,
+    );
   }
   return false;
 }
 
 function createCustomEvent(name, detail) {
   const EventCtor =
-    typeof CustomEvent === 'function'
+    typeof CustomEvent === "function"
       ? CustomEvent
-      : typeof window !== 'undefined' && typeof window.CustomEvent === 'function'
+      : typeof window !== "undefined" &&
+          typeof window.CustomEvent === "function"
         ? window.CustomEvent
         : null;
   if (EventCtor) {
     return new EventCtor(name, { detail });
   }
-  if (typeof Event === 'function') {
+  if (typeof Event === "function") {
     const ev = new Event(name);
     ev.detail = detail;
     return ev;
@@ -51,77 +60,88 @@ function createCustomEvent(name, detail) {
 }
 
 function readAttr(el, dataKey, attrName) {
-  if (!el) return '';
-  if (el.dataset && dataKey in el.dataset && el.dataset[dataKey] !== undefined) {
+  if (!el) return "";
+  if (
+    el.dataset &&
+    dataKey in el.dataset &&
+    el.dataset[dataKey] !== undefined
+  ) {
     return String(el.dataset[dataKey]);
   }
-  if (typeof el.getAttribute === 'function') {
+  if (typeof el.getAttribute === "function") {
     const val = el.getAttribute(attrName);
     if (val !== null && val !== undefined) return String(val);
   }
-  return '';
+  return "";
 }
 
 function readItemMeta(item) {
-  const card = item.matches?.('[data-game-card]')
+  const card = item.matches?.("[data-game-card]")
     ? item
-    : item.querySelector?.('[data-game-card]') || null;
-  const link = item.querySelector?.('.tr-game-card__link, a[href]') || null;
-  const descEl = item.querySelector?.('.tr-game-card__desc') || null;
+    : item.querySelector?.("[data-game-card]") || null;
+  const link = item.querySelector?.(".tr-game-card__link, a[href]") || null;
+  const descEl = item.querySelector?.(".tr-game-card__desc") || null;
 
-  const slug = readAttr(item, 'slug', 'data-slug') || readAttr(card, 'slug', 'data-slug');
-  const cover = readAttr(item, 'cover', 'data-cover') || readAttr(card, 'cover', 'data-cover');
+  const slug =
+    readAttr(item, "slug", "data-slug") || readAttr(card, "slug", "data-slug");
+  const cover =
+    readAttr(item, "cover", "data-cover") ||
+    readAttr(card, "cover", "data-cover");
   const consoleType =
-    readAttr(item, 'console', 'data-console') ||
-    readAttr(card, 'console', 'data-console') ||
-    'generic';
-  const accent = readAttr(item, 'accent', 'data-accent') || readAttr(card, 'accent', 'data-accent');
-  const year = readAttr(item, 'year', 'data-year') || readAttr(card, 'year', 'data-year');
+    readAttr(item, "console", "data-console") ||
+    readAttr(card, "console", "data-console") ||
+    "generic";
+  const accent =
+    readAttr(item, "accent", "data-accent") ||
+    readAttr(card, "accent", "data-accent");
+  const year =
+    readAttr(item, "year", "data-year") || readAttr(card, "year", "data-year");
   const featured =
-    (readAttr(item, 'featured', 'data-featured') || readAttr(card, 'featured', 'data-featured')) ===
-    'true';
+    (readAttr(item, "featured", "data-featured") ||
+      readAttr(card, "featured", "data-featured")) === "true";
 
   const title =
-    readAttr(item, 'title', 'data-title') ||
-    readAttr(card, 'title', 'data-title') ||
+    readAttr(item, "title", "data-title") ||
+    readAttr(card, "title", "data-title") ||
     link?.textContent?.trim() ||
-    '';
+    "";
 
   const hook =
-    readAttr(item, 'hook', 'data-hook') ||
-    readAttr(card, 'hook', 'data-hook') ||
+    readAttr(item, "hook", "data-hook") ||
+    readAttr(card, "hook", "data-hook") ||
     descEl?.textContent?.trim() ||
-    '';
+    "";
 
   const itchOnly =
-    (readAttr(item, 'itchOnly', 'data-itch-only') ||
-      readAttr(card, 'itchOnly', 'data-itch-only')) === 'true';
+    (readAttr(item, "itchOnly", "data-itch-only") ||
+      readAttr(card, "itchOnly", "data-itch-only")) === "true";
 
   const playable =
-    (readAttr(item, 'playable', 'data-playable') ||
-      readAttr(card, 'playable', 'data-playable')) === 'true';
+    (readAttr(item, "playable", "data-playable") ||
+      readAttr(card, "playable", "data-playable")) === "true";
 
   const playUrl =
-    readAttr(item, 'playUrl', 'data-play-url') ||
-    readAttr(card, 'playUrl', 'data-play-url') ||
-    '';
+    readAttr(item, "playUrl", "data-play-url") ||
+    readAttr(card, "playUrl", "data-play-url") ||
+    "";
 
   const url =
-    readAttr(item, 'url', 'data-url') ||
-    readAttr(card, 'url', 'data-url') ||
-    link?.getAttribute?.('href') ||
-    '';
+    readAttr(item, "url", "data-url") ||
+    readAttr(card, "url", "data-url") ||
+    link?.getAttribute?.("href") ||
+    "";
 
   const rawPlatforms =
-    readAttr(item, 'platforms', 'data-platforms') ||
-    readAttr(card, 'platforms', 'data-platforms') ||
-    '';
+    readAttr(item, "platforms", "data-platforms") ||
+    readAttr(card, "platforms", "data-platforms") ||
+    "";
   const platforms = rawPlatforms
-    .split(',')
+    .split(",")
     .map((p) => p.trim())
     .filter(Boolean);
 
-  const jam = readAttr(item, 'jam', 'data-jam') || readAttr(card, 'jam', 'data-jam');
+  const jam =
+    readAttr(item, "jam", "data-jam") || readAttr(card, "jam", "data-jam");
 
   return {
     slug,
@@ -137,7 +157,7 @@ function readItemMeta(item) {
     platforms,
     jam,
     playable,
-    itchOnly
+    itchOnly,
   };
 }
 
@@ -149,7 +169,7 @@ function clearElement(el) {
 }
 
 function createBadge(text, variant) {
-  const span = document.createElement('span');
+  const span = document.createElement("span");
   span.className = `tr-badge tr-badge--${variant}`;
   span.textContent = text;
   return span;
@@ -158,18 +178,21 @@ function createBadge(text, variant) {
 function resolveTargets(rootEl) {
   if (!rootEl) return null;
   const isRegion =
-    rootEl.hasAttribute?.('data-carousel-region') ||
-    rootEl.classList?.contains?.('tr-carousel');
+    rootEl.hasAttribute?.("data-carousel-region") ||
+    rootEl.classList?.contains?.("tr-carousel");
 
   const region = isRegion
     ? rootEl
-    : rootEl.closest?.('[data-carousel-region]') || rootEl.parentElement || rootEl;
+    : rootEl.closest?.("[data-carousel-region]") ||
+      rootEl.parentElement ||
+      rootEl;
 
   const track =
-    rootEl.hasAttribute?.('data-carousel') || rootEl.classList?.contains?.('tr-carousel__track')
+    rootEl.hasAttribute?.("data-carousel") ||
+    rootEl.classList?.contains?.("tr-carousel__track")
       ? rootEl
-      : rootEl.querySelector?.('[data-carousel]') ||
-        region?.querySelector?.('[data-carousel]') ||
+      : rootEl.querySelector?.("[data-carousel]") ||
+        region?.querySelector?.("[data-carousel]") ||
         rootEl;
 
   return { region, track };
@@ -191,8 +214,10 @@ export function getCarousel(rootEl) {
   }
   const resolved = resolveTargets(rootEl);
   if (resolved) {
-    if (CAROUSEL_MAP.has(resolved.track)) return CAROUSEL_MAP.get(resolved.track);
-    if (CAROUSEL_MAP.has(resolved.region)) return CAROUSEL_MAP.get(resolved.region);
+    if (CAROUSEL_MAP.has(resolved.track))
+      return CAROUSEL_MAP.get(resolved.track);
+    if (CAROUSEL_MAP.has(resolved.region))
+      return CAROUSEL_MAP.get(resolved.region);
     if (resolved.track?._trCarousel) return resolved.track._trCarousel;
     if (resolved.region?._trCarousel) return resolved.region._trCarousel;
   }
@@ -207,7 +232,7 @@ export function getCarousel(rootEl) {
  * @returns {{ select: Function, next: Function, prev: Function, getState: Function, destroy: Function } | null}
  */
 export function initCarousel(rootEl) {
-  if (typeof document === 'undefined' || !rootEl) return null;
+  if (typeof document === "undefined" || !rootEl) return null;
 
   const existing = getCarousel(rootEl);
   if (existing) return existing;
@@ -217,31 +242,38 @@ export function initCarousel(rootEl) {
 
   const { region, track } = resolved;
   const items = Array.from(track.children || []).filter(
-    (el) => el && el.nodeType === 1 && (el.classList?.contains?.('tr-carousel__item') || el.tagName === 'LI')
+    (el) =>
+      el &&
+      el.nodeType === 1 &&
+      (el.classList?.contains?.("tr-carousel__item") || el.tagName === "LI"),
   );
   if (items.length === 0) return null;
 
   const itemRefs = items.map((item) => ({
     item,
-    card: item.matches?.('[data-game-card]') ? item : item.querySelector?.('[data-game-card]') || null,
-    link: item.querySelector?.('.tr-game-card__link, a[href]') || null,
-    meta: readItemMeta(item)
+    card: item.matches?.("[data-game-card]")
+      ? item
+      : item.querySelector?.("[data-game-card]") || null,
+    link: item.querySelector?.(".tr-game-card__link, a[href]") || null,
+    meta: readItemMeta(item),
   }));
 
-  const prevBtn = region?.querySelector?.('[data-carousel-prev]') || null;
-  const nextBtn = region?.querySelector?.('[data-carousel-next]') || null;
-  const counterEl = region?.querySelector?.('[data-carousel-counter]') || null;
-  const infoEl = region?.querySelector?.('[data-carousel-info]') || null;
-  const titleEl = infoEl?.querySelector?.('[data-info-title]') || null;
-  const badgesEl = infoEl?.querySelector?.('[data-info-badges]') || null;
-  const hookEl = infoEl?.querySelector?.('[data-info-hook]') || null;
-  const playEl = infoEl?.querySelector?.('[data-info-play]') || null;
-  const playLabelEl = playEl?.querySelector?.('[data-info-play-label]') || null;
-  const detailsEl = infoEl?.querySelector?.('[data-info-details]') || null;
+  const prevBtn = region?.querySelector?.("[data-carousel-prev]") || null;
+  const nextBtn = region?.querySelector?.("[data-carousel-next]") || null;
+  const counterEl = region?.querySelector?.("[data-carousel-counter]") || null;
+  const infoEl = region?.querySelector?.("[data-carousel-info]") || null;
+  const titleEl = infoEl?.querySelector?.("[data-info-title]") || null;
+  const badgesEl = infoEl?.querySelector?.("[data-info-badges]") || null;
+  const hookEl = infoEl?.querySelector?.("[data-info-hook]") || null;
+  const playEl = infoEl?.querySelector?.("[data-info-play]") || null;
+  const playLabelEl = playEl?.querySelector?.("[data-info-play-label]") || null;
+  const detailsEl = infoEl?.querySelector?.("[data-info-details]") || null;
 
   const initialIdx = Math.max(
     0,
-    itemRefs.findIndex((entry) => entry.item.classList?.contains?.('is-selected'))
+    itemRefs.findIndex((entry) =>
+      entry.item.classList?.contains?.("is-selected"),
+    ),
   );
 
   let currentIndex = initialIdx;
@@ -250,8 +282,8 @@ export function initCarousel(rootEl) {
   let programmaticScrollUntil = 0;
   let isAutoScrolling = false;
 
-  region?.classList?.add?.('is-enhanced');
-  track.classList?.add?.('is-enhanced');
+  region?.classList?.add?.("is-enhanced");
+  track.classList?.add?.("is-enhanced");
 
   function updateInfoPanel(meta) {
     if (!infoEl || !meta) return;
@@ -266,26 +298,27 @@ export function initCarousel(rootEl) {
     if (badgesEl) {
       clearElement(badgesEl);
       for (const platform of meta.platforms) {
-        badgesEl.appendChild(createBadge(platform, 'platform'));
+        badgesEl.appendChild(createBadge(platform, "platform"));
       }
       if (meta.jam) {
-        badgesEl.appendChild(createBadge(meta.jam, 'jam'));
+        badgesEl.appendChild(createBadge(meta.jam, "jam"));
       }
     }
 
     if (playEl) {
       if (meta.playUrl) {
         playEl.hidden = false;
-        playEl.setAttribute('href', meta.playUrl);
+        playEl.setAttribute("href", meta.playUrl);
         if (playEl.dataset) {
           playEl.dataset.gameSlug = meta.slug;
         } else {
-          playEl.setAttribute('data-game-slug', meta.slug);
+          playEl.setAttribute("data-game-slug", meta.slug);
         }
         const labelPlayNow =
-          readAttr(playEl, 'labelPlayNow', 'data-label-play-now') || 'Play now';
+          readAttr(playEl, "labelPlayNow", "data-label-play-now") || "Play now";
         const labelPlayItch =
-          readAttr(playEl, 'labelPlayItch', 'data-label-play-itch') || 'Play on itch.io';
+          readAttr(playEl, "labelPlayItch", "data-label-play-itch") ||
+          "Play on itch.io";
         const nextLabel = meta.playable ? labelPlayNow : labelPlayItch;
         if (playLabelEl) {
           playLabelEl.textContent = nextLabel;
@@ -302,7 +335,7 @@ export function initCarousel(rootEl) {
         detailsEl.hidden = true;
       } else {
         detailsEl.hidden = false;
-        detailsEl.setAttribute('href', meta.url);
+        detailsEl.setAttribute("href", meta.url);
       }
     }
   }
@@ -318,27 +351,30 @@ export function initCarousel(rootEl) {
         (track.scrollLeft || 0) +
         (itemRect.left - trackRect.left) -
         ((track.clientWidth || trackRect.width) - itemRect.width) / 2;
-    } else if (typeof item.offsetLeft === 'number') {
+    } else if (typeof item.offsetLeft === "number") {
       targetLeft =
         item.offsetLeft -
         Math.max(0, ((track.clientWidth || 0) - (item.offsetWidth || 0)) / 2);
     }
 
-    const maxLeft = Math.max(0, (track.scrollWidth || 0) - (track.clientWidth || 0));
+    const maxLeft = Math.max(
+      0,
+      (track.scrollWidth || 0) - (track.clientWidth || 0),
+    );
     if (maxLeft > 0) {
       targetLeft = Math.max(0, Math.min(maxLeft, targetLeft));
     } else {
       targetLeft = Math.max(0, targetLeft);
     }
 
-    const behavior = isReducedMotion() ? 'auto' : 'smooth';
-    if (behavior === 'smooth') {
+    const behavior = isReducedMotion() ? "auto" : "smooth";
+    if (behavior === "smooth") {
       programmaticScrollUntil = Date.now() + PROGRAMMATIC_SCROLL_LOCK_MS;
     } else {
       isAutoScrolling = true;
     }
 
-    if (typeof track.scrollTo === 'function') {
+    if (typeof track.scrollTo === "function") {
       try {
         track.scrollTo({ left: targetLeft, behavior });
       } catch {
@@ -348,7 +384,7 @@ export function initCarousel(rootEl) {
       track.scrollLeft = targetLeft;
     }
 
-    if (behavior !== 'smooth') {
+    if (behavior !== "smooth") {
       Promise.resolve().then(() => {
         isAutoScrolling = false;
       });
@@ -360,13 +396,13 @@ export function initCarousel(rootEl) {
     for (let i = 0; i < count; i += 1) {
       const { item, card, link } = itemRefs[i];
       const selected = i === index;
-      item.classList?.toggle?.('is-selected', selected);
-      card?.classList?.toggle?.('is-selected', selected);
+      item.classList?.toggle?.("is-selected", selected);
+      card?.classList?.toggle?.("is-selected", selected);
       if (link) {
         if (selected) {
-          link.setAttribute('aria-current', 'true');
+          link.setAttribute("aria-current", "true");
         } else {
-          link.removeAttribute('aria-current');
+          link.removeAttribute("aria-current");
         }
       }
     }
@@ -383,28 +419,34 @@ export function initCarousel(rootEl) {
   }
 
   function dispatchSelect(index, source) {
-    const slug = itemRefs[index]?.meta?.slug || '';
-    const ev = createCustomEvent('tr:select', { slug, index, source });
-    if (ev && typeof document.dispatchEvent === 'function') {
+    const slug = itemRefs[index]?.meta?.slug || "";
+    const ev = createCustomEvent("tr:select", { slug, index, source });
+    if (ev && typeof document.dispatchEvent === "function") {
       document.dispatchEvent(ev);
     }
   }
 
-  function selectInternal(index, source = 'api', { scroll = true, skipSfx = false } = {}) {
+  function selectInternal(
+    index,
+    source = "api",
+    { scroll = true, skipSfx = false } = {},
+  ) {
     if (destroyed || itemRefs.length === 0) return getState();
 
     const count = itemRefs.length;
     const parsed = Math.trunc(Number(index));
-    const normalized = Number.isFinite(parsed) ? ((parsed % count) + count) % count : 0;
+    const normalized = Number.isFinite(parsed)
+      ? ((parsed % count) + count) % count
+      : 0;
     const changed = normalized !== currentIndex;
 
     currentIndex = normalized;
     applySelection(currentIndex, { scroll });
 
-    if (changed && source !== 'init') {
+    if (changed && source !== "init") {
       if (!skipSfx) {
         try {
-          playSfx('move');
+          playSfx("move");
         } catch {
           // Ignore unavailable WebAudio in headless environments.
         }
@@ -415,15 +457,15 @@ export function initCarousel(rootEl) {
     return getState();
   }
 
-  function select(index, source = 'api') {
+  function select(index, source = "api") {
     return selectInternal(index, source, { scroll: true, skipSfx: false });
   }
 
-  function next(source = 'key') {
+  function next(source = "key") {
     return select(currentIndex + 1, source);
   }
 
-  function prev(source = 'key') {
+  function prev(source = "key") {
     return select(currentIndex - 1, source);
   }
 
@@ -431,7 +473,7 @@ export function initCarousel(rootEl) {
     return {
       index: currentIndex,
       count: itemRefs.length,
-      slug: itemRefs[currentIndex]?.meta?.slug || ''
+      slug: itemRefs[currentIndex]?.meta?.slug || "",
     };
   }
 
@@ -440,7 +482,9 @@ export function initCarousel(rootEl) {
     const useRects =
       trackRect &&
       trackRect.width > 0 &&
-      itemRefs.some((entry) => (entry.item.getBoundingClientRect?.()?.width || 0) > 0);
+      itemRefs.some(
+        (entry) => (entry.item.getBoundingClientRect?.()?.width || 0) > 0,
+      );
 
     const trackCenter = useRects
       ? trackRect.left + trackRect.width / 2
@@ -473,7 +517,7 @@ export function initCarousel(rootEl) {
     if (isAutoScrolling || Date.now() < programmaticScrollUntil) return;
     const nearest = findNearestItemIndex();
     if (nearest !== currentIndex) {
-      selectInternal(nearest, 'pointer', { scroll: false, skipSfx: false });
+      selectInternal(nearest, "pointer", { scroll: false, skipSfx: false });
     }
   }
 
@@ -500,18 +544,22 @@ export function initCarousel(rootEl) {
 
   const onTrackClick = (event) => {
     const target = event?.target;
-    if (!target || typeof target.closest !== 'function') return;
-    if (target.closest('.tr-game-card__play')) return;
+    if (!target || typeof target.closest !== "function") return;
+    if (target.closest(".tr-game-card__play")) return;
 
-    const item = target.closest('.tr-carousel__item');
-    if (!item || (typeof track.contains === 'function' && !track.contains(item))) return;
+    const item = target.closest(".tr-carousel__item");
+    if (
+      !item ||
+      (typeof track.contains === "function" && !track.contains(item))
+    )
+      return;
 
     const clickedIndex = itemRefs.findIndex((entry) => entry.item === item);
     if (clickedIndex === -1) return;
 
     if (clickedIndex !== currentIndex) {
       event.preventDefault();
-      select(clickedIndex, 'pointer');
+      select(clickedIndex, "pointer");
     }
   };
 
@@ -520,20 +568,20 @@ export function initCarousel(rootEl) {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
 
     const tag = event.target?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
     let targetIndex = null;
     switch (event.key) {
-      case 'ArrowRight':
+      case "ArrowRight":
         targetIndex = currentIndex + 1;
         break;
-      case 'ArrowLeft':
+      case "ArrowLeft":
         targetIndex = currentIndex - 1;
         break;
-      case 'Home':
+      case "Home":
         targetIndex = 0;
         break;
-      case 'End':
+      case "End":
         targetIndex = itemRefs.length - 1;
         break;
       default:
@@ -545,12 +593,12 @@ export function initCarousel(rootEl) {
     const activeEl = document.activeElement;
     const focusInsideCard = Boolean(
       activeEl &&
-        typeof track.contains === 'function' &&
-        track.contains(activeEl) &&
-        activeEl.closest?.('.tr-carousel__item')
+      typeof track.contains === "function" &&
+      track.contains(activeEl) &&
+      activeEl.closest?.(".tr-carousel__item"),
     );
 
-    select(targetIndex, 'key');
+    select(targetIndex, "key");
 
     if (focusInsideCard) {
       const nextLink = itemRefs[currentIndex]?.link;
@@ -559,20 +607,26 @@ export function initCarousel(rootEl) {
   };
 
   const onPrevClick = () => {
-    selectInternal(currentIndex - 1, 'pointer', { scroll: true, skipSfx: true });
+    selectInternal(currentIndex - 1, "pointer", {
+      scroll: true,
+      skipSfx: true,
+    });
   };
 
   const onNextClick = () => {
-    selectInternal(currentIndex + 1, 'pointer', { scroll: true, skipSfx: true });
+    selectInternal(currentIndex + 1, "pointer", {
+      scroll: true,
+      skipSfx: true,
+    });
   };
 
   const keyHost = region || track;
-  keyHost.addEventListener('keydown', onKeyDown);
-  track.addEventListener('click', onTrackClick);
-  track.addEventListener('scroll', onTrackScroll, { passive: true });
-  track.addEventListener('scrollend', onTrackScrollEnd, { passive: true });
-  prevBtn?.addEventListener('click', onPrevClick);
-  nextBtn?.addEventListener('click', onNextClick);
+  keyHost.addEventListener("keydown", onKeyDown);
+  track.addEventListener("click", onTrackClick);
+  track.addEventListener("scroll", onTrackScroll, { passive: true });
+  track.addEventListener("scrollend", onTrackScrollEnd, { passive: true });
+  prevBtn?.addEventListener("click", onPrevClick);
+  nextBtn?.addEventListener("click", onNextClick);
 
   // Sync initial DOM state cleanly without firing SFX or `tr:select`.
   applySelection(currentIndex, { scroll: false });
@@ -586,15 +640,15 @@ export function initCarousel(rootEl) {
       scrollTimer = null;
     }
 
-    keyHost.removeEventListener('keydown', onKeyDown);
-    track.removeEventListener('click', onTrackClick);
-    track.removeEventListener('scroll', onTrackScroll);
-    track.removeEventListener('scrollend', onTrackScrollEnd);
-    prevBtn?.removeEventListener('click', onPrevClick);
-    nextBtn?.removeEventListener('click', onNextClick);
+    keyHost.removeEventListener("keydown", onKeyDown);
+    track.removeEventListener("click", onTrackClick);
+    track.removeEventListener("scroll", onTrackScroll);
+    track.removeEventListener("scrollend", onTrackScrollEnd);
+    prevBtn?.removeEventListener("click", onPrevClick);
+    nextBtn?.removeEventListener("click", onNextClick);
 
-    region?.classList?.remove?.('is-enhanced');
-    track.classList?.remove?.('is-enhanced');
+    region?.classList?.remove?.("is-enhanced");
+    track.classList?.remove?.("is-enhanced");
 
     CAROUSEL_MAP.delete(rootEl);
     CAROUSEL_MAP.delete(track);
@@ -616,7 +670,7 @@ export function initCarousel(rootEl) {
     next,
     prev,
     getState,
-    destroy
+    destroy,
   };
 
   CAROUSEL_MAP.set(rootEl, api);

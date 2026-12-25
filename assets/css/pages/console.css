@@ -21,7 +21,12 @@
 
   .tr-console-fx-fallback {
     background:
-      linear-gradient(180deg, var(--tr-bg-deep) 0%, var(--tr-sky-horizon) 65%, var(--tr-bg) 100%),
+      linear-gradient(
+        180deg,
+        var(--tr-bg-deep) 0%,
+        var(--tr-sky-horizon) 65%,
+        var(--tr-bg) 100%
+      ),
       repeating-linear-gradient(
         90deg,
         transparent 0 47px,
@@ -108,7 +113,11 @@
     width: 100%;
     overflow: hidden;
     background:
-      radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--tr-grid) 32%, transparent), transparent 70%),
+      radial-gradient(
+        circle at 50% 40%,
+        color-mix(in srgb, var(--tr-grid) 32%, transparent),
+        transparent 70%
+      ),
       var(--tr-bg-deep);
     border-bottom: 2px solid var(--tr-border);
   }
@@ -140,7 +149,11 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.45) 100%);
+    background: radial-gradient(
+      circle at center,
+      rgba(0, 0, 0, 0.14) 0%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
   }
 
   .tr-short-card__play {

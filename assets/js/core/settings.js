@@ -4,35 +4,37 @@
  * Implements `04-technical-architecture.md §4.1–4.4` and `§12 A-05, A-07, A-16`.
  */
 
-import { detect, resolveTier, webgl2Supported } from './capabilities.js';
+import { detect, resolveTier, webgl2Supported } from "./capabilities.js";
 
-export const STORAGE_KEY = 'tr.settings.v1';
-export const FX_SESSION_KEY = 'tr.fx.session';
+export const STORAGE_KEY = "tr.settings.v1";
+export const FX_SESSION_KEY = "tr.fx.session";
 
 export const DEFAULTS = Object.freeze({
-  theme: 'auto',
-  fx: 'auto',
-  motion: 'auto',
+  theme: "auto",
+  fx: "auto",
+  motion: "auto",
   sound: false,
   volume: 0.6,
-  text: 'pixel',
-  crt: 60
+  text: "pixel",
+  crt: 60,
 });
 
-const VALID_THEMES = new Set(['auto', 'night', 'dmg', 'day']);
-const VALID_MOTIONS = new Set(['auto', 'full', 'reduced']);
-const VALID_TEXTS = new Set(['pixel', 'readable']);
+const VALID_THEMES = new Set(["auto", "night", "dmg", "day"]);
+const VALID_MOTIONS = new Set(["auto", "full", "reduced"]);
+const VALID_TEXTS = new Set(["pixel", "readable"]);
 
 function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
 
 function sanitizeFxValue(value) {
-  if (value === 'auto') return 'auto';
-  if (typeof value === 'number') {
-    return Number.isInteger(value) && value >= 0 && value <= 3 ? value : undefined;
+  if (value === "auto") return "auto";
+  if (typeof value === "number") {
+    return Number.isInteger(value) && value >= 0 && value <= 3
+      ? value
+      : undefined;
   }
-  if (typeof value === 'string' && /^[0-3]$/.test(value)) {
+  if (typeof value === "string" && /^[0-3]$/.test(value)) {
     return Number(value);
   }
   return undefined;
@@ -50,34 +52,34 @@ export function sanitizePatch(patch) {
 
   const out = {};
 
-  if (typeof patch.theme === 'string' && VALID_THEMES.has(patch.theme)) {
+  if (typeof patch.theme === "string" && VALID_THEMES.has(patch.theme)) {
     out.theme = patch.theme;
   }
 
-  if ('fx' in patch) {
+  if ("fx" in patch) {
     const cleanFx = sanitizeFxValue(patch.fx);
     if (cleanFx !== undefined) {
       out.fx = cleanFx;
     }
   }
 
-  if (typeof patch.motion === 'string' && VALID_MOTIONS.has(patch.motion)) {
+  if (typeof patch.motion === "string" && VALID_MOTIONS.has(patch.motion)) {
     out.motion = patch.motion;
   }
 
-  if (typeof patch.sound === 'boolean') {
+  if (typeof patch.sound === "boolean") {
     out.sound = patch.sound;
   }
 
-  if (typeof patch.volume === 'number' && Number.isFinite(patch.volume)) {
+  if (typeof patch.volume === "number" && Number.isFinite(patch.volume)) {
     out.volume = Math.round(Math.max(0, Math.min(1, patch.volume)) * 100) / 100;
   }
 
-  if (typeof patch.text === 'string' && VALID_TEXTS.has(patch.text)) {
+  if (typeof patch.text === "string" && VALID_TEXTS.has(patch.text)) {
     out.text = patch.text;
   }
 
-  if (typeof patch.crt === 'number' && Number.isFinite(patch.crt)) {
+  if (typeof patch.crt === "number" && Number.isFinite(patch.crt)) {
     out.crt = Math.max(0, Math.min(100, Math.round(patch.crt)));
   }
 
@@ -93,7 +95,7 @@ export function sanitizePatch(patch) {
  */
 export function parseSettings(rawJson) {
   let parsed = rawJson;
-  if (typeof rawJson === 'string') {
+  if (typeof rawJson === "string") {
     try {
       parsed = JSON.parse(rawJson);
     } catch {
@@ -102,7 +104,7 @@ export function parseSettings(rawJson) {
   }
   return {
     ...DEFAULTS,
-    ...sanitizePatch(parsed)
+    ...sanitizePatch(parsed),
   };
 }
 
@@ -117,51 +119,55 @@ export function parseSettings(rawJson) {
 export function resolveSettings(stored, env = {}) {
   const raw = {
     ...DEFAULTS,
-    ...sanitizePatch(stored)
+    ...sanitizePatch(stored),
   };
 
   let params = null;
   try {
-    params = new URLSearchParams(env.search || '');
+    params = new URLSearchParams(env.search || "");
   } catch {
     params = new URLSearchParams();
   }
 
-  const pTheme = params.get('theme');
+  const pTheme = params.get("theme");
   const urlTheme = pTheme && VALID_THEMES.has(pTheme) ? pTheme : null;
 
-  const pMotion = params.get('motion');
+  const pMotion = params.get("motion");
   const urlMotion = pMotion && VALID_MOTIONS.has(pMotion) ? pMotion : null;
 
-  const pFx = params.get('fx');
-  const urlFx = pFx !== null ? sanitizeFxValue(pFx) ?? null : null;
+  const pFx = params.get("fx");
+  const urlFx = pFx !== null ? (sanitizeFxValue(pFx) ?? null) : null;
 
   const sessionFx =
-    urlFx === 'auto' ? null : env.sessionFx !== undefined && env.sessionFx !== null ? sanitizeFxValue(env.sessionFx) ?? null : null;
+    urlFx === "auto"
+      ? null
+      : env.sessionFx !== undefined && env.sessionFx !== null
+        ? (sanitizeFxValue(env.sessionFx) ?? null)
+        : null;
 
-  const pDebug = params.get('debug');
-  const debug = pDebug === '1' || pDebug === 'fx';
+  const pDebug = params.get("debug");
+  const debug = pDebug === "1" || pDebug === "fx";
 
   const effectiveThemeChoice = urlTheme ?? raw.theme;
   const theme =
-    effectiveThemeChoice !== 'auto'
+    effectiveThemeChoice !== "auto"
       ? effectiveThemeChoice
       : env.prefersLight
-        ? 'day'
-        : 'night';
+        ? "day"
+        : "night";
 
   const effectiveMotionChoice = urlMotion ?? raw.motion;
   const motion =
-    effectiveMotionChoice !== 'auto'
+    effectiveMotionChoice !== "auto"
       ? effectiveMotionChoice
       : env.prefersReducedMotion
-        ? 'reduced'
-        : 'full';
+        ? "reduced"
+        : "full";
 
   const requestedFx =
     urlFx !== null
       ? urlFx
-      : sessionFx !== null && sessionFx !== 'auto'
+      : sessionFx !== null && sessionFx !== "auto"
         ? sessionFx
         : raw.fx;
 
@@ -175,7 +181,7 @@ export function resolveSettings(stored, env = {}) {
     memory: env.memory ?? null,
     cores: env.cores ?? null,
     coarse: Boolean(env.coarse),
-    js: env.js
+    js: env.js,
   });
 
   return {
@@ -187,7 +193,7 @@ export function resolveSettings(stored, env = {}) {
     text: raw.text,
     crt: raw.crt,
     debug,
-    raw: { ...raw }
+    raw: { ...raw },
   };
 }
 
@@ -207,7 +213,7 @@ function getWebgl2() {
 }
 
 function readStoredFromBrowser() {
-  if (typeof window === 'undefined') return { ...memoryFallback };
+  if (typeof window === "undefined") return { ...memoryFallback };
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw === null) {
@@ -226,7 +232,7 @@ function readStoredFromBrowser() {
 
 function writeStoredToBrowser(next) {
   memoryFallback = { ...next };
-  if (typeof window === 'undefined') return;
+  if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     storageWriteFailed = false;
@@ -237,7 +243,7 @@ function writeStoredToBrowser(next) {
 }
 
 function readSessionFx() {
-  if (typeof window === 'undefined') return null;
+  if (typeof window === "undefined") return null;
   try {
     return window.sessionStorage.getItem(FX_SESSION_KEY);
   } catch {
@@ -246,56 +252,67 @@ function readSessionFx() {
 }
 
 function buildBrowserEnv() {
-  if (typeof window === 'undefined') return {};
-  const nav = typeof navigator !== 'undefined' ? navigator : {};
-  const conn = nav.connection || nav.mozConnection || nav.webkitConnection || null;
+  if (typeof window === "undefined") return {};
+  const nav = typeof navigator !== "undefined" ? navigator : {};
+  const conn =
+    nav.connection || nav.mozConnection || nav.webkitConnection || null;
 
   return {
-    search: window.location?.search || '',
+    search: window.location?.search || "",
     sessionFx: readSessionFx(),
-    prefersLight: Boolean(window.matchMedia?.('(prefers-color-scheme: light)')?.matches),
+    prefersLight: Boolean(
+      window.matchMedia?.("(prefers-color-scheme: light)")?.matches,
+    ),
     prefersReducedMotion: Boolean(
-      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches,
     ),
     webgl2: getWebgl2(),
     saveData: Boolean(conn?.saveData),
     effectiveType: conn?.effectiveType ?? null,
-    memory: typeof nav.deviceMemory === 'number' ? nav.deviceMemory : null,
-    cores: typeof nav.hardwareConcurrency === 'number' ? nav.hardwareConcurrency : null,
-    coarse: Boolean(window.matchMedia?.('(pointer: coarse)')?.matches)
+    memory: typeof nav.deviceMemory === "number" ? nav.deviceMemory : null,
+    cores:
+      typeof nav.hardwareConcurrency === "number"
+        ? nav.hardwareConcurrency
+        : null,
+    coarse: Boolean(window.matchMedia?.("(pointer: coarse)")?.matches),
   };
 }
 
 function applyToDocument(resolved) {
-  if (typeof document === 'undefined' || !document.documentElement) return;
+  if (typeof document === "undefined" || !document.documentElement) return;
   const ds = document.documentElement.dataset;
   ds.theme = resolved.theme;
   ds.fx = String(resolved.fx);
   ds.motion = resolved.motion;
-  ds.sound = resolved.sound ? 'on' : 'off';
+  ds.sound = resolved.sound ? "on" : "off";
   ds.text = resolved.text;
   ds.crt = String(resolved.crt);
 }
 
 function dispatchSettings(resolved) {
-  if (typeof document === 'undefined' || typeof document.dispatchEvent !== 'function') return;
+  if (
+    typeof document === "undefined" ||
+    typeof document.dispatchEvent !== "function"
+  )
+    return;
   const EventCtor =
-    typeof CustomEvent === 'function'
+    typeof CustomEvent === "function"
       ? CustomEvent
-      : typeof window !== 'undefined' && typeof window.CustomEvent === 'function'
+      : typeof window !== "undefined" &&
+          typeof window.CustomEvent === "function"
         ? window.CustomEvent
         : null;
   if (!EventCtor) return;
-  document.dispatchEvent(new EventCtor('tr:settings', { detail: resolved }));
+  document.dispatchEvent(new EventCtor("tr:settings", { detail: resolved }));
 }
 
 function clearKeysWithPrefix(storage, prefix, fallbackKeys = []) {
   if (!storage) return;
-  if (typeof storage.length === 'number' && typeof storage.key === 'function') {
+  if (typeof storage.length === "number" && typeof storage.key === "function") {
     const keysToRemove = [];
     for (let i = 0; i < storage.length; i += 1) {
       const key = storage.key(i);
-      if (typeof key === 'string' && key.startsWith(prefix)) {
+      if (typeof key === "string" && key.startsWith(prefix)) {
         keysToRemove.push(key);
       }
     }
@@ -327,7 +344,7 @@ export function set(patch) {
   const current = readStoredFromBrowser();
   const next = { ...current, ...clean };
 
-  if ('fx' in clean && typeof window !== 'undefined') {
+  if ("fx" in clean && typeof window !== "undefined") {
     try {
       window.sessionStorage.removeItem(FX_SESSION_KEY);
     } catch {
@@ -350,15 +367,15 @@ export function set(patch) {
  * @returns {() => void} unsubscribe callback
  */
 export function subscribe(fn) {
-  if (typeof fn !== 'function' || typeof document === 'undefined') {
+  if (typeof fn !== "function" || typeof document === "undefined") {
     return () => {};
   }
   const handler = (event) => {
     fn(event.detail);
   };
-  document.addEventListener('tr:settings', handler);
+  document.addEventListener("tr:settings", handler);
   return () => {
-    document.removeEventListener('tr:settings', handler);
+    document.removeEventListener("tr:settings", handler);
   };
 }
 
@@ -372,10 +389,10 @@ export function reset({ all = false } = {}) {
   memoryFallback = { ...DEFAULTS };
   storageWriteFailed = false;
 
-  if (typeof window !== 'undefined') {
+  if (typeof window !== "undefined") {
     try {
       if (all) {
-        clearKeysWithPrefix(window.localStorage, 'tr.', [STORAGE_KEY]);
+        clearKeysWithPrefix(window.localStorage, "tr.", [STORAGE_KEY]);
       } else {
         window.localStorage.removeItem(STORAGE_KEY);
       }
@@ -385,7 +402,7 @@ export function reset({ all = false } = {}) {
 
     if (all) {
       try {
-        clearKeysWithPrefix(window.sessionStorage, 'tr.', [FX_SESSION_KEY]);
+        clearKeysWithPrefix(window.sessionStorage, "tr.", [FX_SESSION_KEY]);
       } catch {
         // Storage may be blocked.
       }
@@ -394,15 +411,22 @@ export function reset({ all = false } = {}) {
 
   const resolved = get();
   applyToDocument(resolved);
-  if (all && typeof document !== 'undefined' && typeof document.dispatchEvent === 'function') {
+  if (
+    all &&
+    typeof document !== "undefined" &&
+    typeof document.dispatchEvent === "function"
+  ) {
     const EventCtor =
-      typeof CustomEvent === 'function'
+      typeof CustomEvent === "function"
         ? CustomEvent
-        : typeof window !== 'undefined' && typeof window.CustomEvent === 'function'
+        : typeof window !== "undefined" &&
+            typeof window.CustomEvent === "function"
           ? window.CustomEvent
           : null;
     if (EventCtor) {
-      document.dispatchEvent(new EventCtor('tr:settings-reset', { detail: { all: true } }));
+      document.dispatchEvent(
+        new EventCtor("tr:settings-reset", { detail: { all: true } }),
+      );
     }
   }
   dispatchSettings(resolved);
@@ -410,22 +434,22 @@ export function reset({ all = false } = {}) {
 }
 
 function initBrowserBindings() {
-  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (typeof window === "undefined" || typeof document === "undefined") return;
 
   // Sync debug global strictly when `?debug=1` or `?debug=fx`.
   const initial = get();
   if (initial.debug) {
     window.TR = {
       settings: { get, set, subscribe, reset },
-      capabilities: { detect, resolveTier, webgl2Supported }
+      capabilities: { detect, resolveTier, webgl2Supported },
     };
   }
 
   // Keep `'auto'` choices live when OS color-scheme or reduced-motion changes.
-  if (typeof window.matchMedia === 'function') {
+  if (typeof window.matchMedia === "function") {
     const queries = [
-      '(prefers-color-scheme: light)',
-      '(prefers-reduced-motion: reduce)'
+      "(prefers-color-scheme: light)",
+      "(prefers-reduced-motion: reduce)",
     ];
     for (const q of queries) {
       try {
@@ -435,9 +459,9 @@ function initBrowserBindings() {
           applyToDocument(resolved);
           dispatchSettings(resolved);
         };
-        if (typeof mql.addEventListener === 'function') {
-          mql.addEventListener('change', onChange);
-        } else if (typeof mql.addListener === 'function') {
+        if (typeof mql.addEventListener === "function") {
+          mql.addEventListener("change", onChange);
+        } else if (typeof mql.addListener === "function") {
           mql.addListener(onChange);
         }
       } catch {

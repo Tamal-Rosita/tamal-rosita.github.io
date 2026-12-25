@@ -148,7 +148,9 @@
 
   @media (max-width: 767px) {
     .tr-footer {
-      padding-bottom: calc(var(--tr-space-8) + 64px + env(safe-area-inset-bottom));
+      padding-bottom: calc(
+        var(--tr-space-8) + 64px + env(safe-area-inset-bottom)
+      );
     }
   }
 

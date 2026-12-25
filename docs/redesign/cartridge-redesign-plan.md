@@ -7,12 +7,14 @@
 From inspecting the live `redesign` build (both Tier 0/1 DOM cards and Tier 2/3 WebGL `carousel3d.js`):
 
 ### 2D Cartridges (`_includes/components/cartridge.html`, `assets/css/components/cartridge.css`)
+
 - **Flat rectangular box:** Rendered as a CSS box with horizontal border lines (`tr-cart__grip`) while the `TR-F3` pixel-shell PNG overlays (`tr-cart__sprite`) sit at `opacity: 0` or lack distinct silhouette depth across consoles.
 - **Weak platform differentiation:** Game Boy, N64, Arcade MVS, PC, and VR cartridges read too similarly at thumbnail scale (`sm`/`md`).
 - **Low label framing contrast:** The 10:9 cover label sits flush with a thin inner border; no recessed molded lip, corner bevel, or subtle sheen separates artwork from plastic.
 - **Tiny/weak hardware cues:** Missing iconic details (top notch, grip ribs, embossed bottom arrow, subtle metallic pin strip).
 
 ### 3D Cartridges (`assets/js/fx/scenes/carousel3d.js`, `assets/js/fx/shaders/foil.glsl.js`)
+
 - **Plain unchamfered slab:** Currently a flat `BoxGeometry(1.0, 1.2, 0.12)` tinted a single uniform color via `MeshLambertMaterial` (`CONSOLE_SHELL_HEX`), which looks like a thick grey/purple brick in Daylight/Night.
 - **Label pasted in front:** `PlaneGeometry(0.82, 0.738)` at `z = 0.061` floats slightly flat without a recessed plastic bezel, top grip grooves, or console-specific silhouette (e.g., DMG corner notch, N64 dome, MVS side stripe).
 - **Harsh pixelated silhouette / jagged edges at Tier 2:** At `1/4` internal resolution (`320×200 @ 4px`), thin angled side cartridges suffer stair-stepping and harsh chromatic fringe before scaling up.
@@ -40,7 +42,7 @@ From inspecting the live `redesign` build (both Tier 0/1 DOM cards and Tier 2/3 
      - **PC / Web:** sleek 3.5" floppy / jewel-case silhouette with metal shutter accent stripe.
      - **VR:** chamfered holo card with crisp coral/plate edge trim.
 2. **Recessed label bezel & sheen:**
-   - Add `2–3 px` inner shadow around `.tr-cart__label` so artwork sits *inside* the plastic shell.
+   - Add `2–3 px` inner shadow around `.tr-cart__label` so artwork sits _inside_ the plastic shell.
    - Add a subtle diagonal glossy highlight band (`linear-gradient`) on hover/selected state (`motion === 'full'` only).
 3. **Card polish:**
    - Slightly increase contrast between shell surface and background (`--tr-bg-deep` drop shadow), tighten vertical padding so covers read bigger on mobile (`360px`).
@@ -73,12 +75,12 @@ From inspecting the live `redesign` build (both Tier 0/1 DOM cards and Tier 2/3 
 
 ## 5. Phased Rollout & Verification Checklist
 
-| Phase | Scope | Files | Estimate |
-|---|---|---|---|
-| **A — 2D shells** | Per-console CSS/sprite silhouettes, recessed label bezel, hover sheen, mobile sizing | `cartridge.html`, `cartridge.css`, `shells-sheet` | ~30 min |
-| **B — 3D geometry & lighting** | Composite `ExtrudeGeometry` shells, stepped plastic shader, grip ribs, pins, recessed bezel, contact shadows | `carousel3d.js`, new `cart-plastic.glsl.js` | ~60 min |
-| **C — Foil & sharpness tuning** | Legible cover foil ramp, wider arc spacing, desktop crisp carousel viewport option | `foil.glsl.js`, `index.js`, `crt.glsl.js` | ~30 min |
-| **D — Visual QA** | Playwright SwiftShader captures (`?fx=0/1/2/3`, `night`/`dmg`/`day`, `360px` & `1280px`) + `test-fx.mjs` + `test-a11y.mjs` | `tools/test-fx.mjs` | ~20 min |
+| Phase                           | Scope                                                                                                                      | Files                                             | Estimate |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | -------- |
+| **A — 2D shells**               | Per-console CSS/sprite silhouettes, recessed label bezel, hover sheen, mobile sizing                                       | `cartridge.html`, `cartridge.css`, `shells-sheet` | ~30 min  |
+| **B — 3D geometry & lighting**  | Composite `ExtrudeGeometry` shells, stepped plastic shader, grip ribs, pins, recessed bezel, contact shadows               | `carousel3d.js`, new `cart-plastic.glsl.js`       | ~60 min  |
+| **C — Foil & sharpness tuning** | Legible cover foil ramp, wider arc spacing, desktop crisp carousel viewport option                                         | `foil.glsl.js`, `index.js`, `crt.glsl.js`         | ~30 min  |
+| **D — Visual QA**               | Playwright SwiftShader captures (`?fx=0/1/2/3`, `night`/`dmg`/`day`, `360px` & `1280px`) + `test-fx.mjs` + `test-a11y.mjs` | `tools/test-fx.mjs`                               | ~20 min  |
 
 ## 6. Owner Decisions Needed Before Coding
 

@@ -250,7 +250,10 @@
 
   /* ── Tier 2: WebGL 3D cartridges active ──────────────────── */
   html.is-carousel-fx-ready .tr-carousel .tr-game-card,
-  html.is-carousel-fx-ready .tr-carousel.is-enhanced .tr-carousel__item.is-selected .tr-game-card {
+  html.is-carousel-fx-ready
+    .tr-carousel.is-enhanced
+    .tr-carousel__item.is-selected
+    .tr-game-card {
     background: transparent;
     border-color: transparent;
     box-shadow: none;
@@ -297,17 +300,24 @@
   }
 
   html[data-motion="reduced"] .tr-carousel.is-enhanced .tr-carousel__item,
-  html[data-motion="reduced"] .tr-carousel.is-enhanced .tr-carousel__item.is-selected {
+  html[data-motion="reduced"]
+    .tr-carousel.is-enhanced
+    .tr-carousel__item.is-selected {
     transform: none;
     transition: none;
     opacity: 1;
   }
 
-  html[data-motion="reduced"] .tr-carousel.is-enhanced .tr-carousel__item:not(.is-selected) {
+  html[data-motion="reduced"]
+    .tr-carousel.is-enhanced
+    .tr-carousel__item:not(.is-selected) {
     opacity: 0.82;
   }
 
-  html[data-motion="reduced"] .tr-carousel.is-enhanced .tr-carousel__item.is-selected .tr-game-card {
+  html[data-motion="reduced"]
+    .tr-carousel.is-enhanced
+    .tr-carousel__item.is-selected
+    .tr-game-card {
     border-color: var(--tr-card-accent, var(--tr-accent));
     box-shadow: 0 0 0 2px var(--tr-card-accent, var(--tr-accent));
   }

@@ -8,26 +8,26 @@ noindex: true
 sitemap: false
 page_css: styleguide
 ---
+
 <div class="tr-container tr-sg">
   <header class="tr-sg__header">
     <p class="tr-sg__eyebrow">
-      {% include components/badge.html variant="new" icon="gear" text="TR-A8 · NOINDEX" %}
-      {% include components/badge.html variant="lang" text="TIER 0–3" %}
+      {% include components/badge.html variant="new" icon="gear" text="TR-A8 ·
+      NOINDEX" %} {% include components/badge.html variant="lang" text="TIER
+      0–3" %}
     </p>
     <h1 class="tr-sg__title">Tamal Rosita Styleguide</h1>
     <p class="tr-sg__lead tr-prose">
-      Canonical visual test bench for Night, DMG, and Day themes, FX tiers, typography,
-      art-pixel spacing, and reusable UI primitives.
+      Canonical visual test bench for Night, DMG, and Day themes, FX tiers,
+      typography, art-pixel spacing, and reusable UI primitives.
     </p>
   </header>
 
   <section class="tr-sg__section" aria-labelledby="sg-controls-title">
-    {% include components/section-head.html
-      id="sg-controls-title"
-      eyebrow="01 · Controls"
-      title="Theme, FX Tier & State Readout"
-      sub="Plain anchor links switch URL overrides even with JavaScript disabled; Options opens the live settings dialog."
-    %}
+    {% include components/section-head.html id="sg-controls-title" eyebrow="01 ·
+    Controls" title="Theme, FX Tier & State Readout" sub="Plain anchor links
+    switch URL overrides even with JavaScript disabled; Options opens the live
+    settings dialog." %}
 
     <div class="tr-panel">
       <div class="tr-panel__body tr-sg-controls">
@@ -35,29 +35,55 @@ page_css: styleguide
           <div class="tr-sg-controls__group">
             <p class="tr-sg-controls__label">Theme</p>
             <div class="tr-sg-controls__links">
-              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?theme=night">Night</a>
-              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?theme=dmg">DMG</a>
-              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?theme=day">Day</a>
+              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?theme=night"
+                >Night</a
+              >
+              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?theme=dmg"
+                >DMG</a
+              >
+              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?theme=day"
+                >Day</a
+              >
             </div>
           </div>
 
           <div class="tr-sg-controls__group">
             <p class="tr-sg-controls__label">FX Tier</p>
             <div class="tr-sg-controls__links">
-              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?fx=0">FX 0</a>
-              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?fx=1">FX 1</a>
-              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?fx=2">FX 2</a>
-              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?fx=3">FX 3</a>
+              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?fx=0"
+                >FX 0</a
+              >
+              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?fx=1"
+                >FX 1</a
+              >
+              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?fx=2"
+                >FX 2</a
+              >
+              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?fx=3"
+                >FX 3</a
+              >
             </div>
           </div>
 
           <div class="tr-sg-controls__group">
             <p class="tr-sg-controls__label">Motion &amp; Debug</p>
             <div class="tr-sg-controls__links">
-              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?motion=reduced">Reduced</a>
-              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?motion=full">Full</a>
-              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?debug=fx">Debug FX</a>
-              <a class="tr-btn tr-btn--ghost tr-btn--sm" href="{{ '/styleguide/' | relative_url }}">Reset URL</a>
+              <a
+                class="tr-btn tr-btn--secondary tr-btn--sm"
+                href="?motion=reduced"
+                >Reduced</a
+              >
+              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?motion=full"
+                >Full</a
+              >
+              <a class="tr-btn tr-btn--secondary tr-btn--sm" href="?debug=fx"
+                >Debug FX</a
+              >
+              <a
+                class="tr-btn tr-btn--ghost tr-btn--sm"
+                href="{{ '/styleguide/' | relative_url }}"
+                >Reset URL</a
+              >
             </div>
           </div>
         </div>
@@ -73,7 +99,8 @@ page_css: styleguide
             <span>Open Options</span>
           </button>
           <span class="tr-sg__note no-js-only">
-            JS disabled: URL links &amp; OS media queries (prefers-color-scheme, prefers-reduced-motion) remain active.
+            JS disabled: URL links &amp; OS media queries (prefers-color-scheme,
+            prefers-reduced-motion) remain active.
           </span>
         </div>
 
@@ -104,12 +131,10 @@ page_css: styleguide
   </section>
 
   <section class="tr-sg__section" aria-labelledby="sg-palette-title">
-    {% include components/section-head.html
-      id="sg-palette-title"
-      eyebrow="02 · Color System"
-      title="Palette &amp; Semantic Swatches"
-      sub="Core palette tokens stay constant; semantic tokens adapt per active theme while preserving >= 4.5:1 text contrast."
-    %}
+    {% include components/section-head.html id="sg-palette-title" eyebrow="02 ·
+    Color System" title="Palette &amp; Semantic Swatches" sub="Core palette
+    tokens stay constant; semantic tokens adapt per active theme while
+    preserving >= 4.5:1 text contrast." %}
 
     <h3 class="tr-sg__subhead">Core Palette Tokens</h3>
     <div class="tr-sg-swatches">
@@ -326,383 +351,466 @@ page_css: styleguide
     <div class="tr-sg-pairs">
       <div class="tr-sg-pair tr-sg-pair--text-bg">
         <p class="tr-sg-pair__sample">Primary text on page background</p>
-        <p class="tr-sg-pair__label"><code>--tr-text</code> on <code>--tr-bg</code></p>
+        <p class="tr-sg-pair__label">
+          <code>--tr-text</code> on <code>--tr-bg</code>
+        </p>
       </div>
       <div class="tr-sg-pair tr-sg-pair--text-surface">
         <p class="tr-sg-pair__sample">Primary text on panel surface</p>
-        <p class="tr-sg-pair__label"><code>--tr-text</code> on <code>--tr-surface</code></p>
+        <p class="tr-sg-pair__label">
+          <code>--tr-text</code> on <code>--tr-surface</code>
+        </p>
       </div>
       <div class="tr-sg-pair tr-sg-pair--on-accent">
         <p class="tr-sg-pair__sample">Button ink on accent fill</p>
-        <p class="tr-sg-pair__label"><code>--tr-on-accent</code> on <code>--tr-accent</code></p>
+        <p class="tr-sg-pair__label">
+          <code>--tr-on-accent</code> on <code>--tr-accent</code>
+        </p>
       </div>
       <div class="tr-sg-pair tr-sg-pair--accent-bg">
         <p class="tr-sg-pair__sample">Accent link on page background</p>
-        <p class="tr-sg-pair__label"><code>--tr-accent</code> on <code>--tr-bg</code></p>
+        <p class="tr-sg-pair__label">
+          <code>--tr-accent</code> on <code>--tr-bg</code>
+        </p>
       </div>
     </div>
 
-    <h3 class="tr-sg__subhead">Cross-Theme Contrast Matrix (Night · DMG · Day)</h3>
+    <h3 class="tr-sg__subhead">
+      Cross-Theme Contrast Matrix (Night · DMG · Day)
+    </h3>
     <div class="tr-sg-themes-grid">
       <div class="tr-sg-theme-card tr-sg-theme-card--night">
         <p class="tr-sg-theme-card__title">Night Theme</p>
-        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--bg">text on bg · 18.1:1</div>
-        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--surface">text on surface · 16.3:1</div>
-        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--on-accent">on-accent on accent · 7.2:1</div>
-        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--accent-bg">accent on bg · 7.2:1</div>
+        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--bg">
+          text on bg · 18.1:1
+        </div>
+        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--surface">
+          text on surface · 16.3:1
+        </div>
+        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--on-accent">
+          on-accent on accent · 7.2:1
+        </div>
+        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--accent-bg">
+          accent on bg · 7.2:1
+        </div>
       </div>
       <div class="tr-sg-theme-card tr-sg-theme-card--dmg">
         <p class="tr-sg-theme-card__title">DMG Theme (4-Shade)</p>
-        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--bg">text on bg · 6.0:1</div>
-        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--surface">text on surface · 6.0:1</div>
-        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--on-accent">on-accent on accent · 6.0:1</div>
-        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--accent-bg">accent on bg · 6.0:1</div>
+        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--bg">
+          text on bg · 6.0:1
+        </div>
+        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--surface">
+          text on surface · 6.0:1
+        </div>
+        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--on-accent">
+          on-accent on accent · 6.0:1
+        </div>
+        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--accent-bg">
+          accent on bg · 6.0:1
+        </div>
       </div>
       <div class="tr-sg-theme-card tr-sg-theme-card--day">
         <p class="tr-sg-theme-card__title">Day Theme (Light)</p>
-        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--bg">text on bg · 14.1:1</div>
-        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--surface">text on surface · 12.3:1</div>
-        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--on-accent">on-accent on accent · 6.5:1</div>
-        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--accent-bg">accent on bg · 5.7:1</div>
+        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--bg">
+          text on bg · 14.1:1
+        </div>
+        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--surface">
+          text on surface · 12.3:1
+        </div>
+        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--on-accent">
+          on-accent on accent · 6.5:1
+        </div>
+        <div class="tr-sg-theme-card__row tr-sg-theme-card__row--accent-bg">
+          accent on bg · 5.7:1
+        </div>
       </div>
     </div>
   </section>
 
   <section class="tr-sg__section" aria-labelledby="sg-type-title">
-    {% include components/section-head.html
-      id="sg-type-title"
-      eyebrow="03 · Typography"
-      title="Type Scale, Pixel Labels &amp; Glyph Test"
-      sub="Self-hosted Jersey 15, Press Start 2P, and Atkinson Hyperlegible with Spanish Latin-1 and directional UI glyphs."
-    %}
+    {% include components/section-head.html id="sg-type-title" eyebrow="03 ·
+    Typography" title="Type Scale, Pixel Labels &amp; Glyph Test"
+    sub="Self-hosted Jersey 15, Press Start 2P, and Atkinson Hyperlegible with
+    Spanish Latin-1 and directional UI glyphs." %}
 
     <h3 class="tr-sg__subhead">Scale Tokens (--tr-text-xs .. --tr-text-4xl)</h3>
     <div class="tr-sg-type-list">
       <div class="tr-sg-type-row">
         <span class="tr-sg-type-row__meta">--tr-text-xs · 0.75rem (12px)</span>
-        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--xs">Insert Coin · Tamal Rosita</p>
+        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--xs">
+          Insert Coin · Tamal Rosita
+        </p>
       </div>
       <div class="tr-sg-type-row">
         <span class="tr-sg-type-row__meta">--tr-text-sm · 0.875rem (14px)</span>
-        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--sm">Insert Coin · Tamal Rosita</p>
+        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--sm">
+          Insert Coin · Tamal Rosita
+        </p>
       </div>
       <div class="tr-sg-type-row">
         <span class="tr-sg-type-row__meta">--tr-text-md · 1rem (16px)</span>
-        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--md">Insert Coin · Tamal Rosita</p>
+        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--md">
+          Insert Coin · Tamal Rosita
+        </p>
       </div>
       <div class="tr-sg-type-row">
         <span class="tr-sg-type-row__meta">--tr-text-lg · 1.25rem (20px)</span>
-        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--lg">Insert Coin · Tamal Rosita</p>
+        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--lg">
+          Insert Coin · Tamal Rosita
+        </p>
       </div>
       <div class="tr-sg-type-row">
         <span class="tr-sg-type-row__meta">--tr-text-xl · 1.5rem (24px)</span>
-        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--xl">Insert Coin · Tamal Rosita</p>
+        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--xl">
+          Insert Coin · Tamal Rosita
+        </p>
       </div>
       <div class="tr-sg-type-row">
         <span class="tr-sg-type-row__meta">--tr-text-2xl · 2rem (32px)</span>
-        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--2xl">Tamal Rosita 02</p>
+        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--2xl">
+          Tamal Rosita 02
+        </p>
       </div>
       <div class="tr-sg-type-row">
         <span class="tr-sg-type-row__meta">--tr-text-3xl · 3rem (48px)</span>
-        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--3xl">Tamal 03</p>
+        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--3xl">
+          Tamal 03
+        </p>
       </div>
       <div class="tr-sg-type-row">
         <span class="tr-sg-type-row__meta">--tr-text-4xl · 4.5rem (72px)</span>
-        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--4xl">Aa Ññ 04</p>
+        <p class="tr-sg-type-row__sample tr-sg-type-row__sample--4xl">
+          Aa Ññ 04
+        </p>
       </div>
     </div>
 
     <div class="tr-grid">
       {% capture headings_body %}
-        <div class="tr-sg-headings-box">
-          <p class="tr-sg-h1">H1 Display</p>
-          <p class="tr-sg-h2">H2 Section Heading</p>
-          <p class="tr-sg-h3">H3 Panel Subheading</p>
-        </div>
-      {% endcapture %}
-      {% include components/panel.html title="Jersey 15 · h1–h3 (--tr-text-h1..h3)" body=headings_body heading_level="h3" %}
-
-      {% capture pixel_label_body %}
-        <div class="tr-stack">
-          <p class="tr-sg-pixel-label tr-sg-pixel-label--8">8PX · SCORE 001200</p>
-          <p class="tr-sg-pixel-label tr-sg-pixel-label--16">16PX · STAGE 01</p>
-          <p class="tr-sg-pixel-label tr-sg-pixel-label--24">24PX · 1UP</p>
-        </div>
-      {% endcapture %}
-      {% include components/panel.html title="Press Start 2P · 8px / 16px / 24px" body=pixel_label_body heading_level="h3" %}
+      <div class="tr-sg-headings-box">
+        <p class="tr-sg-h1">H1 Display</p>
+        <p class="tr-sg-h2">H2 Section Heading</p>
+        <p class="tr-sg-h3">H3 Panel Subheading</p>
+      </div>
+      {% endcapture %} {% include components/panel.html title="Jersey 15 · h1–h3
+      (--tr-text-h1..h3)" body=headings_body heading_level="h3" %} {% capture
+      pixel_label_body %}
+      <div class="tr-stack">
+        <p class="tr-sg-pixel-label tr-sg-pixel-label--8">8PX · SCORE 001200</p>
+        <p class="tr-sg-pixel-label tr-sg-pixel-label--16">16PX · STAGE 01</p>
+        <p class="tr-sg-pixel-label tr-sg-pixel-label--24">24PX · 1UP</p>
+      </div>
+      {% endcapture %} {% include components/panel.html title="Press Start 2P ·
+      8px / 16px / 24px" body=pixel_label_body heading_level="h3" %}
     </div>
 
     {% capture prose_body %}
-      <p class="tr-prose">
-        <strong>Atkinson Hyperlegible (65ch prose, bold):</strong> A deep-purple night sky with a
-        synthwave perspective grid, chunky pixel UI, and one hand-painted hero: the tamal on a plate.
-        <em>Italic emphasis (400i) stays crisp and easy to scan across long-form game descriptions,
-        developer notes, and bilingual studio stories.</em>
-      </p>
-    {% endcapture %}
-    {% include components/panel.html title="Atkinson Hyperlegible · 65ch Prose" body=prose_body heading_level="h3" %}
+    <p class="tr-prose">
+      <strong>Atkinson Hyperlegible (65ch prose, bold):</strong> A deep-purple
+      night sky with a synthwave perspective grid, chunky pixel UI, and one
+      hand-painted hero: the tamal on a plate.
+      <em
+        >Italic emphasis (400i) stays crisp and easy to scan across long-form
+        game descriptions, developer notes, and bilingual studio stories.</em
+      >
+    </p>
+    {% endcapture %} {% include components/panel.html title="Atkinson
+    Hyperlegible · 65ch Prose" body=prose_body heading_level="h3" %}
 
     <h3 class="tr-sg__subhead">Verification Pangram</h3>
     <div class="tr-sg-pangram-grid">
       {% capture pangram_ui %}
-        <p class="tr-sg-pangram-ui">Ñandú ñ ¿¡áéíóúü!? ← → ↑ ↓ ▶ ◀</p>
-      {% endcapture %}
-      {% include components/panel.html title="Jersey 15 (--tr-font-ui)" body=pangram_ui heading_level="h3" %}
-
-      {% capture pangram_label %}
-        <p class="tr-sg-pangram-label">Ñandú ñ ¿¡áéíóúü!? ← → ↑ ↓ ▶ ◀</p>
-      {% endcapture %}
-      {% include components/panel.html title="Press Start 2P (--tr-font-label)" body=pangram_label heading_level="h3" %}
-
-      {% capture pangram_body %}
-        <p class="tr-sg-pangram-body">Ñandú ñ ¿¡áéíóúü!? ← → ↑ ↓ ▶ ◀</p>
-      {% endcapture %}
-      {% include components/panel.html title="Atkinson (--tr-font-body)" body=pangram_body heading_level="h3" %}
+      <p class="tr-sg-pangram-ui">Ñandú ñ ¿¡áéíóúü!? ← → ↑ ↓ ▶ ◀</p>
+      {% endcapture %} {% include components/panel.html title="Jersey 15
+      (--tr-font-ui)" body=pangram_ui heading_level="h3" %} {% capture
+      pangram_label %}
+      <p class="tr-sg-pangram-label">Ñandú ñ ¿¡áéíóúü!? ← → ↑ ↓ ▶ ◀</p>
+      {% endcapture %} {% include components/panel.html title="Press Start 2P
+      (--tr-font-label)" body=pangram_label heading_level="h3" %} {% capture
+      pangram_body %}
+      <p class="tr-sg-pangram-body">Ñandú ñ ¿¡áéíóúü!? ← → ↑ ↓ ▶ ◀</p>
+      {% endcapture %} {% include components/panel.html title="Atkinson
+      (--tr-font-body)" body=pangram_body heading_level="h3" %}
     </div>
   </section>
 
   <section class="tr-sg__section" aria-labelledby="sg-grid-title">
-    {% include components/section-head.html
-      id="sg-grid-title"
-      eyebrow="04 · Pixel Grid"
-      title="Art-Pixel Spacing &amp; Image Scaling"
-      sub="Spacing scales from --tr-px (4px desktop, 3px tablet, 2px mobile). Only .tr-pixel sprites use nearest-neighbor scaling."
-    %}
+    {% include components/section-head.html id="sg-grid-title" eyebrow="04 ·
+    Pixel Grid" title="Art-Pixel Spacing &amp; Image Scaling" sub="Spacing
+    scales from --tr-px (4px desktop, 3px tablet, 2px mobile). Only .tr-pixel
+    sprites use nearest-neighbor scaling." %}
 
     <div class="tr-sg-spacing-list">
       <div class="tr-sg-spacing-row">
         <code class="tr-sg-spacing-row__label">--tr-space-1 (1×)</code>
-        <div class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--1" aria-hidden="true"></div>
+        <div
+          class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--1"
+          aria-hidden="true"
+        ></div>
       </div>
       <div class="tr-sg-spacing-row">
         <code class="tr-sg-spacing-row__label">--tr-space-2 (2×)</code>
-        <div class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--2" aria-hidden="true"></div>
+        <div
+          class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--2"
+          aria-hidden="true"
+        ></div>
       </div>
       <div class="tr-sg-spacing-row">
         <code class="tr-sg-spacing-row__label">--tr-space-3 (3×)</code>
-        <div class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--3" aria-hidden="true"></div>
+        <div
+          class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--3"
+          aria-hidden="true"
+        ></div>
       </div>
       <div class="tr-sg-spacing-row">
         <code class="tr-sg-spacing-row__label">--tr-space-4 (4×)</code>
-        <div class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--4" aria-hidden="true"></div>
+        <div
+          class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--4"
+          aria-hidden="true"
+        ></div>
       </div>
       <div class="tr-sg-spacing-row">
         <code class="tr-sg-spacing-row__label">--tr-space-6 (6×)</code>
-        <div class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--6" aria-hidden="true"></div>
+        <div
+          class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--6"
+          aria-hidden="true"
+        ></div>
       </div>
       <div class="tr-sg-spacing-row">
         <code class="tr-sg-spacing-row__label">--tr-space-8 (8×)</code>
-        <div class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--8" aria-hidden="true"></div>
+        <div
+          class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--8"
+          aria-hidden="true"
+        ></div>
       </div>
       <div class="tr-sg-spacing-row">
         <code class="tr-sg-spacing-row__label">--tr-space-12 (12×)</code>
-        <div class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--12" aria-hidden="true"></div>
+        <div
+          class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--12"
+          aria-hidden="true"
+        ></div>
       </div>
       <div class="tr-sg-spacing-row">
         <code class="tr-sg-spacing-row__label">--tr-space-16 (16×)</code>
-        <div class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--16" aria-hidden="true"></div>
+        <div
+          class="tr-sg-spacing-row__bar tr-sg-spacing-row__bar--16"
+          aria-hidden="true"
+        ></div>
       </div>
     </div>
 
     <div class="tr-sg-scaling-grid">
       {% capture pixel_sprite_body %}
-        <div class="tr-stack">
-          <div class="tr-sg-img-stage">
-            <img
-              class="tr-pixel tr-sg-img-demo"
-              src="{{ '/assets/img/brand/logo-wordmark-stacked-light-1x.png' | relative_url }}"
-              width="98"
-              height="49"
-              alt="Tamal Rosita pixel wordmark scaled 2x with .tr-pixel nearest-neighbor rendering"
-              decoding="async"
-            />
-          </div>
-          <p class="tr-sg__note">
-            <code>.tr-pixel</code> on 98×49 sprite scaled to 196px (crisp edges).
-          </p>
+      <div class="tr-stack">
+        <div class="tr-sg-img-stage">
+          <img
+            class="tr-pixel tr-sg-img-demo"
+            src="{{ '/assets/img/brand/logo-wordmark-stacked-light-1x.png' | relative_url }}"
+            width="98"
+            height="49"
+            alt="Tamal Rosita pixel wordmark scaled 2x with .tr-pixel nearest-neighbor rendering"
+            decoding="async"
+          />
         </div>
-      {% endcapture %}
-      {% include components/panel.html title="Crisp Pixel Sprite (.tr-pixel)" body=pixel_sprite_body heading_level="h3" %}
-
-      {% capture smooth_sprite_body %}
-        <div class="tr-stack">
-          <div class="tr-sg-img-stage">
-            <img
-              class="tr-sg-img-demo"
-              src="{{ '/assets/img/brand/logo-wordmark.png' | relative_url }}"
-              width="196"
-              height="98"
-              alt="Tamal Rosita wordmark rendered with default smooth scaling"
-              decoding="async"
-            />
-          </div>
-          <p class="tr-sg__note">
-            Default smoothing (no <code>.tr-pixel</code>) on pixel wordmark for comparison.
-          </p>
+        <p class="tr-sg__note">
+          <code>.tr-pixel</code> on 98×49 sprite scaled to 196px (crisp edges).
+        </p>
+      </div>
+      {% endcapture %} {% include components/panel.html title="Crisp Pixel
+      Sprite (.tr-pixel)" body=pixel_sprite_body heading_level="h3" %} {%
+      capture smooth_sprite_body %}
+      <div class="tr-stack">
+        <div class="tr-sg-img-stage">
+          <img
+            class="tr-sg-img-demo"
+            src="{{ '/assets/img/brand/logo-wordmark.png' | relative_url }}"
+            width="196"
+            height="98"
+            alt="Tamal Rosita wordmark rendered with default smooth scaling"
+            decoding="async"
+          />
         </div>
-      {% endcapture %}
-      {% include components/panel.html title="Smooth Scaling Comparison" body=smooth_sprite_body heading_level="h3" %}
-
-      {% capture painterly_body %}
-        <div class="tr-stack">
-          <div class="tr-sg-img-stage">
-            <img
-              class="tr-sg-img-mascot"
-              src="{{ '/assets/img/brand/mascot-tamal-256.webp' | relative_url }}"
-              width="256"
-              height="143"
-              alt="Tamal Rosita painterly mascot on a plate"
-              decoding="async"
-            />
-          </div>
-          <p class="tr-sg__note">
-            Painterly mascot uses default smooth scaling (never <code>.tr-pixel</code>).
-          </p>
+        <p class="tr-sg__note">
+          Default smoothing (no <code>.tr-pixel</code>) on pixel wordmark for
+          comparison.
+        </p>
+      </div>
+      {% endcapture %} {% include components/panel.html title="Smooth Scaling
+      Comparison" body=smooth_sprite_body heading_level="h3" %} {% capture
+      painterly_body %}
+      <div class="tr-stack">
+        <div class="tr-sg-img-stage">
+          <img
+            class="tr-sg-img-mascot"
+            src="{{ '/assets/img/brand/mascot-tamal-256.webp' | relative_url }}"
+            width="256"
+            height="143"
+            alt="Tamal Rosita painterly mascot on a plate"
+            decoding="async"
+          />
         </div>
-      {% endcapture %}
-      {% include components/panel.html title="Painterly Mascot (Smooth)" body=painterly_body heading_level="h3" %}
+        <p class="tr-sg__note">
+          Painterly mascot uses default smooth scaling (never
+          <code>.tr-pixel</code>).
+        </p>
+      </div>
+      {% endcapture %} {% include components/panel.html title="Painterly Mascot
+      (Smooth)" body=painterly_body heading_level="h3" %}
     </div>
   </section>
 
   <section class="tr-sg__section" aria-labelledby="sg-components-title">
-    {% include components/section-head.html
-      id="sg-components-title"
-      eyebrow="05 · Primitives"
-      title="Buttons, Panels, Badges, Icons &amp; Toast"
-      sub="Live component includes from _includes/components/ and CSS primitives from assets/css/components/."
-      action_label="Back to Top"
-      action_href="/styleguide/#sg-controls-title"
-    %}
+    {% include components/section-head.html id="sg-components-title" eyebrow="05
+    · Primitives" title="Buttons, Panels, Badges, Icons &amp; Toast" sub="Live
+    component includes from _includes/components/ and CSS primitives from
+    assets/css/components/." action_label="Back to Top"
+    action_href="/styleguide/#sg-controls-title" %}
 
     <div class="tr-sg__note">
-      Section Head above demonstrates <code>_includes/components/section-head.html</code> with eyebrow, title, subtitle, and action button.
+      Section Head above demonstrates
+      <code>_includes/components/section-head.html</code> with eyebrow, title,
+      subtitle, and action button.
     </div>
 
     <div class="tr-grid">
       {% capture panel_titled_body %}
-        <p>Panel with a <code>Press Start 2P</code> window title bar (<code>_includes/components/panel.html</code>).</p>
-      {% endcapture %}
-      {% include components/panel.html title="Window Title Bar" body=panel_titled_body heading_level="h3" %}
-
-      {% capture panel_plain_body %}
-        <h3 class="tr-sg__subhead">Untitled Panel</h3>
-        <p>Panel without a title bar for clean card content and grouped controls.</p>
-      {% endcapture %}
-      {% include components/panel.html body=panel_plain_body %}
+      <p>
+        Panel with a <code>Press Start 2P</code> window title bar
+        (<code>_includes/components/panel.html</code>).
+      </p>
+      {% endcapture %} {% include components/panel.html title="Window Title Bar"
+      body=panel_titled_body heading_level="h3" %} {% capture panel_plain_body
+      %}
+      <h3 class="tr-sg__subhead">Untitled Panel</h3>
+      <p>
+        Panel without a title bar for clean card content and grouped controls.
+      </p>
+      {% endcapture %} {% include components/panel.html body=panel_plain_body %}
     </div>
 
     {% capture badges_body %}
-      <div class="tr-cluster">
-        {% include components/badge.html variant="platform" icon="console" text="Game Boy" %}
-        {% include components/badge.html variant="jam" icon="trophy" text="Game Jam" %}
-        {% include components/badge.html variant="new" icon="coin" text="New" %}
-        {% include components/badge.html variant="coin" icon="coin" text="100 Coins" %}
-        {% include components/badge.html variant="lang" icon="language" text="EN / ES" %}
-        {% include components/badge.html variant="ok" icon="check" text="Verified" %}
+    <div class="tr-cluster">
+      {% include components/badge.html variant="platform" icon="console"
+      text="Game Boy" %} {% include components/badge.html variant="jam"
+      icon="trophy" text="Game Jam" %} {% include components/badge.html
+      variant="new" icon="coin" text="New" %} {% include components/badge.html
+      variant="coin" icon="coin" text="100 Coins" %} {% include
+      components/badge.html variant="lang" icon="language" text="EN / ES" %} {%
+      include components/badge.html variant="ok" icon="check" text="Verified" %}
+    </div>
+    {% endcapture %} {% include components/panel.html title="Badges
+    (_includes/components/badge.html)" body=badges_body heading_level="h3" %} {%
+    capture buttons_body %}
+    <div class="tr-stack">
+      <div class="tr-sg-btn-row">
+        <button type="button" class="tr-btn tr-btn--primary">Primary</button>
+        <button type="button" class="tr-btn tr-btn--secondary">
+          Secondary
+        </button>
+        <button type="button" class="tr-btn tr-btn--ghost">Ghost</button>
+        <button type="button" class="tr-btn tr-btn--primary tr-btn--sm">
+          Small
+        </button>
       </div>
-    {% endcapture %}
-    {% include components/panel.html title="Badges (_includes/components/badge.html)" body=badges_body heading_level="h3" %}
-
-    {% capture buttons_body %}
-      <div class="tr-stack">
-        <div class="tr-sg-btn-row">
-          <button type="button" class="tr-btn tr-btn--primary">Primary</button>
-          <button type="button" class="tr-btn tr-btn--secondary">Secondary</button>
-          <button type="button" class="tr-btn tr-btn--ghost">Ghost</button>
-          <button type="button" class="tr-btn tr-btn--primary tr-btn--sm">Small</button>
-        </div>
-        <div class="tr-sg-btn-row">
-          <button type="button" class="tr-btn tr-btn--primary" disabled>Disabled</button>
-          <a class="tr-btn tr-btn--secondary" aria-disabled="true" tabindex="-1">Aria Disabled</a>
-          <button type="button" class="tr-btn tr-btn--primary">
-            {% include components/icon.html name="play" %}
-            <span>Play</span>
-          </button>
-          <button type="button" class="tr-btn tr-btn--secondary" aria-label="Settings">
-            {% include components/icon.html name="gear" %}
-          </button>
-          <button
-            type="button"
-            class="tr-btn tr-btn--secondary js-only"
-            data-sg-toast-demo
-          >
-            {% include components/icon.html name="coin" %}
-            <span>Trigger Toast</span>
-          </button>
-        </div>
-      </div>
-    {% endcapture %}
-    {% include components/panel.html title="Buttons &amp; Toast Trigger (.tr-btn)" body=buttons_body heading_level="h3" %}
-
-    {% capture icons_body %}
-      <div class="tr-sg-icons-grid">
-        <div class="tr-sg-icon-tile">
-          {% include components/icon.html name="home" %}
-          <span class="tr-sg-icon-tile__name">home</span>
-        </div>
-        <div class="tr-sg-icon-tile">
-          {% include components/icon.html name="games" %}
-          <span class="tr-sg-icon-tile__name">games</span>
-        </div>
-        <div class="tr-sg-icon-tile">
-          {% include components/icon.html name="console" %}
-          <span class="tr-sg-icon-tile__name">console</span>
-        </div>
-        <div class="tr-sg-icon-tile">
-          {% include components/icon.html name="about" %}
-          <span class="tr-sg-icon-tile__name">about</span>
-        </div>
-        <div class="tr-sg-icon-tile">
-          {% include components/icon.html name="gear" %}
-          <span class="tr-sg-icon-tile__name">gear</span>
-        </div>
-        <div class="tr-sg-icon-tile">
-          {% include components/icon.html name="sound-on" %}
-          <span class="tr-sg-icon-tile__name">sound-on</span>
-        </div>
-        <div class="tr-sg-icon-tile">
-          {% include components/icon.html name="sound-off" %}
-          <span class="tr-sg-icon-tile__name">sound-off</span>
-        </div>
-        <div class="tr-sg-icon-tile tr-sg-icon-tile--accent">
+      <div class="tr-sg-btn-row">
+        <button type="button" class="tr-btn tr-btn--primary" disabled>
+          Disabled
+        </button>
+        <a class="tr-btn tr-btn--secondary" aria-disabled="true" tabindex="-1"
+          >Aria Disabled</a
+        >
+        <button type="button" class="tr-btn tr-btn--primary">
           {% include components/icon.html name="play" %}
-          <span class="tr-sg-icon-tile__name">play</span>
-        </div>
-        <div class="tr-sg-icon-tile">
-          {% include components/icon.html name="close" %}
-          <span class="tr-sg-icon-tile__name">close</span>
-        </div>
-        <div class="tr-sg-icon-tile">
-          {% include components/icon.html name="external" %}
-          <span class="tr-sg-icon-tile__name">external</span>
-        </div>
-        <div class="tr-sg-icon-tile">
-          {% include components/icon.html name="arrow-left" %}
-          <span class="tr-sg-icon-tile__name">arrow-left</span>
-        </div>
-        <div class="tr-sg-icon-tile">
-          {% include components/icon.html name="arrow-right" %}
-          <span class="tr-sg-icon-tile__name">arrow-right</span>
-        </div>
-        <div class="tr-sg-icon-tile tr-sg-icon-tile--husk">
-          {% include components/icon.html name="trophy" %}
-          <span class="tr-sg-icon-tile__name">trophy</span>
-        </div>
-        <div class="tr-sg-icon-tile tr-sg-icon-tile--husk">
+          <span>Play</span>
+        </button>
+        <button
+          type="button"
+          class="tr-btn tr-btn--secondary"
+          aria-label="Settings"
+        >
+          {% include components/icon.html name="gear" %}
+        </button>
+        <button
+          type="button"
+          class="tr-btn tr-btn--secondary js-only"
+          data-sg-toast-demo
+        >
           {% include components/icon.html name="coin" %}
-          <span class="tr-sg-icon-tile__name">coin</span>
-        </div>
-        <div class="tr-sg-icon-tile">
-          {% include components/icon.html name="check" %}
-          <span class="tr-sg-icon-tile__name">check</span>
-        </div>
-        <div class="tr-sg-icon-tile">
-          {% include components/icon.html name="language" %}
-          <span class="tr-sg-icon-tile__name">language</span>
-        </div>
+          <span>Trigger Toast</span>
+        </button>
       </div>
-    {% endcapture %}
-    {% include components/panel.html title="Starter Icon Gallery (.tr-icon, currentColor)" body=icons_body heading_level="h3" %}
+    </div>
+    {% endcapture %} {% include components/panel.html title="Buttons &amp; Toast
+    Trigger (.tr-btn)" body=buttons_body heading_level="h3" %} {% capture
+    icons_body %}
+    <div class="tr-sg-icons-grid">
+      <div class="tr-sg-icon-tile">
+        {% include components/icon.html name="home" %}
+        <span class="tr-sg-icon-tile__name">home</span>
+      </div>
+      <div class="tr-sg-icon-tile">
+        {% include components/icon.html name="games" %}
+        <span class="tr-sg-icon-tile__name">games</span>
+      </div>
+      <div class="tr-sg-icon-tile">
+        {% include components/icon.html name="console" %}
+        <span class="tr-sg-icon-tile__name">console</span>
+      </div>
+      <div class="tr-sg-icon-tile">
+        {% include components/icon.html name="about" %}
+        <span class="tr-sg-icon-tile__name">about</span>
+      </div>
+      <div class="tr-sg-icon-tile">
+        {% include components/icon.html name="gear" %}
+        <span class="tr-sg-icon-tile__name">gear</span>
+      </div>
+      <div class="tr-sg-icon-tile">
+        {% include components/icon.html name="sound-on" %}
+        <span class="tr-sg-icon-tile__name">sound-on</span>
+      </div>
+      <div class="tr-sg-icon-tile">
+        {% include components/icon.html name="sound-off" %}
+        <span class="tr-sg-icon-tile__name">sound-off</span>
+      </div>
+      <div class="tr-sg-icon-tile tr-sg-icon-tile--accent">
+        {% include components/icon.html name="play" %}
+        <span class="tr-sg-icon-tile__name">play</span>
+      </div>
+      <div class="tr-sg-icon-tile">
+        {% include components/icon.html name="close" %}
+        <span class="tr-sg-icon-tile__name">close</span>
+      </div>
+      <div class="tr-sg-icon-tile">
+        {% include components/icon.html name="external" %}
+        <span class="tr-sg-icon-tile__name">external</span>
+      </div>
+      <div class="tr-sg-icon-tile">
+        {% include components/icon.html name="arrow-left" %}
+        <span class="tr-sg-icon-tile__name">arrow-left</span>
+      </div>
+      <div class="tr-sg-icon-tile">
+        {% include components/icon.html name="arrow-right" %}
+        <span class="tr-sg-icon-tile__name">arrow-right</span>
+      </div>
+      <div class="tr-sg-icon-tile tr-sg-icon-tile--husk">
+        {% include components/icon.html name="trophy" %}
+        <span class="tr-sg-icon-tile__name">trophy</span>
+      </div>
+      <div class="tr-sg-icon-tile tr-sg-icon-tile--husk">
+        {% include components/icon.html name="coin" %}
+        <span class="tr-sg-icon-tile__name">coin</span>
+      </div>
+      <div class="tr-sg-icon-tile">
+        {% include components/icon.html name="check" %}
+        <span class="tr-sg-icon-tile__name">check</span>
+      </div>
+      <div class="tr-sg-icon-tile">
+        {% include components/icon.html name="language" %}
+        <span class="tr-sg-icon-tile__name">language</span>
+      </div>
+    </div>
+    {% endcapture %} {% include components/panel.html title="Starter Icon
+    Gallery (.tr-icon, currentColor)" body=icons_body heading_level="h3" %}
   </section>
 </div>
 
@@ -710,7 +818,7 @@ page_css: styleguide
   import { showToast } from '{{ "/assets/js/ui/toast.js" | relative_url }}';
   import { subscribe } from '{{ "/assets/js/core/settings.js" | relative_url }}';
 
-  const keys = ['theme', 'fx', 'motion', 'text', 'crt'];
+  const keys = ["theme", "fx", "motion", "text", "crt"];
   const stateNodes = new Map();
   for (const key of keys) {
     const el = document.querySelector(`[data-sg-state="${key}"]`);
@@ -720,7 +828,7 @@ page_css: styleguide
   function syncState() {
     const ds = document.documentElement.dataset;
     for (const [key, el] of stateNodes) {
-      el.textContent = ds[key] ?? '';
+      el.textContent = ds[key] ?? "";
     }
   }
 
@@ -730,22 +838,22 @@ page_css: styleguide
   const observer = new MutationObserver(syncState);
   observer.observe(document.documentElement, {
     attributes: true,
-    attributeFilter: keys.map((k) => `data-${k}`)
+    attributeFilter: keys.map((k) => `data-${k}`),
   });
 
-  const toastBtn = document.querySelector('[data-sg-toast-demo]');
+  const toastBtn = document.querySelector("[data-sg-toast-demo]");
   if (toastBtn) {
-    toastBtn.addEventListener('click', () => {
-      showToast('Styleguide toast preview — auto-dismisses in 6s.', {
+    toastBtn.addEventListener("click", () => {
+      showToast("Styleguide toast preview — auto-dismisses in 6s.", {
         action: {
-          label: 'Options',
+          label: "Options",
           onClick: () => {
-            const dialog = document.querySelector('[data-settings-dialog]');
-            if (dialog && typeof dialog.showModal === 'function') {
+            const dialog = document.querySelector("[data-settings-dialog]");
+            if (dialog && typeof dialog.showModal === "function") {
               dialog.showModal();
             }
-          }
-        }
+          },
+        },
       });
     });
   }

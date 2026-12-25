@@ -8,26 +8,26 @@
  *   node tools/backlog-stats.mjs [--file docs/redesign/06-backlog.md]
  */
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, "..");
 
-const VALID_PRIORITIES = new Set(['P0', 'P1', 'P2']);
-const VALID_STATUSES = new Set(['done', 'wip', 'review', 'blocked', 'todo']);
+const VALID_PRIORITIES = new Set(["P0", "P1", "P2"]);
+const VALID_STATUSES = new Set(["done", "wip", "review", "blocked", "todo"]);
 
 function parseArgs(argv) {
-  let filePath = path.join(ROOT, 'docs/redesign/06-backlog.md');
+  let filePath = path.join(ROOT, "docs/redesign/06-backlog.md");
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === '--file' && argv[i + 1]) {
+    if (arg === "--file" && argv[i + 1]) {
       const raw = argv[++i];
       filePath = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
-    } else if (arg.startsWith('--file=')) {
-      const raw = arg.slice('--file='.length);
+    } else if (arg.startsWith("--file=")) {
+      const raw = arg.slice("--file=".length);
       filePath = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
     }
   }
@@ -41,7 +41,7 @@ function main() {
     process.exit(1);
   }
 
-  const content = fs.readFileSync(filePath, 'utf8');
+  const content = fs.readFileSync(filePath, "utf8");
   const lines = content.split(/\r?\n/);
 
   // Extract §2 Master issue table section
@@ -63,7 +63,8 @@ function main() {
     }
     if (!inSection2) continue;
 
-    const countsRe = /^Counts:\s*P0\s*=\s*(\d+)\s*·\s*P1\s*=\s*(\d+)\s*·\s*P2\s*=\s*(\d+)\s*\(total\s+(\d+)/i;
+    const countsRe =
+      /^Counts:\s*P0\s*=\s*(\d+)\s*·\s*P1\s*=\s*(\d+)\s*·\s*P2\s*=\s*(\d+)\s*\(total\s+(\d+)/i;
     const cm = line.match(countsRe);
     if (cm) {
       summaryMatch = {
@@ -76,9 +77,9 @@ function main() {
       continue;
     }
 
-    if (!line.trim().startsWith('|')) continue;
+    if (!line.trim().startsWith("|")) continue;
     const cells = line
-      .split('|')
+      .split("|")
       .slice(1, -1)
       .map((c) => c.trim());
 
@@ -97,7 +98,7 @@ function main() {
   }
 
   if (rows.length === 0) {
-    console.error('[FAIL] No issue rows parsed from §2 Master issue table.');
+    console.error("[FAIL] No issue rows parsed from §2 Master issue table.");
     process.exit(1);
   }
 
@@ -119,7 +120,9 @@ function main() {
 
   // Verify expected counts & summary parity
   if (!summaryMatch) {
-    warnings.push('Could not locate "Counts: P0 = ... · P1 = ... · P2 = ... (total ...)" summary line in §2.');
+    warnings.push(
+      'Could not locate "Counts: P0 = ... · P1 = ... · P2 = ... (total ...)" summary line in §2.',
+    );
   } else {
     if (
       summaryMatch.P0 !== byPriority.P0 ||
@@ -128,22 +131,27 @@ function main() {
       summaryMatch.total !== total
     ) {
       errors.push(
-        `Summary line (L${summaryMatch.line}) diverges from parsed table: summary=(P0=${summaryMatch.P0}, P1=${summaryMatch.P1}, P2=${summaryMatch.P2}, total=${summaryMatch.total}) vs table=(P0=${byPriority.P0}, P1=${byPriority.P1}, P2=${byPriority.P2}, total=${total})`
+        `Summary line (L${summaryMatch.line}) diverges from parsed table: summary=(P0=${summaryMatch.P0}, P1=${summaryMatch.P1}, P2=${summaryMatch.P2}, total=${summaryMatch.total}) vs table=(P0=${byPriority.P0}, P1=${byPriority.P1}, P2=${byPriority.P2}, total=${total})`,
       );
     }
   }
 
-  if (byPriority.P0 !== 44 || byPriority.P1 !== 18 || byPriority.P2 !== 6 || total !== 68) {
+  if (
+    byPriority.P0 !== 44 ||
+    byPriority.P1 !== 18 ||
+    byPriority.P2 !== 6 ||
+    total !== 68
+  ) {
     warnings.push(
-      `Counts differ from Wave 1/2 baseline (44/18/6/68): P0=${byPriority.P0}, P1=${byPriority.P1}, P2=${byPriority.P2}, total=${total}`
+      `Counts differ from Wave 1/2 baseline (44/18/6/68): P0=${byPriority.P0}, P1=${byPriority.P1}, P2=${byPriority.P2}, total=${total}`,
     );
   }
 
   console.log(
-    `Backlog priorities: P0=${byPriority.P0}, P1=${byPriority.P1}, P2=${byPriority.P2}, total=${total}`
+    `Backlog priorities: P0=${byPriority.P0}, P1=${byPriority.P1}, P2=${byPriority.P2}, total=${total}`,
   );
   console.log(
-    `Backlog statuses:   done=${byStatus.done}, wip=${byStatus.wip}, review=${byStatus.review}, blocked=${byStatus.blocked}, todo=${byStatus.todo}`
+    `Backlog statuses:   done=${byStatus.done}, wip=${byStatus.wip}, review=${byStatus.review}, blocked=${byStatus.blocked}, todo=${byStatus.todo}`,
   );
 
   for (const w of warnings) {
@@ -157,7 +165,9 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`backlog-stats PASS: ${total} issues verified (${byStatus.done} done, ${byStatus.todo} todo).`);
+  console.log(
+    `backlog-stats PASS: ${total} issues verified (${byStatus.done} done, ${byStatus.todo} todo).`,
+  );
 }
 
 main();

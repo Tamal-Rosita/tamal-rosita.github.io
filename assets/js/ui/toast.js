@@ -1,47 +1,50 @@
 function ensureRegion() {
-  let region = document.querySelector('[data-toast-region]');
+  let region = document.querySelector("[data-toast-region]");
   if (!region) {
-    region = document.createElement('div');
-    region.className = 'tr-toast-region';
-    region.setAttribute('data-toast-region', '');
-    region.setAttribute('aria-live', 'polite');
-    region.setAttribute('aria-atomic', 'false');
+    region = document.createElement("div");
+    region.className = "tr-toast-region";
+    region.setAttribute("data-toast-region", "");
+    region.setAttribute("aria-live", "polite");
+    region.setAttribute("aria-atomic", "false");
     document.body.appendChild(region);
   }
   return region;
 }
 
-export function showToast(message, { duration = 6000, action, dismissLabel } = {}) {
+export function showToast(
+  message,
+  { duration = 6000, action, dismissLabel } = {},
+) {
   const region = ensureRegion();
-  const toast = document.createElement('div');
-  toast.className = 'tr-toast tr-panel';
-  toast.setAttribute('role', 'status');
+  const toast = document.createElement("div");
+  toast.className = "tr-toast tr-panel";
+  toast.setAttribute("role", "status");
 
-  const body = document.createElement('div');
-  body.className = 'tr-toast__body';
+  const body = document.createElement("div");
+  body.className = "tr-toast__body";
 
-  const msg = document.createElement('p');
-  msg.className = 'tr-toast__msg';
-  msg.textContent = String(message ?? '');
+  const msg = document.createElement("p");
+  msg.className = "tr-toast__msg";
+  msg.textContent = String(message ?? "");
   body.appendChild(msg);
 
   if (action && action.label) {
-    const actions = document.createElement('div');
-    actions.className = 'tr-toast__actions';
+    const actions = document.createElement("div");
+    actions.className = "tr-toast__actions";
 
     if (action.href) {
-      const link = document.createElement('a');
-      link.className = 'tr-btn tr-btn--secondary tr-btn--sm';
+      const link = document.createElement("a");
+      link.className = "tr-btn tr-btn--secondary tr-btn--sm";
       link.href = action.href;
       link.textContent = action.label;
       actions.appendChild(link);
     } else {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'tr-btn tr-btn--secondary tr-btn--sm';
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tr-btn tr-btn--secondary tr-btn--sm";
       btn.textContent = action.label;
-      btn.addEventListener('click', () => {
-        if (typeof action.onClick === 'function') {
+      btn.addEventListener("click", () => {
+        if (typeof action.onClick === "function") {
           action.onClick();
         }
         dismiss();
@@ -52,15 +55,18 @@ export function showToast(message, { duration = 6000, action, dismissLabel } = {
     body.appendChild(actions);
   }
 
-  const closeBtn = document.createElement('button');
-  closeBtn.type = 'button';
-  closeBtn.className = 'tr-toast__close';
-  const lang = (document.documentElement.lang || 'en').slice(0, 2);
-  closeBtn.setAttribute('aria-label', dismissLabel || (lang === 'es' ? 'Cerrar aviso' : 'Dismiss notification'));
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "tr-toast__close";
+  const lang = (document.documentElement.lang || "en").slice(0, 2);
+  closeBtn.setAttribute(
+    "aria-label",
+    dismissLabel || (lang === "es" ? "Cerrar aviso" : "Dismiss notification"),
+  );
 
-  const closeIcon = document.createElement('span');
-  closeIcon.className = 'tr-icon tr-icon--close';
-  closeIcon.setAttribute('aria-hidden', 'true');
+  const closeIcon = document.createElement("span");
+  closeIcon.className = "tr-icon tr-icon--close";
+  closeIcon.setAttribute("aria-hidden", "true");
   closeBtn.appendChild(closeIcon);
 
   toast.appendChild(body);
@@ -100,11 +106,11 @@ export function showToast(message, { duration = 6000, action, dismissLabel } = {
     toast.remove();
   }
 
-  closeBtn.addEventListener('click', dismiss);
-  toast.addEventListener('mouseenter', pauseTimer);
-  toast.addEventListener('mouseleave', startTimer);
-  toast.addEventListener('focusin', pauseTimer);
-  toast.addEventListener('focusout', (event) => {
+  closeBtn.addEventListener("click", dismiss);
+  toast.addEventListener("mouseenter", pauseTimer);
+  toast.addEventListener("mouseleave", startTimer);
+  toast.addEventListener("focusin", pauseTimer);
+  toast.addEventListener("focusout", (event) => {
     if (!toast.contains(event.relatedTarget)) {
       startTimer();
     }

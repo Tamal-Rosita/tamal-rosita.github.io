@@ -21,9 +21,9 @@ const DEFAULT_CRT = 60;
 const TWINKLE_FRACTION = 0.25;
 
 const THEME_FALLBACK_COLORS = {
-  night: { base: '#B8A9E0', accent: '#D19574' },
-  dmg: { base: '#9BBC0F', accent: '#8BAC0F' },
-  day: { base: '#2A1A33', accent: '#7A4626' }
+  night: { base: "#B8A9E0", accent: "#D19574" },
+  dmg: { base: "#9BBC0F", accent: "#8BAC0F" },
+  day: { base: "#2A1A33", accent: "#7A4626" },
 };
 
 let activeController = null;
@@ -51,20 +51,24 @@ function createStars() {
       ny: rng() * SKY_BAND_RATIO,
       sizePx: rng() > 0.76 ? 2 : 1,
       accent: rng() > 0.82,
-      alphaIdx: Math.floor(rng() * ALPHA_STEPS.length)
+      alphaIdx: Math.floor(rng() * ALPHA_STEPS.length),
     });
   }
   return stars;
 }
 
 function resolveDoc(root) {
-  if (root && typeof root.createElement === 'function') {
+  if (root && typeof root.createElement === "function") {
     return root;
   }
-  if (root && root.ownerDocument && typeof root.ownerDocument.createElement === 'function') {
+  if (
+    root &&
+    root.ownerDocument &&
+    typeof root.ownerDocument.createElement === "function"
+  ) {
     return root.ownerDocument;
   }
-  if (typeof document !== 'undefined') {
+  if (typeof document !== "undefined") {
     return document;
   }
   return null;
@@ -72,16 +76,16 @@ function resolveDoc(root) {
 
 function resolveWindow(doc) {
   if (doc?.defaultView) return doc.defaultView;
-  if (typeof window !== 'undefined') return window;
+  if (typeof window !== "undefined") return window;
   return null;
 }
 
 function findHeroHost(root, doc) {
   if (root && root !== doc) {
-    if (root.getAttribute?.('data-fx-canvas') === 'hero') {
+    if (root.getAttribute?.("data-fx-canvas") === "hero") {
       return root;
     }
-    if (typeof root.matches === 'function') {
+    if (typeof root.matches === "function") {
       try {
         if (root.matches('[data-fx-canvas="hero"]')) return root;
       } catch {
@@ -96,10 +100,10 @@ function findHeroHost(root, doc) {
 
 function readTrPx(doc, win) {
   const rootEl = doc?.documentElement;
-  if (rootEl && win && typeof win.getComputedStyle === 'function') {
+  if (rootEl && win && typeof win.getComputedStyle === "function") {
     try {
-      const raw = win.getComputedStyle(rootEl).getPropertyValue('--tr-px');
-      const parsed = Number.parseInt(String(raw || '').trim(), 10);
+      const raw = win.getComputedStyle(rootEl).getPropertyValue("--tr-px");
+      const parsed = Number.parseInt(String(raw || "").trim(), 10);
       if (Number.isFinite(parsed) && parsed >= 1) {
         return clamp(parsed, 1, 8);
       }
@@ -113,38 +117,39 @@ function readTrPx(doc, win) {
 function readThemeColors(doc, win, themeOverride) {
   const rootEl = doc?.documentElement;
   const theme =
-    (typeof themeOverride === 'string' && themeOverride) ||
+    (typeof themeOverride === "string" && themeOverride) ||
     rootEl?.dataset?.theme ||
-    rootEl?.getAttribute?.('data-theme') ||
-    'night';
+    rootEl?.getAttribute?.("data-theme") ||
+    "night";
 
   const fallback = THEME_FALLBACK_COLORS[theme] || THEME_FALLBACK_COLORS.night;
-  if (!rootEl || !win || typeof win.getComputedStyle !== 'function') {
+  if (!rootEl || !win || typeof win.getComputedStyle !== "function") {
     return fallback;
   }
 
   try {
     const styles = win.getComputedStyle(rootEl);
-    const readVar = (name) => String(styles.getPropertyValue(name) || '').trim();
-    const text = readVar('--tr-text');
-    const text2 = readVar('--tr-text-2');
-    const accent2 = readVar('--tr-accent-2');
+    const readVar = (name) =>
+      String(styles.getPropertyValue(name) || "").trim();
+    const text = readVar("--tr-text");
+    const text2 = readVar("--tr-text-2");
+    const accent2 = readVar("--tr-accent-2");
 
-    if (theme === 'dmg') {
+    if (theme === "dmg") {
       return {
         base: text || fallback.base,
-        accent: text2 || accent2 || fallback.accent
+        accent: text2 || accent2 || fallback.accent,
       };
     }
-    if (theme === 'day') {
+    if (theme === "day") {
       return {
         base: text || fallback.base,
-        accent: accent2 || text2 || fallback.accent
+        accent: accent2 || text2 || fallback.accent,
       };
     }
     return {
       base: text2 || text || fallback.base,
-      accent: accent2 || fallback.accent
+      accent: accent2 || fallback.accent,
     };
   } catch {
     return fallback;
@@ -152,29 +157,36 @@ function readThemeColors(doc, win, themeOverride) {
 }
 
 function resolveInitialMotion(doc, win, settings) {
-  if (settings && (settings.motion === 'reduced' || settings.motion === 'full')) {
+  if (
+    settings &&
+    (settings.motion === "reduced" || settings.motion === "full")
+  ) {
     return settings.motion;
   }
   const dsMotion = doc?.documentElement?.dataset?.motion;
-  if (dsMotion === 'reduced' || dsMotion === 'full') {
+  if (dsMotion === "reduced" || dsMotion === "full") {
     return dsMotion;
   }
   try {
-    if (win?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
-      return 'reduced';
+    if (win?.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
+      return "reduced";
     }
   } catch {
     // Ignore restricted matchMedia.
   }
-  return 'full';
+  return "full";
 }
 
 function resolveInitialCrt(doc, settings) {
-  if (settings && typeof settings.crt === 'number' && Number.isFinite(settings.crt)) {
+  if (
+    settings &&
+    typeof settings.crt === "number" &&
+    Number.isFinite(settings.crt)
+  ) {
     return clamp(settings.crt, 0, 100);
   }
   const dsCrt = doc?.documentElement?.dataset?.crt;
-  if (dsCrt !== undefined && dsCrt !== '') {
+  if (dsCrt !== undefined && dsCrt !== "") {
     const parsed = Number(dsCrt);
     if (Number.isFinite(parsed)) {
       return clamp(parsed, 0, 100);
@@ -189,7 +201,7 @@ function createNoopHandle() {
     setTheme() {},
     setMotion() {},
     setCrt() {},
-    resize() {}
+    resize() {},
   };
 }
 
@@ -230,12 +242,12 @@ export function mountTier1({ root, settings } = {}) {
 
   // 1. Mount / reuse idempotent CRT overlay on document.body
   let crtOverlay = null;
-  if (doc.body && typeof doc.createElement === 'function') {
-    crtOverlay = doc.body.querySelector?.('.tr-crt-overlay') ?? null;
+  if (doc.body && typeof doc.createElement === "function") {
+    crtOverlay = doc.body.querySelector?.(".tr-crt-overlay") ?? null;
     if (!crtOverlay) {
-      crtOverlay = doc.createElement('div');
-      crtOverlay.className = 'tr-crt-overlay';
-      crtOverlay.setAttribute?.('aria-hidden', 'true');
+      crtOverlay = doc.createElement("div");
+      crtOverlay.className = "tr-crt-overlay";
+      crtOverlay.setAttribute?.("aria-hidden", "true");
       doc.body.appendChild?.(crtOverlay);
     }
   }
@@ -244,7 +256,10 @@ export function mountTier1({ root, settings } = {}) {
     const num = Number(val);
     crtValue = Number.isFinite(num) ? clamp(num, 0, 100) : DEFAULT_CRT;
     const strength = crtValue / 100;
-    doc.documentElement?.style?.setProperty?.('--tr-crt-strength', String(strength));
+    doc.documentElement?.style?.setProperty?.(
+      "--tr-crt-strength",
+      String(strength),
+    );
   }
 
   applyCrtStrength(crtValue);
@@ -256,19 +271,19 @@ export function mountTier1({ root, settings } = {}) {
   let width = 0;
   let height = 0;
 
-  if (heroHost && typeof doc.createElement === 'function') {
-    canvas = heroHost.querySelector?.('.tr-fx-stars2d') ?? null;
+  if (heroHost && typeof doc.createElement === "function") {
+    canvas = heroHost.querySelector?.(".tr-fx-stars2d") ?? null;
     if (!canvas) {
-      canvas = doc.createElement('canvas');
-      canvas.className = 'tr-fx-stars2d';
-      canvas.setAttribute?.('aria-hidden', 'true');
-      canvas.setAttribute?.('role', 'presentation');
-      canvas.setAttribute?.('tabindex', '-1');
+      canvas = doc.createElement("canvas");
+      canvas.className = "tr-fx-stars2d";
+      canvas.setAttribute?.("aria-hidden", "true");
+      canvas.setAttribute?.("role", "presentation");
+      canvas.setAttribute?.("tabindex", "-1");
       heroHost.appendChild?.(canvas);
     }
 
     try {
-      ctx = canvas.getContext?.('2d') ?? null;
+      ctx = canvas.getContext?.("2d") ?? null;
     } catch {
       ctx = null;
     }
@@ -279,7 +294,8 @@ export function mountTier1({ root, settings } = {}) {
     trPx = readTrPx(doc, win);
     const rect = heroHost.getBoundingClientRect?.();
     const rawW = heroHost.clientWidth || rect?.width || win?.innerWidth || 960;
-    const rawH = heroHost.clientHeight || rect?.height || win?.innerHeight || 540;
+    const rawH =
+      heroHost.clientHeight || rect?.height || win?.innerHeight || 540;
     width = Math.max(1, Math.floor(rawW));
     height = Math.max(1, Math.floor(rawH));
     canvas.width = width;
@@ -297,7 +313,10 @@ export function mountTier1({ root, settings } = {}) {
       const star = stars[i];
       const size = star.sizePx * trPx;
       const sx = Math.min(maxX, Math.floor((star.nx * width) / trPx) * trPx);
-      const sy = Math.min(maxSkyY, Math.floor((star.ny * height) / trPx) * trPx);
+      const sy = Math.min(
+        maxSkyY,
+        Math.floor((star.ny * height) / trPx) * trPx,
+      );
 
       ctx.globalAlpha = ALPHA_STEPS[star.alphaIdx];
       ctx.fillStyle = star.accent ? colors.accent : colors.base;
@@ -308,13 +327,20 @@ export function mountTier1({ root, settings } = {}) {
   }
 
   function stepTwinkle() {
-    if (destroyed || !ctx || doc.hidden || !inViewport || motion === 'reduced') {
+    if (
+      destroyed ||
+      !ctx ||
+      doc.hidden ||
+      !inViewport ||
+      motion === "reduced"
+    ) {
       return;
     }
 
     for (let n = 0; n < twinkleCount; n += 1) {
       const idx = (tickCursor + n * 4) % stars.length;
-      stars[idx].alphaIdx = (stars[idx].alphaIdx + 1 + (n % 2)) % ALPHA_STEPS.length;
+      stars[idx].alphaIdx =
+        (stars[idx].alphaIdx + 1 + (n % 2)) % ALPHA_STEPS.length;
     }
     tickCursor = (tickCursor + twinkleCount) % stars.length;
 
@@ -335,7 +361,7 @@ export function mountTier1({ root, settings } = {}) {
       return;
     }
 
-    const shouldRun = motion !== 'reduced' && !doc.hidden && inViewport;
+    const shouldRun = motion !== "reduced" && !doc.hidden && inViewport;
     if (!shouldRun) {
       stopTimer();
       return;
@@ -362,7 +388,7 @@ export function mountTier1({ root, settings } = {}) {
 
   function setMotion(nextMotion) {
     if (destroyed) return;
-    if (nextMotion === 'reduced' || nextMotion === 'full') {
+    if (nextMotion === "reduced" || nextMotion === "full") {
       motion = nextMotion;
     }
     drawStars();
@@ -377,14 +403,14 @@ export function mountTier1({ root, settings } = {}) {
   function onSettings(event) {
     if (destroyed) return;
     const detail = event?.detail;
-    if (!detail || typeof detail !== 'object') {
+    if (!detail || typeof detail !== "object") {
       setTheme();
       return;
     }
-    if ('crt' in detail) {
+    if ("crt" in detail) {
       applyCrtStrength(detail.crt);
     }
-    if (detail.motion === 'reduced' || detail.motion === 'full') {
+    if (detail.motion === "reduced" || detail.motion === "full") {
       motion = detail.motion;
     }
     colors = readThemeColors(doc, win, detail.theme);
@@ -407,15 +433,15 @@ export function mountTier1({ root, settings } = {}) {
     drawStars();
   }
 
-  doc.addEventListener?.('tr:settings', onSettings);
-  doc.addEventListener?.('visibilitychange', onVisibilityChange);
-  win?.addEventListener?.('resize', onWindowResize, { passive: true });
+  doc.addEventListener?.("tr:settings", onSettings);
+  doc.addEventListener?.("visibilitychange", onVisibilityChange);
+  win?.addEventListener?.("resize", onWindowResize, { passive: true });
 
   const IntersectionObs =
     win?.IntersectionObserver ??
-    (typeof IntersectionObserver === 'function' ? IntersectionObserver : null);
+    (typeof IntersectionObserver === "function" ? IntersectionObserver : null);
 
-  if (heroHost && typeof IntersectionObs === 'function') {
+  if (heroHost && typeof IntersectionObs === "function") {
     try {
       observer = new IntersectionObs((entries) => {
         if (destroyed || !entries || entries.length === 0) return;
@@ -431,9 +457,10 @@ export function mountTier1({ root, settings } = {}) {
   }
 
   const ResizeObs =
-    win?.ResizeObserver ?? (typeof ResizeObserver === 'function' ? ResizeObserver : null);
+    win?.ResizeObserver ??
+    (typeof ResizeObserver === "function" ? ResizeObserver : null);
 
-  if (heroHost && typeof ResizeObs === 'function') {
+  if (heroHost && typeof ResizeObs === "function") {
     try {
       resizeObserver = new ResizeObs(() => {
         resize();
@@ -466,12 +493,12 @@ export function mountTier1({ root, settings } = {}) {
     }
     resizeObserver = null;
 
-    doc.removeEventListener?.('tr:settings', onSettings);
-    doc.removeEventListener?.('visibilitychange', onVisibilityChange);
-    win?.removeEventListener?.('resize', onWindowResize);
+    doc.removeEventListener?.("tr:settings", onSettings);
+    doc.removeEventListener?.("visibilitychange", onVisibilityChange);
+    win?.removeEventListener?.("resize", onWindowResize);
 
     if (canvas) {
-      if (typeof canvas.remove === 'function') {
+      if (typeof canvas.remove === "function") {
         canvas.remove();
       } else {
         canvas.parentNode?.removeChild?.(canvas);
@@ -481,7 +508,7 @@ export function mountTier1({ root, settings } = {}) {
     ctx = null;
 
     if (crtOverlay) {
-      if (typeof crtOverlay.remove === 'function') {
+      if (typeof crtOverlay.remove === "function") {
         crtOverlay.remove();
       } else {
         crtOverlay.parentNode?.removeChild?.(crtOverlay);
@@ -489,7 +516,7 @@ export function mountTier1({ root, settings } = {}) {
       crtOverlay = null;
     }
 
-    doc.documentElement?.style?.removeProperty?.('--tr-crt-strength');
+    doc.documentElement?.style?.removeProperty?.("--tr-crt-strength");
 
     if (activeController === controller) {
       activeController = null;
@@ -502,7 +529,7 @@ export function mountTier1({ root, settings } = {}) {
     setTheme,
     setMotion,
     setCrt,
-    resize
+    resize,
   };
 
   activeController = controller;
@@ -512,6 +539,6 @@ export function mountTier1({ root, settings } = {}) {
     setTheme,
     setMotion,
     setCrt,
-    resize
+    resize,
   };
 }

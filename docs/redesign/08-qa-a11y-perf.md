@@ -4,35 +4,35 @@
 
 ## 1. Test matrix
 
-| Dimension | Values |
-|---|---|
-| Pages | `/`, `/projects/`, a game page (NAIA + one jam game), `/console/`, `/about`, `/news/`, `/404.html`, `/styleguide/` (+ `/es/…` mirrors) |
-| Viewports | 360×740, 768×1024, 1280×800, 1920×1080 |
-| Themes | night, dmg, day |
-| Tiers | 0 (no JS), 1, 2, 3 (`?fx=`) |
-| Languages | EN, ES |
-| Inputs | mouse, touch, keyboard-only, gamepad (Xbox/PlayStation layout) |
-| Preferences | default, `prefers-reduced-motion`, `prefers-color-scheme: light/dark`, `forced-colors`, Save-Data |
-| Browsers | Chrome/Edge (current), Firefox (current), Safari 17+ (macOS + iOS), Samsung Internet, one low-end Android (Chrome) |
+| Dimension   | Values                                                                                                                                 |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Pages       | `/`, `/projects/`, a game page (NAIA + one jam game), `/console/`, `/about`, `/news/`, `/404.html`, `/styleguide/` (+ `/es/…` mirrors) |
+| Viewports   | 360×740, 768×1024, 1280×800, 1920×1080                                                                                                 |
+| Themes      | night, dmg, day                                                                                                                        |
+| Tiers       | 0 (no JS), 1, 2, 3 (`?fx=`)                                                                                                            |
+| Languages   | EN, ES                                                                                                                                 |
+| Inputs      | mouse, touch, keyboard-only, gamepad (Xbox/PlayStation layout)                                                                         |
+| Preferences | default, `prefers-reduced-motion`, `prefers-color-scheme: light/dark`, `forced-colors`, Save-Data                                      |
+| Browsers    | Chrome/Edge (current), Firefox (current), Safari 17+ (macOS + iOS), Samsung Internet, one low-end Android (Chrome)                     |
 
 Not every combination is run manually: automated screenshots cover pages × viewports × themes × tiers (TR-I1); manual passes focus on inputs, preferences and browsers.
 
 ## 2. Fallback verification (TR-I2)
 
-| # | Scenario | How | Pass criteria |
-|---|---|---|---|
-| FB-1 | No JavaScript | DevTools → disable JS | All pages readable; nav, carousel (scroll-snap), library list, game links work; no empty gaps where JS content would be; theme follows OS |
-| FB-2 | JS, no WebGL2 | `?fx=1` and Chrome flag `--disable-gpu` / `--disable-webgl` | FX bundle never requested (Network); hero static + canvas-2D stars; no console errors |
-| FB-3 | Reduced motion | OS setting / `?motion=reduced` | No boot overlay, no parallax/bob/flicker/scroll-smoothing; transitions ≤ 100 ms; carousel still operable |
-| FB-4 | Save-Data / 2G | DevTools network emulation + `Save-Data: on` | Tier ≤ 1; first load ≤ 250 KB |
-| FB-5 | Context loss | `WEBGL_lose_context.loseContext()` in console | Scene replaced by static hero within 1 frame; toast; Options → Retry works |
-| FB-6 | FX chunk fails | block `/assets/js/fx/*` | Silent fallback to Tier 1; no unhandled rejection |
-| FB-7 | Slow GPU | Chrome CPU 6× throttle + software GL | Governor downgrades within ~5 s; toast shown; FPS ≥ 30 after |
-| FB-8 | Storage blocked | Private mode / disable cookies | Site works; settings per-page-load; no exceptions |
-| FB-9 | Print | Print preview | Black on white content only, no canvases/overlays/HUD |
-| FB-10 | Forced colors | Windows High Contrast / emulation | Borders visible, text legible, decoration removed |
-| FB-11 | Back/forward cache | navigate away/back | FX resumes or restores static; no duplicate canvases |
-| FB-12 | Tab hidden / off-screen | switch tab / scroll past hero | rAF paused (verify via `?debug=fx` frame counter) |
+| #     | Scenario                | How                                                         | Pass criteria                                                                                                                             |
+| ----- | ----------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| FB-1  | No JavaScript           | DevTools → disable JS                                       | All pages readable; nav, carousel (scroll-snap), library list, game links work; no empty gaps where JS content would be; theme follows OS |
+| FB-2  | JS, no WebGL2           | `?fx=1` and Chrome flag `--disable-gpu` / `--disable-webgl` | FX bundle never requested (Network); hero static + canvas-2D stars; no console errors                                                     |
+| FB-3  | Reduced motion          | OS setting / `?motion=reduced`                              | No boot overlay, no parallax/bob/flicker/scroll-smoothing; transitions ≤ 100 ms; carousel still operable                                  |
+| FB-4  | Save-Data / 2G          | DevTools network emulation + `Save-Data: on`                | Tier ≤ 1; first load ≤ 250 KB                                                                                                             |
+| FB-5  | Context loss            | `WEBGL_lose_context.loseContext()` in console               | Scene replaced by static hero within 1 frame; toast; Options → Retry works                                                                |
+| FB-6  | FX chunk fails          | block `/assets/js/fx/*`                                     | Silent fallback to Tier 1; no unhandled rejection                                                                                         |
+| FB-7  | Slow GPU                | Chrome CPU 6× throttle + software GL                        | Governor downgrades within ~5 s; toast shown; FPS ≥ 30 after                                                                              |
+| FB-8  | Storage blocked         | Private mode / disable cookies                              | Site works; settings per-page-load; no exceptions                                                                                         |
+| FB-9  | Print                   | Print preview                                               | Black on white content only, no canvases/overlays/HUD                                                                                     |
+| FB-10 | Forced colors           | Windows High Contrast / emulation                           | Borders visible, text legible, decoration removed                                                                                         |
+| FB-11 | Back/forward cache      | navigate away/back                                          | FX resumes or restores static; no duplicate canvases                                                                                      |
+| FB-12 | Tab hidden / off-screen | switch tab / scroll past hero                               | rAF paused (verify via `?debug=fx` frame counter)                                                                                         |
 
 ## 3. Accessibility checklist (target WCAG 2.2 AA)
 
@@ -75,11 +75,11 @@ Pass gate for cutover: all budgets met on Tier 0/1 path; Tier 2 LCP unchanged vs
 
 ## 6. Defect triage
 
-| Severity | Definition | Action |
-|---|---|---|
-| S0 | Site unusable, content missing, data loss, severe a11y blocker | Stop merge; fix immediately |
-| S1 | A tier/theme/language broken, budget exceeded > 25 %, keyboard trap | Fix before cutover |
-| S2 | Visual glitch, minor a11y, perf within 25 % of budget | Fix before cutover if cheap, else follow-up |
-| S3 | Polish / nice-to-have | Backlog (P2) |
+| Severity | Definition                                                          | Action                                      |
+| -------- | ------------------------------------------------------------------- | ------------------------------------------- |
+| S0       | Site unusable, content missing, data loss, severe a11y blocker      | Stop merge; fix immediately                 |
+| S1       | A tier/theme/language broken, budget exceeded > 25 %, keyboard trap | Fix before cutover                          |
+| S2       | Visual glitch, minor a11y, perf within 25 % of budget               | Fix before cutover if cheap, else follow-up |
+| S3       | Polish / nice-to-have                                               | Backlog (P2)                                |
 
 Bugs are recorded in a `## Bugs` section at the bottom of the owning workstream file: `- [ ] S1 — description — repro — found by <agent> <date>`.

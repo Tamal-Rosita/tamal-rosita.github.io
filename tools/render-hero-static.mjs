@@ -26,24 +26,24 @@
  *     radial-gradient(ellipse 80% 40% at 50% 55%, rgb(123 63 191 / 0.35), transparent 70%);
  */
 
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, "..");
 
-const HERO_DIR = path.join(ROOT, 'assets/img/hero');
-const BG_DIR = path.join(ROOT, 'assets/img/bg');
-const PALETTES_DIR = path.join(ROOT, 'tools/palettes');
-const MASCOT_SRC = path.join(ROOT, 'assets/img/brand/mascot-tamal-1024.png');
+const HERO_DIR = path.join(ROOT, "assets/img/hero");
+const BG_DIR = path.join(ROOT, "assets/img/bg");
+const PALETTES_DIR = path.join(ROOT, "tools/palettes");
+const MASCOT_SRC = path.join(ROOT, "assets/img/brand/mascot-tamal-1024.png");
 
-const NIGHT_PALETTE = path.join(PALETTES_DIR, 'night.png');
-const DMG_PALETTE = path.join(PALETTES_DIR, 'dmg.png');
-const DAY_PALETTE = path.join(PALETTES_DIR, 'day.png');
+const NIGHT_PALETTE = path.join(PALETTES_DIR, "night.png");
+const DMG_PALETTE = path.join(PALETTES_DIR, "dmg.png");
+const DAY_PALETTE = path.join(PALETTES_DIR, "day.png");
 
 // Night Arcade palette colors
 const C = {
@@ -168,7 +168,11 @@ function drawLine(buf, w, h, x0, y0, x1, y1, rgb, thickness, alpha) {
 /**
  * Render the hero background buffer (without mascot) at target dimensions.
  */
-function renderHeroBackground(w, h, { artPx, mascotCx, mascotCy, mascotRx, mascotRy, seed }) {
+function renderHeroBackground(
+  w,
+  h,
+  { artPx, mascotCx, mascotCy, mascotRx, mascotRy, seed },
+) {
   const buf = Buffer.alloc(w * h * 4);
   const horizonY = Math.round(h * 0.55);
   const rand = mulberry32(seed);
@@ -220,8 +224,15 @@ function renderHeroBackground(w, h, { artPx, mascotCx, mascotCy, mascotRx, masco
   // 2. Pixel starfield in upper 55% sky band (snapped to artPx grid)
   const cols = Math.floor(w / artPx);
   const skyRows = Math.floor((horizonY - artPx * 2) / artPx);
-  const starCount = Math.round((cols * skyRows) * 0.0085);
-  const starPalette = [C.ink50, C.lilac300, C.plate300, C.ink50, C.lilac300, C.husk400];
+  const starCount = Math.round(cols * skyRows * 0.0085);
+  const starPalette = [
+    C.ink50,
+    C.lilac300,
+    C.plate300,
+    C.ink50,
+    C.lilac300,
+    C.husk400,
+  ];
 
   for (let i = 0; i < starCount; i++) {
     const gx = Math.floor(rand() * cols);
@@ -254,7 +265,17 @@ function renderHeroBackground(w, h, { artPx, mascotCx, mascotCy, mascotRx, masco
   const vanishY = horizonY - floorH * 0.06;
 
   // Horizon bright baseline
-  fillRect(buf, w, h, 0, horizonY, w, Math.max(2, Math.round(artPx * 0.6)), C.grid500, 235);
+  fillRect(
+    buf,
+    w,
+    h,
+    0,
+    horizonY,
+    w,
+    Math.max(2, Math.round(artPx * 0.6)),
+    C.grid500,
+    235,
+  );
 
   // Horizontal perspective-spaced lines
   const hLines = 12;
@@ -262,7 +283,7 @@ function renderHeroBackground(w, h, { artPx, mascotCx, mascotCy, mascotRx, masco
     const t = i / hLines;
     const y = Math.round(horizonY + Math.pow(t, 2.15) * floorH);
     if (y >= h) continue;
-    const thickness = Math.max(1.2, (artPx * 0.45) * (0.55 + t * 0.65));
+    const thickness = Math.max(1.2, artPx * 0.45 * (0.55 + t * 0.65));
     const alpha = 0.35 + t * 0.45;
     drawLine(buf, w, h, 0, y, w, y, C.grid500, thickness, alpha);
   }
@@ -300,14 +321,17 @@ function renderHeroBackground(w, h, { artPx, mascotCx, mascotCy, mascotRx, masco
   return buf;
 }
 
-async function encodeWithBudget(sharpInput, { format, outPath, maxBytes, startQuality, minQuality = 28 }) {
+async function encodeWithBudget(
+  sharpInput,
+  { format, outPath, maxBytes, startQuality, minQuality = 28 },
+) {
   let q = startQuality;
   let bestBuf = null;
 
   while (q >= minQuality) {
     const pipeline = sharpInput.clone();
     const buf =
-      format === 'webp'
+      format === "webp"
         ? await pipeline.webp({ quality: q, effort: 6 }).toBuffer()
         : await pipeline.avif({ quality: q, effort: 5 }).toBuffer();
 
@@ -320,12 +344,19 @@ async function encodeWithBudget(sharpInput, { format, outPath, maxBytes, startQu
   }
 
   // Final fallback via avifenc if sharp AVIF didn't hit budget
-  if (format === 'avif') {
+  if (format === "avif") {
     const tmpPng = `${outPath}.tmp.png`;
     await sharpInput.clone().png().toFile(tmpPng);
     let aq = 46;
     while (aq >= 20) {
-      execFileSync('avifenc', ['-q', String(aq), '--speed', '4', tmpPng, outPath]);
+      execFileSync("avifenc", [
+        "-q",
+        String(aq),
+        "--speed",
+        "4",
+        tmpPng,
+        outPath,
+      ]);
       const sz = fs.statSync(outPath).size;
       if (sz <= maxBytes) {
         fs.unlinkSync(tmpPng);
@@ -337,7 +368,9 @@ async function encodeWithBudget(sharpInput, { format, outPath, maxBytes, startQu
   }
 
   fs.writeFileSync(outPath, bestBuf);
-  throw new Error(`Budget exceeded for ${outPath}: ${bestBuf.length} B > ${maxBytes} B`);
+  throw new Error(
+    `Budget exceeded for ${outPath}: ${bestBuf.length} B > ${maxBytes} B`,
+  );
 }
 
 async function generateHeroStatic() {
@@ -373,7 +406,9 @@ async function generateHeroStatic() {
   const landComposedBuf = await sharp(landBg, {
     raw: { width: landW, height: landH, channels: 4 },
   })
-    .composite([{ input: landMascotBuf, left: landMascotLeft, top: landMascotTop }])
+    .composite([
+      { input: landMascotBuf, left: landMascotLeft, top: landMascotTop },
+    ])
     .raw()
     .toBuffer();
 
@@ -382,9 +417,33 @@ async function generateHeroStatic() {
   });
 
   const landscapeTargets = [
-    { w: 1920, h: 1080, name: 'hero-static-1920', webpMax: 81920, avifMax: 61440, webpQ: 80, avifQ: 50 },
-    { w: 960, h: 540, name: 'hero-static-960', webpMax: 46080, avifMax: 35840, webpQ: 80, avifQ: 50 },
-    { w: 480, h: 270, name: 'hero-static-480', webpMax: 20480, avifMax: 16384, webpQ: 80, avifQ: 50 },
+    {
+      w: 1920,
+      h: 1080,
+      name: "hero-static-1920",
+      webpMax: 81920,
+      avifMax: 61440,
+      webpQ: 80,
+      avifQ: 50,
+    },
+    {
+      w: 960,
+      h: 540,
+      name: "hero-static-960",
+      webpMax: 46080,
+      avifMax: 35840,
+      webpQ: 80,
+      avifQ: 50,
+    },
+    {
+      w: 480,
+      h: 270,
+      name: "hero-static-480",
+      webpMax: 20480,
+      avifMax: 16384,
+      webpQ: 80,
+      avifQ: 50,
+    },
   ];
 
   const results = [];
@@ -392,23 +451,33 @@ async function generateHeroStatic() {
     const resized =
       t.w === landW
         ? landMaster.clone()
-        : landMaster.clone().resize(t.w, t.h, { kernel: sharp.kernel.lanczos3 });
+        : landMaster
+            .clone()
+            .resize(t.w, t.h, { kernel: sharp.kernel.lanczos3 });
 
     const webpRes = await encodeWithBudget(resized, {
-      format: 'webp',
+      format: "webp",
       outPath: path.join(HERO_DIR, `${t.name}.webp`),
       maxBytes: t.webpMax,
       startQuality: t.webpQ,
     });
     const avifRes = await encodeWithBudget(resized, {
-      format: 'avif',
+      format: "avif",
       outPath: path.join(HERO_DIR, `${t.name}.avif`),
       maxBytes: t.avifMax,
       startQuality: t.avifQ,
     });
     results.push(
-      { file: `assets/img/hero/${t.name}.webp`, dims: `${t.w}x${t.h}`, ...webpRes },
-      { file: `assets/img/hero/${t.name}.avif`, dims: `${t.w}x${t.h}`, ...avifRes }
+      {
+        file: `assets/img/hero/${t.name}.webp`,
+        dims: `${t.w}x${t.h}`,
+        ...webpRes,
+      },
+      {
+        file: `assets/img/hero/${t.name}.avif`,
+        dims: `${t.w}x${t.h}`,
+        ...avifRes,
+      },
     );
   }
 
@@ -436,7 +505,9 @@ async function generateHeroStatic() {
   const portComposedBuf = await sharp(portBg, {
     raw: { width: portW, height: portH, channels: 4 },
   })
-    .composite([{ input: portMascotBuf, left: portMascotLeft, top: portMascotTop }])
+    .composite([
+      { input: portMascotBuf, left: portMascotLeft, top: portMascotTop },
+    ])
     .raw()
     .toBuffer();
 
@@ -445,29 +516,49 @@ async function generateHeroStatic() {
   });
 
   const portWebp = await encodeWithBudget(portMaster, {
-    format: 'webp',
-    outPath: path.join(HERO_DIR, 'hero-static-540x960.webp'),
+    format: "webp",
+    outPath: path.join(HERO_DIR, "hero-static-540x960.webp"),
     maxBytes: 61440,
     startQuality: 80,
   });
   const portAvif = await encodeWithBudget(portMaster, {
-    format: 'avif',
-    outPath: path.join(HERO_DIR, 'hero-static-540x960.avif'),
+    format: "avif",
+    outPath: path.join(HERO_DIR, "hero-static-540x960.avif"),
     maxBytes: 46080,
     startQuality: 50,
   });
   results.push(
-    { file: 'assets/img/hero/hero-static-540x960.webp', dims: '540x960', ...portWebp },
-    { file: 'assets/img/hero/hero-static-540x960.avif', dims: '540x960', ...portAvif }
+    {
+      file: "assets/img/hero/hero-static-540x960.webp",
+      dims: "540x960",
+      ...portWebp,
+    },
+    {
+      file: "assets/img/hero/hero-static-540x960.avif",
+      dims: "540x960",
+      ...portAvif,
+    },
   );
 
   return results;
 }
 
 async function writeQuantisedPng8(rawBuf, width, height, palettePath, outPath) {
-  const tmpPng = path.join(os.tmpdir(), `tr-f5-${Date.now()}-${path.basename(outPath)}`);
-  await sharp(rawBuf, { raw: { width, height, channels: 4 } }).png().toFile(tmpPng);
-  execFileSync('magick', [tmpPng, '+dither', '-remap', palettePath, '-strip', `PNG8:${outPath}`]);
+  const tmpPng = path.join(
+    os.tmpdir(),
+    `tr-f5-${Date.now()}-${path.basename(outPath)}`,
+  );
+  await sharp(rawBuf, { raw: { width, height, channels: 4 } })
+    .png()
+    .toFile(tmpPng);
+  execFileSync("magick", [
+    tmpPng,
+    "+dither",
+    "-remap",
+    palettePath,
+    "-strip",
+    `PNG8:${outPath}`,
+  ]);
   fs.unlinkSync(tmpPng);
   return fs.statSync(outPath).size;
 }
@@ -482,8 +573,7 @@ async function generateStarfieldTiles() {
     const x = Math.floor(rand() * size);
     const y = Math.floor(rand() * size);
     const kind = rand();
-    const color =
-      kind < 0.25 ? C.ink50 : kind < 0.65 ? C.lilac300 : C.plate300;
+    const color = kind < 0.25 ? C.ink50 : kind < 0.65 ? C.lilac300 : C.plate300;
     const isSparkle = rand() < 0.14;
     const is2x2 = !isSparkle && rand() < 0.18;
     stars.push({ x, y, color, isSparkle, is2x2, twinklePhase: rand() < 0.45 });
@@ -513,20 +603,22 @@ async function generateStarfieldTiles() {
     } else {
       setWrappedPixel(f1, size, s.x, s.y, s.color, 255);
       const col2 = s.twinklePhase
-        ? (s.color === C.ink50 ? C.lilac300 : C.ink50)
+        ? s.color === C.ink50
+          ? C.lilac300
+          : C.ink50
         : s.color;
       setWrappedPixel(f2, size, s.x, s.y, col2, 255);
     }
   }
 
-  const out1 = path.join(BG_DIR, 'starfield-tile.png');
-  const out2 = path.join(BG_DIR, 'starfield-tile-f2.png');
+  const out1 = path.join(BG_DIR, "starfield-tile.png");
+  const out2 = path.join(BG_DIR, "starfield-tile-f2.png");
   const b1 = await writeQuantisedPng8(f1, size, size, NIGHT_PALETTE, out1);
   const b2 = await writeQuantisedPng8(f2, size, size, NIGHT_PALETTE, out2);
 
   return [
-    { file: 'assets/img/bg/starfield-tile.png', dims: '256x256', bytes: b1 },
-    { file: 'assets/img/bg/starfield-tile-f2.png', dims: '256x256', bytes: b2 },
+    { file: "assets/img/bg/starfield-tile.png", dims: "256x256", bytes: b1 },
+    { file: "assets/img/bg/starfield-tile-f2.png", dims: "256x256", bytes: b2 },
   ];
 }
 
@@ -579,19 +671,23 @@ async function generateGridHorizon() {
     }
   }
 
-  const outWebp = path.join(BG_DIR, 'grid-horizon.webp');
-  const outPng = path.join(BG_DIR, 'grid-horizon.png');
+  const outWebp = path.join(BG_DIR, "grid-horizon.webp");
+  const outPng = path.join(BG_DIR, "grid-horizon.png");
 
   const webpRes = await encodeWithBudget(
     sharp(buf, { raw: { width: w, height: h, channels: 4 } }),
-    { format: 'webp', outPath: outWebp, maxBytes: 25600, startQuality: 80 }
+    { format: "webp", outPath: outWebp, maxBytes: 25600, startQuality: 80 },
   );
 
   const pngBytes = await writeQuantisedPng8(buf, w, h, NIGHT_PALETTE, outPng);
 
   return [
-    { file: 'assets/img/bg/grid-horizon.webp', dims: `${w}x${h}`, ...webpRes },
-    { file: 'assets/img/bg/grid-horizon.png', dims: `${w}x${h}`, bytes: pngBytes },
+    { file: "assets/img/bg/grid-horizon.webp", dims: `${w}x${h}`, ...webpRes },
+    {
+      file: "assets/img/bg/grid-horizon.png",
+      dims: `${w}x${h}`,
+      bytes: pngBytes,
+    },
   ];
 }
 
@@ -608,17 +704,17 @@ async function generateDitherTiles() {
 
   const themes = [
     {
-      name: 'night',
+      name: "night",
       palette: NIGHT_PALETTE,
       pickColor: (v) => (v < 8 ? C.void900 : v < 14 ? C.night800 : C.panel700),
     },
     {
-      name: 'dmg',
+      name: "dmg",
       palette: DMG_PALETTE,
       pickColor: (v) => (v < 11 ? C.dmg0 : C.dmg1),
     },
     {
-      name: 'day',
+      name: "day",
       palette: DAY_PALETTE,
       pickColor: (v) => (v < 10 ? C.dayBg : C.daySurf),
     },
@@ -637,17 +733,27 @@ async function generateDitherTiles() {
       }
     }
     const outPath = path.join(BG_DIR, `dither-${theme.name}.png`);
-    const bytes = await writeQuantisedPng8(buf, size, size, theme.palette, outPath);
+    const bytes = await writeQuantisedPng8(
+      buf,
+      size,
+      size,
+      theme.palette,
+      outPath,
+    );
     if (bytes >= 400) {
       throw new Error(`Dither tile ${outPath} is ${bytes} B >= 400 B limit`);
     }
-    const b64 = fs.readFileSync(outPath).toString('base64');
+    const b64 = fs.readFileSync(outPath).toString("base64");
     dataUris[theme.name] = `data:image/png;base64,${b64}`;
-    results.push({ file: `assets/img/bg/dither-${theme.name}.png`, dims: '8x8', bytes });
+    results.push({
+      file: `assets/img/bg/dither-${theme.name}.png`,
+      dims: "8x8",
+      bytes,
+    });
   }
 
-  const jsonPath = path.join(PALETTES_DIR, 'dither-datauris.json');
-  fs.writeFileSync(jsonPath, JSON.stringify(dataUris, null, 2) + '\n', 'utf8');
+  const jsonPath = path.join(PALETTES_DIR, "dither-datauris.json");
+  fs.writeFileSync(jsonPath, JSON.stringify(dataUris, null, 2) + "\n", "utf8");
   return results;
 }
 
@@ -657,25 +763,25 @@ async function generateParallaxLayers() {
 
   const layers = [
     {
-      name: 'parallax-far-stars.png',
+      name: "parallax-far-stars.png",
       seed: 0x1010a,
       count: 68,
       colors: [C.lilac300, C.plate300],
-      mode: 'dots',
+      mode: "dots",
     },
     {
-      name: 'parallax-mid-sparkles.png',
+      name: "parallax-mid-sparkles.png",
       seed: 0x2020b,
       count: 34,
       colors: [C.ink50, C.lilac300, C.plate300],
-      mode: 'sparkles',
+      mode: "sparkles",
     },
     {
-      name: 'parallax-near-dust.png',
+      name: "parallax-near-dust.png",
       seed: 0x3030c,
       count: 28,
       colors: [C.husk400, C.coral400, C.ink50],
-      mode: 'dust',
+      mode: "dust",
     },
   ];
 
@@ -687,9 +793,9 @@ async function generateParallaxLayers() {
       const x = Math.floor(rand() * size);
       const y = Math.floor(rand() * size);
       const col = layer.colors[Math.floor(rand() * layer.colors.length)];
-      if (layer.mode === 'sparkles' && rand() < 0.45) {
+      if (layer.mode === "sparkles" && rand() < 0.45) {
         drawWrappedCross(buf, size, x, y, col, 1);
-      } else if (layer.mode === 'dust' && rand() < 0.35) {
+      } else if (layer.mode === "dust" && rand() < 0.35) {
         setWrappedPixel(buf, size, x, y, col, 255);
         setWrappedPixel(buf, size, x + 1, y, col, 255);
         setWrappedPixel(buf, size, x, y + 1, col, 255);
@@ -699,11 +805,21 @@ async function generateParallaxLayers() {
       }
     }
     const outPath = path.join(HERO_DIR, layer.name);
-    const bytes = await writeQuantisedPng8(buf, size, size, NIGHT_PALETTE, outPath);
+    const bytes = await writeQuantisedPng8(
+      buf,
+      size,
+      size,
+      NIGHT_PALETTE,
+      outPath,
+    );
     if (bytes > 4096) {
       throw new Error(`Parallax layer ${outPath} is ${bytes} B > 4096 B limit`);
     }
-    results.push({ file: `assets/img/hero/${layer.name}`, dims: '256x256', bytes });
+    results.push({
+      file: `assets/img/hero/${layer.name}`,
+      dims: "256x256",
+      bytes,
+    });
   }
   return results;
 }
@@ -711,51 +827,84 @@ async function generateParallaxLayers() {
 async function runFromWebGL(baseUrl) {
   let playwright;
   try {
-    playwright = await import('playwright');
+    playwright = await import("playwright");
   } catch {
-    throw new Error('--from-webgl requires playwright to be installed/available in Node resolution.');
+    throw new Error(
+      "--from-webgl requires playwright to be installed/available in Node resolution.",
+    );
   }
 
   const browser = await playwright.chromium.launch();
   try {
     const targets = [
-      { w: 1920, h: 1080, name: 'hero-static-1920', webpMax: 81920, avifMax: 61440 },
-      { w: 540, h: 960, name: 'hero-static-540x960', webpMax: 61440, avifMax: 46080 },
+      {
+        w: 1920,
+        h: 1080,
+        name: "hero-static-1920",
+        webpMax: 81920,
+        avifMax: 61440,
+      },
+      {
+        w: 540,
+        h: 960,
+        name: "hero-static-540x960",
+        webpMax: 61440,
+        avifMax: 46080,
+      },
     ];
     for (const t of targets) {
-      const page = await browser.newPage({ viewport: { width: t.w, height: t.h } });
-      await page.goto(`${baseUrl}/?fx=2&debug=fx&t=0`, { waitUntil: 'networkidle' });
-      await page.addStyleTag({
-        content: '.tr-hero__content, .tr-hud, .tr-bottom-tabs, .tr-fx-debug { display: none !important; }',
+      const page = await browser.newPage({
+        viewport: { width: t.w, height: t.h },
       });
-      const pngBuf = await page.screenshot({ type: 'png' });
+      await page.goto(`${baseUrl}/?fx=2&debug=fx&t=0`, {
+        waitUntil: "networkidle",
+      });
+      await page.addStyleTag({
+        content:
+          ".tr-hero__content, .tr-hud, .tr-bottom-tabs, .tr-fx-debug { display: none !important; }",
+      });
+      const pngBuf = await page.screenshot({ type: "png" });
       const s = sharp(pngBuf);
       await encodeWithBudget(s, {
-        format: 'webp',
+        format: "webp",
         outPath: path.join(HERO_DIR, `${t.name}.webp`),
         maxBytes: t.webpMax,
         startQuality: 80,
       });
       await encodeWithBudget(s, {
-        format: 'avif',
+        format: "avif",
         outPath: path.join(HERO_DIR, `${t.name}.avif`),
         maxBytes: t.avifMax,
         startQuality: 50,
       });
       if (t.w === 1920) {
         for (const sub of [
-          { w: 960, h: 540, name: 'hero-static-960', webpMax: 46080, avifMax: 35840 },
-          { w: 480, h: 270, name: 'hero-static-480', webpMax: 20480, avifMax: 16384 },
+          {
+            w: 960,
+            h: 540,
+            name: "hero-static-960",
+            webpMax: 46080,
+            avifMax: 35840,
+          },
+          {
+            w: 480,
+            h: 270,
+            name: "hero-static-480",
+            webpMax: 20480,
+            avifMax: 16384,
+          },
         ]) {
-          const rs = s.clone().resize(sub.w, sub.h, { kernel: sharp.kernel.lanczos3 });
+          const rs = s
+            .clone()
+            .resize(sub.w, sub.h, { kernel: sharp.kernel.lanczos3 });
           await encodeWithBudget(rs, {
-            format: 'webp',
+            format: "webp",
             outPath: path.join(HERO_DIR, `${sub.name}.webp`),
             maxBytes: sub.webpMax,
             startQuality: 80,
           });
           await encodeWithBudget(rs, {
-            format: 'avif',
+            format: "avif",
             outPath: path.join(HERO_DIR, `${sub.name}.avif`),
             maxBytes: sub.avifMax,
             startQuality: 50,
@@ -771,11 +920,14 @@ async function runFromWebGL(baseUrl) {
 
 async function main() {
   const args = process.argv.slice(2);
-  if (args.includes('--from-webgl')) {
-    const urlIdx = args.indexOf('--url');
-    const baseUrl = urlIdx !== -1 && args[urlIdx + 1] ? args[urlIdx + 1] : 'http://127.0.0.1:4000';
+  if (args.includes("--from-webgl")) {
+    const urlIdx = args.indexOf("--url");
+    const baseUrl =
+      urlIdx !== -1 && args[urlIdx + 1]
+        ? args[urlIdx + 1]
+        : "http://127.0.0.1:4000";
     await runFromWebGL(baseUrl);
-    console.log('Captured hero-static-* via --from-webgl.');
+    console.log("Captured hero-static-* via --from-webgl.");
     return;
   }
 
@@ -792,7 +944,9 @@ async function main() {
     ...ditherResults,
     ...parallaxResults,
   ];
-  console.log(`TR-F5 generated ${all.length} raster assets + dither-datauris.json:`);
+  console.log(
+    `TR-F5 generated ${all.length} raster assets + dither-datauris.json:`,
+  );
   for (const r of all) {
     console.log(`  - ${r.file} (${r.dims}): ${r.bytes} B`);
   }

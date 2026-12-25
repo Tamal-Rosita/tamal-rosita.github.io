@@ -11,21 +11,24 @@
  *   element ever stays `pending`.
  */
 
-import * as settings from '../core/settings.js';
+import * as settings from "../core/settings.js";
 
-const REVEAL_SELECTOR = '[data-reveal]';
+const REVEAL_SELECTOR = "[data-reveal]";
 const INITIAL_VIEWPORT_RATIO = 0.92;
 const STAGGER_BUCKETS = 5; // 0..4 (0ms..160ms at 40ms per step)
 const SCROLL_SAFETY_MS = 1500;
 
 function isMotionReduced() {
-  if (typeof document === 'undefined' || typeof window === 'undefined') return true;
-  if (document.documentElement?.dataset?.motion === 'reduced') return true;
-  return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+  if (typeof document === "undefined" || typeof window === "undefined")
+    return true;
+  if (document.documentElement?.dataset?.motion === "reduced") return true;
+  return Boolean(
+    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches,
+  );
 }
 
 function getViewportHeight() {
-  if (typeof window === 'undefined') return 0;
+  if (typeof window === "undefined") return 0;
   return window.innerHeight || document.documentElement?.clientHeight || 0;
 }
 
@@ -34,23 +37,29 @@ function revealAllInDocument(root) {
   for (const el of nodes) {
     if (el.dataset) {
       delete el.dataset.revealInstant;
-      el.dataset.reveal = 'visible';
+      el.dataset.reveal = "visible";
     }
   }
 }
 
-export function initReveals({ root = typeof document !== 'undefined' ? document : null } = {}) {
-  if (typeof document === 'undefined' || typeof window === 'undefined' || !root) {
+export function initReveals({
+  root = typeof document !== "undefined" ? document : null,
+} = {}) {
+  if (
+    typeof document === "undefined" ||
+    typeof window === "undefined" ||
+    !root
+  ) {
     return null;
   }
 
-  if (typeof window.IntersectionObserver !== 'function' || isMotionReduced()) {
+  if (typeof window.IntersectionObserver !== "function" || isMotionReduced()) {
     // Ensure nothing already marked pending stays hidden in reduced-motion / no-IO mode.
     const nodes = root.querySelectorAll(REVEAL_SELECTOR);
     for (const el of nodes) {
-      if (el.dataset?.reveal === 'pending') {
+      if (el.dataset?.reveal === "pending") {
         delete el.dataset.revealInstant;
-        el.dataset.reveal = 'visible';
+        el.dataset.reveal = "visible";
       }
     }
     return null;
@@ -70,11 +79,11 @@ export function initReveals({ root = typeof document !== 'undefined' ? document 
   const markVisible = (el, { instant = false } = {}) => {
     if (!el?.dataset) return;
     if (instant) {
-      el.dataset.revealInstant = 'true';
+      el.dataset.revealInstant = "true";
     } else {
       delete el.dataset.revealInstant;
     }
-    el.dataset.reveal = 'visible';
+    el.dataset.reveal = "visible";
     pending.delete(el);
     observer?.unobserve(el);
   };
@@ -90,7 +99,10 @@ export function initReveals({ root = typeof document !== 'undefined' ? document 
     if (destroyed || pending.size === 0) return;
     const currentVh = getViewportHeight();
     for (const el of Array.from(pending)) {
-      const rect = typeof el.getBoundingClientRect === 'function' ? el.getBoundingClientRect() : null;
+      const rect =
+        typeof el.getBoundingClientRect === "function"
+          ? el.getBoundingClientRect()
+          : null;
       if (!rect || currentVh <= 0 || rect.top < currentVh) {
         markVisible(el);
       }
@@ -114,20 +126,27 @@ export function initReveals({ root = typeof document !== 'undefined' ? document 
 
   observer = new window.IntersectionObserver(onIntersect, {
     threshold: 0.12,
-    rootMargin: '0px 0px -24px 0px'
+    rootMargin: "0px 0px -24px 0px",
   });
 
   let pendingIndex = 0;
   for (const el of elements) {
-    const rect = typeof el.getBoundingClientRect === 'function' ? el.getBoundingClientRect() : null;
-    const isInitiallyVisible = !rect || vh <= 0 || rect.top < vh * INITIAL_VIEWPORT_RATIO;
+    const rect =
+      typeof el.getBoundingClientRect === "function"
+        ? el.getBoundingClientRect()
+        : null;
+    const isInitiallyVisible =
+      !rect || vh <= 0 || rect.top < vh * INITIAL_VIEWPORT_RATIO;
 
     if (isInitiallyVisible) {
-      markVisible(el, { instant: el.dataset?.reveal !== 'pending' });
+      markVisible(el, { instant: el.dataset?.reveal !== "pending" });
     } else {
-      el.dataset.reveal = 'pending';
+      el.dataset.reveal = "pending";
       delete el.dataset.revealInstant;
-      el.style?.setProperty?.('--tr-reveal-i', String(pendingIndex % STAGGER_BUCKETS));
+      el.style?.setProperty?.(
+        "--tr-reveal-i",
+        String(pendingIndex % STAGGER_BUCKETS),
+      );
       pendingIndex += 1;
       pending.add(el);
       observer.observe(el);
@@ -139,7 +158,7 @@ export function initReveals({ root = typeof document !== 'undefined' ? document 
     return {
       destroy() {
         destroyed = true;
-      }
+      },
     };
   }
 
@@ -155,7 +174,7 @@ export function initReveals({ root = typeof document !== 'undefined' ? document 
 
   const unsubscribeSettings = settings.subscribe((resolved) => {
     if (destroyed) return;
-    if (resolved?.motion === 'reduced') {
+    if (resolved?.motion === "reduced") {
       revealAllInDocument(root);
       pending.clear();
       cleanupAll();
@@ -167,15 +186,15 @@ export function initReveals({ root = typeof document !== 'undefined' ? document 
     destroyed = true;
     clearScrollTimer();
     observer?.disconnect();
-    window.removeEventListener('scroll', onScroll);
-    window.removeEventListener('pageshow', onPageShow);
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("pageshow", onPageShow);
     unsubscribeSettings();
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('pageshow', onPageShow);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("pageshow", onPageShow);
 
   return {
-    destroy: cleanupAll
+    destroy: cleanupAll,
   };
 }

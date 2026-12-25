@@ -5,20 +5,20 @@
  * under reduced motion, or at Tier <= 1.
  */
 
-import * as THREE from '../../../vendor/three/three.module.min.js';
-import { createShaderMaterial } from '../util/renderer.js';
-import staticShader from '../shaders/static.glsl.js';
+import * as THREE from "../../../vendor/three/three.module.min.js";
+import { createShaderMaterial } from "../util/renderer.js";
+import staticShader from "../shaders/static.glsl.js";
 
-const FLAG_KEY = 'tr.nav.transition';
+const FLAG_KEY = "tr.nav.transition";
 const BURST_MS = 120;
 const FAILSAFE_MS = 180;
 
 export function supportsNativeViewTransitions() {
-  if (typeof window === 'undefined') return false;
-  if ('onpagereveal' in window) return true;
+  if (typeof window === "undefined") return false;
+  if ("onpagereveal" in window) return true;
   try {
-    if (typeof CSS !== 'undefined' && typeof CSS.supports === 'function') {
-      return CSS.supports('view-transition-name', 'root');
+    if (typeof CSS !== "undefined" && typeof CSS.supports === "function") {
+      return CSS.supports("view-transition-name", "root");
     }
   } catch {
     // Ignore CSS.supports error.
@@ -28,7 +28,7 @@ export function supportsNativeViewTransitions() {
 
 export function create({ renderer, size, theme, data = {} } = {}) {
   const nativeVt = supportsNativeViewTransitions();
-  let motion = data?.motion === 'reduced' ? 'reduced' : 'full';
+  let motion = data?.motion === "reduced" ? "reduced" : "full";
   let active = false;
   let progress = 0;
   let direction = 0; // +1 in, -1 out
@@ -41,9 +41,11 @@ export function create({ renderer, size, theme, data = {} } = {}) {
   const uniforms = {
     uProgress: { value: 0 },
     uTime: { value: 0 },
-    uResolution: { value: new THREE.Vector2(size?.width || 320, size?.height || 180) },
+    uResolution: {
+      value: new THREE.Vector2(size?.width || 320, size?.height || 180),
+    },
     uColor: { value: new THREE.Vector3(0.95, 0.95, 0.95) },
-    uAccent: { value: new THREE.Vector3(0.8, 0.25, 0.3) }
+    uAccent: { value: new THREE.Vector3(0.8, 0.25, 0.3) },
   };
 
   if (theme?.linear?.text) uniforms.uColor.value.copy(theme.linear.text);
@@ -56,7 +58,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     uniforms,
     transparent: true,
     depthTest: false,
-    depthWrite: false
+    depthWrite: false,
   });
   const geo = new THREE.PlaneGeometry(2, 2);
   const mesh = new THREE.Mesh(geo, mat);
@@ -73,21 +75,22 @@ export function create({ renderer, size, theme, data = {} } = {}) {
 
   const setFlag = () => {
     try {
-      window.sessionStorage.setItem(FLAG_KEY, '1');
+      window.sessionStorage.setItem(FLAG_KEY, "1");
     } catch {
       // Ignore blocked storage.
     }
   };
 
   // Play static-out if previous page navigated through transition.js
-  if (!nativeVt && motion === 'full' && typeof window !== 'undefined') {
+  if (!nativeVt && motion === "full" && typeof window !== "undefined") {
     try {
-      if (window.sessionStorage.getItem(FLAG_KEY) === '1') {
+      if (window.sessionStorage.getItem(FLAG_KEY) === "1") {
         clearFlag();
         active = true;
         direction = -1;
         progress = 1;
-        phaseStartMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        phaseStartMs =
+          typeof performance !== "undefined" ? performance.now() : Date.now();
       }
     } catch {
       // Ignore blocked storage.
@@ -95,24 +98,28 @@ export function create({ renderer, size, theme, data = {} } = {}) {
   }
 
   const onNavigate = (event) => {
-    if (disposed || nativeVt || motion === 'reduced') return;
+    if (disposed || nativeVt || motion === "reduced") return;
     const href = event?.detail?.href;
-    if (!href || typeof window === 'undefined') return;
+    if (!href || typeof window === "undefined") return;
     event.preventDefault?.();
     setFlag();
     active = true;
     direction = 1;
     progress = 0;
-    phaseStartMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    phaseStartMs =
+      typeof performance !== "undefined" ? performance.now() : Date.now();
     if (navTimer !== null) clearTimeout(navTimer);
-    navTimer = setTimeout(() => {
-      navTimer = null;
-      window.location.assign(href);
-    }, Math.min(BURST_MS, FAILSAFE_MS));
+    navTimer = setTimeout(
+      () => {
+        navTimer = null;
+        window.location.assign(href);
+      },
+      Math.min(BURST_MS, FAILSAFE_MS),
+    );
   };
 
-  if (!nativeVt && typeof document !== 'undefined') {
-    document.addEventListener('tr:navigate', onNavigate);
+  if (!nativeVt && typeof document !== "undefined") {
+    document.addEventListener("tr:navigate", onNavigate);
   }
 
   return {
@@ -124,7 +131,8 @@ export function create({ renderer, size, theme, data = {} } = {}) {
 
     update(tSec) {
       if (disposed || !active) return;
-      const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      const nowMs =
+        typeof performance !== "undefined" ? performance.now() : Date.now();
       const elapsed = Math.max(0, nowMs - phaseStartMs);
       const frac = Math.min(1, elapsed / BURST_MS);
       progress = direction === 1 ? frac : 1 - frac;
@@ -148,12 +156,13 @@ export function create({ renderer, size, theme, data = {} } = {}) {
 
     setTheme(tokens) {
       if (tokens?.linear?.text) uniforms.uColor.value.copy(tokens.linear.text);
-      if (tokens?.linear?.accent) uniforms.uAccent.value.copy(tokens.linear.accent);
+      if (tokens?.linear?.accent)
+        uniforms.uAccent.value.copy(tokens.linear.accent);
     },
 
     setMotion(nextMotion) {
-      motion = nextMotion === 'reduced' ? 'reduced' : 'full';
-      if (motion === 'reduced') {
+      motion = nextMotion === "reduced" ? "reduced" : "full";
+      if (motion === "reduced") {
         active = false;
         progress = 0;
         uniforms.uProgress.value = 0;
@@ -168,12 +177,12 @@ export function create({ renderer, size, theme, data = {} } = {}) {
         clearTimeout(navTimer);
         navTimer = null;
       }
-      if (typeof document !== 'undefined') {
-        document.removeEventListener('tr:navigate', onNavigate);
+      if (typeof document !== "undefined") {
+        document.removeEventListener("tr:navigate", onNavigate);
       }
       scene.remove(mesh);
       geo.dispose();
       mat.dispose();
-    }
+    },
   };
 }

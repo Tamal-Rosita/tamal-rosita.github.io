@@ -7,14 +7,16 @@
 ## Issues
 
 ### TR-I1 — Test harness: Lighthouse, axe, Playwright matrix, link & asset checkers
+
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L8 | **Depends:** A1 | **Closes:** F-18, F-23
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Give every lane and L8 a reproducible, dev-only Node CLI suite under `tools/` to build the Jekyll site and run link, asset, i18n, game-schema, accessibility, Lighthouse, visual regression, and backlog-stats checks before merge.
 
 **Context.** GitHub Pages builds Jekyll without Node CI (`../04-technical-architecture.md §1`), so verification must run locally via dev-only Node scripts (`../05-assets.md §3.7`, `../08-qa-a11y-perf.md`). Automated gates catch `F-18` raw source leaks, `F-23` theme contrast bugs, broken `ref` links, and performance regressions early.
 
 **Do.**
+
 1. Inspect `package.json`, `.gitignore`, and `_config.yml` created in `TR-A1`. If `tools/reports/` is missing from `.gitignore`, or `tools/`, `node_modules/`, `package.json`, `package-lock.json` are missing from `_config.yml` `exclude`, post a handoff request to L1 (`TR-A1`) rather than editing L1-owned files directly.
 2. Add dev-only Node dependencies in `package.json` (`playwright`, `@axe-core/playwright`, `lighthouse`, `js-yaml`, `pixelmatch`, `pngjs`, plus a lightweight gzip-capable static server or Node `http`+`zlib` helper `tools/serve-site.mjs` for `_site`). Keep all runtime site assets zero-dependency.
 3. Implement npm scripts and backing `tools/*.mjs` modules:
@@ -30,13 +32,14 @@
 5. Also capture the pre-redesign `main` baseline if `../01-audit.md §4` still has unmeasured rows (`npx lighthouse` mobile on `/`, `/projects/`, `/projects/naia/`, `/about`) into `docs/redesign/results/baseline-main.md` for `TR-I3`/`TR-I8`.
 6. Document exact commands, flags, prerequisites (Docker/Ruby, Playwright Chromium), and expected pass/fail thresholds in `tools/README.md`.
 
-**Files (owns).** `tools/serve-site.mjs`, `tools/check-links.mjs`, `tools/check-assets.mjs`, `tools/check-i18n.mjs`, `tools/validate-games.mjs`, `tools/test-a11y.mjs`, `tools/test-lh.mjs`, `tools/test-visual.mjs`, `tools/backlog-stats.mjs`, `tools/README.md`, `tools/reports/` (git-ignored runtime output), `docs/redesign/results/baseline-main.md` (create). *Reads:* `package.json`, `_config.yml`, `.gitignore`, `_data/i18n/*.yml`, `_projects/*.md`, `../04-technical-architecture.md`, `../05-assets.md`, `../06-backlog.md`, `../08-qa-a11y-perf.md`.
+**Files (owns).** `tools/serve-site.mjs`, `tools/check-links.mjs`, `tools/check-assets.mjs`, `tools/check-i18n.mjs`, `tools/validate-games.mjs`, `tools/test-a11y.mjs`, `tools/test-lh.mjs`, `tools/test-visual.mjs`, `tools/backlog-stats.mjs`, `tools/README.md`, `tools/reports/` (git-ignored runtime output), `docs/redesign/results/baseline-main.md` (create). _Reads:_ `package.json`, `_config.yml`, `.gitignore`, `_data/i18n/*.yml`, `_projects/*.md`, `../04-technical-architecture.md`, `../05-assets.md`, `../06-backlog.md`, `../08-qa-a11y-perf.md`.
 
 **Acceptance.**
-- [x] `npm run build:site`, `lint:links`, `check:assets`, `check:i18n`, `check:games`, `test:a11y`, `test:lh`, `test:visual`, and `node tools/backlog-stats.mjs` all execute cleanly against a built `_site/`. *(Harness fully operational: `build:site`, `lint:links`, `check:assets`, `check:i18n`, `check:games`, `check:images`, `check:contrast`, `test:core`, `test:fx`, `test:a11y` 48/48, `test:visual` 288/288, and `backlog-stats.mjs` PASS; `test:lh` executes cleanly across all 5 routes × mobile/desktop, surfaced and verified the `/projects/naia/` CLS fix (`0.0722` → `0`), and logged remaining Wave 3 `TR-I6`/`TR-I3` product findings in `## Bugs` per Out of Scope.)*
+
+- [x] `npm run build:site`, `lint:links`, `check:assets`, `check:i18n`, `check:games`, `test:a11y`, `test:lh`, `test:visual`, and `node tools/backlog-stats.mjs` all execute cleanly against a built `_site/`. _(Harness fully operational: `build:site`, `lint:links`, `check:assets`, `check:i18n`, `check:games`, `check:images`, `check:contrast`, `test:core`, `test:fx`, `test:a11y` 48/48, `test:visual` 288/288, and `backlog-stats.mjs` PASS; `test:lh` executes cleanly across all 5 routes × mobile/desktop, surfaced and verified the `/projects/naia/` CLS fix (`0.0722` → `0`), and logged remaining Wave 3 `TR-I6`/`TR-I3` product findings in `## Bugs` per Out of Scope.)_
 - [x] `check:assets` fails deterministically when a test `.kra` or `> 250 KB` non-allowlisted asset is placed in `assets/`, and passes on valid allowlisted vendored/video assets.
-- [x] `test:a11y` evaluates every core URL across `night`, `dmg`, `day`, and EN/ES using `?theme=` hooks (`../04-technical-architecture.md §12`). *(48/48 route/theme combinations PASS, 0 serious/critical violations.)*
-- [x] `test:visual` captures 360/768/1280/1920 viewports at tiers `0/1/2` with `--use-gl=swiftshader`, freezes WebGL time (`t=0`), and stores reports in `tools/reports/` without dirtying `git status`. *(288/288 screenshots captured with 0 failures.)*
+- [x] `test:a11y` evaluates every core URL across `night`, `dmg`, `day`, and EN/ES using `?theme=` hooks (`../04-technical-architecture.md §12`). _(48/48 route/theme combinations PASS, 0 serious/critical violations.)_
+- [x] `test:visual` captures 360/768/1280/1920 viewports at tiers `0/1/2` with `--use-gl=swiftshader`, freezes WebGL time (`t=0`), and stores reports in `tools/reports/` without dirtying `git status`. _(288/288 screenshots captured with 0 failures.)_
 - [x] `tools/backlog-stats.mjs` outputs exact P0/P1/P2 counts parsed from `../06-backlog.md`.
 - [x] `tools/README.md` lists commands, environment setup, and pass/fail thresholds.
 
@@ -47,10 +50,12 @@
 **Handoff.** Notify L5 (`TR-E1`/`TR-E2`) if `?debug=fx&t=0` needs explicit `uTime = 0` freeze support in `assets/js/fx/index.js` (`../04-technical-architecture.md §12` omits `t=0`). Provide working npm scripts and `tools/README.md` to all lanes (used in `../07-agent-playbook.md §2` PR checklist and Wave 3 `TR-I2`–`TR-I5`, `TR-I7`).
 
 **Handoff note — TR-I1 — Wave 2 M8 + M9 Integration — 2026-12-11**
+
 - Delivered `tools/{serve-site,check-links,check-assets,backlog-stats,test-a11y,test-lh,test-visual}.mjs`, updated `tools/package.json` & `tools/README.md`, and added `tools/reports/` to `.gitignore`.
 - Verified `check-links.mjs --dir /tmp/tr-verify-site`, `check-assets.mjs --site-dir /tmp/tr-verify-site`, and `backlog-stats.mjs` exit `0`. Marked `review` because `test-a11y`, `test-lh`, and `test-visual` require `npm --prefix tools install --no-save --prefer-offline playwright @axe-core/playwright lighthouse` before live execution.
 
 **Handoff note — TR-I1 — 2026-12-13**
+
 - Installed `playwright@1.66.0`, `@axe-core/playwright@4.13.0`, `lighthouse@12.8.2` as `devDependencies` in `tools/package.json` (`tools/package-lock.json`), installed Playwright Chromium v1259, updated `tools/README.md §1`, and fixed browser executable resolution (`test-lh.mjs`) and boot-overlay / Tier 2 `data-fx-ready` readiness waits (`test-visual.mjs`) without altering budgets or thresholds.
 - Captured pre-redesign `main` (`cc85cd5`) Lighthouse mobile baseline into `docs/redesign/results/baseline-main.md`.
 - Executed full live suite against built `_site/` (`72d20db`): `build:site`, `lint:links` (42 HTML files), `check:assets`, `check:i18n`, `check:games`, `check:images`, `check:contrast`, `test:core` (16/16), `test-fx.mjs` (12/12), `backlog-stats.mjs`, `test:a11y` (48/48 route/theme pairs, 0 violations), and `test:visual` (288/288 captures) all PASS. `test:lh` ran cleanly across all 5 routes (mobile + desktop × 3 runs; all scored `a11y=100`, 9/10 `perf >= 95`), caught the `/projects/naia/` CLS/lazy-LCP bug (fixed & verified at `CLS = 0`), and logged remaining Wave 3 `TR-I6` (`thirdPartyCount=1` eager `gtag.js`) and `TR-I3` (Slow 4G LCP/transfer tuning) items in `## Bugs`. Promoted `TR-I1` to `done` (harness complete; fixing product perf/analytics belongs to Wave 3 `TR-I3`/`TR-I6`).
@@ -58,14 +63,16 @@
 ---
 
 ### TR-I2 — Fallback verification: no-JS, reduced-motion, no-WebGL, context loss
+
 - **Priority:** P0 | **Size:** M | **Wave:** 3 | **Lane:** L8 | **Depends:** most of W2 | **Closes:** F-14, F-22, F-24
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Prove that every page, interaction, and theme remains complete, readable, and WCAG 2.2 AA accessible when JS, WebGL2, motion, storage, or GPU performance fail or are disabled.
 
 **Context.** DOM-first progressive enhancement (`../04-technical-architecture.md §2`) only guarantees `G6` if every degradation path in `../08-qa-a11y-perf.md §2` (`FB-1`–`FB-12`) and `§3` is exercised after Wave 2 integration (`C8`, `D2`, `D3`, `E7`, `E11`, `H3`, `H4`).
 
 **Do.**
+
 1. Run `npm run build:site`, `npm run test:a11y`, and `npm run lint:links` against the integrated `redesign` build.
 2. Execute the 12 fallback scenarios (`FB-1` through `FB-12`) defined in `../08-qa-a11y-perf.md §2` across `/`, `/projects/`, `/projects/naia/`, `/console/`, `/about`, and `/404.html` (plus `/es/` spot checks):
    - **Automatable via Playwright:** `FB-1` (`javaScriptEnabled: false`), `FB-2` (`?fx=1` and `--disable-webgl` asserting 0 requests matching `/assets/js/fx/*`), `FB-3` (`reducedMotion: 'reduce'` + `?motion=reduced`), `FB-4` (`Save-Data: on` + 2G throttle asserting `data-fx` ≤ 1 and transfer `≤ 250 KB`), `FB-5` (`WEBGL_lose_context.loseContext()` asserting `tr:fxfail`, static fallback, toast, and Options → Retry), `FB-6` (`route.abort('**/assets/js/fx/**')`), `FB-8` (override `localStorage`/`sessionStorage` setters to throw `SecurityError`), `FB-9` (`media: 'print'`), `FB-10` (`forcedColors: 'active'`), `FB-12` (tab hidden / scrolled past hero asserting `?debug=fx` frame counter pauses).
@@ -81,30 +88,31 @@
 ```markdown
 ## Fallback Matrix Results — <YYYY-MM-DD> (<commit-sha>)
 
-| ID | Scenario (`08 §2`) | Pages / Mode Tested | Observed Behaviour | Console Errors | Status | Defect / Notes |
-|---|---|---|---|---|---|---|
-| FB-1 | No JavaScript | `/`, `/projects/`, `/projects/naia/`, `/console/`, `/about` | … | 0 | PASS/FAIL | … |
-| FB-2 | JS, no WebGL2 | … | … | … | … | … |
-| FB-3 | Reduced motion | … | … | … | … | … |
-| FB-4 | Save-Data / 2G | … | … | … | … | … |
-| FB-5 | Context loss | … | … | … | … | … |
-| FB-6 | FX chunk fails | … | … | … | … | … |
-| FB-7 | Slow GPU (governor) | … | … | … | … | … |
-| FB-8 | Storage blocked | … | … | … | … | … |
-| FB-9 | Print | … | … | … | … | … |
-| FB-10 | Forced colors | … | … | … | … | … |
-| FB-11 | Back/forward cache | … | … | … | … | … |
-| FB-12 | Tab hidden / off-screen | … | … | … | … | … |
+| ID    | Scenario (`08 §2`)      | Pages / Mode Tested                                         | Observed Behaviour | Console Errors | Status    | Defect / Notes |
+| ----- | ----------------------- | ----------------------------------------------------------- | ------------------ | -------------- | --------- | -------------- |
+| FB-1  | No JavaScript           | `/`, `/projects/`, `/projects/naia/`, `/console/`, `/about` | …                  | 0              | PASS/FAIL | …              |
+| FB-2  | JS, no WebGL2           | …                                                           | …                  | …              | …         | …              |
+| FB-3  | Reduced motion          | …                                                           | …                  | …              | …         | …              |
+| FB-4  | Save-Data / 2G          | …                                                           | …                  | …              | …         | …              |
+| FB-5  | Context loss            | …                                                           | …                  | …              | …         | …              |
+| FB-6  | FX chunk fails          | …                                                           | …                  | …              | …         | …              |
+| FB-7  | Slow GPU (governor)     | …                                                           | …                  | …              | …         | …              |
+| FB-8  | Storage blocked         | …                                                           | …                  | …              | …         | …              |
+| FB-9  | Print                   | …                                                           | …                  | …              | …         | …              |
+| FB-10 | Forced colors           | …                                                           | …                  | …              | …         | …              |
+| FB-11 | Back/forward cache      | …                                                           | …                  | …              | …         | …              |
+| FB-12 | Tab hidden / off-screen | …                                                           | …                  | …              | …         | …              |
 ```
 
-**Files (owns).** `docs/redesign/results/fallbacks-<date>.md`, `docs/redesign/results/a11y-<date>.md` (create), plus optional reusable Playwright spec under `tools/` if helpful. *Reads:* `../08-qa-a11y-perf.md §2–§3`, `../04-technical-architecture.md §2, §10`.
+**Files (owns).** `docs/redesign/results/fallbacks-<date>.md`, `docs/redesign/results/a11y-<date>.md` (create), plus optional reusable Playwright spec under `tools/` if helpful. _Reads:_ `../08-qa-a11y-perf.md §2–§3`, `../04-technical-architecture.md §2, §10`.
 
 **Acceptance.**
+
 - [ ] `docs/redesign/results/fallbacks-<date>.md` records all `FB-1`–`FB-12` scenarios from `../08-qa-a11y-perf.md §2` as `PASS` with evidence.
 - [ ] `docs/redesign/results/a11y-<date>.md` records `test:a11y` clean (0 serious/critical axe violations across all 3 themes & EN/ES), Lighthouse Accessibility `≥ 95`, keyboard-only pass, and screen reader smoke notes.
 - [ ] Zero unresolved `S0` or `S1` defects remain open before `TR-I7` cutover.
 
-**Fallback / a11y notes.** This issue *is* the comprehensive verification gate for every fallback tier (`0`–`3`), `prefers-reduced-motion`, `prefers-color-scheme`, `forced-colors`, print, keyboard-only operation, and screen-reader semantics.
+**Fallback / a11y notes.** This issue _is_ the comprehensive verification gate for every fallback tier (`0`–`3`), `prefers-reduced-motion`, `prefers-color-scheme`, `forced-colors`, print, keyboard-only operation, and screen-reader semantics.
 
 **Out of scope.** Fixing source bugs directly inside CSS/JS/Liquid outside L8 ownership (log defects in owning `WS-*.md` `## Bugs` sections); cross-browser matrix beyond screen-reader browser pairings (`TR-I4`).
 
@@ -113,14 +121,16 @@
 ---
 
 ### TR-I3 — Performance budget verification & tuning
+
 - **Priority:** P0 | **Size:** M | **Wave:** 3 | **Lane:** L8 | **Depends:** W2 | **Closes:** F-16, F-19
-- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** review <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Verify the redesigned site meets every weight, speed, and frame-time budget in `../04-technical-architecture.md §9` under realistic mobile throttling, validate the runtime FX governor on a low-end profile, and log results against the `01-audit.md §4` baseline.
 
 **Context.** The legacy home page transfers ~3 MB for 4 visuals (`F-16`) and loads third-party Google Fonts (`F-19`) and eager GA (`F-20`). `../08-qa-a11y-perf.md §4` defines the cutover gate; `TR-I6` (analytics deferral) must also be coordinated so first paint triggers 0 third-party requests.
 
 **Do.**
+
 1. Build `_site` (`npm run build:site`) and serve it via the gzip-enabled static server (`tools/serve-site.mjs`, matching GitHub Pages gzip transfer). Confirm `../01-audit.md §4` baseline numbers (or `docs/redesign/results/baseline-main.md` from `TR-I1`) are available for comparison.
 2. Run the **Lighthouse measurement protocol** (`../08-qa-a11y-perf.md §4`):
    - Profile: Mobile (Moto G Power emulation, **4× CPU slowdown**, **Slow 4G** network) × **3 runs**, take **median** for `/`, `/projects/`, `/projects/naia/`, `/console/`, and `/about`. Also run Desktop unthrottled/standard check for regression sanity.
@@ -140,9 +150,10 @@
    - **Defer analytics:** verify 0 third-party network requests before first paint (`_includes/analytics.html` deferred/gated via `TR-I6` — flag as `S0/S1` blocker if legacy eager `gtag.js` is still active).
 5. Write the final report (with pre/post comparison table vs `01-audit.md §4`) to `docs/redesign/results/perf-<date>.md`.
 
-**Files (owns).** `docs/redesign/results/perf-<date>.md` (create). *Reads:* `../01-audit.md §4`, `../03-art-direction.md §3`, `../04-technical-architecture.md §5–§6, §9`, `../08-qa-a11y-perf.md §4`, `tools/reports/lh-*.json`.
+**Files (owns).** `docs/redesign/results/perf-<date>.md` (create). _Reads:_ `../01-audit.md §4`, `../03-art-direction.md §3`, `../04-technical-architecture.md §5–§6, §9`, `../08-qa-a11y-perf.md §4`, `tools/reports/lh-*.json`.
 
 **Acceptance.**
+
 - [ ] `docs/redesign/results/perf-<date>.md` contains 3-run median Lighthouse mobile (4× CPU + Slow 4G) and desktop results for `/`, `/projects/`, `/projects/naia/`, `/console/`, and `/about`.
 - [ ] All `../04-technical-architecture.md §9` budgets pass on Tier 0/1 (`≤ 250 KB` first load, LCP `≤ 2.0 s`, CLS `≤ 0.05`, 0 third-party requests on first paint) and Tier 2/3 (`≤ 500 KB`, FX chunk `≤ 200 KB gz`, LCP delta `≤ 200 ms`).
 - [ ] Governor step-down under low-end (6× CPU throttle + SwiftShader), `renderer.info` counts, and 5-page memory delta (`≤ 20 MB`) are recorded and passing.
@@ -157,14 +168,16 @@
 ---
 
 ### TR-I4 — Cross-browser & device pass
+
 - **Priority:** P1 | **Size:** M | **Wave:** 3 | **Lane:** L8 | **Depends:** W2 | **Closes:** –
-- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** review <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Verify visual fidelity, WebGL rendering, interactive controls, and modern CSS features across target desktop and mobile browsers/devices, documenting known platform risks and any fallbacks or bug fixes required.
 
 **Context.** Automated Playwright runs only exercise headless Chromium (`../08-qa-a11y-perf.md §1`). Real-world browsers differ sharply in WebGL context limits, iOS audio policies, View Transitions, `<dialog>`, `:has()`, and `@layer` cascade behavior.
 
 **Do.**
+
 1. Test the built site (via local network preview or staging URL) across the `../08-qa-a11y-perf.md §1` matrix:
    - **Desktop:** Chrome / Edge (current), Firefox (current), Safari 17+ (macOS).
    - **Mobile:** Safari 17+ (iOS), Samsung Internet (Android), Chrome on a low-end Android device (e.g., Moto G / mid-low Snapdragon or emulated equivalent).
@@ -181,20 +194,21 @@
 ```markdown
 ## Browser & Device Compatibility — <YYYY-MM-DD> (<commit-sha>)
 
-| Browser / OS / Device | Method (Real/Sim) | Auto Tier | Hero & Carousel | WebGL / Shader Risks | iOS Audio Unlock | `<dialog>` & View Transitions | `@layer` & `:has()` | Touch / Safe Area | Status | Bugs |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Chrome (Desktop) | … | … | … | … | N/A | … | … | N/A | PASS/FAIL | … |
-| Edge (Desktop) | … | … | … | … | N/A | … | … | N/A | … | … |
-| Firefox (Desktop) | … | … | … | … | N/A | … (no MPA VT fallback) | … | N/A | … | … |
-| Safari 17+ (macOS) | … | … | … | … | … | … | … | N/A | … | … |
-| Safari 17+ (iOS) | … | … | … | … | … | … | … | … | … | … |
-| Samsung Internet (Android) | … | … | … | … | … | … | … | … | … | … |
-| Chrome (Low-end Android) | … | … | … | … | … | … | … | … | … | … |
+| Browser / OS / Device      | Method (Real/Sim) | Auto Tier | Hero & Carousel | WebGL / Shader Risks | iOS Audio Unlock | `<dialog>` & View Transitions | `@layer` & `:has()` | Touch / Safe Area | Status    | Bugs |
+| -------------------------- | ----------------- | --------- | --------------- | -------------------- | ---------------- | ----------------------------- | ------------------- | ----------------- | --------- | ---- |
+| Chrome (Desktop)           | …                 | …         | …               | …                    | N/A              | …                             | …                   | N/A               | PASS/FAIL | …    |
+| Edge (Desktop)             | …                 | …         | …               | …                    | N/A              | …                             | …                   | N/A               | …         | …    |
+| Firefox (Desktop)          | …                 | …         | …               | …                    | N/A              | … (no MPA VT fallback)        | …                   | N/A               | …         | …    |
+| Safari 17+ (macOS)         | …                 | …         | …               | …                    | …                | …                             | …                   | N/A               | …         | …    |
+| Safari 17+ (iOS)           | …                 | …         | …               | …                    | …                | …                             | …                   | …                 | …         | …    |
+| Samsung Internet (Android) | …                 | …         | …               | …                    | …                | …                             | …                   | …                 | …         | …    |
+| Chrome (Low-end Android)   | …                 | …         | …               | …                    | …                | …                             | …                   | …                 | …         | …    |
 ```
 
-**Files (owns).** `docs/redesign/results/compat-<date>.md` (create). *Reads:* `../08-qa-a11y-perf.md §1`, `../04-technical-architecture.md §2, §4.6, §5, §8.4, §10`.
+**Files (owns).** `docs/redesign/results/compat-<date>.md` (create). _Reads:_ `../08-qa-a11y-perf.md §1`, `../04-technical-architecture.md §2, §4.6, §5, §8.4, §10`.
 
 **Acceptance.**
+
 - [ ] Compatibility matrix in `docs/redesign/results/compat-<date>.md` covers Chrome/Edge, Firefox, Safari 17+ (macOS + iOS), Samsung Internet, and low-end Android Chrome with explicit verdicts for all 6 risk areas.
 - [ ] All `S0`/`S1` cross-browser defects (especially Safari WebGL crashes, `<dialog>` traps, or unreadable themes) are logged and resolved prior to cutover.
 - [ ] Graceful degradation verified where View Transitions or tier 2+ features are unsupported (e.g., Firefox, Safari 17, low-end Android).
@@ -208,14 +222,16 @@
 ---
 
 ### TR-I5 — Docs finalisation, screenshots, placeholder audit
+
 - **Priority:** P0 | **Size:** M | **Wave:** 3 | **Lane:** L8 | **Depends:** W2 | **Closes:** –
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Finalise maintainer and contributor documentation, archive annotated screenshots of the finished build, ensure zero unwaived placeholders remain, and record the v2.0.0 changelog before cutover.
 
 **Context.** `../05-assets.md §5` blocks cutover if any placeholder remains without owner waiver, while the repo's root `README.md` and `docs/*-walkthrough.md` still describe the legacy v1 layout, categories, and flat `assets/` layout.
 
 **Do.**
+
 1. **Finalise `docs/redesign/09-maintenance.md`:** review every `**(planned)**` section in the planner draft against implemented `redesign` files and scripts, verify accuracy, and remove the `**(planned)**` markers and draft banner:
    - Adding/updating games in `_projects/` (required front matter, `ref:` EN/ES pairing, `cover_focus`, `itch_only`, `featured`, `order`, cover & OG generation).
    - Adding news (`_data/news.yml`), jams (`_data/jams.yml`), console specs (`_data/console.yml` if created in `TR-H4`), trophies (`_data/trophies.yml`), team/collaborators (`_data/team.yml`, `_data/collaborations.yml`), and translations (`_data/i18n/{en,es}.yml` namespaces).
@@ -230,9 +246,10 @@
    - Update `docs/jekyll-walkthrough.md` and `docs/localization-walkthrough.md` (either update with v2 structures—`base.html`/`library.html`/`game.html`, `ref`-based EN/ES pairing, namespaced `_data/i18n/{en,es}.yml`—or mark legacy v1 sections clearly superseded and point to `docs/redesign/09-maintenance.md`, fixing stale typos like `/es/proyects` and missing paths).
 5. **Changelog entry:** update `docs/redesign/09-maintenance.md §10` (`v2.0.0` row with release date and final summary), add a `v2.0.0` entry to `../10-decisions.md` ("Change log of this plan"), and update `docs/redesign/README.md` status board to Wave 3 ready for cutover.
 
-**Files (owns).** `docs/redesign/09-maintenance.md`, `docs/redesign/placeholders.md` (verify/update), `docs/redesign/screenshots/v2.0.0/**`, `README.md`, `docs/jekyll-walkthrough.md`, `docs/localization-walkthrough.md`, `../10-decisions.md` (changelog entry). *Reads:* `../04-technical-architecture.md`, `../05-assets.md §5`, `../06-backlog.md`, `../08-qa-a11y-perf.md §5`, `tools/README.md`.
+**Files (owns).** `docs/redesign/09-maintenance.md`, `docs/redesign/placeholders.md` (verify/update), `docs/redesign/screenshots/v2.0.0/**`, `README.md`, `docs/jekyll-walkthrough.md`, `docs/localization-walkthrough.md`, `../10-decisions.md` (changelog entry). _Reads:_ `../04-technical-architecture.md`, `../05-assets.md §5`, `../06-backlog.md`, `../08-qa-a11y-perf.md §5`, `tools/README.md`.
 
 **Acceptance.**
+
 - [ ] `docs/redesign/09-maintenance.md` is complete and accurate against the implemented `redesign` files and `tools/` scripts.
 - [ ] `docs/redesign/screenshots/v2.0.0/` contains annotated screenshots covering every shipped page, all 3 themes, and Tiers 0/1/2 (zero screenshots added inside `assets/`).
 - [ ] `docs/redesign/placeholders.md` is empty or contains 100 % owner-waived entries with matching `10-decisions.md` notes, and repo scan finds 0 unwaived placeholders.
@@ -247,14 +264,16 @@
 ---
 
 ### TR-I6 — Analytics events + consent handling
+
 - **Priority:** P0 | **Size:** S | **Wave:** 3 | **Lane:** L1 | **Depends:** A5, D-09 (default applies if unanswered) | **Closes:** F-20
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Replace unconditional render-blocking Google Analytics with privacy-respecting, idle/consent-deferred analytics supporting the owner's `D-09` decision, firing the five redesigned product events with zero PII.
 
 **Context.** `_includes/analytics.html` currently loads `gtag.js` unconditionally in `<head>` (`F-20`), violating `../04-technical-architecture.md §9` (0 third-party requests on first paint) and `§11`. Decision `D-09` (`../10-decisions.md`) is now **decided**: keep GA4 with an in-brand user consent/acknowledge banner, loaded non-blocking after `load` so first paint stays at 0 third-party requests for `TR-I3`.
 
 **Do.**
+
 1. Implement `D-09` (`GA4 + in-brand consent/acknowledge banner`) cleanly abstracted behind `assets/js/core/analytics.js` + `_includes/analytics.html`:
    - Remove eager `<script async src="https://www.googletagmanager.com/...">` from `<head>` (`_includes/analytics.html` outputs only `<meta name="tr-ga-id" content="{{ site.google_analytics }}">` when configured).
    - Show a non-blocking, in-brand pixel `.tr-panel` consent/acknowledge bar at the bottom of the screen (EN/ES strings via `_data/i18n/{en,es}.yml` under `analytics.*`, clear Accept / Decline buttons, reachable by keyboard, `role="region"` with `aria-label`, never obscuring primary hero CTAs or blocking scrolling). Store choice (`'granted'|'denied'`) in `tr.settings.v1` or `tr.consent.v1`.
@@ -268,9 +287,10 @@
 3. Update Options dialog **"What's stored"** documentation (coordinate with `TR-A6` / L2 via `_data/i18n/{en,es}.yml` keys in `options.*` / `analytics.*`): list every local key (`tr.settings.v1`, `tr.profile.v1`, `sessionStorage tr.boot.seen`, consent status if Option A), clarify that local gameplay data stays in the browser, explain what aggregate events are sent (only when consented/enabled), and verify Options → `"Reset local data"` also clears/resets consent and stops further GA hits.
 4. Test with Network throttling and offline/blocked third-party domains: verify 0 third-party requests before `load` + `requestIdleCallback`, 0 errors if analytics script is blocked by an ad blocker, and `check:i18n` passes for all new banner/Options strings.
 
-**Files (owns).** `_includes/analytics.html`, `assets/js/core/analytics.js` (create/modify), `assets/css/components/consent-banner.css` (create if Option A banner used), `_data/assets.yml` (append CSS/JS entry), `_data/i18n/{en,es}.yml` (`analytics.*` namespace). *Reads / coordinates with L2:* `assets/js/core/settings.js`, `_includes/components/settings-dialog.html` (`TR-A6`), `TR-G6`, `../10-decisions.md` (`D-09`), `../04-technical-architecture.md §4.3, §9, §11`.
+**Files (owns).** `_includes/analytics.html`, `assets/js/core/analytics.js` (create/modify), `assets/css/components/consent-banner.css` (create if Option A banner used), `_data/assets.yml` (append CSS/JS entry), `_data/i18n/{en,es}.yml` (`analytics.*` namespace). _Reads / coordinates with L2:_ `assets/js/core/settings.js`, `_includes/components/settings-dialog.html` (`TR-A6`), `TR-G6`, `../10-decisions.md` (`D-09`), `../04-technical-architecture.md §4.3, §9, §11`.
 
 **Acceptance.**
+
 - [ ] First paint triggers **0 third-party requests** across all pages (verified in Network tab and `test:lh` even with analytics configured).
 - [ ] Analytics behavior aligns cleanly with `D-09` owner decision (Option A in-brand consent banner gating GA4, or Option B GoatCounter/Plausible deferred to idle).
 - [ ] All 5 events (`itch_click`, `fx_tier`, `theme_change`, `trophy`, `game_select`) fire reliably with sanitized non-PII payloads once analytics is active.
@@ -286,14 +306,16 @@
 ---
 
 ### TR-I7 — Cutover: remove legacy files, redirects check, release PR
+
 - **Priority:** P0 | **Size:** S | **Wave:** 3 | **Lane:** L8 | **Depends:** I2, I3, I5, I6 | **Closes:** F-12, F-15, F-17
-- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** review <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Remove all legacy v1 stylesheets, scripts, includes, and unoptimised duplicate assets on `redesign`, confirm all legacy URLs and `CNAME` remain intact, pass every automated and manual gate, merge the release PR to `main`, and tag `v2.0.0`.
 
 **Context.** Per `D-01` (`../10-decisions.md`), live `main` has remained untouched while all work progressed on `redesign`. A single verified cutover closes `F-12`, `F-15`, `F-17` cleanly with a zero-downtime rollback path.
 
 **Do.**
+
 1. **Verify prerequisites:** confirm `TR-I2`, `TR-I3`, `TR-I5`, and (if required for zero-third-party-requests budget) `TR-I6` are `done`, all P0 issues in `../06-backlog.md` are `done`, and 0 `S0`/`S1` bugs remain open across any `WS-*.md`.
 2. **Audit and delete legacy v1 files** (run `rg` across `_layouts/`, `_includes/`, `_projects/`, `_data/`, root pages, `manifest.webmanifest` first to confirm zero remaining references):
    - Legacy root CSS/JS: `style.css`, `main.js`.
@@ -335,9 +357,10 @@
      ```
 7. **Merge, live smoke check & tag `v2.0.0`:** after owner/reviewer approves and merges PR to `main`, wait for GitHub Pages deploy, verify HTTP 200 on `https://tamalrosita.com/` and all listed legacy + new URLs (`/console/`, `/404.html`, `/feed.xml`, `/sitemap.xml`), verify 0 console errors and `CNAME` active, then push annotated tag `git tag -a v2.0.0 -m "Tamal Rosita v2.0.0 redesign" && git push origin v2.0.0`.
 
-**Files (owns).** Deletions of legacy files listed in Step 2; `redirect_from` additions only if required; `docs/redesign/06-backlog.md` final `done` status sweep; git tag `v2.0.0`. *Reads:* `CNAME`, `_config.yml`, `docs/redesign/results/*`, `docs/redesign/placeholders.md`.
+**Files (owns).** Deletions of legacy files listed in Step 2; `redirect_from` additions only if required; `docs/redesign/06-backlog.md` final `done` status sweep; git tag `v2.0.0`. _Reads:_ `CNAME`, `_config.yml`, `docs/redesign/results/*`, `docs/redesign/placeholders.md`.
 
 **Acceptance.**
+
 - [ ] All legacy `style.css`, `main.js`, old `_includes/*`, old `_layouts/*`, `_data/categories.yml`, and unoptimised duplicate `assets/` files are deleted with 0 dangling references.
 - [ ] Every legacy URL listed in Step 3 plus new v2 URLs (`/console/`, `/404.html`, `/feed.xml`) returns HTTP 200 (or valid redirect) in `_site/` and on live `tamalrosita.com`.
 - [ ] `CNAME` (`tamalrosita.com`) is completely unchanged (`git diff main -- CNAME` empty).
@@ -353,14 +376,16 @@
 ---
 
 ### TR-I8 — Post-launch review (2 weeks)
+
 - **Priority:** P2 | **Size:** S | **Wave:** – | **Lane:** L8 | **Depends:** I7 | **Closes:** –
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** todo <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Measure real-world engagement, performance, rendering tier distribution, and site health 14 days after `v2.0.0` launch, compare against pre-launch baselines and UX targets, and prioritise follow-up improvements.
 
 **Context.** Redesign goals (`../02-ux-strategy-and-ia.md §1, §9`) rely on comparing live telemetry after `v2.0.0` (`TR-I7`) against the 90-day baseline in `../01-audit.md §4` to validate engagement gains and verify WebGL FX isn't forcing users onto fallback tiers.
 
 **Do.**
+
 1. Wait ~14 days post-`v2.0.0` launch (`TR-I7`), then pull 14-day metrics from GA4 (or chosen `D-09` analytics provider), CrUX / PageSpeed Insights, and Google Search Console:
    - Compare engagement metrics against `../01-audit.md §4` baseline and `../02-ux-strategy-and-ia.md §9` targets: average engagement time per session (`+50 %`), pages/session (`+40 %`), returning-user rate (`+25 %`), `itch_click` outbound CTR (`+60 %`), mobile p75 LCP (`≤ 2.0 s`), and Lighthouse Accessibility (`≥ 95`).
 2. Inspect **FX tier & preference distributions**:
@@ -371,9 +396,10 @@
    - Run a fresh `npm run lint:links` and `test:lh` spot check on live `https://tamalrosita.com/` to confirm zero post-launch drift.
 4. Write `docs/redesign/results/post-launch-2w-<date>.md` containing comparison tables, key insights, and a prioritized follow-up backlog (e.g., enabling `TR-E10` tree-shaken FX bundle, `TR-F2b` pixel mascot, `TR-H5` press kit, or UX/copy tweaks).
 
-**Files (owns).** `docs/redesign/results/post-launch-2w-<date>.md` (create), follow-up entries in `../06-backlog.md` (append/propose only with owner approval). *Reads:* `../01-audit.md §4`, `../02-ux-strategy-and-ia.md §9`, `docs/redesign/results/perf-*.md`, `../10-decisions.md`.
+**Files (owns).** `docs/redesign/results/post-launch-2w-<date>.md` (create), follow-up entries in `../06-backlog.md` (append/propose only with owner approval). _Reads:_ `../01-audit.md §4`, `../02-ux-strategy-and-ia.md §9`, `docs/redesign/results/perf-*.md`, `../10-decisions.md`.
 
 **Acceptance.**
+
 - [ ] `docs/redesign/results/post-launch-2w-<date>.md` compares 14-day live metrics side-by-side against `../01-audit.md §4` baseline and `../02-ux-strategy-and-ia.md §9` targets.
 - [ ] `fx_tier` distribution (including `governor` downgrade rate) and top `itch_click` / `theme_change` insights are documented.
 - [ ] Search Console / 404 / indexing findings are reviewed and any missed URLs or regressions are queued as prioritized follow-up issues.

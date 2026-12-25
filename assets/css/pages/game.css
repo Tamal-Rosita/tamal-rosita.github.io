@@ -9,8 +9,12 @@
     position: relative;
     padding-block: var(--tr-space-4) var(--tr-space-8);
     border-bottom: 2px solid var(--tr-border);
-    background:
-      linear-gradient(180deg, var(--tr-bg-deep) 0%, var(--tr-sky-horizon) 70%, var(--tr-bg) 100%);
+    background: linear-gradient(
+      180deg,
+      var(--tr-bg-deep) 0%,
+      var(--tr-sky-horizon) 70%,
+      var(--tr-bg) 100%
+    );
   }
 
   .tr-game-hero__inner {

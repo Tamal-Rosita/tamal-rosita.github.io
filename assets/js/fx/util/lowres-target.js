@@ -2,9 +2,9 @@
  * lowres-target.js — `--tr-px` art-pixel render-target pipeline + post-pass quad.
  */
 
-import * as THREE from '../../../vendor/three/three.module.min.js';
-import { createShaderMaterial } from './renderer.js';
-import bloomShaders from '../shaders/bloom.glsl.js';
+import * as THREE from "../../../vendor/three/three.module.min.js";
+import { createShaderMaterial } from "./renderer.js";
+import bloomShaders from "../shaders/bloom.glsl.js";
 
 const PASSTHROUGH_VERT = `#version 300 es
 in vec3 position;
@@ -31,9 +31,11 @@ void main() {
 /**
  * Read `--tr-px` from computed styles and clamp to integer [1, 8] (fallback 4).
  */
-export function readArtPixelSize(rootEl = typeof document !== 'undefined' ? document.documentElement : null) {
-  if (!rootEl || typeof getComputedStyle !== 'function') return 4;
-  const raw = getComputedStyle(rootEl).getPropertyValue('--tr-px');
+export function readArtPixelSize(
+  rootEl = typeof document !== "undefined" ? document.documentElement : null,
+) {
+  if (!rootEl || typeof getComputedStyle !== "function") return 4;
+  const raw = getComputedStyle(rootEl).getPropertyValue("--tr-px");
   const parsed = Number.parseInt(raw, 10);
   if (!Number.isFinite(parsed)) return 4;
   return Math.max(1, Math.min(8, parsed));
@@ -47,8 +49,14 @@ export function computeInternalSize(cssW, cssH, { trPx = 4, scale = 1 } = {}) {
   const s = Number.isFinite(scale) && scale > 0 ? scale : 1;
   const maxW = s > 1 ? 1280 : Infinity;
   const maxH = s > 1 ? 720 : Infinity;
-  const w = Math.max(1, Math.min(maxW, Math.floor((Math.max(1, cssW) * s) / px)));
-  const h = Math.max(1, Math.min(maxH, Math.floor((Math.max(1, cssH) * s) / px)));
+  const w = Math.max(
+    1,
+    Math.min(maxW, Math.floor((Math.max(1, cssW) * s) / px)),
+  );
+  const h = Math.max(
+    1,
+    Math.min(maxH, Math.floor((Math.max(1, cssH) * s) / px)),
+  );
   return { width: w, height: h, trPx: px, scale: s };
 }
 
@@ -56,7 +64,10 @@ export function computeInternalSize(cssW, cssH, { trPx = 4, scale = 1 } = {}) {
  * Manage a nearest-filtered offscreen render target, optional Tier 3 bloom targets,
  * and full-screen post quad.
  */
-export function createLowResPipeline(renderer, { type = THREE.UnsignedByteType } = {}) {
+export function createLowResPipeline(
+  renderer,
+  { type = THREE.UnsignedByteType } = {},
+) {
   let targetSize = { width: 1, height: 1, trPx: 4, scale: 1 };
   let activePostMaterial = null;
   let bloomEnabled = false;
@@ -78,10 +89,15 @@ export function createLowResPipeline(renderer, { type = THREE.UnsignedByteType }
     generateMipmaps: false,
     depthBuffer: true,
     stencilBuffer: false,
-    type
+    type,
   });
 
-  const emptyBloomTex = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat);
+  const emptyBloomTex = new THREE.DataTexture(
+    new Uint8Array([0, 0, 0, 255]),
+    1,
+    1,
+    THREE.RGBAFormat,
+  );
   emptyBloomTex.needsUpdate = true;
 
   function disposeBloomTargets() {
@@ -109,7 +125,7 @@ export function createLowResPipeline(renderer, { type = THREE.UnsignedByteType }
         generateMipmaps: false,
         depthBuffer: false,
         stencilBuffer: false,
-        type: THREE.UnsignedByteType
+        type: THREE.UnsignedByteType,
       };
       bloomRtA = new THREE.WebGLRenderTarget(bw, bh, opts);
       bloomRtB = new THREE.WebGLRenderTarget(bw, bh, opts);
@@ -119,8 +135,8 @@ export function createLowResPipeline(renderer, { type = THREE.UnsignedByteType }
         frag: bloomShaders.threshold.frag,
         uniforms: {
           uMap: { value: rt.texture },
-          uThreshold: { value: 0.72 }
-        }
+          uThreshold: { value: 0.72 },
+        },
       });
       blurHMat = createShaderMaterial({
         name: bloomShaders.blur.name,
@@ -129,8 +145,8 @@ export function createLowResPipeline(renderer, { type = THREE.UnsignedByteType }
         uniforms: {
           uMap: { value: bloomRtA.texture },
           uTexelSize: { value: new THREE.Vector2(1 / bw, 1 / bh) },
-          uDirection: { value: new THREE.Vector2(1, 0) }
-        }
+          uDirection: { value: new THREE.Vector2(1, 0) },
+        },
       });
       blurVMat = createShaderMaterial({
         name: bloomShaders.blur.name,
@@ -139,8 +155,8 @@ export function createLowResPipeline(renderer, { type = THREE.UnsignedByteType }
         uniforms: {
           uMap: { value: bloomRtB.texture },
           uTexelSize: { value: new THREE.Vector2(1 / bw, 1 / bh) },
-          uDirection: { value: new THREE.Vector2(0, 1) }
-        }
+          uDirection: { value: new THREE.Vector2(0, 1) },
+        },
       });
     } else if (bloomRtA.width !== bw || bloomRtA.height !== bh) {
       bloomRtA.setSize(bw, bh);
@@ -151,15 +167,15 @@ export function createLowResPipeline(renderer, { type = THREE.UnsignedByteType }
   }
 
   const passthroughMaterial = createShaderMaterial({
-    name: 'passthrough',
+    name: "passthrough",
     vert: PASSTHROUGH_VERT,
     frag: PASSTHROUGH_FRAG,
     uniforms: {
-      uMap: { value: rt.texture }
+      uMap: { value: rt.texture },
     },
     transparent: false,
     depthTest: false,
-    depthWrite: false
+    depthWrite: false,
   });
 
   const postScene = new THREE.Scene();
@@ -174,10 +190,12 @@ export function createLowResPipeline(renderer, { type = THREE.UnsignedByteType }
       mat.uniforms.uMap.value = rt.texture;
     }
     if (mat?.uniforms?.uBloomMap) {
-      mat.uniforms.uBloomMap.value = bloomEnabled && bloomRtA ? bloomRtA.texture : emptyBloomTex;
+      mat.uniforms.uBloomMap.value =
+        bloomEnabled && bloomRtA ? bloomRtA.texture : emptyBloomTex;
     }
     if (mat?.uniforms?.uBloomIntensity) {
-      mat.uniforms.uBloomIntensity.value = bloomEnabled && bloomRtA ? 0.45 : 0.0;
+      mat.uniforms.uBloomIntensity.value =
+        bloomEnabled && bloomRtA ? 0.45 : 0.0;
     }
     if (mat?.uniforms?.uResolution?.value?.set) {
       mat.uniforms.uResolution.value.set(targetSize.width, targetSize.height);
@@ -234,7 +252,14 @@ export function createLowResPipeline(renderer, { type = THREE.UnsignedByteType }
 
       drawScenesFn?.(rt, targetSize);
 
-      if (bloomEnabled && bloomRtA && bloomRtB && threshMat && blurHMat && blurVMat) {
+      if (
+        bloomEnabled &&
+        bloomRtA &&
+        bloomRtB &&
+        threshMat &&
+        blurHMat &&
+        blurVMat
+      ) {
         const bw = bloomRtA.width;
         const bh = bloomRtA.height;
         renderer.setScissorTest(false);
@@ -273,6 +298,6 @@ export function createLowResPipeline(renderer, { type = THREE.UnsignedByteType }
       passthroughMaterial.dispose();
       rt.dispose();
       activePostMaterial = null;
-    }
+    },
   };
 }

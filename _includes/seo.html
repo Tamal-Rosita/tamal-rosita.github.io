@@ -1,46 +1,43 @@
-{%- assign seo_lang = page.lang | default: 'en' -%}
-{%- assign seo_i18n_page = site.data.i18n[seo_lang][page.i18n_key] -%}
-{%- assign seo_title = page.title | default: seo_i18n_page.title | default: site.title -%}
-{%- assign seo_description = page.description | default: seo_i18n_page.description | default: site.description | strip_html | normalize_whitespace -%}
-{%- assign seo_type = 'website' -%}
-{%- if page.layout == 'game' or page.layout == 'news' -%}
-  {%- assign seo_type = 'article' -%}
-{%- endif -%}
-{%- assign seo_locale = 'en_US' -%}
-{%- assign seo_alt_locale = 'es_MX' -%}
-{%- if seo_lang == 'es' -%}
-  {%- assign seo_locale = 'es_MX' -%}
-  {%- assign seo_alt_locale = 'en_US' -%}
-{%- endif -%}
-{%- assign is_noindex = false -%}
-{%- if page.noindex or page.itch_only -%}
-  {%- assign is_noindex = true -%}
-{%- endif -%}
-{%- assign seo_has_og_image = false -%}
-{%- if page.og_image and page.og_image != '' -%}
-  {%- assign seo_og_image = page.og_image -%}
-  {%- assign seo_has_og_image = true -%}
-{%- elsif page.image.path and page.image.path != '' -%}
-  {%- assign seo_og_image = page.image.path -%}
-{%- else -%}
-  {%- assign seo_og_image = '/assets/img/og/default.png' -%}
-  {%- assign seo_has_og_image = true -%}
-{%- endif -%}
-{%- assign seo_canonical = page.url | absolute_url -%}
-{%- assign seo_og_image_url = seo_og_image | absolute_url -%}
-{%- if is_noindex -%}
+{%- assign seo_lang = page.lang | default: 'en' -%} {%- assign seo_i18n_page =
+site.data.i18n[seo_lang][page.i18n_key] -%} {%- assign seo_title = page.title |
+default: seo_i18n_page.title | default: site.title -%} {%- assign
+seo_description = page.description | default: seo_i18n_page.description |
+default: site.description | strip_html | normalize_whitespace -%} {%- assign
+seo_type = 'website' -%} {%- if page.layout == 'game' or page.layout == 'news'
+-%} {%- assign seo_type = 'article' -%} {%- endif -%} {%- assign seo_locale =
+'en_US' -%} {%- assign seo_alt_locale = 'es_MX' -%} {%- if seo_lang == 'es' -%}
+{%- assign seo_locale = 'es_MX' -%} {%- assign seo_alt_locale = 'en_US' -%} {%-
+endif -%} {%- assign is_noindex = false -%} {%- if page.noindex or
+page.itch_only -%} {%- assign is_noindex = true -%} {%- endif -%} {%- assign
+seo_has_og_image = false -%} {%- if page.og_image and page.og_image != '' -%}
+{%- assign seo_og_image = page.og_image -%} {%- assign seo_has_og_image = true
+-%} {%- elsif page.image.path and page.image.path != '' -%} {%- assign
+seo_og_image = page.image.path -%} {%- else -%} {%- assign seo_og_image =
+'/assets/img/og/default.png' -%} {%- assign seo_has_og_image = true -%} {%-
+endif -%} {%- assign seo_canonical = page.url | absolute_url -%} {%- assign
+seo_og_image_url = seo_og_image | absolute_url -%} {%- if is_noindex -%}
 <meta name="robots" content="noindex, nofollow" />
 {%- endif -%}
 <link rel="canonical" href="{{ seo_canonical }}" />
-{%- unless is_noindex -%}
-  {%- include helpers/lang-pair.html -%}
-  {%- if lang_pair_en_url %}
-<link rel="alternate" hreflang="en" href="{{ lang_pair_en_url | absolute_url }}" />
-  {%- endif -%}
-  {%- if lang_pair_es_url %}
-<link rel="alternate" hreflang="es" href="{{ lang_pair_es_url | absolute_url }}" />
-  {%- endif %}
-<link rel="alternate" hreflang="x-default" href="{{ lang_pair_en_url | default: page.url | absolute_url }}" />
+{%- unless is_noindex -%} {%- include helpers/lang-pair.html -%} {%- if
+lang_pair_en_url %}
+<link
+  rel="alternate"
+  hreflang="en"
+  href="{{ lang_pair_en_url | absolute_url }}"
+/>
+{%- endif -%} {%- if lang_pair_es_url %}
+<link
+  rel="alternate"
+  hreflang="es"
+  href="{{ lang_pair_es_url | absolute_url }}"
+/>
+{%- endif %}
+<link
+  rel="alternate"
+  hreflang="x-default"
+  href="{{ lang_pair_en_url | default: page.url | absolute_url }}"
+/>
 {%- endunless %}
 
 <!-- Open Graph -->
@@ -69,4 +66,9 @@
 <meta name="twitter:image:alt" content="{{ seo_title | escape }}" />
 
 <!-- Atom feed -->
-<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | absolute_url }}" />
+<link
+  rel="alternate"
+  type="application/atom+xml"
+  title="{{ site.title | escape }}"
+  href="{{ '/feed.xml' | absolute_url }}"
+/>

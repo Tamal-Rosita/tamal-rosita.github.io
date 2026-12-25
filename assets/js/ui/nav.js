@@ -5,14 +5,14 @@
  * duplicated here.
  */
 
-import * as settings from '../core/settings.js';
+import * as settings from "../core/settings.js";
 
 let sfxModulePromise = null;
 
 function playSfx(name) {
-  if (typeof window === 'undefined') return;
+  if (typeof window === "undefined") return;
   if (!sfxModulePromise) {
-    sfxModulePromise = import('../core/sfx.js').catch(() => null);
+    sfxModulePromise = import("../core/sfx.js").catch(() => null);
   }
   void sfxModulePromise.then((mod) => {
     mod?.play?.(name);
@@ -31,12 +31,12 @@ function isModifiedClick(event) {
 }
 
 export function initNav() {
-  if (typeof document === 'undefined' || typeof window === 'undefined') {
+  if (typeof document === "undefined" || typeof window === "undefined") {
     return null;
   }
 
-  const hudEl = document.querySelector('[data-hud]');
-  const hudNav = document.querySelector('[data-hud-nav]');
+  const hudEl = document.querySelector("[data-hud]");
+  const hudNav = document.querySelector("[data-hud-nav]");
   if (!hudEl && !hudNav) {
     return null;
   }
@@ -49,12 +49,12 @@ export function initNav() {
   const applyCompact = () => {
     rafId = 0;
     const isCompact = (window.scrollY || 0) > 64;
-    compactTarget.dataset.compact = isCompact ? 'true' : 'false';
+    compactTarget.dataset.compact = isCompact ? "true" : "false";
   };
 
   const onScroll = () => {
     if (rafId) return;
-    if (typeof window.requestAnimationFrame === 'function') {
+    if (typeof window.requestAnimationFrame === "function") {
       rafId = window.requestAnimationFrame(applyCompact);
     } else {
       applyCompact();
@@ -62,23 +62,25 @@ export function initNav() {
   };
 
   applyCompact();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
   cleanups.push(() => {
-    window.removeEventListener('scroll', onScroll);
-    if (rafId && typeof window.cancelAnimationFrame === 'function') {
+    window.removeEventListener("scroll", onScroll);
+    if (rafId && typeof window.cancelAnimationFrame === "function") {
       window.cancelAnimationFrame(rafId);
     }
   });
 
   // 2. Sound toggle sync with reactive settings store
-  const soundButtons = Array.from(document.querySelectorAll('[data-sound-toggle]'));
+  const soundButtons = Array.from(
+    document.querySelectorAll("[data-sound-toggle]"),
+  );
   const syncSoundButtons = (resolved) => {
     const isOn = Boolean(resolved?.sound);
     for (const btn of soundButtons) {
-      btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      btn.setAttribute("aria-pressed", isOn ? "true" : "false");
       const nextLabel = isOn ? btn.dataset.labelOn : btn.dataset.labelOff;
       if (nextLabel) {
-        btn.setAttribute('aria-label', nextLabel);
+        btn.setAttribute("aria-label", nextLabel);
       }
     }
   };
@@ -93,30 +95,33 @@ export function initNav() {
         const currentSound = Boolean(settings.get().sound);
         const next = settings.set({ sound: !currentSound });
         if (next.sound) {
-          playSfx('select');
+          playSfx("select");
         }
       };
-      btn.addEventListener('click', onToggleClick);
-      cleanups.push(() => btn.removeEventListener('click', onToggleClick));
+      btn.addEventListener("click", onToggleClick);
+      cleanups.push(() => btn.removeEventListener("click", onToggleClick));
     }
   }
 
   // 3. Dispatch `tr:navigate` on internal nav link clicks (never preventDefault)
-  const navRoots = [hudNav, document.querySelector('[data-bottom-tabs]')].filter(Boolean);
+  const navRoots = [
+    hudNav,
+    document.querySelector("[data-bottom-tabs]"),
+  ].filter(Boolean);
   const onNavClick = (event) => {
     if (isModifiedClick(event)) return;
-    const link = event.target?.closest?.('a[href]');
+    const link = event.target?.closest?.("a[href]");
     if (!link) return;
-    if (link.target === '_blank' || link.hasAttribute('download')) return;
+    if (link.target === "_blank" || link.hasAttribute("download")) return;
 
     try {
       const targetUrl = new URL(link.href, window.location.href);
       if (targetUrl.origin !== window.location.origin) return;
       document.dispatchEvent(
-        new CustomEvent('tr:navigate', {
+        new CustomEvent("tr:navigate", {
           cancelable: true,
-          detail: { href: targetUrl.href }
-        })
+          detail: { href: targetUrl.href },
+        }),
       );
     } catch {
       // Ignore malformed URLs.
@@ -124,8 +129,8 @@ export function initNav() {
   };
 
   for (const root of navRoots) {
-    root.addEventListener('click', onNavClick);
-    cleanups.push(() => root.removeEventListener('click', onNavClick));
+    root.addEventListener("click", onNavClick);
+    cleanups.push(() => root.removeEventListener("click", onNavClick));
   }
 
   return {
@@ -133,6 +138,6 @@ export function initNav() {
       for (const fn of cleanups) {
         fn();
       }
-    }
+    },
   };
 }

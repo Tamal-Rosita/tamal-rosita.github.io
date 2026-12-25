@@ -1,40 +1,56 @@
-{%- assign lang = page.lang | default: 'en' -%}
-{%- assign i18n = site.data.i18n[lang] | default: site.data.i18n.en -%}
-{%- assign hints = i18n.nav.hints -%}
-{%- if lang == 'es' -%}
-  {%- assign fallback_browse = 'Explorar' -%}
-  {%- assign fallback_select = 'Elegir' -%}
-  {%- assign fallback_back = 'Atrás' -%}
-  {%- assign fallback_options = 'Opciones' -%}
-  {%- assign fallback_pad_connected = 'Mando conectado — usa la cruceta para navegar.' -%}
-{%- else -%}
-  {%- assign fallback_browse = 'Browse' -%}
-  {%- assign fallback_select = 'Select' -%}
-  {%- assign fallback_back = 'Back' -%}
-  {%- assign fallback_options = 'Options' -%}
-  {%- assign fallback_pad_connected = 'Controller connected — use D-pad to navigate.' -%}
-{%- endif -%}
-<aside class="tr-button-hints js-only"
-       data-button-hints
-       data-visible="false"
-       data-pad-connected-msg="{{ hints.pad_connected | default: fallback_pad_connected | escape }}"
-       aria-hidden="true">
+{%- assign lang = page.lang | default: 'en' -%} {%- assign i18n =
+site.data.i18n[lang] | default: site.data.i18n.en -%} {%- assign hints =
+i18n.nav.hints -%} {%- if lang == 'es' -%} {%- assign fallback_browse =
+'Explorar' -%} {%- assign fallback_select = 'Elegir' -%} {%- assign
+fallback_back = 'Atrás' -%} {%- assign fallback_options = 'Opciones' -%} {%-
+assign fallback_pad_connected = 'Mando conectado — usa la cruceta para navegar.'
+-%} {%- else -%} {%- assign fallback_browse = 'Browse' -%} {%- assign
+fallback_select = 'Select' -%} {%- assign fallback_back = 'Back' -%} {%- assign
+fallback_options = 'Options' -%} {%- assign fallback_pad_connected = 'Controller
+connected — use D-pad to navigate.' -%} {%- endif -%}
+<aside
+  class="tr-button-hints js-only"
+  data-button-hints
+  data-visible="false"
+  data-pad-connected-msg="{{ hints.pad_connected | default: fallback_pad_connected | escape }}"
+  aria-hidden="true"
+>
   <ul class="tr-button-hints__list">
     <li class="tr-button-hints__item tr-button-hints__item--dpad">
-      <span class="tr-button-hints__glyph tr-button-hints__glyph--dpad" aria-hidden="true"></span>
-      <span class="tr-button-hints__label">{{ hints.browse | default: fallback_browse }}</span>
+      <span
+        class="tr-button-hints__glyph tr-button-hints__glyph--dpad"
+        aria-hidden="true"
+      ></span>
+      <span class="tr-button-hints__label"
+        >{{ hints.browse | default: fallback_browse }}</span
+      >
     </li>
     <li class="tr-button-hints__item tr-button-hints__item--a">
-      <span class="tr-button-hints__glyph tr-button-hints__glyph--a" aria-hidden="true"></span>
-      <span class="tr-button-hints__label">{{ hints.select | default: fallback_select }}</span>
+      <span
+        class="tr-button-hints__glyph tr-button-hints__glyph--a"
+        aria-hidden="true"
+      ></span>
+      <span class="tr-button-hints__label"
+        >{{ hints.select | default: fallback_select }}</span
+      >
     </li>
     <li class="tr-button-hints__item tr-button-hints__item--b">
-      <span class="tr-button-hints__glyph tr-button-hints__glyph--b" aria-hidden="true"></span>
-      <span class="tr-button-hints__label">{{ hints.back | default: fallback_back }}</span>
+      <span
+        class="tr-button-hints__glyph tr-button-hints__glyph--b"
+        aria-hidden="true"
+      ></span>
+      <span class="tr-button-hints__label"
+        >{{ hints.back | default: fallback_back }}</span
+      >
     </li>
     <li class="tr-button-hints__item tr-button-hints__item--start">
-      <span class="tr-button-hints__glyph tr-button-hints__glyph--start" aria-hidden="true"></span>
-      <span class="tr-button-hints__label">{{ hints.options | default: fallback_options }}</span>
+      <span
+        class="tr-button-hints__glyph tr-button-hints__glyph--start"
+        aria-hidden="true"
+      ></span>
+      <span class="tr-button-hints__label"
+        >{{ hints.options | default: fallback_options }}</span
+      >
     </li>
   </ul>
 </aside>

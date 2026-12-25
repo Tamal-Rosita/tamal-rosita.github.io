@@ -7,30 +7,32 @@
 ## Issues
 
 ### TR-H1 — Voice guide + copy rewrite (EN/ES)
+
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L3 | **Depends:** H2 | **Closes:** F-09, F-21
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Author `docs/redesign/voice-and-tone.md`, standardize the EN/ES UI glossary from `../02-ux-strategy-and-ia.md §2`, rewrite all English UI copy, naturally adapt all Spanish copy (never literal translation), and clean up game descriptions.
 
 **Context.** Legacy copy was written for Press Start 2P paragraphs (F-09), uses decorative emoji icons (`🎮🎨🎵📖`, F-21), contains Spanish text inside an English file (`dani-mi-verdad-e0.md`), and drops Spanish diacritics (`es-naia.md`). See `../02-ux-strategy-and-ia.md §2, §8` and `../07-agent-playbook.md §1`.
 
 **Do.**
+
 1. **Create `docs/redesign/voice-and-tone.md`** (created during execution of this issue; do not invent owner facts) covering:
    - **Brand personality**: warm, playful, handmade, slightly weird ("Weird Souls"), never corporate or salesy. Short punchy sentences suited to `Atkinson Hyperlegible` body copy (`1–3` sentences per block) and `≤ 3`-word labels in `Press Start 2P`.
    - **Forbidden patterns**: corporate buzzwords ("synergy", "boundary-pushing"), emoji icons inside UI copy/feature bullets (F-21 — pixel icons handle decoration), walls of text, and literal word-for-word EN→ES machine translation (jokes, idioms, and retro gaming terms must feel native in Mexican/Latin American Spanish).
    - **Canonical Bilingual Glossary** (must match `../02-ux-strategy-and-ia.md §2` verbatim):
 
-| Concept | EN label | ES label | Usage note |
-|---|---|---|---|
-| Home hero | Title Screen | Pantalla de título | CTA: `▶ START` / `▶ INICIAR` |
-| Games list | Games / Game Select | Juegos / Selección de juego | Nav label: `Games` / `Juegos` (URL stays `/projects/`) |
-| Custom hardware | Console / Tamal Station* | Consola / Tamal Station* | `*`working name (D-03); always read from `console.name` |
-| Team | Player Select | Selección de jugador | — |
-| Jams | Save Files | Partidas guardadas | Jam timeline section |
-| News | What's New | Novedades | — |
-| Settings | Options | Opciones | — |
-| 404 | GAME OVER — Continue? | GAME OVER — ¿Continuar? | — |
-| Social CTA | Insert Coin | Inserta moneda | — |
+| Concept         | EN label                  | ES label                    | Usage note                                              |
+| --------------- | ------------------------- | --------------------------- | ------------------------------------------------------- |
+| Home hero       | Title Screen              | Pantalla de título          | CTA: `▶ START` / `▶ INICIAR`                            |
+| Games list      | Games / Game Select       | Juegos / Selección de juego | Nav label: `Games` / `Juegos` (URL stays `/projects/`)  |
+| Custom hardware | Console / Tamal Station\* | Consola / Tamal Station\*   | `*`working name (D-03); always read from `console.name` |
+| Team            | Player Select             | Selección de jugador        | —                                                       |
+| Jams            | Save Files                | Partidas guardadas          | Jam timeline section                                    |
+| News            | What's New                | Novedades                   | —                                                       |
+| Settings        | Options                   | Opciones                    | —                                                       |
+| 404             | GAME OVER — Continue?     | GAME OVER — ¿Continuar?     | —                                                       |
+| Social CTA      | Insert Coin               | Inserta moneda              | —                                                       |
 
 2. **Rewrite EN & adapt ES across all `_data/i18n/{en,es}.yml` namespaces** (preserving keys created by TR-H2 and sibling lanes):
    - `nav.*`, `common.*`, `home.*` (incl. hero sub-line flagged for D-04), `lib.*`, `game.*`, `about.*`, `console.*`, `options.*`, `fx.*`, `trophy.*`, `toast.*`, `news.*`, `press.*`, `error404.*`.
@@ -65,11 +67,13 @@
 5. Run `node tools/check-i18n.mjs` and `node tools/validate-games.mjs` after all edits.
 
 **Files (owns).**
+
 - `docs/redesign/voice-and-tone.md` (create)
 - `_data/i18n/{en,es}.yml` (update all copy strings while preserving namespace keys)
 - `_projects/*.md` (copy & diacritic polish only — do not alter schema keys)
 
 **Acceptance.**
+
 - [x] `docs/redesign/voice-and-tone.md` exists with tone rules, forbidden patterns, and the complete 9-term EN/ES glossary from `02 §2`.
 - [x] All empty states, errors, toasts, and ARIA labels listed above exist in both `_data/i18n/en.yml` and `_data/i18n/es.yml` with natural Spanish adaptations (zero awkward literal translations).
 - [x] Zero decorative emojis remain in `_data/i18n/*.yml` or `_projects/*.md` body copy (`F-21`).
@@ -80,23 +84,27 @@
 **Out of scope.** Changing i18n key names or Liquid pairing logic (TR-H2), or rewriting template HTML (TR-D2, TR-D3, TR-H3, TR-H4).
 
 **Handoff.**
+
 - Notify all page lanes (L2, L3, L4, L7) if any existing placeholder keys had wording tightened so screenshots reflect final copy.
 - Flag `home.hero.sub` in `10-decisions.md` status check for owner review of D-04.
 
 **Handoff note — TR-H1 — Wave 2 Slice 2 (L3) — 2026-12-12**
+
 - Delivered `docs/redesign/voice-and-tone.md`, polished EN/ES copy across `_data/i18n/{en,es}.yml` (added `common.skip_to_content`, `home.carousel_*`, `home.news.tags`, `lib.empty_body`), and stripped emojis/polished accents/copy across `_projects/*.md`. Verified `check-i18n.mjs` & `validate-games.mjs` exit `0`.
 
 ---
 
 ### TR-H2 — i18n structure: namespaces, pairing, fallbacks
+
 - **Priority:** P0 | **Size:** S | **Wave:** 1 | **Lane:** L3 | **Depends:** A1 | **Closes:** F-05, F-07
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Establish the namespaced `_data/i18n/{en,es}.yml` contract, build a `ref`-based translation-pairing Liquid helper with graceful fallback for missing translations and `hreflang` output, define `_config.yml` `defaults:` for `lang` by path, and ship `tools/check-i18n.mjs`.
 
 **Context.** Legacy `_includes/nav.html` constructs `/es` URLs via brittle string concatenation (`/es` + `page.url`), breaking when translations are missing or slugs differ (`../01-audit.md` F-05), and lacks `hreflang` data (F-07). See `../02-ux-strategy-and-ia.md §6`, `../04-technical-architecture.md §3`, and `../06-backlog.md §5`.
 
 **Do.**
+
 1. **Scaffold namespaced `_data/i18n/{en,es}.yml`** per `../06-backlog.md §5` ownership rules:
    - Core namespaces: `common`, `nav`, `home`, `lib`, `game`, `about`, `console`, `options`, `fx`, `trophy`, `toast` — plus page namespaces `news` (TR-G4), `press` (TR-H5), and `error404` (TR-B5).
    - Keep existing legacy keys (`projects`, `project`, `footer`) intact in a clearly marked `# legacy (drop at TR-I7)` block only until Wave 2 templates migrate away from them, so existing pages don't break mid-Wave 1.
@@ -131,7 +139,8 @@
          layout: game
          lang: en
    ```
-   - *Explicit flat-collection rule*: Because `_projects/es-*.md` files live directly inside `_projects/` (not `_projects/es/`), path-based `defaults` cannot detect `es-` filenames — every `_projects/es-*.md` file **must** retain explicit `lang: es` in its YAML front matter (verified by `tools/validate-games.mjs` in TR-D1).
+
+   - _Explicit flat-collection rule_: Because `_projects/es-*.md` files live directly inside `_projects/` (not `_projects/es/`), path-based `defaults` cannot detect `es-` filenames — every `_projects/es-*.md` file **must** retain explicit `lang: es` in its YAML front matter (verified by `tools/validate-games.mjs` in TR-D1).
 6. **Create `tools/check-i18n.mjs`** (Node ESM, dev-only):
    - Parses `_data/i18n/en.yml` and `_data/i18n/es.yml`.
    - Recursively verifies identical key paths in both files (reports missing-in-ES and missing-in-EN keys).
@@ -141,13 +150,15 @@
    - Exits `0` on pass, `1` on mismatch. Request `L1`/`L8` to wire `"check:i18n": "node tools/check-i18n.mjs"` in `package.json`.
 
 **Files (owns).**
+
 - `_data/i18n/en.yml`, `_data/i18n/es.yml` (restructure into namespaces)
 - `_includes/helpers/lang-pair.html` (create)
 - `tools/check-i18n.mjs` (create)
 - `{index,about,projects}.html`, `es/{index,about,projects}.html` (add `ref:` front matter)
-- *Reads:* `_config.yml`, `_projects/*.md`
+- _Reads:_ `_config.yml`, `_projects/*.md`
 
 **Acceptance.**
+
 - [x] `_data/i18n/{en,es}.yml` define all required namespaces (`common`, `nav`, `home`, `lib`, `game`, `about`, `console`, `options`, `fx`, `trophy`, `toast`, `news`, `press`, `error404`) plus `# legacy` continuity keys.
 - [x] `{% include helpers/lang-pair.html %}` resolves matching `ref` URLs across both `site.pages` and `site.projects`, sets `lang_pair_found: false` and routes to `/?untranslated=1` / `/es/?untranslated=1` when no counterpart exists, and sets `lang_pair_{en,es}_url` cleanly for `hreflang`.
 - [x] `node tools/check-i18n.mjs` exits `0` on valid files and fails (`1`) when tested with a missing key, empty string, or mismatched `{token}`.
@@ -158,10 +169,12 @@
 **Out of scope.** Rewriting final copy/jokes (TR-H1), building the HUD nav UI (TR-B1), or rendering `<meta>` / `<link rel="alternate">` tags in `<head>` (TR-B6).
 
 **Handoff.**
+
 - File Handoff request to `TR-A1` (L1) for `_config.yml` `defaults:` block and `package.json` `"check:i18n"` script.
 - Consumed immediately by `TR-D1`, `TR-B1` (HUD nav toggle + toast trigger), `TR-B6` (`hreflang` in `seo.html`), and `TR-H1`.
 
 **Handoff note — TR-H2 — Wave 1 Implementer — 2026-12-10**
+
 - What changed: Rewrote `_data/i18n/{en,es}.yml` into the 14 canonical namespaces (preserving `nav.skip_to_content` and `# legacy` keys), created `_includes/helpers/lang-pair.html` and `tools/check-i18n.mjs`, and added `ref:` front matter to `{index,about,projects}.html` and `es/{index,about,projects}.html`.
 - Public API / hooks added or used: `{% include helpers/lang-pair.html %}` (`lang_pair_current`, `lang_pair_target`, `lang_pair_found`, `lang_pair_url`, `lang_pair_en_url`, `lang_pair_es_url`); `console.name: "Tamal Station"` (`D-03`); `node tools/check-i18n.mjs` / `npm --prefix tools run check:i18n`.
 - How to verify: `node tools/check-i18n.mjs` (`14 namespaces verified across en.yml & es.yml; 6 pages (3 ref pairs) checked`) and `BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/_site`.
@@ -172,14 +185,16 @@
 ---
 
 ### TR-H3 — About page redesign
+
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L3 | **Depends:** A7, H1 (soft C7, F4) | **Closes:** F-08, F-15, F-21
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Redesign `/about` and `/es/about` in the Night Arcade visual language, replacing the legacy beige room layout, `chayanne.png`, emoji skill cards (`🎮🎨🎵📖`), and inline styles with readable story panels, pixel-icon RPG stat tiles, team Player Select tiles, collaborations, and social connect links.
 
 **Context.** `_layouts/about.html` still uses `.room`/`.wall`/`.floor`, displays `chayanne.png` (`30×30` placeholder), uses native emoji as icons (F-21), and relies on inline styles in `_includes/{team,collaborations}.html` (F-15). See `../01-audit.md §2`, `../02-ux-strategy-and-ia.md §5.4`, `../05-assets.md §1.1, §2.5`, and `../10-decisions.md` D-24.
 
 **Do.**
+
 1. Update `about.html` (`permalink: /about`, `lang: en`, `ref: about`, `layout: about`) and `es/about.html` (`permalink: /es/about`, `lang: es`, `ref: about`, `layout: about`) — keep exact existing `/about` and `/es/about` URLs (D-14).
 2. Rewrite `_layouts/about.html` (extending `base.html`) with 5 clean sections inside `main#main`:
    - **Header + Story**:
@@ -199,14 +214,16 @@
 4. Ensure `about.*` strings in `_data/i18n/{en,es}.yml` match TR-H1 copy and check with `node tools/check-i18n.mjs`.
 
 **Files (owns).**
+
 - `_layouts/about.html` (rewrite)
 - `about.html`, `es/about.html` (update `ref: about`, verify front matter)
 - `assets/css/pages/about.css` (create)
 - `_data/assets.yml` (append `about.css`)
 - `_data/i18n/{en,es}.yml` (verify/update `about.*` keys)
-- *Reads:* `_data/team.yml`, `_data/collaborations.yml`, `_data/socials.yml`, `_includes/components/{panel,section-head}.html` (TR-A7), `TR-C7` team tile / `TR-F4` icons
+- _Reads:_ `_data/team.yml`, `_data/collaborations.yml`, `_data/socials.yml`, `_includes/components/{panel,section-head}.html` (TR-A7), `TR-C7` team tile / `TR-F4` icons
 
 **Acceptance.**
+
 - [x] `/about` and `/es/about` render in Night Arcade layout with zero `.room`/`.wall`/`.floor` classes, zero `chayanne.png`, zero emoji icons (`F-21`), and zero inline styles (`F-15`).
 - [x] 4 RPG stat tiles replace emoji skill cards cleanly across `night`, `dmg`, `day`, and `forced-colors: active`.
 - [x] All 4 team members from `_data/team.yml` and all 4 collaborations from `_data/collaborations.yml` render with working external links (`target="_blank" rel="noopener noreferrer"`) and ≥ 44×44 px touch targets.
@@ -217,23 +234,27 @@
 **Out of scope.** Deleting legacy `_includes/{team,collaborations}.html` before cutover (TR-I7) or inventing team bios not in `_data/team.yml` (D-24).
 
 **Handoff.**
+
 - File Handoff request to `TR-F4` (L6) if distinct `pixel-art` / `story` 16×16 icons are desired beyond `U-03`, and coordinate `_includes/components/team-tile.html` with `TR-C7` (L4) so Home S6 and About share one card component.
 - Attach desktop & mobile screenshots (EN & ES, 3 themes) under `docs/redesign/screenshots/TR-H3/`.
 
 **Handoff note — TR-H3 — Wave 2 Slice 2 (L3) — 2026-12-12**
+
 - Rewrote `_layouts/about.html` (Story, 4 RPG Craft Stat Tiles with `TR-F4` icons, Team Player Select matching `TR-C7`, Collaborations, Connect via `outbound-cta.html`), updated `about.html` / `es/about.html` (`page_css: about`), and delivered `assets/css/pages/about.css`. Verified live in Chromium (`night`/`dmg`, `360px`/`1280px`, `0` console/HTTP errors, `0` overflow).
 
 ---
 
 ### TR-H4 — Console page (`/console/`)
+
 - **Priority:** P0 | **Size:** L | **Wave:** 2 | **Lane:** L7 | **Depends:** A7, F6, E1 (soft) | **Closes:** F-06
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build `/console/` and `/es/console/` showcasing the studio's custom Raspberry Pi / Batocera / EmulationStation project (`D-05`), with `_data/console.yml` specs/roadmap, boot-video showcase, real hardware photo (`GamePi_Custom_BatoceraLinux.jpg`), 3 click-to-load YouTube Shorts facades, theme gallery, gated theme download (`D-06`), and an optional WebGL scene mount point.
 
 **Context.** The custom Raspberry Pi console / EmulationStation theme is the studio's most distinctive story yet has zero presence on the live site (`../01-audit.md` F-06). See `../02-ux-strategy-and-ia.md §5.3`, `../05-assets.md §1.2, §2.6, §5`, and `../10-decisions.md` (D-03, D-05, D-06, D-10).
 
 **Do.**
+
 1. **Create `_data/console.yml`** holding structural/non-translatable hardware & gallery config (all visible text lives in `_data/i18n/{en,es}.yml` `console.*` via keys):
    - `status`: `"prototype"` (localized via `console.statuses.prototype`)
    - `download_enabled`: `false` (D-06 confirmed: no download CTA; flipping to `true` + setting `download_url` enables it later without layout edits)
@@ -264,6 +285,7 @@
 5. Create `assets/css/pages/console.css` (`@layer pages`) and `assets/js/ui/console-boot.js`, append to `_data/assets.yml`, and populate `console.*` keys in `_data/i18n/{en,es}.yml`.
 
 **Files (owns).**
+
 - `_layouts/console.html` (create)
 - `console.md`, `es/console.md` (create)
 - `_data/console.yml` (create)
@@ -273,12 +295,13 @@
 - `docs/redesign/placeholders.md` (register placeholders)
 - `_data/assets.yml` (append `console.css`, `console-boot.js`)
 - `_data/i18n/{en,es}.yml` (append `console.*` namespace)
-- *Reads:* `assets/video/station-boot.*` (TR-F6), `assets/img/*` (TR-F6 splash exports), `_includes/components/{panel,badge,section-head,crt}.html`
+- _Reads:_ `assets/video/station-boot.*` (TR-F6), `assets/img/*` (TR-F6 splash exports), `_includes/components/{panel,badge,section-head,crt}.html`
 
 **Acceptance.**
+
 - [x] `/console/` and `/es/console/` build and render all sections (hero, boot video, 3-screen `TR-F6` theme gallery + 3 Shorts facades, specs/roadmap, follow CTA, gated download hidden by default).
 - [x] Changing `console.name` in `_data/i18n/*.yml` updates the console title globally on `/console/` (D-03); flipping `download_enabled: true` in `_data/console.yml` renders the download block (D-06).
-- [x] Any extra uncaptured menu-screen visuals (beyond the `H-01` `gamepi-hardware-*` and `H-02` `theme-boot`/`theme-logo`/`splash-loading` assets already exported by `TR-F6` in `assets/img/console/`) use visibly striped palette placeholders registered in `docs/redesign/placeholders.md` (D-05). *(No extra placeholders needed; uses real `TR-F6` exports.)*
+- [x] Any extra uncaptured menu-screen visuals (beyond the `H-01` `gamepi-hardware-*` and `H-02` `theme-boot`/`theme-logo`/`splash-loading` assets already exported by `TR-F6` in `assets/img/console/`) use visibly striped palette placeholders registered in `docs/redesign/placeholders.md` (D-05). _(No extra placeholders needed; uses real `TR-F6` exports.)_
 - [x] Boot video never autoplays with sound, honors `preload="none"`, never hijacks scroll, pauses/shows static poster under `?motion=reduced` or `prefers-reduced-motion: reduce`, and provides native controls at Tier 0 (`?fx=0`).
 - [x] `[data-fx-canvas="console"]` mounts safely without layout shift (`CLS ≤ 0.05`) if `WS-E` attaches a scene, and hides cleanly when `data-fx="0|1"`.
 
@@ -287,25 +310,29 @@
 **Out of scope.** Creating a dedicated WebGL shader inside `assets/js/fx/` (owned by L5 — expose only the `[data-fx-canvas="console"]` mount point) or adding a newsletter form/backend (D-08).
 
 **Handoff.**
+
 - Consumed by `TR-B1` (nav link `/console/`) and `TR-C5` (Home teaser links to `/console/`).
 - Notify `TR-I5` of placeholder entries in `docs/redesign/placeholders.md` blocking cutover until D-05 is resolved or waived.
 - Attach screenshots of `/console/` and `/es/console/` (Tier 0 + Tier 1, 3 themes, desktop & mobile) under `docs/redesign/screenshots/TR-H4/`.
 
 **Handoff note — TR-H4 — Wave 2 M7 + M9 Integration — 2026-12-11**
+
 - Delivered `_data/console.yml` (using existing `TR-F6` assets + 3 YouTube Shorts facades, `download_enabled: false`), `_layouts/console.html`, `console.md` (`/console/`), `es/console.md` (`/es/console/`), `assets/css/pages/console.css` (via `page_css: console`), `assets/js/ui/console-boot.js` (`initConsoleBoot()` wired in `core/main.js`), and full `console.*` EN/ES keys in `_data/i18n/{en,es}.yml`.
 - Verified rendered `/console/` and `/es/console/` in `/tmp/tr-verify-site/`, `check-i18n.mjs`, `check-assets.mjs`, and `check-links.mjs`. Wave 3 `TR-I2`/`TR-I5` captures live browser screenshots; `[data-fx-canvas="console"]` remains ready for `WS-E`.
 
 ---
 
 ### TR-H5 — Press kit page
+
 - **Priority:** P2 | **Size:** S | **Wave:** 3 | **Lane:** L3 | **Depends:** A7 | **Closes:** –
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Create `/press/` and `/es/press/` offering press, collaborators, and event organizers one-click access to verified studio logos, colour palette swatches, EN/ES boilerplate bios, screenshot bundle zip, contact info, and usage guidelines.
 
 **Context.** Peer devs, journalists, and jam/festival organizers ("Lena" persona in `../02-ux-strategy-and-ia.md §1, §3`) currently have no single page for official studio logos, bio copy, or brand colours. See `../03-art-direction.md §2, §9`, `../05-assets.md §2.1, §3 #7`, and `../10-decisions.md` (D-08).
 
 **Do.**
+
 1. Create `press.md` (`permalink: /press/`, `lang: en`, `ref: press`, `layout: press`), `es/press.md` (`permalink: /es/press/`, `lang: es`, `ref: press`, `layout: press`), `_layouts/press.html` (extending `base.html`), and `assets/css/pages/press.css` (`@layer pages`).
 2. Add `press.*` strings to `_data/i18n/{en,es}.yml` and implement these sections inside `_layouts/press.html`:
    - **Fact Sheet** (`.tr-panel` `<dl>`): Studio name (`Tamal Rosita`), Based in (`Mexico`), Focus (`Retro arcade, Game Boy & experimental indie games`), Platforms (`Game Boy, Web, PC/Godot, Arduboy, VR`), Website (`https://tamalrosita.com`), Contact (owner-provided `mailto:` per D-08, or fallback to itch.io / Instagram until confirmed).
@@ -323,15 +350,17 @@
 4. Append `press.css` to `_data/assets.yml`.
 
 **Files (owns).**
+
 - `_layouts/press.html` (create)
 - `press.md`, `es/press.md` (create)
 - `assets/css/pages/press.css` (create)
 - `assets/downloads/tamal-rosita-press-kit.zip` (create, compact ≤ 5 MB)
 - `_data/assets.yml` (append `press.css`)
 - `_data/i18n/{en,es}.yml` (append `press.*` namespace)
-- *Reads:* `assets/img/brand/*` (TR-F2), `assets/img/screenshots/*`, `_data/socials.yml`
+- _Reads:_ `assets/img/brand/*` (TR-F2), `assets/img/screenshots/*`, `_data/socials.yml`
 
 **Acceptance.**
+
 - [ ] `/press/` and `/es/press/` render fact sheet, copyable EN/ES boilerplate, downloadable logos, all 9 palette swatches, zip bundle link, contact, and usage rules.
 - [ ] `assets/downloads/tamal-rosita-press-kit.zip` exists, extracts cleanly, contains no `_source/` masters (`.kra`/`.psd`), and passes `tools/check-assets.mjs` allowlist check.
 - [ ] Works at Tier 0 (all text selectable, all downloads work as plain `<a download>` links) and across all 3 themes (`night`, `dmg`, `day`) — note palette swatches always display true Night brand hexes via explicit swatch classes even when viewing in `dmg`/`day` theme!
@@ -341,5 +370,6 @@
 **Out of scope.** Hosting high-res raw `.kra` source files in the zip (`F-18`) or building a contact form (`D-08`).
 
 **Handoff.**
+
 - File Handoff request to `TR-I1` (L8) to allowlist `assets/downloads/tamal-rosita-press-kit.zip` in `tools/check-assets.mjs`.
 - Attach screenshots of `/press/` (desktop & mobile) under `docs/redesign/screenshots/TR-H5/`.

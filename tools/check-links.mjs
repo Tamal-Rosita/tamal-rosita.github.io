@@ -14,34 +14,34 @@
  *   node tools/check-links.mjs [--dir _site] [--external] [--strict-external]
  */
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, "..");
 
-const SITE_ORIGINS = ['https://tamalrosita.com', 'http://tamalrosita.com'];
+const SITE_ORIGINS = ["https://tamalrosita.com", "http://tamalrosita.com"];
 const IGNORED_SCHEMES = /^(mailto:|tel:|sms:|data:|javascript:|blob:|about:)/i;
 
 function parseArgs(argv) {
   const opts = {
-    dir: path.join(ROOT, '_site'),
+    dir: path.join(ROOT, "_site"),
     external: false,
     strictExternal: false,
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === '--dir' && argv[i + 1]) {
+    if (arg === "--dir" && argv[i + 1]) {
       const raw = argv[++i];
       opts.dir = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
-    } else if (arg.startsWith('--dir=')) {
-      const raw = arg.slice('--dir='.length);
+    } else if (arg.startsWith("--dir=")) {
+      const raw = arg.slice("--dir=".length);
       opts.dir = path.isAbsolute(raw) ? raw : path.resolve(process.cwd(), raw);
-    } else if (arg === '--external') {
+    } else if (arg === "--external") {
       opts.external = true;
-    } else if (arg === '--strict-external') {
+    } else if (arg === "--strict-external") {
       opts.strictExternal = true;
     }
   }
@@ -64,24 +64,25 @@ function walkFiles(dir) {
 
 function decodeEntities(str) {
   return str
-    .replace(/&amp;/g, '&')
+    .replace(/&amp;/g, "&")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>');
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
 }
 
 function stripComments(html) {
-  return html.replace(/<!--[\s\S]*?-->/g, '');
+  return html.replace(/<!--[\s\S]*?-->/g, "");
 }
 
 function parseAttributes(attrText) {
   const attrs = {};
-  const re = /([a-zA-Z_:][a-zA-Z0-9_.:-]*)\s*(?:=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+  const re =
+    /([a-zA-Z_:][a-zA-Z0-9_.:-]*)\s*(?:=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
   let match;
   while ((match = re.exec(attrText)) !== null) {
     const key = match[1].toLowerCase();
-    const val = match[2] ?? match[3] ?? match[4] ?? '';
+    const val = match[2] ?? match[3] ?? match[4] ?? "";
     attrs[key] = decodeEntities(val);
   }
   return attrs;
@@ -99,7 +100,7 @@ function extractElements(html) {
     if (attrs.id) {
       ids.add(attrs.id);
     }
-    if (tag === 'a' && attrs.name) {
+    if (tag === "a" && attrs.name) {
       ids.add(attrs.name);
     }
     elements.push({ tag, attrs });
@@ -111,48 +112,52 @@ function stripSiteOrigin(rawUrl) {
   for (const origin of SITE_ORIGINS) {
     if (rawUrl.toLowerCase().startsWith(origin)) {
       const rest = rawUrl.slice(origin.length);
-      return rest.startsWith('/') || rest === '' ? rest || '/' : `/${rest}`;
+      return rest.startsWith("/") || rest === "" ? rest || "/" : `/${rest}`;
     }
   }
   return null;
 }
 
 function resolveOnDisk(siteRoot, currentHtmlFile, targetPath) {
-  let cleanPath = targetPath.split('#')[0].split('?')[0];
+  let cleanPath = targetPath.split("#")[0].split("?")[0];
   try {
     cleanPath = decodeURIComponent(cleanPath);
   } catch {
     return null;
   }
 
-  if (cleanPath === '') {
+  if (cleanPath === "") {
     return currentHtmlFile;
   }
-  if (cleanPath === '/') {
-    const rootIndex = path.join(siteRoot, 'index.html');
-    return fs.existsSync(rootIndex) && fs.statSync(rootIndex).isFile() ? rootIndex : null;
+  if (cleanPath === "/") {
+    const rootIndex = path.join(siteRoot, "index.html");
+    return fs.existsSync(rootIndex) && fs.statSync(rootIndex).isFile()
+      ? rootIndex
+      : null;
   }
 
   let candidate;
-  if (cleanPath.startsWith('/')) {
+  if (cleanPath.startsWith("/")) {
     candidate = path.resolve(siteRoot, cleanPath.slice(1));
   } else {
     candidate = path.resolve(path.dirname(currentHtmlFile), cleanPath);
   }
 
-  const rootWithSep = siteRoot.endsWith(path.sep) ? siteRoot : `${siteRoot}${path.sep}`;
+  const rootWithSep = siteRoot.endsWith(path.sep)
+    ? siteRoot
+    : `${siteRoot}${path.sep}`;
   if (candidate !== siteRoot && !candidate.startsWith(rootWithSep)) {
     return null;
   }
 
   const attempts = [];
-  if (cleanPath.endsWith('/')) {
-    attempts.push(path.join(candidate, 'index.html'));
+  if (cleanPath.endsWith("/")) {
+    attempts.push(path.join(candidate, "index.html"));
   } else {
     attempts.push(candidate);
     if (!path.extname(candidate)) {
       attempts.push(`${candidate}.html`);
-      attempts.push(path.join(candidate, 'index.html'));
+      attempts.push(path.join(candidate, "index.html"));
     }
   }
 
@@ -166,7 +171,7 @@ function resolveOnDisk(siteRoot, currentHtmlFile, targetPath) {
 
 function parseSrcset(srcsetVal) {
   return srcsetVal
-    .split(',')
+    .split(",")
     .map((part) => part.trim().split(/\s+/)[0])
     .filter(Boolean);
 }
@@ -175,9 +180,17 @@ async function checkExternalUrl(url) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
   try {
-    let res = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: controller.signal });
+    let res = await fetch(url, {
+      method: "HEAD",
+      redirect: "follow",
+      signal: controller.signal,
+    });
     if (res.status === 405 || res.status === 403 || res.status === 501) {
-      res = await fetch(url, { method: 'GET', redirect: 'follow', signal: controller.signal });
+      res = await fetch(url, {
+        method: "GET",
+        redirect: "follow",
+        signal: controller.signal,
+      });
     }
     return { ok: res.status >= 200 && res.status < 400, status: res.status };
   } catch (err) {
@@ -197,7 +210,7 @@ async function main() {
   }
 
   const allFiles = walkFiles(siteRoot);
-  const htmlFiles = allFiles.filter((f) => f.endsWith('.html'));
+  const htmlFiles = allFiles.filter((f) => f.endsWith(".html"));
 
   if (htmlFiles.length === 0) {
     console.error(`[FAIL] No .html files found in ${siteRoot}`);
@@ -206,10 +219,10 @@ async function main() {
 
   const pageData = new Map(); // absPath -> { rel, elements, ids }
   for (const file of htmlFiles) {
-    const html = fs.readFileSync(file, 'utf8');
+    const html = fs.readFileSync(file, "utf8");
     const parsed = extractElements(html);
     pageData.set(file, {
-      rel: path.relative(siteRoot, file).replace(/\\/g, '/'),
+      rel: path.relative(siteRoot, file).replace(/\\/g, "/"),
       ...parsed,
     });
   }
@@ -219,8 +232,13 @@ async function main() {
   const externalUrls = new Set();
   let internalChecked = 0;
 
-  function verifyRef(sourcePage, sourceLabel, rawValue, { isRequiredPage = false, allowExternal = true } = {}) {
-    if (!rawValue || rawValue.trim() === '') return;
+  function verifyRef(
+    sourcePage,
+    sourceLabel,
+    rawValue,
+    { isRequiredPage = false, allowExternal = true } = {},
+  ) {
+    if (!rawValue || rawValue.trim() === "") return;
     const trimmed = rawValue.trim();
     if (IGNORED_SCHEMES.test(trimmed)) return;
 
@@ -234,32 +252,48 @@ async function main() {
         // e.g. canonical/hreflang pointing to localhost from a dev build
         try {
           const parsed = new URL(trimmed);
-          if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') {
-            warnings.push(`${sourcePage.rel} (${sourceLabel}): non-production origin "${trimmed}"`);
+          if (
+            parsed.hostname === "localhost" ||
+            parsed.hostname === "127.0.0.1"
+          ) {
+            warnings.push(
+              `${sourcePage.rel} (${sourceLabel}): non-production origin "${trimmed}"`,
+            );
             return;
           }
         } catch {
-          errors.push(`${sourcePage.rel} (${sourceLabel}): invalid URL "${trimmed}"`);
+          errors.push(
+            `${sourcePage.rel} (${sourceLabel}): invalid URL "${trimmed}"`,
+          );
           return;
         }
       }
       try {
         const parsed = new URL(trimmed);
-        if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') {
-          warnings.push(`${sourcePage.rel} (${sourceLabel}): localhost URL "${trimmed}"`);
+        if (
+          parsed.hostname === "localhost" ||
+          parsed.hostname === "127.0.0.1"
+        ) {
+          warnings.push(
+            `${sourcePage.rel} (${sourceLabel}): localhost URL "${trimmed}"`,
+          );
         } else {
           externalUrls.add(trimmed);
         }
       } catch {
-        errors.push(`${sourcePage.rel} (${sourceLabel}): invalid external URL "${trimmed}"`);
+        errors.push(
+          `${sourcePage.rel} (${sourceLabel}): invalid external URL "${trimmed}"`,
+        );
       }
       return;
-    } else if (trimmed.startsWith('//')) {
+    } else if (trimmed.startsWith("//")) {
       try {
         new URL(`https:${trimmed}`);
         externalUrls.add(`https:${trimmed}`);
       } catch {
-        errors.push(`${sourcePage.rel} (${sourceLabel}): invalid protocol-relative URL "${trimmed}"`);
+        errors.push(
+          `${sourcePage.rel} (${sourceLabel}): invalid protocol-relative URL "${trimmed}"`,
+        );
       }
       return;
     }
@@ -267,28 +301,34 @@ async function main() {
     internalChecked += 1;
 
     // Fragment-only link (#id)
-    if (target.startsWith('#')) {
+    if (target.startsWith("#")) {
       const frag = target.slice(1);
       if (frag && !sourcePage.ids.has(frag)) {
-        errors.push(`${sourcePage.rel} (${sourceLabel}): broken same-page fragment "#${frag}"`);
+        errors.push(
+          `${sourcePage.rel} (${sourceLabel}): broken same-page fragment "#${frag}"`,
+        );
       }
       return;
     }
 
-    const hashIdx = target.indexOf('#');
+    const hashIdx = target.indexOf("#");
     const pathPart = hashIdx >= 0 ? target.slice(0, hashIdx) : target;
-    const fragPart = hashIdx >= 0 ? target.slice(hashIdx + 1) : '';
+    const fragPart = hashIdx >= 0 ? target.slice(hashIdx + 1) : "";
 
     const sourceAbs = path.join(siteRoot, sourcePage.rel);
     const resolvedFile = resolveOnDisk(siteRoot, sourceAbs, pathPart);
 
     if (!resolvedFile) {
-      errors.push(`${sourcePage.rel} (${sourceLabel}): broken internal target "${trimmed}"`);
+      errors.push(
+        `${sourcePage.rel} (${sourceLabel}): broken internal target "${trimmed}"`,
+      );
       return;
     }
 
-    if (isRequiredPage && !resolvedFile.endsWith('.html')) {
-      errors.push(`${sourcePage.rel} (${sourceLabel}): expected HTML target, got "${trimmed}"`);
+    if (isRequiredPage && !resolvedFile.endsWith(".html")) {
+      errors.push(
+        `${sourcePage.rel} (${sourceLabel}): expected HTML target, got "${trimmed}"`,
+      );
       return;
     }
 
@@ -296,7 +336,7 @@ async function main() {
       const targetInfo = pageData.get(resolvedFile);
       if (targetInfo && !targetInfo.ids.has(fragPart)) {
         errors.push(
-          `${sourcePage.rel} (${sourceLabel}): broken fragment "#${fragPart}" on "${pathPart}" (${targetInfo.rel})`
+          `${sourcePage.rel} (${sourceLabel}): broken fragment "#${fragPart}" on "${pathPart}" (${targetInfo.rel})`,
         );
       }
     }
@@ -304,49 +344,61 @@ async function main() {
 
   for (const [, page] of pageData.entries()) {
     for (const { tag, attrs } of page.elements) {
-      if (tag === 'a' && attrs.href !== undefined) {
-        verifyRef(page, '<a href>', attrs.href);
-      } else if (tag === 'link' && attrs.href !== undefined) {
-        const rel = (attrs.rel || '').toLowerCase();
+      if (tag === "a" && attrs.href !== undefined) {
+        verifyRef(page, "<a href>", attrs.href);
+      } else if (tag === "link" && attrs.href !== undefined) {
+        const rel = (attrs.rel || "").toLowerCase();
         const relTokens = new Set(rel.split(/\s+/).filter(Boolean));
-        if (relTokens.has('canonical')) {
+        if (relTokens.has("canonical")) {
           verifyRef(page, '<link rel="canonical">', attrs.href, {
             isRequiredPage: true,
             allowExternal: false,
           });
-        } else if (relTokens.has('alternate') && attrs.hreflang) {
-          if (!/^(en|es|x-default|[a-z]{2}(-[A-Z]{2})?)$/i.test(attrs.hreflang)) {
+        } else if (relTokens.has("alternate") && attrs.hreflang) {
+          if (
+            !/^(en|es|x-default|[a-z]{2}(-[A-Z]{2})?)$/i.test(attrs.hreflang)
+          ) {
             errors.push(`${page.rel}: invalid hreflang "${attrs.hreflang}"`);
           }
-          verifyRef(page, `<link rel="alternate" hreflang="${attrs.hreflang}">`, attrs.href, {
-            isRequiredPage: true,
-            allowExternal: false,
-          });
-        } else if (relTokens.has('preconnect') || relTokens.has('dns-prefetch')) {
+          verifyRef(
+            page,
+            `<link rel="alternate" hreflang="${attrs.hreflang}">`,
+            attrs.href,
+            {
+              isRequiredPage: true,
+              allowExternal: false,
+            },
+          );
+        } else if (
+          relTokens.has("preconnect") ||
+          relTokens.has("dns-prefetch")
+        ) {
           verifyRef(page, `<link rel="${rel}">`, attrs.href);
         } else {
-          verifyRef(page, `<link rel="${rel || 'link'}">`, attrs.href);
+          verifyRef(page, `<link rel="${rel || "link"}">`, attrs.href);
         }
-      } else if (tag === 'script' && attrs.src !== undefined) {
-        verifyRef(page, '<script src>', attrs.src);
-      } else if (tag === 'img') {
-        if (attrs.src !== undefined) verifyRef(page, '<img src>', attrs.src);
+      } else if (tag === "script" && attrs.src !== undefined) {
+        verifyRef(page, "<script src>", attrs.src);
+      } else if (tag === "img") {
+        if (attrs.src !== undefined) verifyRef(page, "<img src>", attrs.src);
         if (attrs.srcset) {
           for (const candidate of parseSrcset(attrs.srcset)) {
-            verifyRef(page, '<img srcset>', candidate);
+            verifyRef(page, "<img srcset>", candidate);
           }
         }
-      } else if (tag === 'source') {
-        if (attrs.src !== undefined) verifyRef(page, '<source src>', attrs.src);
-        if (attrs['data-src'] !== undefined) verifyRef(page, '<source data-src>', attrs['data-src']);
+      } else if (tag === "source") {
+        if (attrs.src !== undefined) verifyRef(page, "<source src>", attrs.src);
+        if (attrs["data-src"] !== undefined)
+          verifyRef(page, "<source data-src>", attrs["data-src"]);
         if (attrs.srcset) {
           for (const candidate of parseSrcset(attrs.srcset)) {
-            verifyRef(page, '<source srcset>', candidate);
+            verifyRef(page, "<source srcset>", candidate);
           }
         }
-      } else if (tag === 'video') {
-        if (attrs.src !== undefined) verifyRef(page, '<video src>', attrs.src);
-        if (attrs.poster !== undefined) verifyRef(page, '<video poster>', attrs.poster);
+      } else if (tag === "video") {
+        if (attrs.src !== undefined) verifyRef(page, "<video src>", attrs.src);
+        if (attrs.poster !== undefined)
+          verifyRef(page, "<video poster>", attrs.poster);
       }
     }
   }
@@ -379,7 +431,7 @@ async function main() {
   }
 
   console.log(
-    `check-links PASS: ${htmlFiles.length} HTML files, ${internalChecked} internal refs, ${externalUrls.size} external URLs validated in ${siteRoot}.`
+    `check-links PASS: ${htmlFiles.length} HTML files, ${internalChecked} internal refs, ${externalUrls.size} external URLs validated in ${siteRoot}.`,
   );
 }
 

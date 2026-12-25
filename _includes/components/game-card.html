@@ -1,66 +1,43 @@
-{%- assign card_game = include.game -%}
-{%- assign card_variant = include.variant | default: 'grid' -%}
-{%- assign card_show_play = true -%}
-{%- if include.show_play == false -%}
-  {%- assign card_show_play = false -%}
-{%- endif -%}
-{%- assign card_lang = page.lang | default: card_game.lang | default: 'en' -%}
-{%- assign i18n_root = site.data.i18n[card_lang] -%}
-{%- assign i18n_common = i18n_root.common -%}
-{%- assign i18n_game = i18n_root.game -%}
-{%- assign card_slug = card_game.ref | default: card_game.slug -%}
-{%- assign card_cover = card_game.cover | default: '/assets/img/covers/placeholder-cover.webp' -%}
-{%- assign card_console = card_game.console | default: 'generic' -%}
-{%- assign card_accent = card_game.accent | default: '--tr-coral-400' -%}
-{%- assign card_focus = card_game.cover_focus | default: '50% 50%' -%}
-{%- assign card_itch_only = false -%}
-{%- if card_game.itch_only == true -%}
-  {%- assign card_itch_only = true -%}
-{%- endif -%}
-{%- assign card_playable = false -%}
-{%- if card_game.platform contains 'browser' -%}
-  {%- assign card_playable = true -%}
-{%- endif -%}
-{%- assign card_featured = false -%}
-{%- if card_game.featured == true -%}
-  {%- assign card_featured = true -%}
-{%- endif -%}
-{%- if card_itch_only -%}
-  {%- assign card_href = card_game.play_url -%}
-{%- else -%}
-  {%- assign card_href = card_game.url | relative_url -%}
-{%- endif -%}
-{%- assign cart_size = 'md' -%}
-{%- if card_variant == 'compact' -%}
-  {%- assign cart_size = 'sm' -%}
-{%- endif -%}
-{%- assign cart_bob = false -%}
-{%- if card_variant == 'carousel' -%}
-  {%- assign cart_bob = true -%}
-{%- endif -%}
-{%- capture card_accent_css -%}
-  {%- if card_accent contains '--' -%}var({{ card_accent }}){%- else -%}{{ card_accent }}{%- endif -%}
-{%- endcapture -%}
-{%- capture card_search -%}
-{{ card_game.title }} {{ card_game.description }}{% if card_game.tagline and card_game.tagline != 'TBD-owner' %} {{ card_game.tagline }}{% endif %}{% if card_game.engine and card_game.engine != 'TBD-owner' %} {{ card_game.engine }}{% endif %}{% if card_game.jam and card_game.jam.name %} {{ card_game.jam.name }}{% endif %}{% if card_game.platform %} {{ card_game.platform | join: ' ' }}{% endif %}
-{%- endcapture -%}
-{%- assign primary_platform = card_game.platform | first -%}
-{%- case primary_platform -%}
-  {%- when 'gameboy' -%}{%- assign platform_code = 'GB' -%}
-  {%- when 'browser' -%}{%- assign platform_code = 'WEB' -%}
-  {%- when 'arduboy' -%}{%- assign platform_code = 'ARD' -%}
-  {%- when 'pc' -%}{%- assign platform_code = 'PC' -%}
-  {%- when 'vr' -%}{%- assign platform_code = 'VR' -%}
-  {%- when 'console' -%}{%- assign platform_code = 'PI' -%}
-  {%- when 'mobile' -%}{%- assign platform_code = 'MOB' -%}
-  {%- else -%}{%- assign platform_code = primary_platform | upcase -%}
-{%- endcase -%}
-{%- if card_lang == 'es' -%}
-  {%- assign default_play_short = 'Jugar' -%}
-{%- else -%}
-  {%- assign default_play_short = 'Play' -%}
-{%- endif -%}
-{%- assign play_label = i18n_game.play_short | default: default_play_short -%}
+{%- assign card_game = include.game -%} {%- assign card_variant =
+include.variant | default: 'grid' -%} {%- assign card_show_play = true -%} {%-
+if include.show_play == false -%} {%- assign card_show_play = false -%} {%-
+endif -%} {%- assign card_lang = page.lang | default: card_game.lang | default:
+'en' -%} {%- assign i18n_root = site.data.i18n[card_lang] -%} {%- assign
+i18n_common = i18n_root.common -%} {%- assign i18n_game = i18n_root.game -%} {%-
+assign card_slug = card_game.ref | default: card_game.slug -%} {%- assign
+card_cover = card_game.cover | default:
+'/assets/img/covers/placeholder-cover.webp' -%} {%- assign card_console =
+card_game.console | default: 'generic' -%} {%- assign card_accent =
+card_game.accent | default: '--tr-coral-400' -%} {%- assign card_focus =
+card_game.cover_focus | default: '50% 50%' -%} {%- assign card_itch_only = false
+-%} {%- if card_game.itch_only == true -%} {%- assign card_itch_only = true -%}
+{%- endif -%} {%- assign card_playable = false -%} {%- if card_game.platform
+contains 'browser' -%} {%- assign card_playable = true -%} {%- endif -%} {%-
+assign card_featured = false -%} {%- if card_game.featured == true -%} {%-
+assign card_featured = true -%} {%- endif -%} {%- if card_itch_only -%} {%-
+assign card_href = card_game.play_url -%} {%- else -%} {%- assign card_href =
+card_game.url | relative_url -%} {%- endif -%} {%- assign cart_size = 'md' -%}
+{%- if card_variant == 'compact' -%} {%- assign cart_size = 'sm' -%} {%- endif
+-%} {%- assign cart_bob = false -%} {%- if card_variant == 'carousel' -%} {%-
+assign cart_bob = true -%} {%- endif -%} {%- capture card_accent_css -%} {%- if
+card_accent contains '--' -%}var({{ card_accent }}){%- else -%}{{ card_accent
+}}{%- endif -%} {%- endcapture -%} {%- capture card_search -%} {{
+card_game.title }} {{ card_game.description }}{% if card_game.tagline and
+card_game.tagline != 'TBD-owner' %} {{ card_game.tagline }}{% endif %}{% if
+card_game.engine and card_game.engine != 'TBD-owner' %} {{ card_game.engine }}{%
+endif %}{% if card_game.jam and card_game.jam.name %} {{ card_game.jam.name }}{%
+endif %}{% if card_game.platform %} {{ card_game.platform | join: ' ' }}{% endif
+%} {%- endcapture -%} {%- assign primary_platform = card_game.platform | first
+-%} {%- case primary_platform -%} {%- when 'gameboy' -%}{%- assign platform_code
+= 'GB' -%} {%- when 'browser' -%}{%- assign platform_code = 'WEB' -%} {%- when
+'arduboy' -%}{%- assign platform_code = 'ARD' -%} {%- when 'pc' -%}{%- assign
+platform_code = 'PC' -%} {%- when 'vr' -%}{%- assign platform_code = 'VR' -%}
+{%- when 'console' -%}{%- assign platform_code = 'PI' -%} {%- when 'mobile'
+-%}{%- assign platform_code = 'MOB' -%} {%- else -%}{%- assign platform_code =
+primary_platform | upcase -%} {%- endcase -%} {%- if card_lang == 'es' -%} {%-
+assign default_play_short = 'Jugar' -%} {%- else -%} {%- assign
+default_play_short = 'Play' -%} {%- endif -%} {%- assign play_label =
+i18n_game.play_short | default: default_play_short -%}
 <article
   class="tr-game-card tr-game-card--{{ card_variant }}{% if include.current %} is-selected{% endif %}{% if include.class %} {{ include.class }}{% endif %}"
   data-game-card
@@ -79,7 +56,8 @@
   style="--accent: {{ card_accent_css | strip }}; --tr-cover-focus: {{ card_focus }};"
 >
   <div class="tr-game-card__media">
-    {% include components/cartridge.html game=card_game size=cart_size decorative=true bob=cart_bob %}
+    {% include components/cartridge.html game=card_game size=cart_size
+    decorative=true bob=cart_bob %}
   </div>
 
   <div class="tr-game-card__body">
@@ -87,50 +65,64 @@
       <a
         class="tr-game-card__link"
         href="{{ card_href }}"
-        {% if card_itch_only %}target="_blank" rel="noopener noreferrer" data-outbound="itch" data-game-slug="{{ card_slug }}"{% endif %}
-        {% if include.current %}aria-current="true"{% endif %}
+        {%
+        if
+        card_itch_only
+        %}target="_blank"
+        rel="noopener noreferrer"
+        data-outbound="itch"
+        data-game-slug="{{ card_slug }}"
+        {%
+        endif
+        %}
+        {%
+        if
+        include.current
+        %}aria-current="true"
+        {%
+        endif
+        %}
         data-sfx="select"
-      >{{ card_game.title }}{% if card_itch_only %}<span class="tr-sr-only"> {{ i18n_common.external_hint | default: "(opens in new tab)" }}</span>{% endif %}</a>
+        >{{ card_game.title }}{% if card_itch_only %}<span class="tr-sr-only">
+          {{ i18n_common.external_hint | default: "(opens in new tab)" }}</span
+        >{% endif %}</a
+      >
     </h3>
 
     <p class="tr-game-card__desc">{{ card_game.description }}</p>
 
     <div class="tr-game-card__badges">
-      {% if platform_code and platform_code != '' %}
-        {% include components/badge.html text=platform_code variant="platform" %}
-      {% endif %}
-      {% if card_game.year and card_game.year != 'TBD-owner' %}
-        {% include components/badge.html text=card_game.year variant="lang" %}
-      {% endif %}
-      {% if card_game.jam and card_game.jam.name %}
-        {% if card_game.jam.year and card_game.jam.year != 'TBD-owner' %}
-          {% assign jam_label = card_game.jam.name | append: ' ' | append: card_game.jam.year %}
-        {% else %}
-          {% assign jam_label = card_game.jam.name %}
-        {% endif %}
-        {% include components/badge.html text=jam_label variant="jam" %}
-      {% endif %}
-      {% if card_itch_only %}
-        {% include components/badge.html text="itch.io ↗" variant="coin" %}
-      {% endif %}
+      {% if platform_code and platform_code != '' %} {% include
+      components/badge.html text=platform_code variant="platform" %} {% endif %}
+      {% if card_game.year and card_game.year != 'TBD-owner' %} {% include
+      components/badge.html text=card_game.year variant="lang" %} {% endif %} {%
+      if card_game.jam and card_game.jam.name %} {% if card_game.jam.year and
+      card_game.jam.year != 'TBD-owner' %} {% assign jam_label =
+      card_game.jam.name | append: ' ' | append: card_game.jam.year %} {% else
+      %} {% assign jam_label = card_game.jam.name %} {% endif %} {% include
+      components/badge.html text=jam_label variant="jam" %} {% endif %} {% if
+      card_itch_only %} {% include components/badge.html text="itch.io ↗"
+      variant="coin" %} {% endif %}
     </div>
 
     {% if card_show_play and card_itch_only != true and card_game.play_url %}
-      <div class="tr-game-card__actions">
-        <a
-          class="tr-btn tr-btn--secondary tr-btn--sm tr-game-card__play"
-          href="{{ card_game.play_url }}"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-outbound="itch"
-          data-game-slug="{{ card_slug }}"
-          data-sfx="select"
+    <div class="tr-game-card__actions">
+      <a
+        class="tr-btn tr-btn--secondary tr-btn--sm tr-game-card__play"
+        href="{{ card_game.play_url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-outbound="itch"
+        data-game-slug="{{ card_slug }}"
+        data-sfx="select"
+      >
+        <span>{{ play_label }}</span>
+        <span aria-hidden="true">↗</span>
+        <span class="tr-sr-only">
+          {{ i18n_common.external_hint | default: "(opens in new tab)" }}</span
         >
-          <span>{{ play_label }}</span>
-          <span aria-hidden="true">↗</span>
-          <span class="tr-sr-only"> {{ i18n_common.external_hint | default: "(opens in new tab)" }}</span>
-        </a>
-      </div>
+      </a>
+    </div>
     {% endif %}
   </div>
 </article>

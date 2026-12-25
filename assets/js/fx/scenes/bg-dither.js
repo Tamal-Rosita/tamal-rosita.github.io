@@ -2,9 +2,9 @@
  * bg-dither.js — 4x4 Bayer ordered-dither palette background scene for sub-pages (TR-E6).
  */
 
-import * as THREE from '../../../vendor/three/three.module.min.js';
-import { createShaderMaterial, precompileScene } from '../util/renderer.js';
-import ditherShader from '../shaders/dither.glsl.js';
+import * as THREE from "../../../vendor/three/three.module.min.js";
+import { createShaderMaterial, precompileScene } from "../util/renderer.js";
+import ditherShader from "../shaders/dither.glsl.js";
 
 export function create({ renderer, size, theme, data = {} } = {}) {
   const scene = new THREE.Scene();
@@ -13,9 +13,9 @@ export function create({ renderer, size, theme, data = {} } = {}) {
 
   let internalSize = {
     width: Math.max(1, size?.width || 320),
-    height: Math.max(1, size?.height || 200)
+    height: Math.max(1, size?.height || 200),
   };
-  let motion = data?.motion === 'reduced' ? 'reduced' : 'full';
+  let motion = data?.motion === "reduced" ? "reduced" : "full";
   let disposed = false;
 
   const paletteVecs = Array.from({ length: 6 }, () => new THREE.Vector3());
@@ -24,8 +24,10 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     uTime: { value: 0 },
     uScroll: { value: 0 },
     uLevels: { value: 5.0 },
-    uResolution: { value: new THREE.Vector2(internalSize.width, internalSize.height) },
-    uPalette: { value: paletteVecs }
+    uResolution: {
+      value: new THREE.Vector2(internalSize.width, internalSize.height),
+    },
+    uPalette: { value: paletteVecs },
   };
 
   function applyTheme(tokens) {
@@ -53,7 +55,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     uniforms,
     transparent: false,
     depthTest: false,
-    depthWrite: false
+    depthWrite: false,
   });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.frustumCulled = false;
@@ -62,21 +64,24 @@ export function create({ renderer, size, theme, data = {} } = {}) {
   precompileScene(renderer, scene, camera);
 
   const readScroll = () => {
-    if (typeof window === 'undefined') return 0;
+    if (typeof window === "undefined") return 0;
     return (window.scrollY || 0) * 0.0005;
   };
 
-  let scrollOffset = motion === 'reduced' ? 0 : readScroll();
+  let scrollOffset = motion === "reduced" ? 0 : readScroll();
   uniforms.uScroll.value = scrollOffset;
 
   const onScroll = () => {
-    if (disposed || motion === 'reduced') return;
+    if (disposed || motion === "reduced") return;
     scrollOffset = readScroll();
     uniforms.uScroll.value = scrollOffset;
   };
 
-  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
-    window.addEventListener('scroll', onScroll, { passive: true });
+  if (
+    typeof window !== "undefined" &&
+    typeof window.addEventListener === "function"
+  ) {
+    window.addEventListener("scroll", onScroll, { passive: true });
   }
 
   return {
@@ -86,7 +91,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
 
     update(t = 0) {
       if (disposed) return;
-      if (motion === 'reduced') {
+      if (motion === "reduced") {
         uniforms.uTime.value = 0;
         uniforms.uScroll.value = 0;
       } else {
@@ -100,7 +105,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
       if (targetSize) {
         internalSize = {
           width: Math.max(1, targetSize.width || 1),
-          height: Math.max(1, targetSize.height || 1)
+          height: Math.max(1, targetSize.height || 1),
         };
         uniforms.uResolution.value.set(internalSize.width, internalSize.height);
       }
@@ -110,7 +115,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     resize(w, h) {
       internalSize = {
         width: Math.max(1, w || 1),
-        height: Math.max(1, h || 1)
+        height: Math.max(1, h || 1),
       };
       uniforms.uResolution.value.set(internalSize.width, internalSize.height);
     },
@@ -120,8 +125,8 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     },
 
     setMotion(nextMotion) {
-      motion = nextMotion === 'reduced' ? 'reduced' : 'full';
-      if (motion === 'reduced') {
+      motion = nextMotion === "reduced" ? "reduced" : "full";
+      if (motion === "reduced") {
         uniforms.uTime.value = 0;
         uniforms.uScroll.value = 0;
       } else {
@@ -133,12 +138,15 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     dispose() {
       if (disposed) return;
       disposed = true;
-      if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') {
-        window.removeEventListener('scroll', onScroll);
+      if (
+        typeof window !== "undefined" &&
+        typeof window.removeEventListener === "function"
+      ) {
+        window.removeEventListener("scroll", onScroll);
       }
       scene.remove(mesh);
       geo.dispose();
       mat.dispose();
-    }
+    },
   };
 }

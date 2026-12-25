@@ -3,7 +3,7 @@
  * shader compile error reporting, and scene precompilation.
  */
 
-import * as THREE from '../../../vendor/three/three.module.min.js';
+import * as THREE from "../../../vendor/three/three.module.min.js";
 
 const VERSION_DIRECTIVE_RE = /^\s*#version\s+300\s+es\s*\r?\n/;
 
@@ -12,29 +12,29 @@ const VERSION_DIRECTIVE_RE = /^\s*#version\s+300\s+es\s*\r?\n/;
  * Throws `new Error('webgl2-unavailable')` if WebGL2 cannot be acquired.
  */
 export function createRenderer({ canvas, tier = 2 }) {
-  if (!canvas || typeof canvas.getContext !== 'function') {
-    throw new Error('webgl2-unavailable');
+  if (!canvas || typeof canvas.getContext !== "function") {
+    throw new Error("webgl2-unavailable");
   }
 
-  const powerPreference = tier >= 3 ? 'high-performance' : 'low-power';
+  const powerPreference = tier >= 3 ? "high-performance" : "low-power";
   const contextAttrs = {
     antialias: false,
     alpha: true,
     depth: true,
     stencil: false,
     powerPreference,
-    preserveDrawingBuffer: false
+    preserveDrawingBuffer: false,
   };
 
   let context = null;
   try {
-    context = canvas.getContext('webgl2', contextAttrs);
+    context = canvas.getContext("webgl2", contextAttrs);
   } catch {
     context = null;
   }
 
   if (!context) {
-    throw new Error('webgl2-unavailable');
+    throw new Error("webgl2-unavailable");
   }
 
   const renderer = new THREE.WebGLRenderer({
@@ -43,7 +43,7 @@ export function createRenderer({ canvas, tier = 2 }) {
     antialias: false,
     alpha: true,
     powerPreference,
-    preserveDrawingBuffer: false
+    preserveDrawingBuffer: false,
   });
 
   renderer.setPixelRatio(1);
@@ -59,7 +59,7 @@ export function createRenderer({ canvas, tier = 2 }) {
  * Strip leading `#version 300 es` (handled by `THREE.GLSL3`) and wrap as `RawShaderMaterial`.
  */
 export function createShaderMaterial({
-  name = 'unnamed',
+  name = "unnamed",
   vert,
   frag,
   uniforms = {},
@@ -67,10 +67,10 @@ export function createShaderMaterial({
   depthTest = false,
   depthWrite = false,
   blending = THREE.NormalBlending,
-  side = THREE.FrontSide
+  side = THREE.FrontSide,
 }) {
-  const cleanVert = String(vert || '').replace(VERSION_DIRECTIVE_RE, '');
-  const cleanFrag = String(frag || '').replace(VERSION_DIRECTIVE_RE, '');
+  const cleanVert = String(vert || "").replace(VERSION_DIRECTIVE_RE, "");
+  const cleanFrag = String(frag || "").replace(VERSION_DIRECTIVE_RE, "");
 
   const material = new THREE.RawShaderMaterial({
     glslVersion: THREE.GLSL3,
@@ -81,7 +81,7 @@ export function createShaderMaterial({
     depthTest,
     depthWrite,
     blending,
-    side
+    side,
   });
   material.name = name;
   return material;
@@ -95,16 +95,18 @@ export function attachShaderErrorHandler(renderer, onError) {
   const reported = new Set();
 
   renderer.debug.onShaderError = (gl, _program, glVS, glFS) => {
-    const vsSrc = gl.getShaderSource(glVS) || '';
-    const fsSrc = gl.getShaderSource(glFS) || '';
+    const vsSrc = gl.getShaderSource(glVS) || "";
+    const fsSrc = gl.getShaderSource(glFS) || "";
     const match =
       fsSrc.match(/#define\s+SHADER_NAME\s+([^\s\r\n]+)/) ||
       vsSrc.match(/#define\s+SHADER_NAME\s+([^\s\r\n]+)/);
-    const shaderName = match ? match[1] : 'unknown';
+    const shaderName = match ? match[1] : "unknown";
 
-    const vsLog = gl.getShaderInfoLog(glVS) || '';
-    const fsLog = gl.getShaderInfoLog(glFS) || '';
-    const log = [vsLog.trim(), fsLog.trim()].filter(Boolean).join('\n') || 'Shader compile error';
+    const vsLog = gl.getShaderInfoLog(glVS) || "";
+    const fsLog = gl.getShaderInfoLog(glFS) || "";
+    const log =
+      [vsLog.trim(), fsLog.trim()].filter(Boolean).join("\n") ||
+      "Shader compile error";
 
     if (!reported.has(shaderName)) {
       reported.add(shaderName);

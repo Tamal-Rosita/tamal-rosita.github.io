@@ -7,14 +7,16 @@
 ## Issues
 
 ### TR-A1 — Repo hygiene: branch, pull splash assets, move sources, config, tools scaffold
+
 - **Priority:** P0 | **Size:** S | **Wave:** 1 | **Lane:** L1 | **Depends:** – | **Closes:** F-18, F-07
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Finalise repo hygiene on the `redesign` branch: move remaining raw splash/console masters out of published `assets/` into `_source/`, configure Jekyll excludes/plugins/lang defaults, and scaffold dev-only `tools/` with a verified Docker preview workflow.
 
 **Context.** Wave 0 already merged `origin/main` (`2a67770`), created branch `redesign`, staged 14 covers in `_source/covers/`, and moved `*.kra` + `chayanne.aseprite` to `_source/`. However, `assets/splash/` still holds heavy raw PNGs/JPGs/MP4, `assets/consoles/` holds `GamePi_Custom_BatoceraLinux.jpg` (686 KB, 6144×8160) and `yt_video_list.txt`, and Jekyll publishes everything in `assets/` (`../01-audit.md` F-18) with no configured plugins (`F-07` partial), whereas `Gemfile.lock` already pins `github-pages` 233 (`jekyll` 3.10.0) with `jekyll-sitemap` 1.4.0, `jekyll-feed` 0.18.0, and `jekyll-seo-tag` 2.9.1. See `../04-technical-architecture.md §1, §3`, `../05-assets.md §1.2, §3`, and `../10-decisions.md` D-01, D-13, D-21, D-27.
 
 **Do.**
+
 1. Verify you are on `redesign` (`778cdd6` or newer) with `assets/splash/` and `docs/redesign/` both present, then create issue branch `tr/TR-A1-repo-hygiene` from `redesign` (per `D-01`: issue branches use `tr/*` to avoid Git ref collision with `redesign`).
 2. Move unpublished raw/source files out of published `assets/` into `_source/` using `git mv`:
    - From `assets/splash/` into `_source/splash/`: `TamalRositaSplashVideo.mp4` (~2.10 MB), `Back_logo.png` (~2.69 MB), `boot-logo.png` (~2.42 MB), `logo.png` (~2.38 MB), `Gemini_Generated_TamalRosita-boot-splash.jpg` (~1.91 MB), `Gemini_Generated_TamalRosita-loading-splash.jpg` (~1.93 MB), `Chest_logo.png` (~617 KB), `TamalRosita Game Studio.png` (~80 KB).
@@ -33,15 +35,16 @@
      - Clean one-shot build check: `docker compose run --rm jekyll bundle exec jekyll build --destination /tmp/_site`.
 6. Run the Jekyll build check (`docker compose run --rm jekyll bundle exec jekyll build --destination /tmp/_site`) and verify `_site/` contains zero files from `_source/`, `tools/`, `docs/`, `node_modules/`, or `package*.json`.
 
-**Files (owns).** `_config.yml`, `.gitignore`, `.dockerignore`, `_source/splash/*` (moved from `assets/splash/*`), `_source/consoles/*` (moved from `assets/consoles/*`), `tools/package.json`, `tools/README.md` (create/modify). *Reads:* `Gemfile`, `Gemfile.lock`, `Dockerfile`, `docker-compose.yml`, `bin/entry_point.sh`, `README.md`.
+**Files (owns).** `_config.yml`, `.gitignore`, `.dockerignore`, `_source/splash/*` (moved from `assets/splash/*`), `_source/consoles/*` (moved from `assets/consoles/*`), `tools/package.json`, `tools/README.md` (create/modify). _Reads:_ `Gemfile`, `Gemfile.lock`, `Dockerfile`, `docker-compose.yml`, `bin/entry_point.sh`, `README.md`.
 
 **Acceptance.**
+
 - [x] Branch `redesign` contains both `2a67770` (`assets/splash/` origin) and `docs/redesign/`.
 - [x] Zero `.kra` files, raw `assets/splash/` masters, or raw `assets/consoles/` files remain under `assets/`; splash files live in `_source/splash/` and console raw files in `_source/consoles/`.
 - [x] `_config.yml` lists `_source/`, `tools/`, `node_modules/`, `package.json`, `package-lock.json`, `docs/` in `exclude:`, enables `jekyll-sitemap` and `jekyll-seo-tag` in `plugins:`, and sets `lang` `defaults:`.
 - [x] `tools/package.json` exists with `"private": true`, `"type": "module"`, and `sharp` in `devDependencies` (zero runtime dependencies).
-- [x] `BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/_site` exits `0` with no plugin warnings; `ls /tmp/_site` shows `sitemap.xml` and zero `_source`, `tools`, `docs`, `node_modules`, or `package.json` artifacts. *(Native Ruby 3.4.13 verified; `docker compose run` skipped because host `docker` runit service/group is inactive.)*
-- [ ] `docker compose up` serves the existing site on `http://localhost:4000` without errors. *(Skipped on host: `docker` daemon inactive / user not in `docker` group; native `bundle exec jekyll serve --livereload` workflow documented in `tools/README.md`.)*
+- [x] `BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/_site` exits `0` with no plugin warnings; `ls /tmp/_site` shows `sitemap.xml` and zero `_source`, `tools`, `docs`, `node_modules`, or `package.json` artifacts. _(Native Ruby 3.4.13 verified; `docker compose run` skipped because host `docker` runit service/group is inactive.)_
+- [ ] `docker compose up` serves the existing site on `http://localhost:4000` without errors. _(Skipped on host: `docker` daemon inactive / user not in `docker` group; native `bundle exec jekyll serve --livereload` workflow documented in `tools/README.md`.)_
 
 **Fallback / a11y notes.** Not applicable to user-facing DOM; ensures `jekyll-sitemap` generates clean machine-readable output and prevents multi-megabyte `.kra`/`.mp4` source files from bloating GitHub Pages deploys.
 
@@ -50,6 +53,7 @@
 **Handoff.** Confirm `redesign` SHA, verify `assets/splash/` is empty/removed, and confirm the exact Docker build command so `TR-A2`, `TR-A3`, `TR-A4`, `TR-F2`, `TR-F6`, `TR-H2`, `TR-D1`, and `TR-I1` can branch directly from `redesign`.
 
 **Handoff note — TR-A1 — Wave 1 Implementer — 2026-12-10**
+
 - What changed: Moved `assets/splash/*` -> `_source/splash/` and `assets/consoles/*` -> `_source/consoles/` (`assets/splash/` & `assets/consoles/` removed); updated `_config.yml` (`exclude:`, `plugins: [jekyll-sitemap, jekyll-seo-tag]`, `defaults:` for `lang` & `projects`), `Gemfile` (`gem "erb"` for Ruby 3.4), `.gitignore`, `.dockerignore`; scaffolded `tools/package.json` (`sharp`, `js-yaml`), `tools/package-lock.json`, and `tools/README.md`.
 - Public API / hooks added or used: `_config.yml` `defaults:` (`lang: en|es`, `projects` `layout: game`); `npm --prefix tools run check:{i18n,games,images}`.
 - How to verify: `BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/_site && ls /tmp/_site && rm -rf /tmp/_site`; `npm --prefix tools install`.
@@ -60,14 +64,16 @@
 ---
 
 ### TR-A2 — CSS architecture: layers, reset, tokens, themes, asset loader
+
 - **Priority:** P0 | **Size:** M | **Wave:** 1 | **Lane:** L1 | **Depends:** A1 | **Closes:** F-08, F-09, F-10, F-14, F-15, F-23
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Replace the monolithic `style.css` architecture with layered plain CSS (`reset`, `tokens`, `base`, `layout`, `themes/{night,dmg,day}`, `print`) plus an ordered `_data/assets.yml` CSS loader, establishing the Night Arcade design tokens, readable body typography, `.tr-pixel`-scoped pixelation, and OS preference fallbacks.
 
 **Context.** Existing `style.css` (1,474 lines / 32 KB) forces `font-size: 115%`, Press Start 2P body copy (`F-09`), and `image-rendering: pixelated` on `body` (`F-10`), defaults to a light room (`F-08`), has no cascade layers or tokens (`F-15`), and lacks `prefers-reduced-motion`, `prefers-color-scheme`, and `forced-colors` (`F-14`). See `../03-art-direction.md §2–4, §6, §10`, `../04-technical-architecture.md §2.2, §4.1, §4.6`, and `../10-decisions.md` D-13, D-15.
 
 **Do.**
+
 1. Create `_data/assets.yml` defining the ordered `css:` manifest (with `href`, `layer`, optional `media`, and placeholder comments where Wave 1/2 `components` and `pages` will append) and `preload_fonts:` / `js:` sections:
    - Order: `fonts.css` (added by `TR-A3`), `reset.css`, `tokens.css`, `base.css`, `layout.css`, `/* components slot */`, `themes/night.css`, `themes/dmg.css`, `themes/day.css`, `/* pages/fx slots */`, `print.css` (`media: print`).
 2. Create `_includes/assets-css.html` (the `_data/assets.yml` loader) that emits:
@@ -103,9 +109,10 @@
    - `day.css`: `html[data-theme="day"]` AND `@media (prefers-color-scheme: light) { :root:not([data-theme="night"]):not([data-theme="dmg"]) { ... } }` (no-JS Tier-0 OS light fallback per `../10-decisions.md` D-15), using `--tr-bg: #F6EEE3`, `--tr-surface: #EADFD0`, `--tr-text: #2A1A33` (14.1:1), `--tr-accent: #9A3F58` (5.7:1; never `#B4506A`), `--tr-on-accent: #FEFEFC`, and ≥ 4.5:1 verified semantic tokens (`--tr-border`, `--tr-text-2`, `--tr-text-3`, `--tr-accent-2`, `--tr-info`, `--tr-coin`, `--tr-focus`).
 8. Create `assets/css/print.css` with `@media print` rules hiding `[data-fx-canvas]`, `.tr-hud`, `.tr-bottom-tabs`, `.tr-button-hints`, `.tr-boot`, `dialog`, `.tr-toast-region`, `.no-print`, setting `#fff` background and `#000` ink, stripping shadows, and preserving readable content.
 
-**Files (owns).** `_data/assets.yml`, `_includes/assets-css.html`, `assets/css/reset.css`, `assets/css/tokens.css`, `assets/css/base.css`, `assets/css/layout.css`, `assets/css/themes/night.css`, `assets/css/themes/dmg.css`, `assets/css/themes/day.css`, `assets/css/print.css` (create). *Reads:* `../03-art-direction.md`, `../04-technical-architecture.md`, `style.css` (for reference only).
+**Files (owns).** `_data/assets.yml`, `_includes/assets-css.html`, `assets/css/reset.css`, `assets/css/tokens.css`, `assets/css/base.css`, `assets/css/layout.css`, `assets/css/themes/night.css`, `assets/css/themes/dmg.css`, `assets/css/themes/day.css`, `assets/css/print.css` (create). _Reads:_ `../03-art-direction.md`, `../04-technical-architecture.md`, `style.css` (for reference only).
 
 **Acceptance.**
+
 - [x] Single `@layer reset, tokens, base, layout, components, themes, pages, fx, utilities;` is emitted before all `<link rel="stylesheet">` tags via `_includes/assets-css.html`.
 - [x] Every token in `../03-art-direction.md §10` exists in `tokens.css`; theme files (`night.css`, `dmg.css`, `day.css`) override only semantic tokens inside `@layer themes`.
 - [x] `html` root `font-size` is `100%`; `body` uses `--tr-font-body` (`Atkinson Hyperlegible`), never `Press Start 2P`; `image-rendering: pixelated` appears only on `.tr-pixel`, never on `body` or `img`.
@@ -120,6 +127,7 @@
 **Handoff.** Provide `_data/assets.yml` slot comments for `TR-A3` (`fonts.css`), `TR-A7` (`components/*.css`), and `TR-A8` (`pages/styleguide.css`), and document the final semantic token list for `dmg` and `day` in the handoff note so `TR-A7` and `TR-E1` (`palette.js`) use exact names.
 
 **Handoff note — TR-A2 — Wave 1 Implementer — 2026-12-10**
+
 - What changed: Created `_data/assets.yml`, `_includes/assets-css.html`, and layered CSS in `assets/css/{reset,tokens,base,layout,print}.css` + `assets/css/themes/{night,dmg,day}.css`.
 - Public API / hooks added or used: `@layer reset, tokens, base, layout, components, themes, pages, fx, utilities;` via `_includes/assets-css.html`; `tokens.css` (`--tr-coin-400: #E2E6F3`, `--tr-accent-hi: #F4B1B1`, `--tr-bevel-hi`, `--tr-z-toast: 90`, `--tr-nav-h: max(48px, calc(var(--tr-px) * 12))`); `dmg.css` (`--tr-surface: #0F380F`, `--tr-text: #9BBC0F`, `--tr-border: #8BAC0F`); `day.css` (`--tr-bg: #F6EEE3`, `--tr-surface: #EADFD0`, `--tr-bg-deep: #E5D9C8`, `--tr-border: #8C7760`, `--tr-accent: #9A3F58`, `--tr-on-accent: #FEFEFC`, `--tr-accent-hi: #C96D85`, `--tr-accent-2: #7A4626`, `--tr-info: #3E4885`, `--tr-focus: #3E4885`, `--tr-coin: #4A526B`, `--tr-ok: #3B5E08`).
 - How to verify: `gzip -c assets/css/reset.css assets/css/tokens.css assets/css/base.css assets/css/layout.css assets/css/themes/*.css assets/css/print.css | wc -c` (`3,959` B); `node tools/contrast.mjs`.
@@ -130,14 +138,16 @@
 ---
 
 ### TR-A3 — Self-hosted, subsetted fonts
+
 - **Priority:** P0 | **Size:** S | **Wave:** 1 | **Lane:** L1 | **Depends:** A1 | **Closes:** F-09, F-19
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Self-host subsetted `.woff2` files for **Jersey 15**, **Press Start 2P**, and **Atkinson Hyperlegible** under `assets/fonts/` with `font-display: swap`, explicit glyph verification for Spanish + directional arrows, licensing docs, and strict preload/size budgets so the site makes zero third-party font requests.
 
 **Context.** Currently `_includes/head.html` pulls `Press Start 2P` and `VT323` from `fonts.googleapis.com` (`../01-audit.md` F-19), creating render-blocking third-party requests and lacking a readable body font (`F-09`). `VT323` is dropped (`../10-decisions.md` D-16). Note that `fonttools` / `pyftsubset` is not installed in the workspace environment, so downloading Google Fonts' pre-subset `latin` / `latin-ext` `.woff2` files (OFL) is permitted. See `../03-art-direction.md §3`, `../04-technical-architecture.md §9`, `../05-assets.md §3.6, §3.8`.
 
 **Do.**
+
 1. Obtain `.woff2` font subsets (requires network / `BypassSandbox: true` to fetch from `fonts.googleapis.com/css2` with a modern Chrome `User-Agent` so Google returns `woff2` URLs, or ask owner to fetch if offline):
    - `Jersey 15` (weight `400`) → `assets/fonts/jersey-15-latin.woff2` (+ `-latin-ext.woff2` if needed).
    - `Press Start 2P` (weight `400`) → `assets/fonts/press-start-2p-latin.woff2` (+ `-latin-ext.woff2` if needed).
@@ -155,9 +165,10 @@
    - `assets/fonts/README.md`: exact file sizes, unicode ranges, download/subsetting method, and glyph check results (`ñ¿¡áéíóúü←→↑↓▶◀`).
    - Create or update `assets/CREDITS.md` with the font attribution entries (`../05-assets.md §3.8`).
 
-**Files (owns).** `assets/fonts/*.woff2`, `assets/fonts/LICENSES.md`, `assets/fonts/README.md`, `assets/CREDITS.md`, `assets/css/fonts.css` (create), `_data/assets.yml` (append `fonts.css` + `preload_fonts` only). *Reads:* `../03-art-direction.md §3`, `../04-technical-architecture.md §9`, `../05-assets.md §3.6, §3.8`.
+**Files (owns).** `assets/fonts/*.woff2`, `assets/fonts/LICENSES.md`, `assets/fonts/README.md`, `assets/CREDITS.md`, `assets/css/fonts.css` (create), `_data/assets.yml` (append `fonts.css` + `preload_fonts` only). _Reads:_ `../03-art-direction.md §3`, `../04-technical-architecture.md §9`, `../05-assets.md §3.6, §3.8`.
 
 **Acceptance.**
+
 - [x] All `.woff2` files for Jersey 15, Press Start 2P, and Atkinson Hyperlegible (`400`, `400i`, `700`) live in `assets/fonts/`.
 - [x] Combined size of the 2 preloaded `.woff2` files (`jersey-15-latin.woff2` + `atkinson-hyperlegible-400-latin.woff2`) is `<= 60 KB` (`16,580 + 17,208 = 33,788` bytes).
 - [x] Every `@font-face` rule in `assets/css/fonts.css` specifies `font-display: swap`; `_data/assets.yml` `preload_fonts` contains strictly those 2 files.
@@ -172,6 +183,7 @@
 **Handoff.** Confirm exact filenames in `assets/fonts/` and `preload_fonts` schema in `_data/assets.yml` so `TR-A5` wires `<link rel="preload" as="font" type="font/woff2" crossorigin>` in `_includes/head.html`, and share glyph verification notes for `▶`/`◀` with `TR-A8` and `TR-C2`.
 
 **Handoff note — TR-A3 — Wave 1 Implementer — 2026-12-10**
+
 - What changed: Added 11 self-hosted OFL `.woff2` subsets (`jersey-15-latin{,-ext}`, `atkinson-hyperlegible-{400,400i,700}-latin{,-ext}`, `press-start-2p-{latin,latin-ext,arrows}`), `assets/css/fonts.css`, `assets/fonts/LICENSES.md`, `assets/fonts/README.md`, `assets/CREDITS.md`, and registered `fonts.css` + 2 `preload_fonts` in `_data/assets.yml`.
 - Public API / hooks added or used: `_data/assets.yml` `preload_fonts` (`/assets/fonts/jersey-15-latin.woff2`, `/assets/fonts/atkinson-hyperlegible-400-latin.woff2`); `assets/css/fonts.css` (`font-display: swap`).
 - How to verify: `stat -c%s assets/fonts/jersey-15-latin.woff2 assets/fonts/atkinson-hyperlegible-400-latin.woff2` (`33,788` B <= `61,440` B); see `assets/fonts/README.md` for `woff2_decompress` sfnt `cmap` verification.
@@ -182,14 +194,16 @@
 ---
 
 ### TR-A4 — Pre-paint boot script, settings store, theme system, capability detection
+
 - **Priority:** P0 | **Size:** M | **Wave:** 1 | **Lane:** L2 | **Depends:** A1 | **Closes:** F-12, F-13, F-14
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Implement the pre-paint `< 1 KB` head-boot script, the `tr.settings.v1` reactive settings store, and the deterministic capability/tier detector (`capabilities.js`) with pure unit-testable functions and a standalone Node test script.
 
 **Context.** Currently `main.js` applies saved dark mode at the bottom of `<body>` causing a flash of wrong theme (`../01-audit.md` F-13), reads only a bare `theme` key controlled by non-focusable lamps (`F-12`), and ignores OS preferences (`F-14`). See `../04-technical-architecture.md §2.1, §4.1–4.4, §12` and `../03-art-direction.md §2.2`.
 
 **Do.**
+
 1. Create `_includes/head-boot.html` (and mirror/keep testable logic in `assets/js/head-boot.js` — note: Jekyll `--safe` on GitHub Pages cannot `include_relative ../assets/js/head-boot.js`, so `_includes/head-boot.html` carries the inline `<script>` directly and is verified `< 1024` bytes):
    - Swap `no-js` → `js` on `document.documentElement.classList`.
    - Wrap all `localStorage` (`tr.settings.v1`) and `sessionStorage` (`tr.fx.session`) reads in `try/catch` (never throw when storage is blocked in private mode, `../08-qa-a11y-perf.md` FB-8).
@@ -217,9 +231,10 @@
    - Test `parseSettings`, `sanitizePatch`, and `resolveSettings` (malformed JSON, out-of-range `crt`/`volume`/`fx`, invalid `theme`/`text`, URL precedence `?theme=`/`?motion=`/`?fx=`/`?debug=`).
    - Verify byte length of inline `<script>` inside `_includes/head-boot.html` is `< 1024` bytes.
 
-**Files (owns).** `_includes/head-boot.html`, `assets/js/head-boot.js`, `assets/js/core/settings.js`, `assets/js/core/capabilities.js`, `tools/test-core.mjs` (create). *Reads:* `../04-technical-architecture.md §2.1, §4.1–4.4, §12`.
+**Files (owns).** `_includes/head-boot.html`, `assets/js/head-boot.js`, `assets/js/core/settings.js`, `assets/js/core/capabilities.js`, `tools/test-core.mjs` (create). _Reads:_ `../04-technical-architecture.md §2.1, §4.1–4.4, §12`.
 
 **Acceptance.**
+
 - [x] Inline script inside `_includes/head-boot.html` is `< 1024` bytes (`1,019` bytes total file; verified via `tools/test-core.mjs`).
 - [x] Opening any page with saved `localStorage['tr.settings.v1']` (`theme: 'dmg'`) or `?theme=day` applies `data-theme` to `<html>` before first paint (zero FOUC).
 - [x] All URL params work: `?fx=0|1|2|3`, `?theme=night|dmg|day`, `?motion=reduced|full`, `?debug=1`, and `?debug=fx` (`window.TR` exists only with `debug` param).
@@ -234,6 +249,7 @@
 **Handoff.** Notify `TR-A5` of exact `_includes/head-boot.html`, `settings.js`, and `capabilities.js` exports; notify `TR-A6` of `get().raw` vs resolved fields and `reset({ all: true })` for "Reset local data"; notify `TR-E1` of `tr:settings` detail shape and `?debug=fx`.
 
 **Handoff note — TR-A4 — Wave 1 Implementer — 2026-12-10**
+
 - What changed: Created `_includes/head-boot.html`, `assets/js/head-boot.js`, `assets/js/core/capabilities.js`, `assets/js/core/settings.js`, and `tools/test-core.mjs`.
 - Public API / hooks added or used: `04 §12 A-05` defaults (`theme: 'auto'`, `fx: 'auto'`, `motion: 'auto'`, `sound: false`, `volume: 0.6`, `text: 'pixel'`, `crt: 60`); `settings.{get,set,subscribe,reset}`; `capabilities.{resolveTier,webgl2Supported,detect}`; `tr.settings.v1` / `tr.fx.session`; `tr:settings` event; `window.TR` (only with `?debug=1` or `?debug=fx`).
 - How to verify: `node tools/test-core.mjs` (`16/16` passing).
@@ -244,14 +260,16 @@
 ---
 
 ### TR-A5 — Base layout, head partials, skip link, JS entry, FX loader stub
+
 - **Priority:** P0 | **Size:** M | **Wave:** 1 | **Lane:** L2 | **Depends:** A2, A3, A4 | **Closes:** F-11, F-13, F-19
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Create `_layouts/base.html`, clean up `_includes/head.html` (zero Google Fonts, pre-paint boot first, ordered CSS/font preloads), wire semantic landmarks and skip link, and implement `assets/js/core/main.js` (`type="module"`) plus the idle-deferred `fx-loader.js` stub while keeping existing legacy pages rendering during the transition.
 
 **Context.** `_layouts/default.html` and `_includes/head.html` currently load render-blocking Google Fonts (`F-19`), mount `<div class="scanlines">` on every page (`F-11`), load theme JS at body end (`F-13`), and wrap legacy layouts (`home`, `about`, `projects`, `project`) that depend on `style.css`. See `../04-technical-architecture.md §2.2, §3, §4.4–4.6, §5, §9, §10` and `../09-maintenance.md §9`.
 
 **Do.**
+
 1. Clean up `_includes/head.html` for the redesigned stack (`_layouts/base.html`):
    - Include `<meta charset="UTF-8" />` and `<meta name="viewport" content="width=device-width, initial-scale=1.0" />`.
    - Inline `{% include head-boot.html %}` immediately before any stylesheet (`F-13`).
@@ -280,9 +298,10 @@
    - Reconcile `capabilities.detect()` with `settings.get()` (writing resolved `data-fx` and `data-motion` to `<html>` when `'auto'`).
    - Schedule `maybeLoadFX` strictly after `window` `'load'` (or immediately if `document.readyState === 'complete'`) + `requestIdleCallback(..., { timeout: 2000 })` (with `setTimeout(..., 200)` fallback). If `document.hidden` at load (`../04-technical-architecture.md §2.1`), defer until `visibilitychange` makes the tab visible.
 
-**Files (owns).** `_layouts/base.html`, `_includes/head.html` (modify), `_includes/head-legacy.html`, `_layouts/default.html` (minimal head switch only), `assets/js/core/main.js`, `assets/js/core/fx-loader.js` (create), `_data/i18n/{en,es}.yml` (`nav.skip_to_content` append-only). *Reads:* `../04-technical-architecture.md §2.1–2.2, §3, §4.1–4.6, §5, §9, §10`, `../09-maintenance.md`.
+**Files (owns).** `_layouts/base.html`, `_includes/head.html` (modify), `_includes/head-legacy.html`, `_layouts/default.html` (minimal head switch only), `assets/js/core/main.js`, `assets/js/core/fx-loader.js` (create), `_data/i18n/{en,es}.yml` (`nav.skip_to_content` append-only). _Reads:_ `../04-technical-architecture.md §2.1–2.2, §3, §4.1–4.6, §5, §9, §10`, `../09-maintenance.md`.
 
 **Acceptance.**
+
 - [x] Jekyll builds `_layouts/base.html` and all existing `layout: default` pages (`/`, `/projects/`, `/about`, `/es/*`) with zero warnings/errors.
 - [x] Built HTML using `layout: base` has zero Google Fonts requests, inlines `head-boot.html` before `<link rel="stylesheet">`, preloads only the 2 font files, and has no `<div class="scanlines">`.
 - [x] First Tab stop from page start hits `.tr-skip-link`, moving focus to `main#main`.
@@ -297,6 +316,7 @@
 **Handoff.** Wave 2 layout owners (`TR-B1`, `TR-B2`, `TR-A6`, `TR-A8`, WS-C, WS-D, WS-H) build onto `_layouts/base.html` and register assets in `_data/assets.yml`. Notify `TR-E1` of the `maybeLoadFX` dynamic-import contract (`mount({ root, tier, settings })`).
 
 **Handoff note — TR-A5 — Wave 1 Implementer — 2026-12-10**
+
 - What changed: Created `_layouts/base.html`, `_includes/head-legacy.html`, `assets/js/core/main.js`, and `assets/js/core/fx-loader.js`; updated `_includes/head.html` (pre-paint boot, 2 font preloads, `assets-css.html`, `noindex` on `page.noindex or page.itch_only`) and `_layouts/default.html` (switched to `head-legacy.html`).
 - Public API / hooks added or used: `_layouts/base.html` (`header.tr-hud[data-hud]`, `main#main`, `footer.tr-footer`, `components/toast.html`); `fx-loader.js` (`maybeLoadFX` importing `../fx/index.js` after `load` + idle + visible tab, dispatching `tr:fxfail` on failure); `main.js` `?untranslated=1` toast + `history.replaceState`.
 - How to verify: `BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/_site`; `gzip -c assets/js/head-boot.js assets/js/core/*.js | wc -c` (`9,420` B); `node tools/test-core.mjs`.
@@ -307,14 +327,16 @@
 ---
 
 ### TR-A6 — Options dialog (theme, FX tier, motion, sound, CRT, text, reset)
+
 - **Priority:** P0 | **Size:** M | **Wave:** 2 | **Lane:** L2 | **Depends:** A4, A5, A7 | **Closes:** F-11, F-12, F-14
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build an accessible native `<dialog>` Options panel giving users explicit keyboard-, screen-reader-, and pointer-operable controls for theme, FX tier, motion, sound, volume, readable text, CRT intensity, local-storage transparency, and full data reset.
 
 **Context.** Previously theme toggling was a non-focusable `div.lamp` (`../01-audit.md` F-12), CRT scanlines could not be turned off (`F-11`), and reduced motion was unsupported (`F-14`). Options replaces the lamp toggle (`../10-decisions.md` D-20). See `../02-ux-strategy-and-ia.md §6–7`, `../03-art-direction.md §3, §5`, `../04-technical-architecture.md §4.2, §4.5, §10`.
 
 **Do.**
+
 1. Add EN/ES copy to `_data/i18n/en.yml` and `_data/i18n/es.yml` strictly under `options:` and `fx:` namespaces (`../06-backlog.md §5`), covering dialog title, close button, all 7 control labels/descriptions, FX tier names (`auto`, `0`–`3`), theme names (`auto`, `night`, `dmg`, `day`), motion options (`auto`, `full`, `reduced`), readable-text toggle, CRT slider label, FX context-loss retry prompt, trophy shelf heading placeholder, `"What's stored"` details copy, and `"Reset local data"` confirm/done messages.
 2. Create `_includes/components/settings-dialog.html` wrapped in `.js-only`:
    - `<dialog class="tr-dialog tr-panel" data-settings-dialog aria-labelledby="tr-options-title">` with a `.tr-panel__title` header and Close `<button type="button" class="tr-btn tr-btn--secondary" data-settings-close>`.
@@ -337,9 +359,10 @@
    - Bind global `keydown` for `o` / `O` (no `ctrlKey`/`metaKey`/`altKey`, ignored when `document.activeElement` matches `input, textarea, select, [contenteditable]`, or when another `<dialog[open]>` is open) to toggle the dialog.
    - Sync form values live from `settings.get()` and `settings.subscribe()`, call `settings.set(...)` immediately on change, wire `[data-settings-reset]` to `settings.reset({ all: true })` (clearing all `tr.*` keys in `localStorage` and `sessionStorage`) + toast confirmation, and show `[data-fx-retry]` on `tr:fxfail`.
 
-**Files (owns).** `_includes/components/settings-dialog.html`, `assets/css/components/settings-dialog.css`, `assets/js/ui/settings-dialog.js` (create), `_data/assets.yml`, `_data/i18n/{en,es}.yml` (`options.*`, `fx.*` append-only), `_layouts/base.html` (include line), `assets/js/core/main.js` (init call). *Reads:* `assets/js/core/settings.js`, `assets/js/ui/toast.js`, `../02-ux-strategy-and-ia.md §6–7`, `../04-technical-architecture.md §4.2, §4.5, §10`.
+**Files (owns).** `_includes/components/settings-dialog.html`, `assets/css/components/settings-dialog.css`, `assets/js/ui/settings-dialog.js` (create), `_data/assets.yml`, `_data/i18n/{en,es}.yml` (`options.*`, `fx.*` append-only), `_layouts/base.html` (include line), `assets/js/core/main.js` (init call). _Reads:_ `assets/js/core/settings.js`, `assets/js/ui/toast.js`, `../02-ux-strategy-and-ia.md §6–7`, `../04-technical-architecture.md §4.2, §4.5, §10`.
 
 **Acceptance.**
+
 - [x] Clicking any `[data-settings-open]` button or pressing `O` opens `<dialog data-settings-dialog>` via `showModal()`.
 - [x] Pressing `O` inside `<input>`/`<textarea>`/`<select>` does not open the dialog.
 - [x] `Tab` / `Shift+Tab` stays inside the dialog while open; `Esc`, Close button, and backdrop click close it and return focus to the trigger element.
@@ -355,20 +378,23 @@
 **Handoff.** Confirm `[data-settings-open]`, `[data-trophy-shelf]`, and `[data-fx-retry]` hooks are live so `TR-B1` (HUD button), `TR-B2` (footer link), `TR-B3` (`START` gamepad button), `TR-G1` (trophy shelf), and `TR-E7` (FX retry) integrate without editing Options internals.
 
 **Handoff note — TR-A6 — Wave 2 M2 + M9 Integration — 2026-12-11**
+
 - Delivered `_includes/components/settings-dialog.html`, `assets/css/components/settings-dialog.css` (registered in `_data/assets.yml`), `assets/js/ui/settings-dialog.js` (`initSettingsDialog()` wired in `assets/js/core/main.js`), included in `_layouts/base.html`, and merged `options.*` EN/ES keys in `_data/i18n/{en,es}.yml`.
 - Verified via `node tools/test-core.mjs` (16/16), `node tools/check-i18n.mjs`, `jekyll build`, and rendered HTML inspection on `/projects/naia/`, `/console/`, `/news/`, `/404.html`. Live Playwright keyboard/focus sweep runs in Wave 3 `TR-I2`/`TR-I4`; `[data-trophy-shelf]` awaits `TR-G1`.
 
 ---
 
 ### TR-A7 — Component primitives: button, panel, badge, section head, toast, icon mask system
+
 - **Priority:** P0 | **Size:** M | **Wave:** 1 | **Lane:** L1 | **Depends:** A2 | **Closes:** F-15, F-21, F-24
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build the reusable UI primitive CSS modules, Liquid component includes, toast controller, and CSS `mask-image` pixel icon system so all Wave 2 pages compose identical, accessible, theme-reactive controls without custom one-off CSS or inline styles.
 
 **Context.** Currently buttons, frames, and cards are scattered across monolithic `style.css`, templates use inline styles (`../01-audit.md` F-15) and emojis as UI icons (`F-21`), and focus rings are undefined (`F-24`). See `../03-art-direction.md §4–5`, `../04-technical-architecture.md §4.5–4.6`, `../05-assets.md §2.3`.
 
 **Do.**
+
 1. Create component CSS files (each wrapped in `@layer components`, using only semantic tokens, no ID selectors, and no inline styles in templates except `[data-game-card]` / `.tr-icon` `--icon` variable):
    - `assets/css/components/button.css`: `.tr-btn` (`--primary`, `--secondary`, `--ghost`, `--sm`), Jersey 15 uppercase label, hard `2px` (`--tr-px` stepped) bevel (`--tr-accent-hi` top/left, `--tr-accent-press` bottom/right on primary), pressed `translate(1px, 1px)` + flipped bevel (disabled in `reduced` motion), `min-height: 44px` on `@media (pointer: coarse)` (`>= 36px` desktop), `2px solid var(--tr-focus)` + `2px` offset `:focus-visible`.
    - `assets/css/components/panel.css` + `_includes/components/panel.html`: `.tr-panel` (`--tr-surface`, 2px/stepped border `--tr-border`, hard `1×1` art-px shadow `--tr-bg-deep`), optional `.tr-panel__title` window-bar in Press Start 2P (`--tr-font-label`, `0.5rem` / `8px` multiples) and `.tr-panel__body`.
@@ -383,9 +409,10 @@
 2. Create a minimal starter set of crisp 16×16 mono pixel SVG icons in `assets/img/ui/icons/` (`home.svg`, `games.svg`, `console.svg`, `about.svg`, `gear.svg`, `sound-on.svg`, `sound-off.svg`, `play.svg`, `close.svg`, `external.svg`, `arrow-left.svg`, `arrow-right.svg`, `trophy.svg`, `coin.svg`, `check.svg`, `language.svg`) so Wave 1/Wave 2 builds have zero 404s before `TR-F4` replaces/expands them with final pixel art.
 3. Register all 6 component CSS files inside `_data/assets.yml` in the `components` slot.
 
-**Files (owns).** `assets/css/components/{button,panel,badge,section-head,toast,icon}.css`, `_includes/components/{panel,badge,section-head,toast,icon}.html`, `assets/js/ui/toast.js`, `assets/img/ui/icons/*.svg` (create), `_data/assets.yml` (append component CSS entries). *Reads:* `../03-art-direction.md §4–5`, `../04-technical-architecture.md §4.5–4.6`, `../05-assets.md §2.3`.
+**Files (owns).** `assets/css/components/{button,panel,badge,section-head,toast,icon}.css`, `_includes/components/{panel,badge,section-head,toast,icon}.html`, `assets/js/ui/toast.js`, `assets/img/ui/icons/*.svg` (create), `_data/assets.yml` (append component CSS entries). _Reads:_ `../03-art-direction.md §4–5`, `../04-technical-architecture.md §4.5–4.6`, `../05-assets.md §2.3`.
 
 **Acceptance.**
+
 - [x] All 6 component CSS files load inside `@layer components` from `_data/assets.yml` without overriding themes or utilities.
 - [x] `.tr-btn` (primary, secondary, ghost), `.tr-panel`, `.tr-badge` (all 4+ variants), `.tr-section-head`, `.tr-toast`, and `.tr-icon` all render cleanly and maintain `>= 4.5:1` text contrast and `>= 3:1` UI/focus border contrast in `night`, `dmg`, and `day`.
 - [x] `.tr-icon` inherits `currentColor` across default, coral, husk, and DMG green, and renders in `CanvasText` / `ButtonText` under `@media (forced-colors: active)`.
@@ -400,6 +427,7 @@
 **Handoff.** Freeze `.tr-btn`, `.tr-panel`, `.tr-badge`, `.tr-section-head`, `.tr-toast`, `.tr-icon` class names, `_includes/components/*.html` parameter signatures (`title`, `variant`, `text`, `name`, `label`), and `showToast(msg, opts)` API for `TR-A6`, `TR-A8`, and all Wave 2 lanes (`WS-B`, `WS-C`, `WS-D`, `WS-G`, `WS-H`).
 
 **Handoff note — TR-A7 — Wave 1 Implementer — 2026-12-10**
+
 - What changed: Created `assets/css/components/{button,panel,badge,section-head,toast,icon}.css`, `_includes/components/{panel,badge,section-head,toast,icon}.html`, `assets/js/ui/toast.js`, and 16 starter `16×16` SVG mask icons in `assets/img/ui/icons/*.svg`; registered all 6 CSS modules in `_data/assets.yml`.
 - Public API / hooks added or used: `.tr-btn` (`--primary`, `--secondary`, `--ghost`, `--sm`), `.tr-panel`, `.tr-badge` (`--platform`, `--jam`, `--new`, `--lang`, `--coin`), `.tr-section-head`, `.tr-toast` / `.tr-toast-region`, `.tr-icon--<name>`, and `showToast(message, { duration, action })`.
 - How to verify: Exercised via Wave 1 Exit Gate verification across `night`, `dmg`, `day`, and `forced-colors`.
@@ -410,14 +438,16 @@
 ---
 
 ### TR-A8 — Living style guide page (/styleguide/, noindex)
+
 - **Priority:** P1 | **Size:** S | **Wave:** 2 | **Lane:** L1 | **Depends:** A7 | **Closes:** F-23
-- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Create a non-indexed `/styleguide/` reference page showcasing every design token, contrast pair, font scale, pixel-grid unit, component primitive, theme switcher, and FX tier link so all agents and QA can visually verify Wave 1 contracts in one place.
 
 **Context.** Parallel agents across 8 lanes and QA (`TR-I1`–`I4`) need one canonical visual test bench to catch contrast issues (`../01-audit.md` F-23), glyph coverage (`TR-A3`), pixel scaling (`F-10`), and theme/tier parity without waiting for every production page to finish. See `../03-art-direction.md`, `../06-backlog.md §1–2`, `../08-qa-a11y-perf.md §1`.
 
 **Do.**
+
 1. Create `styleguide.html` (or `styleguide/index.html`) with front matter:
    - `layout: base`, `permalink: /styleguide/`, `lang: en`, `title: "Styleguide"`, `noindex: true`, `sitemap: false`, `page_css: styleguide`.
 2. Create `assets/css/pages/styleguide.css` wrapped in `@layer pages` (loaded only when `page.page_css == "styleguide"`).
@@ -429,14 +459,15 @@
    - **Component Primitives:** live instances of `_includes/components/{panel,badge,section-head,icon}.html`, all `.tr-btn` variants (including disabled & icon buttons), full starter `.tr-icon` gallery, and a `.js-only` trigger button calling `showToast(...)` for `.tr-toast`.
 4. Verify `/styleguide/` is excluded from `sitemap.xml` (`jekyll-sitemap` respects `sitemap: false`) and renders `<meta name="robots" content="noindex, nofollow" />`.
 
-**Files (owns).** `styleguide.html`, `assets/css/pages/styleguide.css` (create). *Reads:* `_data/assets.yml`, `assets/css/tokens.css`, `_includes/components/*.html`, `assets/js/ui/toast.js`.
+**Files (owns).** `styleguide.html`, `assets/css/pages/styleguide.css` (create). _Reads:_ `_data/assets.yml`, `assets/css/tokens.css`, `_includes/components/*.html`, `assets/js/ui/toast.js`.
 
 **Acceptance.**
+
 - [x] `http://localhost:4000/styleguide/` builds and renders cleanly at Tier 0 (`?fx=0`, JS disabled) and Tier 1 (`?fx=1`) in `night`, `dmg`, and `day` themes.
 - [x] `<meta name="robots" content="noindex, nofollow" />` is present in built HTML, and `/styleguide/` is absent from `_site/sitemap.xml`.
 - [x] All theme switch links (`?theme=night|dmg|day`) and tier links (`?fx=0|1|2|3`) work directly via URL params (with JS enabled), and the page remains fully readable and navigable with JS disabled (honouring OS `prefers-color-scheme` and `prefers-reduced-motion`).
 - [x] Every token, type scale step, glyph test (`ñ¿¡áéíóúü←→↑↓▶◀`), `.tr-btn`, `.tr-panel`, `.tr-badge`, `.tr-section-head`, `.tr-icon`, and `.tr-toast` renders with zero console errors, zero 404s, and zero horizontal overflow at `320 px` width.
-- [ ] Lighthouse Accessibility score on `/styleguide/` is `>= 95` across all three themes. *(Pending `lighthouse` npm install in Wave 3 `TR-I3`; `contrast.mjs` + Chromium live checks pass.)*
+- [ ] Lighthouse Accessibility score on `/styleguide/` is `>= 95` across all three themes. _(Pending `lighthouse` npm install in Wave 3 `TR-I3`; `contrast.mjs` + Chromium live checks pass.)_
 
 **Fallback / a11y notes.** Theme and tier links are plain `<a>` links so QA can test every theme/tier even with JS disabled; interactive toast demo button is marked `.js-only`.
 
@@ -445,5 +476,6 @@
 **Handoff.** Attach Playwright screenshots (`night`, `dmg`, `day` at `360px` and `1280px`) under `docs/redesign/screenshots/TR-A8/` per `../07-agent-playbook.md §4` so `TR-I1`–`I4` and Wave 2 reviewers have a visual baseline.
 
 **Handoff note — TR-A8 — Wave 2 Slice 2 (L1) — 2026-12-12**
+
 - Delivered `styleguide.html` (`noindex: true`, `sitemap: false`, `page_css: styleguide`) and `assets/css/pages/styleguide.css`.
 - Verified `/styleguide/` in Jekyll build, `sitemap.xml` exclusion, `check-i18n.mjs`, `check-links.mjs`, and headless Chromium at `320px`/`360px`/`1280px` across `night`/`dmg`/`day` (`overflow=false`, `0` console/HTTP errors).

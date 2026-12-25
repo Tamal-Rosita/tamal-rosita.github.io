@@ -84,12 +84,12 @@
     justify-content: center;
     min-height: 140px;
     padding: var(--tr-space-3);
-    background: #1C0D2F;
+    background: #1c0d2f;
     border: 2px solid var(--tr-border);
   }
 
   .tr-press__preview--light {
-    background: #F6EEE3;
+    background: #f6eee3;
   }
 
   .tr-press__preview img {
@@ -127,15 +127,33 @@
   }
 
   /* Explicit Night Arcade brand hexes preserved across night, dmg, and day themes */
-  .tr-press__swatch-color--void { background: #150E28; }
-  .tr-press__swatch-color--night { background: #1C0D2F; }
-  .tr-press__swatch-color--panel { background: #27183A; }
-  .tr-press__swatch-color--grid { background: #7B3FBF; }
-  .tr-press__swatch-color--ink { background: #FEFEFC; }
-  .tr-press__swatch-color--coral { background: #E78889; }
-  .tr-press__swatch-color--husk { background: #D19574; }
-  .tr-press__swatch-color--plate { background: #AEB4E8; }
-  .tr-press__swatch-color--coin { background: #E2E6F3; }
+  .tr-press__swatch-color--void {
+    background: #150e28;
+  }
+  .tr-press__swatch-color--night {
+    background: #1c0d2f;
+  }
+  .tr-press__swatch-color--panel {
+    background: #27183a;
+  }
+  .tr-press__swatch-color--grid {
+    background: #7b3fbf;
+  }
+  .tr-press__swatch-color--ink {
+    background: #fefefc;
+  }
+  .tr-press__swatch-color--coral {
+    background: #e78889;
+  }
+  .tr-press__swatch-color--husk {
+    background: #d19574;
+  }
+  .tr-press__swatch-color--plate {
+    background: #aeb4e8;
+  }
+  .tr-press__swatch-color--coin {
+    background: #e2e6f3;
+  }
 
   .tr-press__swatch-info {
     display: flex;

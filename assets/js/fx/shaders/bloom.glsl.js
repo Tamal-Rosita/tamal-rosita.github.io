@@ -14,7 +14,7 @@ void main() {
 `;
 
 export const threshold = {
-  name: 'bloom-threshold',
+  name: "bloom-threshold",
   vert: VERT,
   frag: `#version 300 es
 precision mediump float;
@@ -31,11 +31,11 @@ void main() {
   float knee = smoothstep(uThreshold - 0.12, uThreshold + 0.12, luma);
   fragColor = vec4(tex.rgb * knee * tex.a, tex.a);
 }
-`
+`,
 };
 
 export const blur = {
-  name: 'bloom-blur',
+  name: "bloom-blur",
   vert: VERT,
   frag: `#version 300 es
 precision mediump float;
@@ -60,7 +60,7 @@ void main() {
   sum += texture(uMap, vUv - stepUv * 4.0).rgb * 0.016216;
   fragColor = vec4(sum, 1.0);
 }
-`
+`,
 };
 
 export default { threshold, blur };

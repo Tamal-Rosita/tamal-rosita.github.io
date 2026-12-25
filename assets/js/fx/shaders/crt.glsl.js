@@ -3,7 +3,7 @@
  * scanlines, aperture-grille mask, vignette, subtle noise, <= 2% flicker).
  */
 
-export const name = 'crt';
+export const name = "crt";
 
 export const vert = `#version 300 es
 in vec3 position;

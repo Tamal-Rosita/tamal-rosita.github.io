@@ -1,160 +1,175 @@
-{%- assign games_lang = page.lang | default: 'en' -%}
-{%- assign i18n = site.data.i18n[games_lang] | default: site.data.i18n.en -%}
-{%- if games_lang == 'es' -%}
-  {%- assign library_url = '/es/projects/' -%}
-{%- else -%}
-  {%- assign library_url = '/projects/' -%}
-{%- endif -%}
-{%- assign lang_projects = site.projects | where: 'lang', games_lang | where_exp: 'g', 'g.hidden != true' -%}
-{%- assign featured = lang_projects | where: 'featured', true | sort: 'order' -%}
-{%- if featured.size == 0 -%}
-  {%- assign featured = lang_projects | sort: 'year' | reverse | slice: 0, 6 -%}
-{%- endif -%}
-<section class="tr-section tr-game-select" id="games" aria-labelledby="games-heading" data-reveal>
-  {% include components/section-head.html
-     id="games-heading"
-     eyebrow=i18n.home.games.eyebrow
-     title=i18n.home.games.heading
-     action_label=i18n.home.games.all_cta
-     action_href=library_url %}
+{%- assign games_lang = page.lang | default: 'en' -%} {%- assign i18n =
+site.data.i18n[games_lang] | default: site.data.i18n.en -%} {%- if games_lang ==
+'es' -%} {%- assign library_url = '/es/projects/' -%} {%- else -%} {%- assign
+library_url = '/projects/' -%} {%- endif -%} {%- assign lang_projects =
+site.projects | where: 'lang', games_lang | where_exp: 'g', 'g.hidden != true'
+-%} {%- assign featured = lang_projects | where: 'featured', true | sort:
+'order' -%} {%- if featured.size == 0 -%} {%- assign featured = lang_projects |
+sort: 'year' | reverse | slice: 0, 6 -%} {%- endif -%}
+<section
+  class="tr-section tr-game-select"
+  id="games"
+  aria-labelledby="games-heading"
+  data-reveal
+>
+  {% include components/section-head.html id="games-heading"
+  eyebrow=i18n.home.games.eyebrow title=i18n.home.games.heading
+  action_label=i18n.home.games.all_cta action_href=library_url %}
 
-  <div class="tr-carousel"
-       role="region"
-       aria-roledescription="carousel"
-       aria-label="{{ i18n.home.games.carousel_label | escape }}"
-       data-carousel-region>
+  <div
+    class="tr-carousel"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="{{ i18n.home.games.carousel_label | escape }}"
+    data-carousel-region
+  >
     <div class="tr-carousel__stage">
-      <div class="tr-carousel__fx" data-fx-canvas="carousel" aria-hidden="true"></div>
+      <div
+        class="tr-carousel__fx"
+        data-fx-canvas="carousel"
+        aria-hidden="true"
+      ></div>
 
-      <button type="button"
-              class="tr-btn tr-btn--secondary tr-carousel__nav tr-carousel__nav--prev js-only"
-              data-carousel-prev
-              data-sfx="move"
-              aria-label="{{ i18n.home.games.prev | escape }}">
+      <button
+        type="button"
+        class="tr-btn tr-btn--secondary tr-carousel__nav tr-carousel__nav--prev js-only"
+        data-carousel-prev
+        data-sfx="move"
+        aria-label="{{ i18n.home.games.prev | escape }}"
+      >
         <span aria-hidden="true">◀</span>
       </button>
 
       <ul class="tr-carousel__track" data-carousel>
-        {% for game in featured %}
-          {%- assign g_itch_only = false -%}
-          {%- if game.itch_only == true -%}
-            {%- assign g_itch_only = true -%}
-          {%- endif -%}
-          {%- assign g_playable = false -%}
-          {%- if game.platform contains 'browser' -%}
-            {%- assign g_playable = true -%}
-          {%- endif -%}
-          {%- if game.tagline and game.tagline != 'TBD-owner' and game.tagline != '' -%}
-            {%- assign g_hook = game.tagline | truncate: 280 -%}
-          {%- else -%}
-            {%- assign g_hook = game.description | truncate: 280 -%}
-          {%- endif -%}
-          {%- if g_itch_only -%}
-            {%- assign g_url = game.play_url -%}
-          {%- else -%}
-            {%- assign g_url = game.url | relative_url -%}
-          {%- endif -%}
-          {%- assign g_jam = '' -%}
-          {%- if game.jam and game.jam.name -%}
-            {%- if game.jam.year and game.jam.year != 'TBD-owner' -%}
-              {%- assign g_jam = game.jam.name | append: ' ' | append: game.jam.year -%}
-            {%- else -%}
-              {%- assign g_jam = game.jam.name -%}
-            {%- endif -%}
-          {%- endif -%}
-          <li class="tr-carousel__item{% if forloop.first %} is-selected{% endif %}"
-              data-carousel-item
-              data-index="{{ forloop.index0 }}"
-              data-title="{{ game.title | escape }}"
-              data-hook="{{ g_hook | escape }}"
-              data-url="{{ g_url | escape }}"
-              data-play-url="{{ game.play_url | escape }}"
-              data-jam="{{ g_jam | escape }}"
-              data-playable="{{ g_playable }}"
-              data-itch-only="{{ g_itch_only }}">
-            {% include components/game-card.html game=game variant="carousel" current=forloop.first show_play=false %}
-          </li>
+        {% for game in featured %} {%- assign g_itch_only = false -%} {%- if
+        game.itch_only == true -%} {%- assign g_itch_only = true -%} {%- endif
+        -%} {%- assign g_playable = false -%} {%- if game.platform contains
+        'browser' -%} {%- assign g_playable = true -%} {%- endif -%} {%- if
+        game.tagline and game.tagline != 'TBD-owner' and game.tagline != '' -%}
+        {%- assign g_hook = game.tagline | truncate: 280 -%} {%- else -%} {%-
+        assign g_hook = game.description | truncate: 280 -%} {%- endif -%} {%-
+        if g_itch_only -%} {%- assign g_url = game.play_url -%} {%- else -%} {%-
+        assign g_url = game.url | relative_url -%} {%- endif -%} {%- assign
+        g_jam = '' -%} {%- if game.jam and game.jam.name -%} {%- if
+        game.jam.year and game.jam.year != 'TBD-owner' -%} {%- assign g_jam =
+        game.jam.name | append: ' ' | append: game.jam.year -%} {%- else -%} {%-
+        assign g_jam = game.jam.name -%} {%- endif -%} {%- endif -%}
+        <li
+          class="tr-carousel__item{% if forloop.first %} is-selected{% endif %}"
+          data-carousel-item
+          data-index="{{ forloop.index0 }}"
+          data-title="{{ game.title | escape }}"
+          data-hook="{{ g_hook | escape }}"
+          data-url="{{ g_url | escape }}"
+          data-play-url="{{ game.play_url | escape }}"
+          data-jam="{{ g_jam | escape }}"
+          data-playable="{{ g_playable }}"
+          data-itch-only="{{ g_itch_only }}"
+        >
+          {% include components/game-card.html game=game variant="carousel"
+          current=forloop.first show_play=false %}
+        </li>
         {% endfor %}
       </ul>
 
-      <button type="button"
-              class="tr-btn tr-btn--secondary tr-carousel__nav tr-carousel__nav--next js-only"
-              data-carousel-next
-              data-sfx="move"
-              aria-label="{{ i18n.home.games.next | escape }}">
+      <button
+        type="button"
+        class="tr-btn tr-btn--secondary tr-carousel__nav tr-carousel__nav--next js-only"
+        data-carousel-next
+        data-sfx="move"
+        aria-label="{{ i18n.home.games.next | escape }}"
+      >
         <span aria-hidden="true">▶</span>
       </button>
     </div>
 
-    <p class="tr-carousel__counter js-only" data-carousel-counter aria-hidden="true">
+    <p
+      class="tr-carousel__counter js-only"
+      data-carousel-counter
+      aria-hidden="true"
+    >
       {% if featured.size > 0 %}1 / {{ featured.size }}{% endif %}
     </p>
 
-    {% assign first_game = featured | first %}
-    {% if first_game %}
-      {%- assign first_slug = first_game.ref | default: first_game.slug -%}
-      {%- assign first_itch_only = false -%}
-      {%- if first_game.itch_only == true -%}
-        {%- assign first_itch_only = true -%}
-      {%- endif -%}
-      {%- assign first_playable = false -%}
-      {%- if first_game.platform contains 'browser' -%}
-        {%- assign first_playable = true -%}
-      {%- endif -%}
-      {%- if first_game.tagline and first_game.tagline != 'TBD-owner' and first_game.tagline != '' -%}
-        {%- assign first_hook = first_game.tagline | truncate: 280 -%}
-      {%- else -%}
-        {%- assign first_hook = first_game.description | truncate: 280 -%}
-      {%- endif -%}
-      {%- if first_itch_only -%}
-        {%- assign first_url = first_game.play_url -%}
-      {%- else -%}
-        {%- assign first_url = first_game.url | relative_url -%}
-      {%- endif -%}
-      {%- assign first_jam = '' -%}
-      {%- if first_game.jam and first_game.jam.name -%}
-        {%- if first_game.jam.year and first_game.jam.year != 'TBD-owner' -%}
-          {%- assign first_jam = first_game.jam.name | append: ' ' | append: first_game.jam.year -%}
-        {%- else -%}
-          {%- assign first_jam = first_game.jam.name -%}
-        {%- endif -%}
-      {%- endif -%}
-      <div class="tr-carousel__info tr-panel" data-carousel-info aria-live="polite" aria-atomic="true">
-        <div class="tr-carousel__info-head">
-          <h3 class="tr-carousel__info-title" data-info-title>{{ first_game.title }}</h3>
-          <div class="tr-carousel__info-badges" data-info-badges>
-            {% for p in first_game.platform %}
-              <span class="tr-badge tr-badge--platform">{{ p }}</span>
-            {% endfor %}
-            {% if first_jam != '' %}
-              <span class="tr-badge tr-badge--jam">{{ first_jam }}</span>
-            {% endif %}
-          </div>
-        </div>
-        <p class="tr-carousel__info-hook" data-info-hook>{{ first_hook }}</p>
-        <div class="tr-carousel__info-actions">
-          <a href="{{ first_game.play_url }}"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="tr-btn tr-btn--primary"
-             data-info-play
-             data-outbound="itch"
-             data-game-slug="{{ first_slug }}"
-             data-sfx="select"
-             data-label-play-now="{{ i18n.home.games.play_now | escape }}"
-             data-label-play-itch="{{ i18n.home.games.play_itch | escape }}"
-             {% unless first_game.play_url %}hidden{% endunless %}>
-            <span data-info-play-label>{% if first_playable %}{{ i18n.home.games.play_now }}{% else %}{{ i18n.home.games.play_itch }}{% endif %}</span>
-            <span aria-hidden="true">↗</span>
-            <span class="tr-sr-only"> {{ i18n.common.external_hint | default: '(opens in new tab)' }}</span>
-          </a>
-          <a href="{{ first_url }}"
-             class="tr-btn tr-btn--secondary"
-             data-info-details
-             data-sfx="select"
-             {% if first_itch_only %}hidden{% endif %}>{{ i18n.home.games.details_cta }}</a>
+    {% assign first_game = featured | first %} {% if first_game %} {%- assign
+    first_slug = first_game.ref | default: first_game.slug -%} {%- assign
+    first_itch_only = false -%} {%- if first_game.itch_only == true -%} {%-
+    assign first_itch_only = true -%} {%- endif -%} {%- assign first_playable =
+    false -%} {%- if first_game.platform contains 'browser' -%} {%- assign
+    first_playable = true -%} {%- endif -%} {%- if first_game.tagline and
+    first_game.tagline != 'TBD-owner' and first_game.tagline != '' -%} {%-
+    assign first_hook = first_game.tagline | truncate: 280 -%} {%- else -%} {%-
+    assign first_hook = first_game.description | truncate: 280 -%} {%- endif -%}
+    {%- if first_itch_only -%} {%- assign first_url = first_game.play_url -%}
+    {%- else -%} {%- assign first_url = first_game.url | relative_url -%} {%-
+    endif -%} {%- assign first_jam = '' -%} {%- if first_game.jam and
+    first_game.jam.name -%} {%- if first_game.jam.year and first_game.jam.year
+    != 'TBD-owner' -%} {%- assign first_jam = first_game.jam.name | append: ' '
+    | append: first_game.jam.year -%} {%- else -%} {%- assign first_jam =
+    first_game.jam.name -%} {%- endif -%} {%- endif -%}
+    <div
+      class="tr-carousel__info tr-panel"
+      data-carousel-info
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <div class="tr-carousel__info-head">
+        <h3 class="tr-carousel__info-title" data-info-title>
+          {{ first_game.title }}
+        </h3>
+        <div class="tr-carousel__info-badges" data-info-badges>
+          {% for p in first_game.platform %}
+          <span class="tr-badge tr-badge--platform">{{ p }}</span>
+          {% endfor %} {% if first_jam != '' %}
+          <span class="tr-badge tr-badge--jam">{{ first_jam }}</span>
+          {% endif %}
         </div>
       </div>
+      <p class="tr-carousel__info-hook" data-info-hook>{{ first_hook }}</p>
+      <div class="tr-carousel__info-actions">
+        <a
+          href="{{ first_game.play_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tr-btn tr-btn--primary"
+          data-info-play
+          data-outbound="itch"
+          data-game-slug="{{ first_slug }}"
+          data-sfx="select"
+          data-label-play-now="{{ i18n.home.games.play_now | escape }}"
+          data-label-play-itch="{{ i18n.home.games.play_itch | escape }}"
+          {%
+          unless
+          first_game.play_url
+          %}hidden{%
+          endunless
+          %}
+        >
+          <span data-info-play-label
+            >{% if first_playable %}{{ i18n.home.games.play_now }}{% else %}{{
+            i18n.home.games.play_itch }}{% endif %}</span
+          >
+          <span aria-hidden="true">↗</span>
+          <span class="tr-sr-only">
+            {{ i18n.common.external_hint | default: '(opens in new tab)'
+            }}</span
+          >
+        </a>
+        <a
+          href="{{ first_url }}"
+          class="tr-btn tr-btn--secondary"
+          data-info-details
+          data-sfx="select"
+          {%
+          if
+          first_itch_only
+          %}hidden{%
+          endif
+          %}
+          >{{ i18n.home.games.details_cta }}</a
+        >
+      </div>
+    </div>
     {% endif %}
   </div>
 </section>

@@ -10,18 +10,6 @@
   portrait: /assets/img/team/caffeineworks.webp
   accent: "#E78889"
 
-- id: sakbe-corona
-  name: Sakbe Corona
-  url: https://tamalrosita.itch.io/
-  role:
-    en: "Lead Artist, Narrative & Executive Producer"
-    es: "Arte Principal, Narrativa y Productora Ejecutiva"
-  bio:
-    en: "Main visual artist, lead storytelling & narrative direction, and executive producer backing the studio."
-    es: "Artista principal, líder de historia y narrativa, y productora ejecutiva que impulsa al estudio."
-  portrait: /assets/img/team/sakbe-corona.webp
-  accent: "#AEB4E8"
-
 - id: jaime-hdz
   name: Jaime Hdz
   url: https://oxido.dev
@@ -33,6 +21,18 @@
     es: "Cartuchos retro, pixel art y armado de Tamal Station."
   portrait: /assets/img/team/jaime-hdz.webp
   accent: "#D19574"
+
+- id: sakbe-corona
+  name: Sakbe Corona
+  url: https://tamalrosita.itch.io/
+  role:
+    en: "Lead Artist, Narrative & Executive Producer"
+    es: "Arte Principal, Narrativa y Productora Ejecutiva"
+  bio:
+    en: "Main visual artist, lead storytelling & narrative direction, and executive producer backing the studio."
+    es: "Artista principal, líder de historia y narrativa, y productora ejecutiva que impulsa al estudio."
+  portrait: /assets/img/team/sakbe-corona.webp
+  accent: "#AEB4E8"
 
 - id: seb-porthoz
   name: Seb Porthoz

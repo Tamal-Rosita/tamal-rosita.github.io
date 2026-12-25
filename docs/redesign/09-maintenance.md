@@ -12,6 +12,7 @@
 ## 2. Running the project locally
 
 ### Option A — Native Ruby / Bundler (fastest)
+
 ```bash
 # Install dependencies once (if vendor/bundle doesn't exist)
 BUNDLE_PATH=vendor/bundle bundle install
@@ -21,13 +22,16 @@ BUNDLE_PATH=vendor/bundle bundle exec jekyll serve --livereload
 ```
 
 ### Option B — Docker Compose
+
 ```bash
 docker compose up --build
 # Site served at http://localhost:4000
 ```
-*(On Artix Linux / runit, make sure the `docker` service is running: `sudo sv status docker`.)*
+
+_(Make sure the `docker` service is running: `sudo sv status docker`.)_
 
 ### Running the verification tools (Node 20+)
+
 ```bash
 # One-time setup (if tools/node_modules isn't installed)
 cd tools && npm install && cd ..
@@ -45,24 +49,24 @@ node tools/contrast.mjs && node tools/optimize-images.mjs --check && \
 
 ## 3. Where things live
 
-| I want to… | Edit |
-|---|---|
-| Change a colour / font size / spacing | `assets/css/tokens.css` (+ `assets/css/themes/*.css` for per-theme overrides) |
-| Add/rename a UI string | `_data/i18n/en.yml` **and** `_data/i18n/es.yml` (verify via `node tools/check-i18n.mjs`) |
-| Add a game or update a game year | `_projects/<slug>.md` **and** `_projects/es-<slug>.md` (see §4) |
-| Post news / devlog entry | `_data/news.yml` (see §5) |
-| Update **The Team** cards & avatars | `_data/team.yml` + `64×64` lossless WebP in `assets/img/team/` |
-| Update **Artistic Collaborations** cards & logos | `_data/collaborations.yml` + `64×64` lossless WebP in `assets/img/collabs/` |
-| Change social links (Discord, itch.io, Bluesky, IG, TikTok) | `_data/socials.yml` (single source of truth for Footer & About; Hero picks keys from here too) |
-| Change jam timeline (`Studio Journey`) | `_data/jams.yml` (displayed on `/about` & `/es/about`) |
-| Change console page specs, video, or YouTube Shorts | `_data/console.yml` (displayed on `/console/` & `/es/console/`; hardware photo also reused on Home) |
-| Edit Home section order | `_layouts/home.html` (`hero` → `game-select` → `whats-new` → `studio-duo`) |
-| Edit About section order | `_layouts/about.html` (`story` → `craft` → `collaborations` → `team` → `save-files` → `connect`) |
-| Add a trophy | `_data/trophies.yml` + icon in `assets/img/ui/trophies/` + `trophy.*` copy |
-| Add/modify a shader or scene | `assets/js/fx/` (see §7) |
-| Add a CSS file or preloaded font | `_data/assets.yml` (order matters) |
-| Change analytics ID or Jekyll config | `_config.yml` (`google_analytics` read via `<meta name="tr-ga-id">`, consent-gated by `assets/js/core/analytics.js`) |
-| Update source art | `_source/` → re-export with `node tools/optimize-images.mjs` |
+| I want to…                                                  | Edit                                                                                                                 |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Change a colour / font size / spacing                       | `assets/css/tokens.css` (+ `assets/css/themes/*.css` for per-theme overrides)                                        |
+| Add/rename a UI string                                      | `_data/i18n/en.yml` **and** `_data/i18n/es.yml` (verify via `node tools/check-i18n.mjs`)                             |
+| Add a game or update a game year                            | `_projects/<slug>.md` **and** `_projects/es-<slug>.md` (see §4)                                                      |
+| Post news / devlog entry                                    | `_data/news.yml` (see §5)                                                                                            |
+| Update **The Team** cards & avatars                         | `_data/team.yml` + `64×64` lossless WebP in `assets/img/team/`                                                       |
+| Update **Artistic Collaborations** cards & logos            | `_data/collaborations.yml` + `64×64` lossless WebP in `assets/img/collabs/`                                          |
+| Change social links (Discord, itch.io, Bluesky, IG, TikTok) | `_data/socials.yml` (single source of truth for Footer & About; Hero picks keys from here too)                       |
+| Change jam timeline (`Studio Journey`)                      | `_data/jams.yml` (displayed on `/about` & `/es/about`)                                                               |
+| Change console page specs, video, or YouTube Shorts         | `_data/console.yml` (displayed on `/console/` & `/es/console/`; hardware photo also reused on Home)                  |
+| Edit Home section order                                     | `_layouts/home.html` (`hero` → `game-select` → `whats-new` → `studio-duo`)                                           |
+| Edit About section order                                    | `_layouts/about.html` (`story` → `craft` → `collaborations` → `team` → `save-files` → `connect`)                     |
+| Add a trophy                                                | `_data/trophies.yml` + icon in `assets/img/ui/trophies/` + `trophy.*` copy                                           |
+| Add/modify a shader or scene                                | `assets/js/fx/` (see §7)                                                                                             |
+| Add a CSS file or preloaded font                            | `_data/assets.yml` (order matters)                                                                                   |
+| Change analytics ID or Jekyll config                        | `_config.yml` (`google_analytics` read via `<meta name="tr-ga-id">`, consent-gated by `assets/js/core/analytics.js`) |
+| Update source art                                           | `_source/` → re-export with `node tools/optimize-images.mjs`                                                         |
 
 ## 4. Add a game (or update its year)
 
@@ -112,19 +116,19 @@ Append to `_data/news.yml` with `id`, `date` (`YYYY-MM-DD`), `tag` (`release|dev
 
 ## 10. Troubleshooting
 
-| Symptom | Likely cause / fix |
-|---|---|
-| Page flashes light then dark | Pre-paint `head-boot.html` moved after CSS or modified; keep it inline and first in `<head>`. |
-| Canvas blank or missing | Check `?debug=fx` for `tr:fxfail` reason; verify parent sections aren't painting opaque backgrounds over `z-index: 0`. |
-| Sub-page dither occludes text | Adjust `.tr-fx-canvas--bg` opacity in `assets/css/fx.css`. |
-| Spanish page links to wrong EN page | Missing/mismatched `ref:` between `*.md` files; run `node tools/check-i18n.mjs` and `node tools/validate-games.mjs`. |
-| Pixel art blurry | Missing `.tr-pixel` class or non-integer scaling; check `--tr-px`. |
-| Analytics not firing | Expected until visitor clicks Accept on the consent banner (`tr.consent.v1 = 'granted'`). Check Options → "What's stored". |
-| GitHub Pages build fails | Plugin not in `github-pages` whitelist or Liquid error; inspect the Pages deployment log. |
+| Symptom                             | Likely cause / fix                                                                                                         |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Page flashes light then dark        | Pre-paint `head-boot.html` moved after CSS or modified; keep it inline and first in `<head>`.                              |
+| Canvas blank or missing             | Check `?debug=fx` for `tr:fxfail` reason; verify parent sections aren't painting opaque backgrounds over `z-index: 0`.     |
+| Sub-page dither occludes text       | Adjust `.tr-fx-canvas--bg` opacity in `assets/css/fx.css`.                                                                 |
+| Spanish page links to wrong EN page | Missing/mismatched `ref:` between `*.md` files; run `node tools/check-i18n.mjs` and `node tools/validate-games.mjs`.       |
+| Pixel art blurry                    | Missing `.tr-pixel` class or non-integer scaling; check `--tr-px`.                                                         |
+| Analytics not firing                | Expected until visitor clicks Accept on the consent banner (`tr.consent.v1 = 'granted'`). Check Options → "What's stored". |
+| GitHub Pages build fails            | Plugin not in `github-pages` whitelist or Liquid error; inspect the Pages deployment log.                                  |
 
 ## 11. Changelog
 
-| Version | Date | Summary |
-|---|---|---|
-| v2.0.0 (cutover-ready on `redesign`) | 2026-12-25 | Full Night Arcade / Tamal Station redesign + post-Wave-3 polish: 3 themes, tiered WebGL2, Hero socials (Discord/itch.io/Bluesky/IG/TikTok), removed Tamal Catch, fixed-height Featured Games card, 2-col Studio Duo (real hardware photo + full-bleed crew collage), Console 2×2 media mosaic, unified About Collaborations (5 artists incl. Gary Roberts) & The Team (4 core members) with optimized static `64×64` lossless WebP portraits, all 15 game years populated, `Insert Coin` / `Save Files` / `Player Select` copy modernized, full QA & developer docs. |
-| v1.x | ≤ 2026-12-09 | Legacy Jekyll site with room/lamps metaphor (see git history) |
+| Version                              | Date         | Summary                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------------ | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| v2.0.0 (cutover-ready on `redesign`) | 2026-12-25   | Full Night Arcade / Tamal Station redesign + post-Wave-3 polish: 3 themes, tiered WebGL2, Hero socials (Discord/itch.io/Bluesky/IG/TikTok), removed Tamal Catch, fixed-height Featured Games card, 2-col Studio Duo (real hardware photo + full-bleed crew collage), Console 2×2 media mosaic, unified About Collaborations (5 artists incl. Gary Roberts) & The Team (4 core members) with optimized static `64×64` lossless WebP portraits, all 15 game years populated, `Insert Coin` / `Save Files` / `Player Select` copy modernized, full QA & developer docs. |
+| v1.x                                 | ≤ 2026-12-09 | Legacy Jekyll site with room/lamps metaphor (see git history)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |

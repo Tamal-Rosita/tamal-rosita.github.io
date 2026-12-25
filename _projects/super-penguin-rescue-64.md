@@ -47,4 +47,4 @@ permalink: /projects/super-penguin-rescue-64/
 
 1. Use `A` and `D` or the Left / Right arrow keys to move and catch as many penguins as you can!
 
-*Tested on Firefox. Note: this game does not work in Safari.*
+_Tested on Firefox. Note: this game does not work in Safari._

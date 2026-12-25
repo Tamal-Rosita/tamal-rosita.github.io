@@ -10,11 +10,13 @@
 Tamal Rosita is an experimental indie game studio making arcade-style and Game Boy games in Mexico — and running them on our own custom consoles and handhelds.
 
 Our voice is:
+
 - **Warm & handmade:** We talk like fellow jammers and retro hardware tinkerers, never like a marketing department.
 - **Playful & slightly weird ("Weird Souls"):** Dry humor, arcade callbacks ("Blow on the contacts?"), and honest curiosity fit right in.
 - **Direct & readable:** Short sentences, plain words, zero fluff. Say what a game is, how it plays, and where to launch it.
 
 ### Typography-Aware Length Rules
+
 - **Pixel labels (`Press Start 2P`):** **≤ 3 words** (badges, button hints, year tags, status chips). Keep labels tight so 360 px mobile views and Spanish translations never wrap awkwardly.
 - **Headings & buttons (`Jersey 15`):** **1–5 words**, clear action or section name.
 - **Body copy (`Atkinson Hyperlegible`):** **1–3 short sentences per block**, max `65ch` line width. Never write walls of text.
@@ -24,24 +26,24 @@ Our voice is:
 
 ## 2. Tone by Context
 
-| Surface | Tone | Example |
-|---|---|---|
-| **Title Screen & CTAs** | Bold, inviting, arcade-classic | `▶ START` / `▶ INICIAR` · *"Arcade-style & Game Boy games made in Mexico."* |
-| **Game Library & Cartridges** | Crisp, descriptive, playful | *"Rescue baby penguins thrown carelessly from a cliff. Made with Godot."* |
-| **Empty States & 404** | Self-aware retro humor + clear escape hatch | *"No cartridges match. Blow on the contacts?"* + `Reset filters` |
-| **Errors & Fallbacks** | Calm, transparent, never blaming the user | *"Effects lowered for smoother play. Change in Options."* |
-| **Options & Local Data** | Plain-spoken, honest, zero dark patterns | *"Local browser storage only; never transmitted."* |
-| **Console & Press Kit** | Grounded, factual, tinkerer-proud | *"Our custom Raspberry Pi handheld running Batocera Linux…"* |
+| Surface                       | Tone                                        | Example                                                                     |
+| ----------------------------- | ------------------------------------------- | --------------------------------------------------------------------------- |
+| **Title Screen & CTAs**       | Bold, inviting, arcade-classic              | `▶ START` / `▶ INICIAR` · _"Arcade-style & Game Boy games made in Mexico."_ |
+| **Game Library & Cartridges** | Crisp, descriptive, playful                 | _"Rescue baby penguins thrown carelessly from a cliff. Made with Godot."_   |
+| **Empty States & 404**        | Self-aware retro humor + clear escape hatch | _"No cartridges match. Blow on the contacts?"_ + `Reset filters`            |
+| **Errors & Fallbacks**        | Calm, transparent, never blaming the user   | _"Effects lowered for smoother play. Change in Options."_                   |
+| **Options & Local Data**      | Plain-spoken, honest, zero dark patterns    | _"Local browser storage only; never transmitted."_                          |
+| **Console & Press Kit**       | Grounded, factual, tinkerer-proud           | _"Our custom Raspberry Pi handheld running Batocera Linux…"_                |
 
 ---
 
 ## 3. Forbidden Patterns
 
 1. **No corporate buzzwords or hype clichés.**
-   Never use: *synergy, boundary-pushing, cutting-edge, best-in-class, leverage, disruptive, next-gen, seamless ecosystem, unlock your potential*.
+   Never use: _synergy, boundary-pushing, cutting-edge, best-in-class, leverage, disruptive, next-gen, seamless ecosystem, unlock your potential_.
 2. **No decorative emojis inside UI copy or feature bullets (`F-21`).**
    Never put `🎮`, `🎨`, `🎵`, `📖`, `🏛️`, `🧩`, `🔥`, or similar pictographs in `_data/i18n/*.yml` or `_projects/*.md` lists. Visual decoration is handled by our pixel icon set (`_includes/components/icon.html`) and cartridge art.
-   *Exception:* Functional directional/arcade glyphs supported by our self-hosted font subset (`▶`, `◀`, `←`, `→`, `↗`) are allowed in CTAs and navigation hints.
+   _Exception:_ Functional directional/arcade glyphs supported by our self-hosted font subset (`▶`, `◀`, `←`, `→`, `↗`) are allowed in CTAs and navigation hints.
 3. **No walls of text.**
    Break long descriptions into a 1–2 sentence intro plus concise Markdown bullet lists or short labeled sections.
 4. **No literal word-for-word EN → ES translation.**
@@ -55,7 +57,7 @@ Our voice is:
 
 ## 4. Bilingual EN / ES Rules
 
-- **Spanish register:** Friendly, informal *tú* (`Vuelve pronto`, `Prueba limpiar los filtros`, `Tus preferencias`). Natural Mexican / Latin American Spanish vocabulary (`ratón` or `mouse` only where needed for clarity, `cruceta` for D-pad, `cartucho` for cartridge, `ranura` for slot, `pantallas` for screens).
+- **Spanish register:** Friendly, informal _tú_ (`Vuelve pronto`, `Prueba limpiar los filtros`, `Tus preferencias`). Natural Mexican / Latin American Spanish vocabulary (`ratón` or `mouse` only where needed for clarity, `cruceta` for D-pad, `cartucho` for cartridge, `ranura` for slot, `pantallas` for screens).
 - **Spanish punctuation & casing:**
   - Always include opening `¿` and `¡` (`¿Continuar?`, `¡Enlace copiado!`).
   - Always include full diacritics (`á, é, í, ó, ú, ü, ñ`).
@@ -69,17 +71,17 @@ Our voice is:
 
 Use these exact labels consistently across UI copy, navigation, section headings, and templates (from `02-ux-strategy-and-ia.md §2`):
 
-| Concept | EN label | ES label | Usage note |
-|---|---|---|---|
-| Home hero | Title Screen | Pantalla de título | CTA: `▶ START` / `▶ INICIAR` |
-| Games list | Games / Game Select | Juegos / Selección de juego | Nav label: `Games` / `Juegos` (URL stays `/projects/`) |
-| Custom hardware | Console / Tamal Station* | Consola / Tamal Station* | `*`working name (D-03); always read from `console.name` |
-| Team | Player Select | Selección de jugador | — |
-| Jams | Save Files | Partidas guardadas | Jam timeline section |
-| News | What's New | Novedades | — |
-| Settings | Options | Opciones | — |
-| 404 | GAME OVER — Continue? | GAME OVER — ¿Continuar? | — |
-| Social CTA | Insert Coin | Inserta moneda | — |
+| Concept         | EN label                  | ES label                    | Usage note                                              |
+| --------------- | ------------------------- | --------------------------- | ------------------------------------------------------- |
+| Home hero       | Title Screen              | Pantalla de título          | CTA: `▶ START` / `▶ INICIAR`                            |
+| Games list      | Games / Game Select       | Juegos / Selección de juego | Nav label: `Games` / `Juegos` (URL stays `/projects/`)  |
+| Custom hardware | Console / Tamal Station\* | Consola / Tamal Station\*   | `*`working name (D-03); always read from `console.name` |
+| Team            | Player Select             | Selección de jugador        | —                                                       |
+| Jams            | Save Files                | Partidas guardadas          | Jam timeline section                                    |
+| News            | What's New                | Novedades                   | —                                                       |
+| Settings        | Options                   | Opciones                    | —                                                       |
+| 404             | GAME OVER — Continue?     | GAME OVER — ¿Continuar?     | —                                                       |
+| Social CTA      | Insert Coin               | Inserta moneda              | —                                                       |
 
 ---
 

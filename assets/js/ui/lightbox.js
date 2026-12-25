@@ -9,48 +9,59 @@
  * - Backdrop click close, SFX cues (`select`, `move`, `back`), and focus restoration
  */
 
-import { play } from '../core/sfx.js';
+import { play } from "../core/sfx.js";
 
 const controllers = new WeakMap();
 const SWIPE_MIN_X = 40;
 const SWIPE_RATIO = 1.5;
 
 export function computeIntegerScale(natW, natH, stageW, stageH) {
-  if (!Number.isFinite(natW) || !Number.isFinite(natH) || natW <= 0 || natH <= 0) {
+  if (
+    !Number.isFinite(natW) ||
+    !Number.isFinite(natH) ||
+    natW <= 0 ||
+    natH <= 0
+  ) {
     return 1;
   }
-  if (!Number.isFinite(stageW) || !Number.isFinite(stageH) || stageW <= 0 || stageH <= 0) {
+  if (
+    !Number.isFinite(stageW) ||
+    !Number.isFinite(stageH) ||
+    stageW <= 0 ||
+    stageH <= 0
+  ) {
     return 1;
   }
   return Math.max(1, Math.floor(Math.min(stageW / natW, stageH / natH)));
 }
 
 function readTriggerItem(trigger, index) {
-  const imgChild = trigger.querySelector?.('img') || null;
+  const imgChild = trigger.querySelector?.("img") || null;
   const src =
     trigger.dataset?.src ||
-    trigger.getAttribute?.('data-src') ||
-    trigger.getAttribute?.('href') ||
-    imgChild?.getAttribute?.('src') ||
-    '';
+    trigger.getAttribute?.("data-src") ||
+    trigger.getAttribute?.("href") ||
+    imgChild?.getAttribute?.("src") ||
+    "";
 
-  const altAttr = trigger.dataset?.alt ?? trigger.getAttribute?.('data-alt');
+  const altAttr = trigger.dataset?.alt ?? trigger.getAttribute?.("data-alt");
   const alt =
     altAttr !== null && altAttr !== undefined
       ? String(altAttr)
-      : String(imgChild?.getAttribute?.('alt') ?? '');
+      : String(imgChild?.getAttribute?.("alt") ?? "");
 
-  const rawPixel = trigger.dataset?.pixel ?? trigger.getAttribute?.('data-pixel');
+  const rawPixel =
+    trigger.dataset?.pixel ?? trigger.getAttribute?.("data-pixel");
   const pixel =
-    rawPixel === 'true' ||
-    (rawPixel == null && Boolean(imgChild?.classList?.contains('tr-pixel')));
+    rawPixel === "true" ||
+    (rawPixel == null && Boolean(imgChild?.classList?.contains("tr-pixel")));
 
   return {
     trigger,
     index,
     src,
     alt,
-    pixel
+    pixel,
   };
 }
 
@@ -61,7 +72,7 @@ function measureStageBox(matEl, stageEl) {
   let width = 0;
   let height = 0;
 
-  if (typeof target.getBoundingClientRect === 'function') {
+  if (typeof target.getBoundingClientRect === "function") {
     const rect = target.getBoundingClientRect();
     width = rect?.width || 0;
     height = rect?.height || 0;
@@ -74,13 +85,22 @@ function measureStageBox(matEl, stageEl) {
     height = target.clientHeight;
   }
 
-  if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+  if (
+    typeof window !== "undefined" &&
+    typeof window.getComputedStyle === "function"
+  ) {
     try {
       const cs = window.getComputedStyle(target);
-      const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-      const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-      const borderX = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
-      const borderY = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+      const padX =
+        (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      const padY =
+        (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+      const borderX =
+        (parseFloat(cs.borderLeftWidth) || 0) +
+        (parseFloat(cs.borderRightWidth) || 0);
+      const borderY =
+        (parseFloat(cs.borderTopWidth) || 0) +
+        (parseFloat(cs.borderBottomWidth) || 0);
       width = Math.max(0, width - padX - borderX);
       height = Math.max(0, height - padY - borderY);
     } catch {
@@ -91,35 +111,41 @@ function measureStageBox(matEl, stageEl) {
   return { width, height };
 }
 
-export function initLightbox({ root = typeof document !== 'undefined' ? document : null } = {}) {
-  if (typeof document === 'undefined' || !root) return null;
+export function initLightbox({
+  root = typeof document !== "undefined" ? document : null,
+} = {}) {
+  if (typeof document === "undefined" || !root) return null;
 
-  const dialog = root.querySelector?.('[data-lightbox]') || null;
-  const triggers = Array.from(root.querySelectorAll?.('[data-lightbox-trigger]') || []);
+  const dialog = root.querySelector?.("[data-lightbox]") || null;
+  const triggers = Array.from(
+    root.querySelectorAll?.("[data-lightbox-trigger]") || [],
+  );
   if (!dialog || triggers.length === 0) return null;
 
   if (controllers.has(dialog)) {
     return controllers.get(dialog);
   }
 
-  const titleEl = dialog.querySelector('[data-lightbox-title]');
-  const counterEl = dialog.querySelector('[data-lightbox-counter]');
-  const counterShortEl = counterEl?.querySelector('[data-lightbox-counter-short]') || null;
-  const counterSrEl = counterEl?.querySelector('[data-lightbox-counter-sr]') || null;
-  const closeBtn = dialog.querySelector('[data-lightbox-close]');
-  const prevBtn = dialog.querySelector('[data-lightbox-prev]');
-  const nextBtn = dialog.querySelector('[data-lightbox-next]');
-  const stageEl = dialog.querySelector('[data-lightbox-stage]');
-  const matEl = dialog.querySelector('[data-lightbox-mat]');
-  const imgEl = dialog.querySelector('[data-lightbox-img]');
-  const captionEl = dialog.querySelector('[data-lightbox-caption]');
+  const titleEl = dialog.querySelector("[data-lightbox-title]");
+  const counterEl = dialog.querySelector("[data-lightbox-counter]");
+  const counterShortEl =
+    counterEl?.querySelector("[data-lightbox-counter-short]") || null;
+  const counterSrEl =
+    counterEl?.querySelector("[data-lightbox-counter-sr]") || null;
+  const closeBtn = dialog.querySelector("[data-lightbox-close]");
+  const prevBtn = dialog.querySelector("[data-lightbox-prev]");
+  const nextBtn = dialog.querySelector("[data-lightbox-next]");
+  const stageEl = dialog.querySelector("[data-lightbox-stage]");
+  const matEl = dialog.querySelector("[data-lightbox-mat]");
+  const imgEl = dialog.querySelector("[data-lightbox-img]");
+  const captionEl = dialog.querySelector("[data-lightbox-caption]");
 
   const items = triggers.map((trigger, i) => readTriggerItem(trigger, i));
-  const defaultTitle = titleEl?.textContent?.trim() || 'Screenshots';
+  const defaultTitle = titleEl?.textContent?.trim() || "Screenshots";
   const counterPattern =
     counterEl?.dataset?.counterPattern ||
-    counterEl?.getAttribute?.('data-counter-pattern') ||
-    '';
+    counterEl?.getAttribute?.("data-counter-pattern") ||
+    "";
 
   let currentIndex = 0;
   let lastFocusedEl = null;
@@ -130,7 +156,7 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
   let lastPointerGestureAt = 0;
 
   function isOpen() {
-    return Boolean(dialog.open || dialog.hasAttribute?.('open'));
+    return Boolean(dialog.open || dialog.hasAttribute?.("open"));
   }
 
   function clearPendingLoad() {
@@ -147,8 +173,8 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
     const shortText = `${current} / ${total}`;
     const formatted = counterPattern
       ? counterPattern
-          .replace('{current}', String(current))
-          .replace('{total}', String(total))
+          .replace("{current}", String(current))
+          .replace("{total}", String(total))
       : shortText;
 
     if (counterShortEl || counterSrEl) {
@@ -176,8 +202,8 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
 
   function resetImageSizing() {
     if (!imgEl) return;
-    imgEl.style.width = '';
-    imgEl.style.height = '';
+    imgEl.style.width = "";
+    imgEl.style.height = "";
   }
 
   function renderCurrent() {
@@ -191,7 +217,7 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
       titleEl.textContent = item.alt || defaultTitle;
     }
     if (captionEl) {
-      captionEl.textContent = item.alt || '';
+      captionEl.textContent = item.alt || "";
     }
     updateCounter(currentIndex);
 
@@ -203,12 +229,12 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
 
     resetImageSizing();
     if (item.pixel) {
-      imgEl.classList.add('tr-pixel');
+      imgEl.classList.add("tr-pixel");
     } else {
-      imgEl.classList.remove('tr-pixel');
+      imgEl.classList.remove("tr-pixel");
     }
 
-    imgEl.alt = item.alt || '';
+    imgEl.alt = item.alt || "";
     imgEl.src = item.src;
 
     if (!item.pixel) return;
@@ -218,7 +244,7 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
       applyPixelScale();
     };
 
-    if (typeof imgEl.decode === 'function') {
+    if (typeof imgEl.decode === "function") {
       Promise.resolve()
         .then(() => imgEl.decode())
         .then(finalizeScale)
@@ -231,7 +257,7 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
 
     if (imgEl.complete && imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0) {
       finalizeScale();
-    } else if (typeof imgEl.addEventListener === 'function') {
+    } else if (typeof imgEl.addEventListener === "function") {
       const onLoad = () => {
         clearPendingLoad();
         finalizeScale();
@@ -239,11 +265,11 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
       const onError = () => {
         clearPendingLoad();
       };
-      imgEl.addEventListener('load', onLoad, { once: true });
-      imgEl.addEventListener('error', onError, { once: true });
+      imgEl.addEventListener("load", onLoad, { once: true });
+      imgEl.addEventListener("error", onError, { once: true });
       activeLoadCleanup = () => {
-        imgEl.removeEventListener('load', onLoad);
-        imgEl.removeEventListener('error', onError);
+        imgEl.removeEventListener("load", onLoad);
+        imgEl.removeEventListener("error", onError);
       };
     }
   }
@@ -253,7 +279,7 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
     const normalized = ((index % items.length) + items.length) % items.length;
     currentIndex = normalized;
     if (!silent) {
-      play('move');
+      play("move");
     }
     renderCurrent();
   }
@@ -273,24 +299,21 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
     const normalized = ((index % items.length) + items.length) % items.length;
     currentIndex = normalized;
     lastFocusedEl =
-      triggerEl ||
-      items[normalized]?.trigger ||
-      document.activeElement ||
-      null;
+      triggerEl || items[normalized]?.trigger || document.activeElement || null;
 
     if (!isOpen()) {
-      if (typeof dialog.showModal === 'function') {
+      if (typeof dialog.showModal === "function") {
         dialog.showModal();
       } else {
-        dialog.setAttribute('open', '');
+        dialog.setAttribute("open", "");
       }
     }
 
     renderCurrent();
-    play('select');
+    play("select");
 
     const focusTarget = closeBtn || nextBtn || dialog;
-    if (typeof focusTarget?.focus === 'function') {
+    if (typeof focusTarget?.focus === "function") {
       focusTarget.focus();
     }
   }
@@ -299,27 +322,31 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
     clearPendingLoad();
     renderToken += 1;
     activeGesture = null;
-    play('back');
+    play("back");
 
     const target = lastFocusedEl;
     lastFocusedEl = null;
-    if (target && typeof target.focus === 'function' && target.isConnected !== false) {
+    if (
+      target &&
+      typeof target.focus === "function" &&
+      target.isConnected !== false
+    ) {
       target.focus();
     }
   }
 
   function close() {
     if (!isOpen()) return;
-    if (typeof dialog.close === 'function') {
+    if (typeof dialog.close === "function") {
       dialog.close();
     } else {
-      dialog.removeAttribute('open');
+      dialog.removeAttribute("open");
       handleDialogClose();
     }
   }
 
   function onRootClick(event) {
-    const trigger = event.target?.closest?.('[data-lightbox-trigger]');
+    const trigger = event.target?.closest?.("[data-lightbox-trigger]");
     if (!trigger) return;
 
     const index = items.findIndex((item) => item.trigger === trigger);
@@ -332,8 +359,8 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
   function onDialogKeydown(event) {
     if (!isOpen()) return;
 
-    if (event.key === 'Escape') {
-      if (typeof dialog.close !== 'function') {
+    if (event.key === "Escape") {
+      if (typeof dialog.close !== "function") {
         event.preventDefault();
         close();
       }
@@ -343,21 +370,21 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
     if (event.metaKey || event.ctrlKey || event.altKey) return;
 
     switch (event.key) {
-      case 'ArrowLeft':
+      case "ArrowLeft":
         event.preventDefault();
         prev();
         break;
-      case 'ArrowRight':
+      case "ArrowRight":
         event.preventDefault();
         next();
         break;
-      case 'Home':
+      case "Home":
         if (items.length > 1) {
           event.preventDefault();
           goTo(0);
         }
         break;
-      case 'End':
+      case "End":
         if (items.length > 1) {
           event.preventDefault();
           goTo(items.length - 1);
@@ -371,11 +398,11 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
   function onBackdropClick(event) {
     if (event.target !== dialog) return;
     const rect =
-      typeof dialog.getBoundingClientRect === 'function'
+      typeof dialog.getBoundingClientRect === "function"
         ? dialog.getBoundingClientRect()
         : null;
     const hasCoords =
-      typeof event.clientX === 'number' && typeof event.clientY === 'number';
+      typeof event.clientX === "number" && typeof event.clientY === "number";
 
     if (
       !hasCoords ||
@@ -392,7 +419,10 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
   }
 
   function handleSwipeDelta(dx, dy) {
-    if (Math.abs(dx) >= SWIPE_MIN_X && Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO) {
+    if (
+      Math.abs(dx) >= SWIPE_MIN_X &&
+      Math.abs(dx) > Math.abs(dy) * SWIPE_RATIO
+    ) {
       if (dx < 0) {
         next();
       } else {
@@ -403,24 +433,27 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
 
   function onStagePointerDown(event) {
     if (!isOpen()) return;
-    if (event.pointerType === 'mouse') return;
-    if (typeof event.clientX !== 'number' || typeof event.clientY !== 'number') return;
+    if (event.pointerType === "mouse") return;
+    if (typeof event.clientX !== "number" || typeof event.clientY !== "number")
+      return;
     activeGesture = {
-      source: 'pointer',
-      id: event.pointerId ?? 'p',
+      source: "pointer",
+      id: event.pointerId ?? "p",
       x: event.clientX,
-      y: event.clientY
+      y: event.clientY,
     };
   }
 
   function onStagePointerUp(event) {
-    if (!activeGesture || activeGesture.source !== 'pointer') return;
-    if (event.pointerId !== undefined && event.pointerId !== activeGesture.id) return;
+    if (!activeGesture || activeGesture.source !== "pointer") return;
+    if (event.pointerId !== undefined && event.pointerId !== activeGesture.id)
+      return;
     const startX = activeGesture.x;
     const startY = activeGesture.y;
     activeGesture = null;
     lastPointerGestureAt = Date.now();
-    if (typeof event.clientX !== 'number' || typeof event.clientY !== 'number') return;
+    if (typeof event.clientX !== "number" || typeof event.clientY !== "number")
+      return;
     handleSwipeDelta(event.clientX - startX, event.clientY - startY);
   }
 
@@ -429,15 +462,15 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
     const touch = event.changedTouches?.[0] || event.touches?.[0];
     if (!touch) return;
     activeGesture = {
-      source: 'touch',
-      id: touch.identifier ?? 't',
+      source: "touch",
+      id: touch.identifier ?? "t",
       x: touch.clientX,
-      y: touch.clientY
+      y: touch.clientY,
     };
   }
 
   function onStageTouchEnd(event) {
-    if (!activeGesture || activeGesture.source !== 'touch') return;
+    if (!activeGesture || activeGesture.source !== "touch") return;
     const touch = event.changedTouches?.[0] || event.touches?.[0];
     const startX = activeGesture.x;
     const startY = activeGesture.y;
@@ -469,21 +502,21 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
     next();
   }
 
-  root.addEventListener('click', onRootClick);
-  dialog.addEventListener('close', handleDialogClose);
-  dialog.addEventListener('keydown', onDialogKeydown);
-  dialog.addEventListener('click', onBackdropClick);
-  closeBtn?.addEventListener('click', onCloseClick);
-  prevBtn?.addEventListener('click', onPrevClick);
-  nextBtn?.addEventListener('click', onNextClick);
-  stageEl?.addEventListener('pointerdown', onStagePointerDown);
-  stageEl?.addEventListener('pointerup', onStagePointerUp);
-  stageEl?.addEventListener('pointercancel', onGestureCancel);
-  stageEl?.addEventListener('touchstart', onStageTouchStart, { passive: true });
-  stageEl?.addEventListener('touchend', onStageTouchEnd, { passive: true });
-  stageEl?.addEventListener('touchcancel', onGestureCancel);
-  if (typeof window !== 'undefined') {
-    window.addEventListener('resize', onWindowResize);
+  root.addEventListener("click", onRootClick);
+  dialog.addEventListener("close", handleDialogClose);
+  dialog.addEventListener("keydown", onDialogKeydown);
+  dialog.addEventListener("click", onBackdropClick);
+  closeBtn?.addEventListener("click", onCloseClick);
+  prevBtn?.addEventListener("click", onPrevClick);
+  nextBtn?.addEventListener("click", onNextClick);
+  stageEl?.addEventListener("pointerdown", onStagePointerDown);
+  stageEl?.addEventListener("pointerup", onStagePointerUp);
+  stageEl?.addEventListener("pointercancel", onGestureCancel);
+  stageEl?.addEventListener("touchstart", onStageTouchStart, { passive: true });
+  stageEl?.addEventListener("touchend", onStageTouchEnd, { passive: true });
+  stageEl?.addEventListener("touchcancel", onGestureCancel);
+  if (typeof window !== "undefined") {
+    window.addEventListener("resize", onWindowResize);
   }
 
   const controller = {
@@ -497,31 +530,31 @@ export function initLightbox({ root = typeof document !== 'undefined' ? document
         open: isOpen(),
         index: currentIndex,
         total: items.length,
-        item: items[currentIndex] || null
+        item: items[currentIndex] || null,
       };
     },
     destroy() {
       if (destroyed) return;
       destroyed = true;
       clearPendingLoad();
-      root.removeEventListener('click', onRootClick);
-      dialog.removeEventListener('close', handleDialogClose);
-      dialog.removeEventListener('keydown', onDialogKeydown);
-      dialog.removeEventListener('click', onBackdropClick);
-      closeBtn?.removeEventListener('click', onCloseClick);
-      prevBtn?.removeEventListener('click', onPrevClick);
-      nextBtn?.removeEventListener('click', onNextClick);
-      stageEl?.removeEventListener('pointerdown', onStagePointerDown);
-      stageEl?.removeEventListener('pointerup', onStagePointerUp);
-      stageEl?.removeEventListener('pointercancel', onGestureCancel);
-      stageEl?.removeEventListener('touchstart', onStageTouchStart);
-      stageEl?.removeEventListener('touchend', onStageTouchEnd);
-      stageEl?.removeEventListener('touchcancel', onGestureCancel);
-      if (typeof window !== 'undefined') {
-        window.removeEventListener('resize', onWindowResize);
+      root.removeEventListener("click", onRootClick);
+      dialog.removeEventListener("close", handleDialogClose);
+      dialog.removeEventListener("keydown", onDialogKeydown);
+      dialog.removeEventListener("click", onBackdropClick);
+      closeBtn?.removeEventListener("click", onCloseClick);
+      prevBtn?.removeEventListener("click", onPrevClick);
+      nextBtn?.removeEventListener("click", onNextClick);
+      stageEl?.removeEventListener("pointerdown", onStagePointerDown);
+      stageEl?.removeEventListener("pointerup", onStagePointerUp);
+      stageEl?.removeEventListener("pointercancel", onGestureCancel);
+      stageEl?.removeEventListener("touchstart", onStageTouchStart);
+      stageEl?.removeEventListener("touchend", onStageTouchEnd);
+      stageEl?.removeEventListener("touchcancel", onGestureCancel);
+      if (typeof window !== "undefined") {
+        window.removeEventListener("resize", onWindowResize);
       }
       controllers.delete(dialog);
-    }
+    },
   };
 
   controllers.set(dialog, controller);

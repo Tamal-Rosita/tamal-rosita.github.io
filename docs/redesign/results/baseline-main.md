@@ -8,13 +8,13 @@ Captured for `TR-I1` (`WS-I-quality-release.md` item 5) to establish a pre-redes
 
 ## Mobile Results (`main` @ `cc85cd5`)
 
-| Route | Perf | A11y | LCP (ms) | CLS | First-Load Transfer | 3rd-Party Reqs |
-|---|---:|---:|---:|---:|---:|---:|
-| `/` | 75 | 100 | 15,662 | 0.0000 | 2,802,468 B (2,736.8 KB) | 2 |
-| `/projects/` | 100 | 100 | 1,392 | 0.0000 | 1,574,634 B (1,537.7 KB) | 2 |
-| `/projects/naia/` | 80 | 98 | 5,252 | 0.0000 | 804,894 B (786.0 KB) | 2 |
-| `/about` | 80 | 100 | 5,252 | 0.0000 | 804,687 B (785.8 KB) | 2 |
-| `/console/` | — | — | — | — | *(route did not exist on `main`)* | — |
+| Route             | Perf | A11y | LCP (ms) |    CLS |               First-Load Transfer | 3rd-Party Reqs |
+| ----------------- | ---: | ---: | -------: | -----: | --------------------------------: | -------------: |
+| `/`               |   75 |  100 |   15,662 | 0.0000 |          2,802,468 B (2,736.8 KB) |              2 |
+| `/projects/`      |  100 |  100 |    1,392 | 0.0000 |          1,574,634 B (1,537.7 KB) |              2 |
+| `/projects/naia/` |   80 |   98 |    5,252 | 0.0000 |              804,894 B (786.0 KB) |              2 |
+| `/about`          |   80 |  100 |    5,252 | 0.0000 |              804,687 B (785.8 KB) |              2 |
+| `/console/`       |    — |    — |        — |      — | _(route did not exist on `main`)_ |              — |
 
 ## Key Takeaways vs. Wave 2 `redesign` Snapshot
 

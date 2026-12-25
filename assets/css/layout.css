@@ -21,7 +21,10 @@
 
   .tr-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tr-grid-min, 16rem)), 1fr));
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--tr-grid-min, 16rem)), 1fr)
+    );
     gap: var(--tr-grid-gap, var(--tr-space-4));
   }
 

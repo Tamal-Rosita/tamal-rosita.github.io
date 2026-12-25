@@ -1,34 +1,24 @@
-{%- assign shelf_lang = page.lang | default: 'en' -%}
-{%- assign i18n_root = site.data.i18n[shelf_lang] | default: site.data.i18n.en -%}
-{%- assign trophy_t = i18n_root.trophy -%}
-{%- assign toast_t = i18n_root.toast -%}
-{%- assign trophies_sorted = site.data.trophies | sort: 'order' -%}
-{%- assign total_count = trophies_sorted | size -%}
-{%- assign locked_icon = '/assets/img/ui/trophies/trophy-locked.png' | relative_url -%}
-
-{%- if shelf_lang == 'es' -%}
-  {%- assign def_heading = 'Vitrina de trofeos' -%}
-  {%- assign def_locked = 'Bloqueado' -%}
-  {%- assign def_unlocked = 'Desbloqueado' -%}
-  {%- assign def_secret = '???' -%}
-  {%- assign def_count = 'Trofeos ({count} / {total})' -%}
-  {%- assign def_toast = '¡Trofeo desbloqueado: {name}!' -%}
-{%- else -%}
-  {%- assign def_heading = 'Trophy Shelf' -%}
-  {%- assign def_locked = 'Locked' -%}
-  {%- assign def_unlocked = 'Unlocked' -%}
-  {%- assign def_secret = '???' -%}
-  {%- assign def_count = 'Trophies ({count} / {total})' -%}
-  {%- assign def_toast = 'Trophy unlocked: {name}!' -%}
-{%- endif -%}
-
-{%- assign lbl_heading = trophy_t.shelf_heading | default: def_heading -%}
-{%- assign lbl_locked = trophy_t.locked | default: def_locked -%}
-{%- assign lbl_unlocked = trophy_t.unlocked | default: def_unlocked -%}
-{%- assign lbl_secret = trophy_t.secret_mask | default: def_secret -%}
-{%- assign tpl_count = trophy_t.count_label | default: def_count -%}
-{%- assign tpl_toast = toast_t.trophy_unlocked | default: def_toast -%}
-{%- assign initial_count = tpl_count | replace: '{count}', '0' | replace: '{total}', total_count -%}
+{%- assign shelf_lang = page.lang | default: 'en' -%} {%- assign i18n_root =
+site.data.i18n[shelf_lang] | default: site.data.i18n.en -%} {%- assign trophy_t
+= i18n_root.trophy -%} {%- assign toast_t = i18n_root.toast -%} {%- assign
+trophies_sorted = site.data.trophies | sort: 'order' -%} {%- assign total_count
+= trophies_sorted | size -%} {%- assign locked_icon =
+'/assets/img/ui/trophies/trophy-locked.png' | relative_url -%} {%- if shelf_lang
+== 'es' -%} {%- assign def_heading = 'Vitrina de trofeos' -%} {%- assign
+def_locked = 'Bloqueado' -%} {%- assign def_unlocked = 'Desbloqueado' -%} {%-
+assign def_secret = '???' -%} {%- assign def_count = 'Trofeos ({count} /
+{total})' -%} {%- assign def_toast = '¡Trofeo desbloqueado: {name}!' -%} {%-
+else -%} {%- assign def_heading = 'Trophy Shelf' -%} {%- assign def_locked =
+'Locked' -%} {%- assign def_unlocked = 'Unlocked' -%} {%- assign def_secret =
+'???' -%} {%- assign def_count = 'Trophies ({count} / {total})' -%} {%- assign
+def_toast = 'Trophy unlocked: {name}!' -%} {%- endif -%} {%- assign lbl_heading
+= trophy_t.shelf_heading | default: def_heading -%} {%- assign lbl_locked =
+trophy_t.locked | default: def_locked -%} {%- assign lbl_unlocked =
+trophy_t.unlocked | default: def_unlocked -%} {%- assign lbl_secret =
+trophy_t.secret_mask | default: def_secret -%} {%- assign tpl_count =
+trophy_t.count_label | default: def_count -%} {%- assign tpl_toast =
+toast_t.trophy_unlocked | default: def_toast -%} {%- assign initial_count =
+tpl_count | replace: '{count}', '0' | replace: '{total}', total_count -%}
 
 <div class="tr-trophy-shelf" data-trophy-shelf-root>
   <div class="tr-trophy-shelf__header">
@@ -36,51 +26,61 @@
       <span class="tr-icon tr-icon--trophy" aria-hidden="true"></span>
       <span>{{ lbl_heading }}</span>
     </h3>
-    <span class="tr-badge tr-badge--coin tr-trophy-shelf__count" data-trophy-count aria-live="polite">
+    <span
+      class="tr-badge tr-badge--coin tr-trophy-shelf__count"
+      data-trophy-count
+      aria-live="polite"
+    >
       {{- initial_count -}}
     </span>
   </div>
 
-  <ul class="tr-trophy-shelf__grid" data-trophy-list aria-labelledby="tr-trophy-shelf-heading">
-    {%- for item in trophies_sorted -%}
-      {%- assign item_title = item.title[shelf_lang] | default: item.title.en | default: item.id -%}
-      {%- assign item_desc = item.desc[shelf_lang] | default: item.desc.en | default: '' -%}
-      {%- assign is_secret = false -%}
-      {%- if item.secret == true -%}
-        {%- assign is_secret = true -%}
-      {%- endif -%}
-      <li
-        class="tr-trophy-card is-locked"
-        data-trophy-card="{{ item.id | escape }}"
-        data-secret="{{ is_secret }}"
-        data-state="locked"
-      >
-        <div class="tr-trophy-card__media">
-          <img
-            class="tr-trophy-card__icon tr-pixel"
-            src="{{ locked_icon }}"
-            width="24"
-            height="24"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            data-trophy-icon
+  <ul
+    class="tr-trophy-shelf__grid"
+    data-trophy-list
+    aria-labelledby="tr-trophy-shelf-heading"
+  >
+    {%- for item in trophies_sorted -%} {%- assign item_title =
+    item.title[shelf_lang] | default: item.title.en | default: item.id -%} {%-
+    assign item_desc = item.desc[shelf_lang] | default: item.desc.en | default:
+    '' -%} {%- assign is_secret = false -%} {%- if item.secret == true -%} {%-
+    assign is_secret = true -%} {%- endif -%}
+    <li
+      class="tr-trophy-card is-locked"
+      data-trophy-card="{{ item.id | escape }}"
+      data-secret="{{ is_secret }}"
+      data-state="locked"
+    >
+      <div class="tr-trophy-card__media">
+        <img
+          class="tr-trophy-card__icon tr-pixel"
+          src="{{ locked_icon }}"
+          width="24"
+          height="24"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          data-trophy-icon
+        />
+      </div>
+      <div class="tr-trophy-card__body">
+        <div class="tr-trophy-card__top">
+          <span class="tr-trophy-card__title" data-trophy-title>
+            {%- if is_secret -%}{{ lbl_secret }}{%- else -%}{{ item_title }}{%-
+            endif -%}
+          </span>
+          <span class="tr-badge tr-trophy-card__status" data-trophy-status
+            >{{ lbl_locked }}</span
           >
         </div>
-        <div class="tr-trophy-card__body">
-          <div class="tr-trophy-card__top">
-            <span class="tr-trophy-card__title" data-trophy-title>
-              {%- if is_secret -%}{{ lbl_secret }}{%- else -%}{{ item_title }}{%- endif -%}
-            </span>
-            <span class="tr-badge tr-trophy-card__status" data-trophy-status>{{ lbl_locked }}</span>
-          </div>
-          <p class="tr-trophy-card__desc" data-trophy-desc>
-            {%- if is_secret -%}{{ lbl_secret }}{%- else -%}{{ item_desc }}{%- endif -%}
-          </p>
-          <p class="tr-trophy-card__date" data-trophy-date hidden></p>
-        </div>
-      </li>
+        <p class="tr-trophy-card__desc" data-trophy-desc>
+          {%- if is_secret -%}{{ lbl_secret }}{%- else -%}{{ item_desc }}{%-
+          endif -%}
+        </p>
+        <p class="tr-trophy-card__date" data-trophy-date hidden></p>
+      </div>
+    </li>
     {%- endfor -%}
   </ul>
 

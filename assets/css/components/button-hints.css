@@ -55,22 +55,22 @@
     }
 
     .tr-button-hints__glyph--dpad {
-      --glyph: url('../../img/ui/glyphs/dpad.svg');
+      --glyph: url("../../img/ui/glyphs/dpad.svg");
       color: var(--tr-coin, var(--tr-coin-400));
     }
 
     .tr-button-hints__glyph--a {
-      --glyph: url('../../img/ui/glyphs/a.svg');
+      --glyph: url("../../img/ui/glyphs/a.svg");
       color: var(--tr-accent);
     }
 
     .tr-button-hints__glyph--b {
-      --glyph: url('../../img/ui/glyphs/b.svg');
+      --glyph: url("../../img/ui/glyphs/b.svg");
       color: var(--tr-coin, var(--tr-coin-400));
     }
 
     .tr-button-hints__glyph--start {
-      --glyph: url('../../img/ui/glyphs/start.svg');
+      --glyph: url("../../img/ui/glyphs/start.svg");
       color: var(--tr-accent);
     }
 

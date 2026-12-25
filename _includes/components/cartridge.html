@@ -1,26 +1,30 @@
-{%- assign cart_game = include.game -%}
-{%- assign cart_shell = cart_game.console | default: 'generic' -%}
-{%- assign cart_size = include.size | default: 'md' -%}
-{%- assign cart_decorative = include.decorative | default: false -%}
-{%- assign cart_cover = cart_game.cover | default: '/assets/img/covers/placeholder-cover.webp' -%}
-{%- assign cart_focus = cart_game.cover_focus | default: '50% 50%' -%}
-{%- assign cart_is_pixel = false -%}
-{%- if cart_game.cover_pixel == true -%}
-  {%- assign cart_is_pixel = true -%}
-{%- endif -%}
-{%- assign cart_cover_tail = cart_cover | slice: -5, 5 -%}
-{%- assign cart_has_srcset = false -%}
-{%- if cart_cover_tail == '.webp' -%}
-  {%- assign cart_has_srcset = true -%}
-  {%- assign cart_cover_base_len = cart_cover.size | minus: 5 -%}
-  {%- assign cart_cover_160 = cart_cover | slice: 0, cart_cover_base_len | append: '-160.webp' -%}
-{%- endif -%}
-{%- case cart_size -%}
-  {%- when 'sm' -%}{%- assign cart_sizes = '144px' -%}
-  {%- when 'lg' -%}{%- assign cart_sizes = '(max-width: 767px) 220px, 288px' -%}
-  {%- else -%}{%- assign cart_sizes = '(max-width: 767px) 160px, 216px' -%}
-{%- endcase -%}
-<div class="tr-cart tr-cart--{{ cart_shell }} tr-cart--{{ cart_size }}{% if include.bob %} tr-cart--bob{% endif %}{% if include.class %} {{ include.class }}{% endif %}"{% if cart_decorative %} aria-hidden="true"{% endif %} style="--tr-cover-focus: {{ cart_focus }};">
+{%- assign cart_game = include.game -%} {%- assign cart_shell =
+cart_game.console | default: 'generic' -%} {%- assign cart_size = include.size |
+default: 'md' -%} {%- assign cart_decorative = include.decorative | default:
+false -%} {%- assign cart_cover = cart_game.cover | default:
+'/assets/img/covers/placeholder-cover.webp' -%} {%- assign cart_focus =
+cart_game.cover_focus | default: '50% 50%' -%} {%- assign cart_is_pixel = false
+-%} {%- if cart_game.cover_pixel == true -%} {%- assign cart_is_pixel = true -%}
+{%- endif -%} {%- assign cart_cover_tail = cart_cover | slice: -5, 5 -%} {%-
+assign cart_has_srcset = false -%} {%- if cart_cover_tail == '.webp' -%} {%-
+assign cart_has_srcset = true -%} {%- assign cart_cover_base_len =
+cart_cover.size | minus: 5 -%} {%- assign cart_cover_160 = cart_cover | slice:
+0, cart_cover_base_len | append: '-160.webp' -%} {%- endif -%} {%- case
+cart_size -%} {%- when 'sm' -%}{%- assign cart_sizes = '144px' -%} {%- when 'lg'
+-%}{%- assign cart_sizes = '(max-width: 767px) 220px, 288px' -%} {%- else -%}{%-
+assign cart_sizes = '(max-width: 767px) 160px, 216px' -%} {%- endcase -%}
+<div
+  class="tr-cart tr-cart--{{ cart_shell }} tr-cart--{{ cart_size }}{% if include.bob %} tr-cart--bob{% endif %}{% if include.class %} {{ include.class }}{% endif %}"
+  {%
+  if
+  cart_decorative
+  %}
+  aria-hidden="true"
+  {%
+  endif
+  %}
+  style="--tr-cover-focus: {{ cart_focus }};"
+>
   <div class="tr-cart__shell">
     <span class="tr-cart__grip" aria-hidden="true"></span>
     <span class="tr-cart__crest" aria-hidden="true"></span>
@@ -28,12 +32,25 @@
       <img
         class="tr-cart__img{% if cart_is_pixel %} tr-pixel{% endif %}"
         src="{{ cart_cover | relative_url }}"
-        {% if cart_has_srcset %}srcset="{{ cart_cover_160 | relative_url }} 160w, {{ cart_cover | relative_url }} 320w" sizes="{{ cart_sizes }}"{% endif %}
+        {%
+        if
+        cart_has_srcset
+        %}srcset="{{ cart_cover_160 | relative_url }} 160w, {{ cart_cover | relative_url }} 320w"
+        sizes="{{ cart_sizes }}"
+        {%
+        endif
+        %}
         alt="{% unless cart_decorative %}{{ cart_game.title | escape }}{% endunless %}"
         width="320"
         height="288"
         loading="{% if include.eager %}eager{% else %}lazy{% endif %}"
-        {% if include.eager %}fetchpriority="high"{% endif %}
+        {%
+        if
+        include.eager
+        %}fetchpriority="high"
+        {%
+        endif
+        %}
         decoding="async"
       />
     </div>
