@@ -1,4 +1,4 @@
-# v2.0.0 Screenshot Archive (`TR-I5`)
+# v0.4.0 Screenshot Archive (`TR-I5`)
 
 Captured on `redesign` via headless Chromium (`1280×800`, SwiftShader for Tier 2 WebGL2) against the clean Wave 3 build before cutover.
 

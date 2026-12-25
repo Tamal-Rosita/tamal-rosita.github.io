@@ -1,73 +1,60 @@
-{%- assign hero_lang = page.lang | default: 'en' -%} {%- assign i18n =
-site.data.i18n[hero_lang] | default: site.data.i18n.en -%} {%- assign ext_hint =
-i18n.common.external_hint | default: '(opens in new tab)' -%} {%- assign
-discord_social = site.data.socials | where: 'id', 'discord' | first -%} {%-
-assign itch_social = site.data.socials | where: 'id', 'itchio' | first -%} {%-
-assign bluesky_social = site.data.socials | where: 'id', 'bluesky' | first -%}
+{%- assign hero_lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[hero_lang] | default: site.data.i18n.en -%}
+{%- assign ext_hint = i18n.common.external_hint | default: '(opens in new tab)' -%}
+{%- assign discord_social = site.data.socials | where: 'id', 'discord' | first -%}
+{%- assign itch_social = site.data.socials | where: 'id', 'itchio' | first -%}
+{%- assign bluesky_social = site.data.socials | where: 'id', 'bluesky' | first -%}
 {%- assign ig_social = site.data.socials | where: 'id', 'instagram' | first -%}
 {%- assign tiktok_social = site.data.socials | where: 'id', 'tiktok' | first -%}
-{%- assign discord_url = discord_social.url | default:
-'https://discord.gg/5SpPfePuTS' -%} {%- assign itch_url = itch_social.url |
-default: 'https://tamalrosita.itch.io' -%}
+{%- assign discord_url = discord_social.url | default: 'https://discord.gg/5SpPfePuTS' -%}
+{%- assign itch_url = itch_social.url | default: 'https://tamalrosita.itch.io' -%}
 <section class="tr-hero" id="title-screen" aria-labelledby="hero-title">
   <div class="tr-hero__canvas" data-fx-canvas="hero" aria-hidden="true"></div>
 
   <picture class="tr-hero__fallback" data-fx-fallback aria-hidden="true">
-    <source
-      media="(max-width: 767px)"
-      srcset="{{ '/assets/img/hero/hero-static-540x960.webp' | relative_url }}"
-      type="image/webp"
-    />
-    <source
-      media="(min-width: 768px)"
-      srcset="{{ '/assets/img/hero/hero-static-480.webp' | relative_url }} 480w, {{ '/assets/img/hero/hero-static-960.webp' | relative_url }} 960w, {{ '/assets/img/hero/hero-static-1920.webp' | relative_url }} 1920w"
-      sizes="100vw"
-      type="image/webp"
-    />
-    <img
-      src="{{ '/assets/img/hero/hero-static-960.webp' | relative_url }}"
-      alt=""
-      width="960"
-      height="540"
-      fetchpriority="high"
-      decoding="sync"
-    />
+    <source media="(max-width: 767px)"
+            srcset="{{ '/assets/img/hero/hero-static-540x960.webp' | relative_url }}"
+            type="image/webp" />
+    <source media="(min-width: 768px)"
+            srcset="{{ '/assets/img/hero/hero-static-480.webp' | relative_url }} 480w, {{ '/assets/img/hero/hero-static-960.webp' | relative_url }} 960w, {{ '/assets/img/hero/hero-static-1920.webp' | relative_url }} 1920w"
+            sizes="100vw"
+            type="image/webp" />
+    <img src="{{ '/assets/img/hero/hero-static-960.webp' | relative_url }}"
+         alt=""
+         width="960"
+         height="540"
+         fetchpriority="high"
+         decoding="sync" />
   </picture>
 
   <div class="tr-hero__steam" aria-hidden="true"></div>
 
-  <button
-    type="button"
-    class="tr-hero__mascot-hit js-only"
-    data-mascot-trigger
-    aria-label="{{ i18n.home.hero.mascot_boop | default: 'Boop the tamal mascot' | escape }}"
-    aria-hidden="true"
-    tabindex="-1"
-  ></button>
+  <button type="button"
+          class="tr-hero__mascot-hit js-only"
+          data-mascot-trigger
+          aria-label="{{ i18n.home.hero.mascot_boop | default: 'Boop the tamal mascot' | escape }}"
+          aria-hidden="true"
+          tabindex="-1"></button>
 
   <div class="tr-hero__content">
     <header class="tr-hero__header">
       <h1 id="hero-title" class="tr-hero__title">
-        <img
-          class="tr-pixel tr-hero__wordmark tr-hero__wordmark--light"
-          src="{{ '/assets/img/brand/logo-wordmark-stacked-light-2x.webp' | relative_url }}"
-          srcset="{{ '/assets/img/brand/logo-wordmark-stacked-light-2x.webp' | relative_url }} 196w, {{ '/assets/img/brand/logo-wordmark-stacked-light-3x.webp' | relative_url }} 294w"
-          sizes="(max-width: 767px) 168px, 212px"
-          width="196"
-          height="98"
-          alt="{{ site.title | escape }}"
-          decoding="sync"
-        />
-        <img
-          class="tr-pixel tr-hero__wordmark tr-hero__wordmark--dark"
-          src="{{ '/assets/img/brand/logo-wordmark-stacked-dark-2x.webp' | relative_url }}"
-          srcset="{{ '/assets/img/brand/logo-wordmark-stacked-dark-2x.webp' | relative_url }} 196w, {{ '/assets/img/brand/logo-wordmark-stacked-dark-3x.webp' | relative_url }} 294w"
-          sizes="(max-width: 767px) 168px, 212px"
-          width="196"
-          height="98"
-          alt="{{ site.title | escape }}"
-          decoding="sync"
-        />
+        <img class="tr-pixel tr-hero__wordmark tr-hero__wordmark--light"
+             src="{{ '/assets/img/brand/logo-wordmark-stacked-light-2x.webp' | relative_url }}"
+             srcset="{{ '/assets/img/brand/logo-wordmark-stacked-light-2x.webp' | relative_url }} 196w, {{ '/assets/img/brand/logo-wordmark-stacked-light-3x.webp' | relative_url }} 294w"
+             sizes="(max-width: 767px) 168px, 212px"
+             width="196"
+             height="98"
+             alt="{{ site.title | escape }}"
+             decoding="sync" />
+        <img class="tr-pixel tr-hero__wordmark tr-hero__wordmark--dark"
+             src="{{ '/assets/img/brand/logo-wordmark-stacked-dark-2x.webp' | relative_url }}"
+             srcset="{{ '/assets/img/brand/logo-wordmark-stacked-dark-2x.webp' | relative_url }} 196w, {{ '/assets/img/brand/logo-wordmark-stacked-dark-3x.webp' | relative_url }} 294w"
+             sizes="(max-width: 767px) 168px, 212px"
+             width="196"
+             height="98"
+             alt="{{ site.title | escape }}"
+             decoding="sync" />
       </h1>
 
       <p class="tr-hero__tagline">{{ i18n.home.hero.tagline }}</p>
@@ -77,86 +64,71 @@ default: 'https://tamalrosita.itch.io' -%}
 
     <div class="tr-hero__actions">
       <div class="tr-hero__cta-row">
-        <a
-          href="{{ discord_url | escape }}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="tr-hero-btn tr-hero-btn--discord"
-          data-outbound="discord"
-          data-outbound-placement="hero"
-          data-sfx="select"
-        >
+        <a href="{{ discord_url | escape }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="tr-hero-btn tr-hero-btn--discord"
+           data-outbound="discord"
+           data-outbound-placement="hero"
+           data-sfx="select">
           {% include components/icon.html name="discord" %}
-          <span
-            >{{ i18n.home.hero.cta_discord | default: 'Join Discord' }}</span
-          >
+          <span>{{ i18n.home.hero.cta_discord | default: 'Join Discord' }}</span>
           <span class="tr-sr-only"> {{ ext_hint }}</span>
         </a>
 
-        <a
-          href="{{ itch_url | escape }}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="tr-hero-btn tr-hero-btn--itch"
-          data-outbound="itch"
-          data-outbound-placement="hero"
-          data-sfx="select"
-        >
+        <a href="{{ itch_url | escape }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="tr-hero-btn tr-hero-btn--itch"
+           data-outbound="itch"
+           data-outbound-placement="hero"
+           data-sfx="select">
           {% include components/icon.html name="itchio" %}
-          <span
-            >{{ i18n.home.hero.cta_itch | default: 'Play on itch.io' }}</span
-          >
+          <span>{{ i18n.home.hero.cta_itch | default: 'Play on itch.io' }}</span>
           <span class="tr-sr-only"> {{ ext_hint }}</span>
         </a>
       </div>
 
-      <ul
-        class="tr-hero__socials"
-        aria-label="{{ i18n.home.social_heading | default: 'Find Us' }}"
-      >
+      <ul class="tr-hero__socials" aria-label="{{ i18n.home.social_heading | default: 'Find Us' }}">
         {% if bluesky_social %}
         <li>
-          <a
-            href="{{ bluesky_social.url | escape }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="tr-hero-social tr-hero-social--bluesky"
-            data-outbound="bluesky"
-            data-outbound-placement="hero"
-            data-sfx="select"
-          >
+          <a href="{{ bluesky_social.url | escape }}"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="tr-hero-social tr-hero-social--bluesky"
+             data-outbound="bluesky"
+             data-outbound-placement="hero"
+             data-sfx="select">
             {% include components/icon.html name="bluesky" %}
             <span>Bluesky</span>
             <span class="tr-sr-only"> {{ ext_hint }}</span>
           </a>
         </li>
-        {% endif %} {% if ig_social %}
+        {% endif %}
+        {% if ig_social %}
         <li>
-          <a
-            href="{{ ig_social.url | escape }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="tr-hero-social tr-hero-social--instagram"
-            data-outbound="instagram"
-            data-outbound-placement="hero"
-            data-sfx="select"
-          >
+          <a href="{{ ig_social.url | escape }}"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="tr-hero-social tr-hero-social--instagram"
+             data-outbound="instagram"
+             data-outbound-placement="hero"
+             data-sfx="select">
             {% include components/icon.html name="instagram" %}
             <span>Instagram</span>
             <span class="tr-sr-only"> {{ ext_hint }}</span>
           </a>
         </li>
-        {% endif %} {% if tiktok_social %}
+        {% endif %}
+        {% if tiktok_social %}
         <li>
-          <a
-            href="{{ tiktok_social.url | escape }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="tr-hero-social tr-hero-social--tiktok"
-            data-outbound="tiktok"
-            data-outbound-placement="hero"
-            data-sfx="select"
-          >
+          <a href="{{ tiktok_social.url | escape }}"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="tr-hero-social tr-hero-social--tiktok"
+             data-outbound="tiktok"
+             data-outbound-placement="hero"
+             data-sfx="select">
             {% include components/icon.html name="tiktok" %}
             <span>TikTok</span>
             <span class="tr-sr-only"> {{ ext_hint }}</span>
@@ -166,9 +138,7 @@ default: 'https://tamalrosita.itch.io' -%}
       </ul>
 
       <a href="#games" class="tr-hero__jump" data-sfx="select">
-        <span class="tr-hero__jump-arrow" aria-hidden="true"
-          >{% include components/icon.html name="chevron-down" %}</span
-        >
+        <span class="tr-hero__jump-arrow" aria-hidden="true">{% include components/icon.html name="chevron-down" %}</span>
         <span>{{ i18n.home.hero.cta_start | default: 'Featured Games' }}</span>
       </a>
     </div>

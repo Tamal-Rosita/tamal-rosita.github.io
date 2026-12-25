@@ -1,145 +1,120 @@
-{%- assign jams_lang = page.lang | default: 'en' -%} {%- assign i18n =
-site.data.i18n[jams_lang] | default: site.data.i18n.en -%} {%- if jams_lang ==
-'es' -%} {%- assign default_prev = 'Desplazar línea de tiempo a la izquierda'
--%} {%- assign default_next = 'Desplazar línea de tiempo a la derecha' -%} {%-
-else -%} {%- assign default_prev = 'Scroll timeline left' -%} {%- assign
-default_next = 'Scroll timeline right' -%} {%- endif -%} {%- assign ext_hint =
-i18n.common.external_hint | default: '(opens in new tab)' -%} {%- assign
-file_prefix = i18n.home.jams.file_prefix | default: 'JAM' -%} {%- assign
-prev_label = i18n.home.jams.prev | default: default_prev -%} {%- assign
-next_label = i18n.home.jams.next | default: default_next -%}
-<section
-  class="tr-about-section tr-save-files"
-  id="save-files"
-  aria-labelledby="jams-heading"
-  data-reveal
-  data-scroll-strip-region
->
-  {% include components/section-head.html id="jams-heading"
-  eyebrow=i18n.home.jams.eyebrow title=i18n.home.jams.heading
-  sub=i18n.home.jams.sub %} {%- if site.data.jams and site.data.jams.size > 0
-  -%}
-  <div class="tr-save-files__controls js-only">
-    <button
-      type="button"
-      class="tr-btn tr-btn--secondary tr-save-files__nav"
-      data-scroll-strip-prev
-      data-sfx="move"
-      aria-label="{{ prev_label | escape }}"
-    >
-      <span aria-hidden="true">◀</span>
-    </button>
-    <button
-      type="button"
-      class="tr-btn tr-btn--secondary tr-save-files__nav"
-      data-scroll-strip-next
-      data-sfx="move"
-      aria-label="{{ next_label | escape }}"
-    >
-      <span aria-hidden="true">▶</span>
-    </button>
-  </div>
+{%- assign jams_lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[jams_lang] | default: site.data.i18n.en -%}
+{%- if jams_lang == 'es' -%}
+  {%- assign default_prev = 'Desplazar línea de tiempo a la izquierda' -%}
+  {%- assign default_next = 'Desplazar línea de tiempo a la derecha' -%}
+{%- else -%}
+  {%- assign default_prev = 'Scroll timeline left' -%}
+  {%- assign default_next = 'Scroll timeline right' -%}
+{%- endif -%}
+{%- assign ext_hint = i18n.common.external_hint | default: '(opens in new tab)' -%}
+{%- assign file_prefix = i18n.home.jams.file_prefix | default: 'JAM' -%}
+{%- assign prev_label = i18n.home.jams.prev | default: default_prev -%}
+{%- assign next_label = i18n.home.jams.next | default: default_next -%}
+<section class="tr-about-section tr-save-files" id="save-files" aria-labelledby="jams-heading" data-reveal data-scroll-strip-region>
+  {% include components/section-head.html
+     id="jams-heading"
+     eyebrow=i18n.home.jams.eyebrow
+     title=i18n.home.jams.heading
+     sub=i18n.home.jams.sub %}
 
-  <ol
-    class="tr-save-files__track"
-    aria-label="{{ i18n.home.jams.list_label | escape }}"
-    data-scroll-strip
-  >
-    {%- for entry in site.data.jams -%} {%- assign match = site.projects |
-    where: 'lang', jams_lang | where: 'ref', entry.game_ref | first -%} {%-
-    assign is_external = true -%} {%- if match and match.itch_only != true -%}
-    {%- assign is_external = false -%} {%- endif -%} {%- if is_external -%} {%-
-    assign entry_url = match.play_url | default: entry.fallback_url -%} {%- else
-    -%} {%- assign entry_url = match.url | relative_url -%} {%- endif -%} {%-
-    assign entry_title = match.title | default: entry.fallback_title -%} {%-
-    assign raw_cover = match.cover | default: entry.cover | default: '' -%} {%-
-    assign entry_cover = '' -%} {%- if raw_cover != '' -%} {%- assign
-    entry_cover = raw_cover | relative_url -%} {%- endif -%} {%- assign
-    is_pixel_cover = false -%} {%- if match and match.cover_pixel == true -%}
-    {%- assign is_pixel_cover = true -%} {%- endif -%} {%- assign raw_platform =
-    match.platform | first | default: entry.platform -%} {%- case raw_platform
-    -%} {%- when 'gameboy' -%}{%- assign platform_code = 'GB' -%} {%- when
-    'browser' -%}{%- assign platform_code = 'WEB' -%} {%- when 'arduboy' -%}{%-
-    assign platform_code = 'ARD' -%} {%- when 'pc' -%}{%- assign platform_code =
-    'PC' -%} {%- when 'vr' -%}{%- assign platform_code = 'VR' -%} {%- when
-    'console' -%}{%- assign platform_code = 'PI' -%} {%- when 'mobile' -%}{%-
-    assign platform_code = 'MOB' -%} {%- else -%}{%- assign platform_code =
-    raw_platform | upcase -%} {%- endcase -%} {%- assign jam_full =
-    entry.jam_full[jams_lang] | default: entry.jam_full.en | default: entry.jam
-    -%}
-    <li class="tr-save-files__node">
-      <div class="tr-save-files__pin" aria-hidden="true">
-        <span class="tr-save-files__year">{{ entry.year }}</span>
-        <span class="tr-save-files__dot"></span>
-      </div>
+  {%- if site.data.jams and site.data.jams.size > 0 -%}
+    <div class="tr-save-files__controls js-only">
+      <button type="button"
+              class="tr-btn tr-btn--secondary tr-save-files__nav"
+              data-scroll-strip-prev
+              data-sfx="move"
+              aria-label="{{ prev_label | escape }}">
+        <span aria-hidden="true">◀</span>
+      </button>
+      <button type="button"
+              class="tr-btn tr-btn--secondary tr-save-files__nav"
+              data-scroll-strip-next
+              data-sfx="move"
+              aria-label="{{ next_label | escape }}">
+        <span aria-hidden="true">▶</span>
+      </button>
+    </div>
 
-      <a
-        class="tr-save-node tr-panel"
-        href="{{ entry_url }}"
-        {%
-        if
-        is_external
-        %}target="_blank"
-        rel="noopener noreferrer"
-        data-outbound="itch"
-        data-game-slug="{{ entry.game_ref | escape }}"
-        {%
-        endif
-        %}
-        data-sfx="select"
-      >
-        <div class="tr-save-node__head">
-          <span class="tr-save-node__slot"
-            >{{ file_prefix }} {{ entry.slot }} · {{ entry.year }}</span
-          >
-          {%- if is_external -%}
-          <span class="tr-save-node__ext" aria-hidden="true">↗</span>
-          {%- endif -%}
-        </div>
-
-        <div class="tr-save-node__body">
-          {%- if entry_cover != '' -%}
-          <img
-            class="tr-save-node__cover{% if is_pixel_cover %} tr-pixel{% endif %}"
-            src="{{ entry_cover }}"
-            width="48"
-            height="43"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-          {%- endif -%}
-          <h3 class="tr-save-node__title">{{ entry_title }}</h3>
-        </div>
-
-        <div class="tr-save-node__badges">
-          {%- if entry.jam -%}
-          <span
-            class="tr-badge tr-badge--jam"
-            {%
-            if
-            jam_full
-            and
-            jam_full
-            !=""
-            %}
-            title="{{ jam_full | escape }}"
-            {%
-            endif
-            %}
-            >{{ entry.jam }}</span
-          >
-          {%- endif -%} {%- if platform_code and platform_code != '' -%}
-          <span class="tr-badge tr-badge--platform">{{ platform_code }}</span>
-          {%- endif -%}
-        </div>
-
-        {%- if is_external -%}
-        <span class="tr-sr-only"> {{ ext_hint }}</span>
+    <ol class="tr-save-files__track" aria-label="{{ i18n.home.jams.list_label | escape }}" data-scroll-strip>
+      {%- for entry in site.data.jams -%}
+        {%- assign match = site.projects | where: 'lang', jams_lang | where: 'ref', entry.game_ref | first -%}
+        {%- assign is_external = true -%}
+        {%- if match and match.itch_only != true -%}
+          {%- assign is_external = false -%}
         {%- endif -%}
-      </a>
-    </li>
-    {%- endfor -%}
-  </ol>
+        {%- if is_external -%}
+          {%- assign entry_url = match.play_url | default: entry.fallback_url -%}
+        {%- else -%}
+          {%- assign entry_url = match.url | relative_url -%}
+        {%- endif -%}
+        {%- assign entry_title = match.title | default: entry.fallback_title -%}
+        {%- assign raw_cover = match.cover | default: entry.cover | default: '' -%}
+        {%- assign entry_cover = '' -%}
+        {%- if raw_cover != '' -%}
+          {%- assign entry_cover = raw_cover | relative_url -%}
+        {%- endif -%}
+        {%- assign is_pixel_cover = false -%}
+        {%- if match and match.cover_pixel == true -%}
+          {%- assign is_pixel_cover = true -%}
+        {%- endif -%}
+        {%- assign raw_platform = match.platform | first | default: entry.platform -%}
+        {%- case raw_platform -%}
+          {%- when 'gameboy' -%}{%- assign platform_code = 'GB' -%}
+          {%- when 'browser' -%}{%- assign platform_code = 'WEB' -%}
+          {%- when 'arduboy' -%}{%- assign platform_code = 'ARD' -%}
+          {%- when 'pc' -%}{%- assign platform_code = 'PC' -%}
+          {%- when 'vr' -%}{%- assign platform_code = 'VR' -%}
+          {%- when 'console' -%}{%- assign platform_code = 'PI' -%}
+          {%- when 'mobile' -%}{%- assign platform_code = 'MOB' -%}
+          {%- else -%}{%- assign platform_code = raw_platform | upcase -%}
+        {%- endcase -%}
+        {%- assign jam_full = entry.jam_full[jams_lang] | default: entry.jam_full.en | default: entry.jam -%}
+        <li class="tr-save-files__node">
+          <div class="tr-save-files__pin" aria-hidden="true">
+            <span class="tr-save-files__year">{{ entry.year }}</span>
+            <span class="tr-save-files__dot"></span>
+          </div>
+
+          <a class="tr-save-node tr-panel"
+             href="{{ entry_url }}"
+             {% if is_external %}target="_blank" rel="noopener noreferrer" data-outbound="itch" data-game-slug="{{ entry.game_ref | escape }}"{% endif %}
+             data-sfx="select">
+            <div class="tr-save-node__head">
+              <span class="tr-save-node__slot">{{ file_prefix }} {{ entry.slot }} · {{ entry.year }}</span>
+              {%- if is_external -%}
+                <span class="tr-save-node__ext" aria-hidden="true">↗</span>
+              {%- endif -%}
+            </div>
+
+            <div class="tr-save-node__body">
+              {%- if entry_cover != '' -%}
+                <img class="tr-save-node__cover{% if is_pixel_cover %} tr-pixel{% endif %}"
+                     src="{{ entry_cover }}"
+                     width="48"
+                     height="43"
+                     alt=""
+                     loading="lazy"
+                     decoding="async" />
+              {%- endif -%}
+              <h3 class="tr-save-node__title">{{ entry_title }}</h3>
+            </div>
+
+            <div class="tr-save-node__badges">
+              {%- if entry.jam -%}
+                <span class="tr-badge tr-badge--jam"{% if jam_full and jam_full != '' %} title="{{ jam_full | escape }}"{% endif %}>{{ entry.jam }}</span>
+              {%- endif -%}
+              {%- if platform_code and platform_code != '' -%}
+                <span class="tr-badge tr-badge--platform">{{ platform_code }}</span>
+              {%- endif -%}
+            </div>
+
+            {%- if is_external -%}
+              <span class="tr-sr-only"> {{ ext_hint }}</span>
+            {%- endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ol>
   {%- endif -%}
 </section>

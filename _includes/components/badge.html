@@ -1,7 +1,4 @@
-<span
-  class="tr-badge{% if include.variant %} tr-badge--{{ include.variant }}{% endif %}{% if include.class %} {{ include.class }}{% endif %}"
->
-  {% if include.icon %}{% include components/icon.html name=include.icon %}{%
-  endif %}
+<span class="tr-badge{% if include.variant %} tr-badge--{{ include.variant }}{% endif %}{% if include.class %} {{ include.class }}{% endif %}">
+  {% if include.icon %}{% include components/icon.html name=include.icon %}{% endif %}
   <span>{{ include.text }}</span>
 </span>

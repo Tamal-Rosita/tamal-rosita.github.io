@@ -1,0 +1,21 @@
+# Ignore Jekyll/Liquid HTML templates (Prettier HTML parser corrupts Liquid == / != operators)
+_includes/
+_layouts/
+404.html
+styleguide.html
+about.html
+index.html
+news.html
+projects.html
+es/
+
+# Ignore size-budgeted inline boot & WebAudio synth scripts (< 1 KB / < 3 KB)
+assets/js/head-boot.js
+assets/js/core/sfx.js
+
+# Build / vendored / generated directories
+_site/
+vendor/
+assets/vendor/
+tools/node_modules/
+tools/reports/

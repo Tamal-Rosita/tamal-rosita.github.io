@@ -1,25 +1,24 @@
-{%- assign lang = page.lang | default: 'en' -%} {%- assign i18n =
-site.data.i18n[lang] | default: site.data.i18n.en -%} {%- assign footer_i18n =
-i18n.nav.footer -%} {%- assign prefix = '' -%} {%- if lang == 'es' -%} {%-
-assign prefix = '/es' -%} {%- endif -%} {%- assign home_url = prefix | append:
-'/' -%} {%- assign games_url = prefix | append: '/projects/' -%} {%- assign
-console_url = prefix | append: '/console/' -%} {%- assign about_url = prefix |
-append: '/about' -%} {%- assign news_url = prefix | append: '/news/' -%} {%-
-assign feed_url = '/feed.xml' -%} {%- include helpers/lang-pair.html -%}
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[lang] | default: site.data.i18n.en -%}
+{%- assign footer_i18n = i18n.nav.footer -%}
+{%- assign prefix = '' -%}
+{%- if lang == 'es' -%}
+  {%- assign prefix = '/es' -%}
+{%- endif -%}
+{%- assign home_url = prefix | append: '/' -%}
+{%- assign games_url = prefix | append: '/projects/' -%}
+{%- assign console_url = prefix | append: '/console/' -%}
+{%- assign about_url = prefix | append: '/about' -%}
+{%- assign news_url = prefix | append: '/news/' -%}
+{%- assign feed_url = '/feed.xml' -%}
+{%- include helpers/lang-pair.html -%}
 
 <div class="tr-container tr-footer__inner">
   <div class="tr-footer__social-bar" id="studio-socials">
     <div class="tr-footer__social-head">
-      <p class="tr-footer__eyebrow">
-        {{ footer_i18n.connect_eyebrow | default: 'Find Us' }}
-      </p>
-      <ul
-        class="tr-footer__socials"
-        aria-label="{{ footer_i18n.socials_label | default: 'Social links' }}"
-      >
-        {% include components/outbound-cta.html platform="all"
-        placement="footer" variant="icon" list_items=true
-        class="tr-footer__social" %}
+      <p class="tr-footer__eyebrow">{{ footer_i18n.connect_eyebrow | default: 'Find Us' }}</p>
+      <ul class="tr-footer__socials" aria-label="{{ footer_i18n.socials_label | default: 'Social links' }}">
+        {% include components/outbound-cta.html platform="all" placement="footer" variant="icon" list_items=true class="tr-footer__social" %}
       </ul>
     </div>
 
@@ -30,13 +29,7 @@ assign feed_url = '/feed.xml' -%} {%- include helpers/lang-pair.html -%}
         hreflang="{{ lang_pair_target }}"
         lang="{{ lang_pair_target }}"
         aria-label="{{ i18n.nav.lang_switch_label }}"
-        {%
-        unless
-        lang_pair_found
-        %}data-lang-fallback="true"
-        {%
-        endunless
-        %}
+        {% unless lang_pair_found %}data-lang-fallback="true"{% endunless %}
       >
         {% include components/icon.html name="language" %}
         <span>{{ i18n.nav.lang_label }}</span>
@@ -46,111 +39,32 @@ assign feed_url = '/feed.xml' -%} {%- include helpers/lang-pair.html -%}
 
   <div class="tr-footer__meta">
     <div class="tr-footer__brand">
-      <p class="tr-footer__tagline">
-        {{ footer_i18n.tagline | default: i18n.footer.tagline | default:
-        'Experimental Games for Weird Souls.' }}
-      </p>
-      <p class="tr-footer__copy">
-        &copy; {{ 'now' | date: '%Y' }} {{ site.title }}.
-      </p>
+      <p class="tr-footer__tagline">{{ footer_i18n.tagline | default: i18n.footer.tagline | default: 'Experimental Games for Weird Souls.' }}</p>
+      <p class="tr-footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ site.title }}.</p>
     </div>
 
-    <nav
-      class="tr-footer__nav"
-      aria-label="{{ footer_i18n.aria_links | default: 'Footer navigation' }}"
-    >
+    <nav class="tr-footer__nav" aria-label="{{ footer_i18n.aria_links | default: 'Footer navigation' }}">
       <ul class="tr-footer__links">
         <li>
-          <a
-            class="tr-footer__link"
-            href="{{ home_url | relative_url }}"
-            {%
-            if
-            page.url=""
-            ="home_url"
-            %}
-            aria-current="page"
-            {%
-            endif
-            %}
-            >{{ i18n.nav.home }}</a
-          >
+          <a class="tr-footer__link" href="{{ home_url | relative_url }}"{% if page.url == home_url %} aria-current="page"{% endif %}>{{ i18n.nav.home }}</a>
         </li>
         <li>
-          <a
-            class="tr-footer__link"
-            href="{{ games_url | relative_url }}"
-            {%
-            if
-            page.url=""
-            ="games_url"
-            %}
-            aria-current="page"
-            {%
-            endif
-            %}
-            >{{ i18n.nav.games }}</a
-          >
+          <a class="tr-footer__link" href="{{ games_url | relative_url }}"{% if page.url == games_url %} aria-current="page"{% endif %}>{{ i18n.nav.games }}</a>
         </li>
         <li>
-          <a
-            class="tr-footer__link"
-            href="{{ console_url | relative_url }}"
-            {%
-            if
-            page.url=""
-            ="console_url"
-            %}
-            aria-current="page"
-            {%
-            endif
-            %}
-            >{{ i18n.nav.console }}</a
-          >
+          <a class="tr-footer__link" href="{{ console_url | relative_url }}"{% if page.url == console_url %} aria-current="page"{% endif %}>{{ i18n.nav.console }}</a>
         </li>
         <li>
-          <a
-            class="tr-footer__link"
-            href="{{ about_url | relative_url }}"
-            {%
-            if
-            page.url=""
-            ="about_url"
-            %}
-            aria-current="page"
-            {%
-            endif
-            %}
-            >{{ i18n.nav.about }}</a
-          >
+          <a class="tr-footer__link" href="{{ about_url | relative_url }}"{% if page.url == about_url %} aria-current="page"{% endif %}>{{ i18n.nav.about }}</a>
         </li>
         <li>
-          <a
-            class="tr-footer__link"
-            href="{{ news_url | relative_url }}"
-            {%
-            if
-            page.url=""
-            ="news_url"
-            %}
-            aria-current="page"
-            {%
-            endif
-            %}
-            >{{ i18n.nav.news }}</a
-          >
+          <a class="tr-footer__link" href="{{ news_url | relative_url }}"{% if page.url == news_url %} aria-current="page"{% endif %}>{{ i18n.nav.news }}</a>
         </li>
         <li>
-          <a
-            class="tr-footer__link"
-            href="{{ prefix | append: '/press/' | relative_url }}"
-            >{{ i18n.press.title | default: 'Press Kit' }}</a
-          >
+          <a class="tr-footer__link" href="{{ prefix | append: '/press/' | relative_url }}">{{ i18n.press.title | default: 'Press Kit' }}</a>
         </li>
         <li>
-          <a class="tr-footer__link" href="{{ feed_url | relative_url }}"
-            >{{ footer_i18n.feed | default: 'Atom Feed' }}</a
-          >
+          <a class="tr-footer__link" href="{{ feed_url | relative_url }}">{{ footer_i18n.feed | default: 'Atom Feed' }}</a>
         </li>
         <li class="js-only">
           <button
@@ -158,9 +72,7 @@ assign feed_url = '/feed.xml' -%} {%- include helpers/lang-pair.html -%}
             class="tr-footer__link tr-footer__options"
             data-cheat-open
             aria-haspopup="dialog"
-          >
-            ?
-          </button>
+          >?</button>
         </li>
         <li class="js-only">
           <button
@@ -168,16 +80,11 @@ assign feed_url = '/feed.xml' -%} {%- include helpers/lang-pair.html -%}
             class="tr-footer__link tr-footer__options"
             data-settings-open
             aria-haspopup="dialog"
-          >
-            {{ i18n.nav.options }}
-          </button>
+          >{{ i18n.nav.options }}</button>
         </li>
       </ul>
     </nav>
 
-    <p class="tr-footer__privacy">
-      {{ footer_i18n.privacy_note | default: 'Preferences and trophies stay in
-      your browser storage and can be cleared anytime in Options.' }}
-    </p>
+    <p class="tr-footer__privacy">{{ footer_i18n.privacy_note | default: 'Preferences and trophies stay in your browser storage and can be cleared anytime in Options.' }}</p>
   </div>
 </div>

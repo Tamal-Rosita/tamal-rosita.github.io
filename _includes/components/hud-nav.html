@@ -1,123 +1,96 @@
-{%- assign hud_lang = page.lang | default: 'en' -%} {%- assign i18n =
-site.data.i18n[hud_lang] | default: site.data.i18n.en -%} {%- assign home_item =
-site.data.nav | where: 'id', 'home' | first -%} {%- if hud_lang == 'es' -%} {%-
-assign home_url = home_item.url_es | default: '/es/' -%} {%- else -%} {%- assign
-home_url = home_item.url_en | default: '/' -%} {%- endif -%} {%- assign
-home_current = false -%} {%- if page.url == home_url or page.ref == 'home' -%}
-{%- assign home_current = true -%} {%- elsif page.url == '/index.html' and
-hud_lang == 'en' -%} {%- assign home_current = true -%} {%- elsif page.url ==
-'/es/index.html' and hud_lang == 'es' -%} {%- assign home_current = true -%} {%-
-endif -%}
-<nav
-  class="tr-hud-nav"
-  aria-label="{{ i18n.nav.aria_main | default: 'Main navigation' | escape }}"
-  data-hud-nav
->
-  <a
-    class="tr-hud-nav__brand{% if home_current %} is-active{% endif %}"
-    href="{{ home_url | relative_url }}"
-    {%
-    if
-    home_current
-    %}aria-current="page"
-    {%
-    endif
-    %}
-    data-sfx="select"
-  >
-    <img
-      class="tr-hud-nav__mascot"
-      src="{{ '/assets/img/brand/mascot-tamal-256.webp' | relative_url }}"
-      alt=""
-      width="36"
-      height="20"
-      decoding="async"
-    />
-    <span class="tr-hud-nav__brand-name"
-      >{{ i18n.common.studio_name | default: site.title }}</span
-    >
+{%- assign hud_lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[hud_lang] | default: site.data.i18n.en -%}
+{%- assign home_item = site.data.nav | where: 'id', 'home' | first -%}
+{%- if hud_lang == 'es' -%}
+  {%- assign home_url = home_item.url_es | default: '/es/' -%}
+{%- else -%}
+  {%- assign home_url = home_item.url_en | default: '/' -%}
+{%- endif -%}
+{%- assign home_current = false -%}
+{%- if page.url == home_url or page.ref == 'home' -%}
+  {%- assign home_current = true -%}
+{%- elsif page.url == '/index.html' and hud_lang == 'en' -%}
+  {%- assign home_current = true -%}
+{%- elsif page.url == '/es/index.html' and hud_lang == 'es' -%}
+  {%- assign home_current = true -%}
+{%- endif -%}
+<nav class="tr-hud-nav" aria-label="{{ i18n.nav.aria_main | default: 'Main navigation' | escape }}" data-hud-nav>
+  <a class="tr-hud-nav__brand{% if home_current %} is-active{% endif %}"
+     href="{{ home_url | relative_url }}"
+     {% if home_current %}aria-current="page"{% endif %}
+     data-sfx="select">
+    <img class="tr-hud-nav__mascot"
+         src="{{ '/assets/img/brand/mascot-tamal-256.webp' | relative_url }}"
+         alt=""
+         width="36"
+         height="20"
+         decoding="async" />
+    <span class="tr-hud-nav__brand-name">{{ i18n.common.studio_name | default: site.title }}</span>
   </a>
 
   <ul class="tr-hud-nav__list">
-    {%- for item in site.data.nav -%} {%- if item.hud -%} {%- if hud_lang ==
-    'es' -%} {%- assign item_url = item.url_es | default: item.url_en -%} {%-
-    else -%} {%- assign item_url = item.url_en -%} {%- endif -%} {%- assign
-    item_label = i18n.nav[item.i18n_key] | default: item.id -%} {%- assign
-    is_current = false -%} {%- if page.url == item_url -%} {%- assign is_current
-    = true -%} {%- elsif item.id == 'about' and (page.url == '/about.html' or
-    page.url == '/es/about.html') -%} {%- assign is_current = true -%} {%- endif
-    -%} {%- assign is_active = is_current -%} {%- if item.id == 'games' and
-    (page.url contains '/projects/' or page.collection == 'projects') -%} {%-
-    assign is_active = true -%} {%- endif -%}
-    <li>
-      <a
-        class="tr-hud-nav__link{% if is_active %} is-active{% endif %}"
-        href="{{ item_url | relative_url }}"
-        {%
-        if
-        is_current
-        %}aria-current="page"
-        {%
-        endif
-        %}
-        data-sfx="select"
-      >
-        {{ item_label }}
-      </a>
-    </li>
-    {%- endif -%} {%- endfor -%}
+    {%- for item in site.data.nav -%}
+      {%- if item.hud -%}
+        {%- if hud_lang == 'es' -%}
+          {%- assign item_url = item.url_es | default: item.url_en -%}
+        {%- else -%}
+          {%- assign item_url = item.url_en -%}
+        {%- endif -%}
+        {%- assign item_label = i18n.nav[item.i18n_key] | default: item.id -%}
+        {%- assign is_current = false -%}
+        {%- if page.url == item_url -%}
+          {%- assign is_current = true -%}
+        {%- elsif item.id == 'about' and (page.url == '/about.html' or page.url == '/es/about.html') -%}
+          {%- assign is_current = true -%}
+        {%- endif -%}
+        {%- assign is_active = is_current -%}
+        {%- if item.id == 'games' and (page.url contains '/projects/' or page.collection == 'projects') -%}
+          {%- assign is_active = true -%}
+        {%- endif -%}
+        <li>
+          <a class="tr-hud-nav__link{% if is_active %} is-active{% endif %}"
+             href="{{ item_url | relative_url }}"
+             {% if is_current %}aria-current="page"{% endif %}
+             data-sfx="select">
+            {{ item_label }}
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
   </ul>
 
   <div class="tr-hud-nav__utils">
-    <button
-      type="button"
-      class="tr-hud-nav__btn tr-btn tr-btn--ghost js-only"
-      data-sound-toggle
-      aria-pressed="false"
-      aria-label="{{ i18n.nav.sound_off | default: 'Sound: Off' | escape }}"
-      data-label-on="{{ i18n.nav.sound_on | default: 'Sound: On' | escape }}"
-      data-label-off="{{ i18n.nav.sound_off | default: 'Sound: Off' | escape }}"
-    >
-      {% include components/icon.html name="sound-off"
-      class="tr-hud-nav__sound-icon tr-hud-nav__sound-icon--off" %} {% include
-      components/icon.html name="sound-on" class="tr-hud-nav__sound-icon
-      tr-hud-nav__sound-icon--on" %}
+    <button type="button"
+            class="tr-hud-nav__btn tr-btn tr-btn--ghost js-only"
+            data-sound-toggle
+            aria-pressed="false"
+            aria-label="{{ i18n.nav.sound_off | default: 'Sound: Off' | escape }}"
+            data-label-on="{{ i18n.nav.sound_on | default: 'Sound: On' | escape }}"
+            data-label-off="{{ i18n.nav.sound_off | default: 'Sound: Off' | escape }}">
+      {% include components/icon.html name="sound-off" class="tr-hud-nav__sound-icon tr-hud-nav__sound-icon--off" %}
+      {% include components/icon.html name="sound-on" class="tr-hud-nav__sound-icon tr-hud-nav__sound-icon--on" %}
     </button>
 
     {% include helpers/lang-pair.html %}
-    <a
-      class="tr-hud-nav__lang tr-btn tr-btn--ghost"
-      href="{{ lang_pair_url | relative_url }}"
-      hreflang="{{ lang_pair_target }}"
-      lang="{{ lang_pair_target }}"
-      aria-label="{{ i18n.nav.lang_switch_label | default: 'Switch language' | escape }}"
-      {%
-      unless
-      lang_pair_found
-      %}data-lang-fallback="true"
-      {%
-      endunless
-      %}
-      data-sfx="select"
-    >
+    <a class="tr-hud-nav__lang tr-btn tr-btn--ghost"
+       href="{{ lang_pair_url | relative_url }}"
+       hreflang="{{ lang_pair_target }}"
+       lang="{{ lang_pair_target }}"
+       aria-label="{{ i18n.nav.lang_switch_label | default: 'Switch language' | escape }}"
+       {% unless lang_pair_found %}data-lang-fallback="true"{% endunless %}
+       data-sfx="select">
       {% include components/icon.html name="language" %}
-      <span class="tr-hud-nav__lang-code"
-        >{{ i18n.nav.lang_label | default: lang_pair_target | upcase }}</span
-      >
+      <span class="tr-hud-nav__lang-code">{{ i18n.nav.lang_label | default: lang_pair_target | upcase }}</span>
     </a>
 
-    <button
-      type="button"
-      class="tr-hud-nav__btn tr-hud-nav__options tr-btn tr-btn--ghost js-only"
-      data-settings-open
-      aria-haspopup="dialog"
-      aria-label="{{ i18n.nav.options | default: 'Options' | escape }}"
-      data-sfx="select"
-    >
+    <button type="button"
+            class="tr-hud-nav__btn tr-hud-nav__options tr-btn tr-btn--ghost js-only"
+            data-settings-open
+            aria-haspopup="dialog"
+            aria-label="{{ i18n.nav.options | default: 'Options' | escape }}"
+            data-sfx="select">
       {% include components/icon.html name="gear" %}
-      <span class="tr-hud-nav__options-label"
-        >{{ i18n.nav.options | default: 'Options' }}</span
-      >
+      <span class="tr-hud-nav__options-label">{{ i18n.nav.options | default: 'Options' }}</span>
     </button>
   </div>
 </nav>

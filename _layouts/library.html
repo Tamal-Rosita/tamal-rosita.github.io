@@ -1,57 +1,57 @@
 ---
 layout: base
 ---
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[lang] | default: site.data.i18n.en -%}
+{%- assign lib = i18n.lib -%}
+{%- assign itchio = site.data.socials | where: "id", "itchio" | first -%}
 
-{%- assign lang = page.lang | default: 'en' -%} {%- assign i18n =
-site.data.i18n[lang] | default: site.data.i18n.en -%} {%- assign lib = i18n.lib
--%} {%- assign itchio = site.data.socials | where: "id", "itchio" | first -%}
-{%- assign lang_games = site.projects | where: "lang", lang -%} {%- assign
-visible_count = 0 -%} {%- assign numeric_years_str = "" -%} {%- assign
-has_undated = false -%} {%- for g in lang_games -%} {%- unless g.hidden == true
--%} {%- assign visible_count = visible_count | plus: 1 -%} {%- assign y_str =
-g.year | append: "" | strip -%} {%- if y_str == "TBD-owner" or y_str == "" -%}
-{%- assign has_undated = true -%} {%- else -%} {%- assign y_check = "|" |
-append: numeric_years_str -%} {%- assign y_token = "|" | append: y_str | append:
-"|" -%} {%- unless y_check contains y_token -%} {%- assign numeric_years_str =
-numeric_years_str | append: y_str | append: "|" -%} {%- endunless -%} {%- endif
--%} {%- endunless -%} {%- endfor -%} {%- assign sorted_years = numeric_years_str
-| split: "|" | sort | reverse -%}
+{%- assign lang_games = site.projects | where: "lang", lang -%}
+{%- assign visible_count = 0 -%}
+{%- assign numeric_years_str = "" -%}
+{%- assign has_undated = false -%}
 
-<div
-  class="tr-container tr-lib-page"
-  data-section="library"
-  data-library
-  data-lang="{{ lang }}"
->
+{%- for g in lang_games -%}
+  {%- unless g.hidden == true -%}
+    {%- assign visible_count = visible_count | plus: 1 -%}
+    {%- assign y_str = g.year | append: "" | strip -%}
+    {%- if y_str == "TBD-owner" or y_str == "" -%}
+      {%- assign has_undated = true -%}
+    {%- else -%}
+      {%- assign y_check = "|" | append: numeric_years_str -%}
+      {%- assign y_token = "|" | append: y_str | append: "|" -%}
+      {%- unless y_check contains y_token -%}
+        {%- assign numeric_years_str = numeric_years_str | append: y_str | append: "|" -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}
+
+{%- assign sorted_years = numeric_years_str | split: "|" | sort | reverse -%}
+
+<div class="tr-container tr-lib-page" data-section="library" data-library data-lang="{{ lang }}">
   <header class="tr-lib-header">
     <div class="tr-section-head">
       <div class="tr-section-head__copy">
-        <span class="tr-section-head__eyebrow"
-          >{{ lib.eyebrow | default: lib.title }}</span
-        >
-        <h1 class="tr-section-head__title">
-          {{ lib.page_title | default: lib.title }}
-        </h1>
+        <span class="tr-section-head__eyebrow">{{ lib.eyebrow | default: lib.title }}</span>
+        <h1 class="tr-section-head__title">{{ lib.page_title | default: lib.title }}</h1>
         <p class="tr-section-head__sub">{{ lib.description }}</p>
       </div>
       {% if itchio %}
-      <div class="tr-section-head__action">
-        <a
-          class="tr-btn tr-btn--secondary tr-btn--sm tr-lib-itch-cta"
-          href="{{ itchio.url }}"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-outbound="itch"
-          data-sfx="select"
-        >
-          <span>{{ lib.all_itch_cta }}</span>
-          <span aria-hidden="true">↗</span>
-          <span class="tr-sr-only">
-            {{ i18n.common.external_hint | default: "(opens in new tab)"
-            }}</span
+        <div class="tr-section-head__action">
+          <a
+            class="tr-btn tr-btn--secondary tr-btn--sm tr-lib-itch-cta"
+            href="{{ itchio.url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-outbound="itch"
+            data-sfx="select"
           >
-        </a>
-      </div>
+            <span>{{ lib.all_itch_cta }}</span>
+            <span aria-hidden="true">↗</span>
+            <span class="tr-sr-only"> {{ i18n.common.external_hint | default: "(opens in new tab)" }}</span>
+          </a>
+        </div>
       {% endif %}
     </div>
   </header>
@@ -63,9 +63,7 @@ numeric_years_str | append: y_str | append: "|" -%} {%- endunless -%} {%- endif
   >
     <div class="tr-lib-controls__top">
       <div class="tr-lib-field tr-lib-field--search">
-        <label class="tr-lib-field__label" for="tr-lib-search"
-          >{{ lib.search_label }}</label
-        >
+        <label class="tr-lib-field__label" for="tr-lib-search">{{ lib.search_label }}</label>
         <input
           id="tr-lib-search"
           class="tr-lib-input"
@@ -77,9 +75,7 @@ numeric_years_str | append: y_str | append: "|" -%} {%- endunless -%} {%- endif
       </div>
 
       <div class="tr-lib-field tr-lib-field--sort">
-        <label class="tr-lib-field__label" for="tr-lib-sort"
-          >{{ lib.sort_label }}</label
-        >
+        <label class="tr-lib-field__label" for="tr-lib-sort">{{ lib.sort_label }}</label>
         <select id="tr-lib-sort" class="tr-lib-select" data-lib-sort>
           <option value="newest">{{ lib.sort_newest }}</option>
           <option value="az">{{ lib.sort_az }}</option>
@@ -101,170 +97,42 @@ numeric_years_str | append: y_str | append: "|" -%} {%- endunless -%} {%- endif
 
     <div class="tr-lib-filters">
       <div class="tr-lib-filter-group">
-        <span class="tr-lib-filter-group__label" id="tr-lib-platform-label"
-          >{{ lib.filter_platform }}</span
-        >
-        <div
-          class="tr-lib-chips"
-          role="group"
-          aria-labelledby="tr-lib-platform-label"
-          data-filter-group="platform"
-        >
-          <button
-            type="button"
-            class="tr-lib-chip"
-            aria-pressed="true"
-            data-filter-platform="all"
-          >
-            {{ lib.filter_all }}
-          </button>
-          <button
-            type="button"
-            id="gameboy"
-            class="tr-lib-chip"
-            aria-pressed="false"
-            data-filter-platform="gameboy"
-          >
-            {{ lib.platforms.gameboy }}
-          </button>
-          <button
-            type="button"
-            class="tr-lib-chip"
-            aria-pressed="false"
-            data-filter-platform="browser"
-          >
-            {{ lib.platforms.browser }}
-          </button>
-          <button
-            type="button"
-            class="tr-lib-chip"
-            aria-pressed="false"
-            data-filter-platform="arduboy"
-          >
-            {{ lib.platforms.arduboy }}
-          </button>
-          <button
-            type="button"
-            class="tr-lib-chip"
-            aria-pressed="false"
-            data-filter-platform="console"
-          >
-            {{ lib.platforms.console }}
-          </button>
-          <button
-            type="button"
-            class="tr-lib-chip"
-            aria-pressed="false"
-            data-filter-platform="mobile"
-          >
-            {{ lib.platforms.mobile }}
-          </button>
-          <button
-            type="button"
-            id="godot"
-            class="tr-lib-chip"
-            aria-pressed="false"
-            data-filter-platform="pc"
-          >
-            {{ lib.platforms.pc }}
-          </button>
-          <button
-            type="button"
-            id="vrm"
-            class="tr-lib-chip"
-            aria-pressed="false"
-            data-filter-platform="vr"
-          >
-            {{ lib.platforms.vr }}
-          </button>
+        <span class="tr-lib-filter-group__label" id="tr-lib-platform-label">{{ lib.filter_platform }}</span>
+        <div class="tr-lib-chips" role="group" aria-labelledby="tr-lib-platform-label" data-filter-group="platform">
+          <button type="button" class="tr-lib-chip" aria-pressed="true" data-filter-platform="all">{{ lib.filter_all }}</button>
+          <button type="button" id="gameboy" class="tr-lib-chip" aria-pressed="false" data-filter-platform="gameboy">{{ lib.platforms.gameboy }}</button>
+          <button type="button" class="tr-lib-chip" aria-pressed="false" data-filter-platform="browser">{{ lib.platforms.browser }}</button>
+          <button type="button" class="tr-lib-chip" aria-pressed="false" data-filter-platform="arduboy">{{ lib.platforms.arduboy }}</button>
+          <button type="button" class="tr-lib-chip" aria-pressed="false" data-filter-platform="console">{{ lib.platforms.console }}</button>
+          <button type="button" class="tr-lib-chip" aria-pressed="false" data-filter-platform="mobile">{{ lib.platforms.mobile }}</button>
+          <button type="button" id="godot" class="tr-lib-chip" aria-pressed="false" data-filter-platform="pc">{{ lib.platforms.pc }}</button>
+          <button type="button" id="vrm" class="tr-lib-chip" aria-pressed="false" data-filter-platform="vr">{{ lib.platforms.vr }}</button>
         </div>
       </div>
 
       <div class="tr-lib-filter-group">
-        <span class="tr-lib-filter-group__label" id="tr-lib-type-label"
-          >{{ lib.filter_type }}</span
-        >
-        <div
-          class="tr-lib-chips"
-          role="group"
-          aria-labelledby="tr-lib-type-label"
-          data-filter-group="type"
-        >
-          <button
-            type="button"
-            class="tr-lib-chip"
-            aria-pressed="true"
-            data-filter-type="all"
-          >
-            {{ lib.filter_all }}
-          </button>
-          <button
-            type="button"
-            class="tr-lib-chip"
-            aria-pressed="false"
-            data-filter-type="jam"
-          >
-            {{ lib.types.jam }}
-          </button>
-          <button
-            type="button"
-            class="tr-lib-chip"
-            aria-pressed="false"
-            data-filter-type="full"
-          >
-            {{ lib.types.full }}
-          </button>
-          <button
-            type="button"
-            class="tr-lib-chip"
-            aria-pressed="false"
-            data-filter-type="tool"
-          >
-            {{ lib.types.tool }}
-          </button>
+        <span class="tr-lib-filter-group__label" id="tr-lib-type-label">{{ lib.filter_type }}</span>
+        <div class="tr-lib-chips" role="group" aria-labelledby="tr-lib-type-label" data-filter-group="type">
+          <button type="button" class="tr-lib-chip" aria-pressed="true" data-filter-type="all">{{ lib.filter_all }}</button>
+          <button type="button" class="tr-lib-chip" aria-pressed="false" data-filter-type="jam">{{ lib.types.jam }}</button>
+          <button type="button" class="tr-lib-chip" aria-pressed="false" data-filter-type="full">{{ lib.types.full }}</button>
+          <button type="button" class="tr-lib-chip" aria-pressed="false" data-filter-type="tool">{{ lib.types.tool }}</button>
         </div>
       </div>
 
       <div class="tr-lib-filter-group">
-        <span class="tr-lib-filter-group__label" id="tr-lib-lang-label"
-          >{{ lib.filter_lang }}</span
-        >
-        <div
-          class="tr-lib-chips"
-          role="group"
-          aria-labelledby="tr-lib-lang-label"
-          data-filter-group="lang"
-        >
-          <button
-            type="button"
-            class="tr-lib-chip"
-            aria-pressed="true"
-            data-filter-lang="all"
-          >
-            {{ lib.filter_all }}
-          </button>
-          <button
-            type="button"
-            class="tr-lib-chip"
-            aria-pressed="false"
-            data-filter-lang="en"
-          >
-            {{ lib.langs.en }}
-          </button>
-          <button
-            type="button"
-            class="tr-lib-chip"
-            aria-pressed="false"
-            data-filter-lang="es"
-          >
-            {{ lib.langs.es }}
-          </button>
+        <span class="tr-lib-filter-group__label" id="tr-lib-lang-label">{{ lib.filter_lang }}</span>
+        <div class="tr-lib-chips" role="group" aria-labelledby="tr-lib-lang-label" data-filter-group="lang">
+          <button type="button" class="tr-lib-chip" aria-pressed="true" data-filter-lang="all">{{ lib.filter_all }}</button>
+          <button type="button" class="tr-lib-chip" aria-pressed="false" data-filter-lang="en">{{ lib.langs.en }}</button>
+          <button type="button" class="tr-lib-chip" aria-pressed="false" data-filter-lang="es">{{ lib.langs.es }}</button>
         </div>
       </div>
     </div>
 
     <div class="tr-lib-controls__meta">
-      {%- assign tok_count = '{count}' -%} {%- assign tok_total = '{total}' -%}
+      {%- assign tok_count = '{count}' -%}
+      {%- assign tok_total = '{total}' -%}
       {%- assign visible_count_str = visible_count | append: '' -%}
       <p
         class="tr-lib-count"
@@ -273,110 +141,116 @@ numeric_years_str | append: y_str | append: "|" -%} {%- endunless -%} {%- endif
         data-count-template="{{ lib.count_live | escape }}"
         data-total="{{ visible_count }}"
       >
-        {{ lib.count_live | replace: tok_count, visible_count_str | replace:
-        tok_total, visible_count_str }}
+        {{ lib.count_live | replace: tok_count, visible_count_str | replace: tok_total, visible_count_str }}
       </p>
     </div>
   </section>
 
-  <section
-    class="tr-panel tr-lib-empty"
-    data-lib-empty
-    hidden
-    aria-live="polite"
-  >
+  <section class="tr-panel tr-lib-empty" data-lib-empty hidden aria-live="polite">
     <div class="tr-panel__body tr-lib-empty__body">
       <h2 class="tr-lib-empty__title">{{ lib.empty_title }}</h2>
       <p class="tr-lib-empty__text tr-prose">{{ lib.empty_body }}</p>
-      <button
-        type="button"
-        class="tr-btn tr-btn--primary tr-lib-reset-btn"
-        data-lib-reset
-      >
-        {{ lib.empty_reset }}
-      </button>
+      <button type="button" class="tr-btn tr-btn--primary tr-lib-reset-btn" data-lib-reset>{{ lib.empty_reset }}</button>
     </div>
   </section>
 
   <div class="tr-lib-results" data-lib-results>
-    {%- for grp_year in sorted_years -%} {%- if grp_year != "" -%} {%- assign
-    sort_entries_str = "" -%} {%- for g in lang_games -%} {%- unless g.hidden ==
-    true -%} {%- assign y_str = g.year | append: "" | strip -%} {%- if y_str ==
-    grp_year -%} {%- assign g_order = g.order | default: 999 | plus: 0 -%} {%-
-    if g_order < 10 -%} {%- assign padded_order = "000" | append: g_order -%}
-    {%- elsif g_order < 100 -%} {%- assign padded_order = "00" | append: g_order
-    -%} {%- elsif g_order < 1000 -%} {%- assign padded_order = "0" | append:
-    g_order -%} {%- else -%} {%- assign padded_order = g_order | append: "" -%}
-    {%- endif -%} {%- assign clean_title = g.title | downcase | replace: "|", "
-    " | replace: "::", " " -%} {%- assign entry = padded_order | append: "::" |
-    append: clean_title | append: "::" | append: g.ref -%} {%- if
-    sort_entries_str == "" -%} {%- assign sort_entries_str = entry -%} {%- else
-    -%} {%- assign sort_entries_str = sort_entries_str | append: "||" | append:
-    entry -%} {%- endif -%} {%- endif -%} {%- endunless -%} {%- endfor -%} {%-
-    assign sorted_entries = sort_entries_str | split: "||" | sort -%}
+    {%- for grp_year in sorted_years -%}
+      {%- if grp_year != "" -%}
+        {%- assign sort_entries_str = "" -%}
+        {%- for g in lang_games -%}
+          {%- unless g.hidden == true -%}
+            {%- assign y_str = g.year | append: "" | strip -%}
+            {%- if y_str == grp_year -%}
+              {%- assign g_order = g.order | default: 999 | plus: 0 -%}
+              {%- if g_order < 10 -%}
+                {%- assign padded_order = "000" | append: g_order -%}
+              {%- elsif g_order < 100 -%}
+                {%- assign padded_order = "00" | append: g_order -%}
+              {%- elsif g_order < 1000 -%}
+                {%- assign padded_order = "0" | append: g_order -%}
+              {%- else -%}
+                {%- assign padded_order = g_order | append: "" -%}
+              {%- endif -%}
+              {%- assign clean_title = g.title | downcase | replace: "|", " " | replace: "::", " " -%}
+              {%- assign entry = padded_order | append: "::" | append: clean_title | append: "::" | append: g.ref -%}
+              {%- if sort_entries_str == "" -%}
+                {%- assign sort_entries_str = entry -%}
+              {%- else -%}
+                {%- assign sort_entries_str = sort_entries_str | append: "||" | append: entry -%}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endunless -%}
+        {%- endfor -%}
+        {%- assign sorted_entries = sort_entries_str | split: "||" | sort -%}
 
-    <section
-      class="tr-lib-year"
-      data-year-group="{{ grp_year }}"
-      aria-labelledby="tr-lib-year-{{ grp_year }}"
-    >
-      <h2 class="tr-lib-year__heading" id="tr-lib-year-{{ grp_year }}">
-        {{ grp_year }}
-      </h2>
-      <ul class="tr-lib-grid">
-        {%- for entry in sorted_entries -%} {%- if entry != "" -%} {%- assign
-        entry_parts = entry | split: "::" -%} {%- assign item_ref = entry_parts
-        | last -%} {%- assign item_game = lang_games | where: "ref", item_ref |
-        first -%} {%- if item_game -%}
-        <li class="tr-lib-grid__item">
-          {% include components/game-card.html game=item_game variant="grid" %}
-        </li>
-        {%- endif -%} {%- endif -%} {%- endfor -%}
-      </ul>
-    </section>
-    {%- endif -%} {%- endfor -%} {%- if has_undated -%} {%- assign
-    sort_entries_str = "" -%} {%- for g in lang_games -%} {%- unless g.hidden ==
-    true -%} {%- assign y_str = g.year | append: "" | strip -%} {%- if y_str ==
-    "TBD-owner" or y_str == "" -%} {%- assign g_order = g.order | default: 999 |
-    plus: 0 -%} {%- if g_order < 10 -%} {%- assign padded_order = "000" |
-    append: g_order -%} {%- elsif g_order < 100 -%} {%- assign padded_order =
-    "00" | append: g_order -%} {%- elsif g_order < 1000 -%} {%- assign
-    padded_order = "0" | append: g_order -%} {%- else -%} {%- assign
-    padded_order = g_order | append: "" -%} {%- endif -%} {%- assign clean_title
-    = g.title | downcase | replace: "|", " " | replace: "::", " " -%} {%- assign
-    entry = padded_order | append: "::" | append: clean_title | append: "::" |
-    append: g.ref -%} {%- if sort_entries_str == "" -%} {%- assign
-    sort_entries_str = entry -%} {%- else -%} {%- assign sort_entries_str =
-    sort_entries_str | append: "||" | append: entry -%} {%- endif -%} {%- endif
-    -%} {%- endunless -%} {%- endfor -%} {%- assign sorted_entries =
-    sort_entries_str | split: "||" | sort -%}
+        <section class="tr-lib-year" data-year-group="{{ grp_year }}" aria-labelledby="tr-lib-year-{{ grp_year }}">
+          <h2 class="tr-lib-year__heading" id="tr-lib-year-{{ grp_year }}">{{ grp_year }}</h2>
+          <ul class="tr-lib-grid">
+            {%- for entry in sorted_entries -%}
+              {%- if entry != "" -%}
+                {%- assign entry_parts = entry | split: "::" -%}
+                {%- assign item_ref = entry_parts | last -%}
+                {%- assign item_game = lang_games | where: "ref", item_ref | first -%}
+                {%- if item_game -%}
+                  <li class="tr-lib-grid__item">
+                    {% include components/game-card.html game=item_game variant="grid" %}
+                  </li>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </section>
+      {%- endif -%}
+    {%- endfor -%}
 
-    <section
-      class="tr-lib-year"
-      data-year-group="TBD-owner"
-      aria-labelledby="tr-lib-year-archive"
-    >
-      <h2 class="tr-lib-year__heading" id="tr-lib-year-archive">
-        {{ lib.undated_heading }}
-      </h2>
-      <ul class="tr-lib-grid">
-        {%- for entry in sorted_entries -%} {%- if entry != "" -%} {%- assign
-        entry_parts = entry | split: "::" -%} {%- assign item_ref = entry_parts
-        | last -%} {%- assign item_game = lang_games | where: "ref", item_ref |
-        first -%} {%- if item_game -%}
-        <li class="tr-lib-grid__item">
-          {% include components/game-card.html game=item_game variant="grid" %}
-        </li>
-        {%- endif -%} {%- endif -%} {%- endfor -%}
-      </ul>
-    </section>
+    {%- if has_undated -%}
+      {%- assign sort_entries_str = "" -%}
+      {%- for g in lang_games -%}
+        {%- unless g.hidden == true -%}
+          {%- assign y_str = g.year | append: "" | strip -%}
+          {%- if y_str == "TBD-owner" or y_str == "" -%}
+            {%- assign g_order = g.order | default: 999 | plus: 0 -%}
+            {%- if g_order < 10 -%}
+              {%- assign padded_order = "000" | append: g_order -%}
+            {%- elsif g_order < 100 -%}
+              {%- assign padded_order = "00" | append: g_order -%}
+            {%- elsif g_order < 1000 -%}
+              {%- assign padded_order = "0" | append: g_order -%}
+            {%- else -%}
+              {%- assign padded_order = g_order | append: "" -%}
+            {%- endif -%}
+            {%- assign clean_title = g.title | downcase | replace: "|", " " | replace: "::", " " -%}
+            {%- assign entry = padded_order | append: "::" | append: clean_title | append: "::" | append: g.ref -%}
+            {%- if sort_entries_str == "" -%}
+              {%- assign sort_entries_str = entry -%}
+            {%- else -%}
+              {%- assign sort_entries_str = sort_entries_str | append: "||" | append: entry -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endfor -%}
+      {%- assign sorted_entries = sort_entries_str | split: "||" | sort -%}
+
+      <section class="tr-lib-year" data-year-group="TBD-owner" aria-labelledby="tr-lib-year-archive">
+        <h2 class="tr-lib-year__heading" id="tr-lib-year-archive">{{ lib.undated_heading }}</h2>
+        <ul class="tr-lib-grid">
+          {%- for entry in sorted_entries -%}
+            {%- if entry != "" -%}
+              {%- assign entry_parts = entry | split: "::" -%}
+              {%- assign item_ref = entry_parts | last -%}
+              {%- assign item_game = lang_games | where: "ref", item_ref | first -%}
+              {%- if item_game -%}
+                <li class="tr-lib-grid__item">
+                  {% include components/game-card.html game=item_game variant="grid" %}
+                </li>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </section>
     {%- endif -%}
 
-    <ul
-      class="tr-lib-grid"
-      data-lib-flat
-      aria-label="{{ lib.flat_label | default: lib.sort_az | escape }}"
-      hidden
-    ></ul>
+    <ul class="tr-lib-grid" data-lib-flat aria-label="{{ lib.flat_label | default: lib.sort_az | escape }}" hidden></ul>
   </div>
 </div>

@@ -1,37 +1,33 @@
-{%- assign tab_lang = page.lang | default: 'en' -%} {%- assign i18n =
-site.data.i18n[tab_lang] | default: site.data.i18n.en -%}
-<nav
-  class="tr-bottom-tabs"
-  aria-label="{{ i18n.nav.aria_mobile | default: 'Mobile navigation' | escape }}"
-  data-bottom-tabs
->
-  {%- for item in site.data.nav -%} {%- if item.tab -%} {%- if tab_lang == 'es'
-  -%} {%- assign item_url = item.url_es | default: item.url_en -%} {%- else -%}
-  {%- assign item_url = item.url_en -%} {%- endif -%} {%- assign item_label =
-  i18n.nav[item.i18n_key] | default: item.id -%} {%- assign is_current = false
-  -%} {%- if page.url == item_url -%} {%- assign is_current = true -%} {%- elsif
-  item.id == 'home' and (page.ref == 'home' or page.url == '/index.html' or
-  page.url == '/es/index.html') -%} {%- assign is_current = true -%} {%- elsif
-  item.id == 'about' and (page.url == '/about.html' or page.url ==
-  '/es/about.html') -%} {%- assign is_current = true -%} {%- endif -%} {%-
-  assign is_active = is_current -%} {%- if item.id == 'games' and (page.url
-  contains '/projects/' or page.collection == 'projects') -%} {%- assign
-  is_active = true -%} {%- endif -%}
-  <a
-    class="tr-bottom-tabs__link{% if is_active %} is-active{% endif %}"
-    href="{{ item_url | relative_url }}"
-    {%
-    if
-    is_current
-    %}aria-current="page"
-    {%
-    endif
-    %}
-    data-sfx="select"
-  >
-    {% include components/icon.html name=item.icon class="tr-bottom-tabs__icon"
-    %}
-    <span class="tr-bottom-tabs__label">{{ item_label }}</span>
-  </a>
-  {%- endif -%} {%- endfor -%}
+{%- assign tab_lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[tab_lang] | default: site.data.i18n.en -%}
+<nav class="tr-bottom-tabs" aria-label="{{ i18n.nav.aria_mobile | default: 'Mobile navigation' | escape }}" data-bottom-tabs>
+  {%- for item in site.data.nav -%}
+    {%- if item.tab -%}
+      {%- if tab_lang == 'es' -%}
+        {%- assign item_url = item.url_es | default: item.url_en -%}
+      {%- else -%}
+        {%- assign item_url = item.url_en -%}
+      {%- endif -%}
+      {%- assign item_label = i18n.nav[item.i18n_key] | default: item.id -%}
+      {%- assign is_current = false -%}
+      {%- if page.url == item_url -%}
+        {%- assign is_current = true -%}
+      {%- elsif item.id == 'home' and (page.ref == 'home' or page.url == '/index.html' or page.url == '/es/index.html') -%}
+        {%- assign is_current = true -%}
+      {%- elsif item.id == 'about' and (page.url == '/about.html' or page.url == '/es/about.html') -%}
+        {%- assign is_current = true -%}
+      {%- endif -%}
+      {%- assign is_active = is_current -%}
+      {%- if item.id == 'games' and (page.url contains '/projects/' or page.collection == 'projects') -%}
+        {%- assign is_active = true -%}
+      {%- endif -%}
+      <a class="tr-bottom-tabs__link{% if is_active %} is-active{% endif %}"
+         href="{{ item_url | relative_url }}"
+         {% if is_current %}aria-current="page"{% endif %}
+         data-sfx="select">
+        {% include components/icon.html name=item.icon class="tr-bottom-tabs__icon" %}
+        <span class="tr-bottom-tabs__label">{{ item_label }}</span>
+      </a>
+    {%- endif -%}
+  {%- endfor -%}
 </nav>

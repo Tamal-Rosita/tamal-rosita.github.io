@@ -9,26 +9,26 @@ i18n_key: error404
 title: "GAME OVER"
 description: "This cartridge slot is empty — continue back to Tamal Rosita."
 ---
+{% assign en_err = site.data.i18n.en.error404 %}
+{% assign es_err = site.data.i18n.es.error404 %}
+{% assign en_nav = site.data.i18n.en.nav %}
+{% assign es_nav = site.data.i18n.es.nav %}
 
-{% assign en_err = site.data.i18n.en.error404 %} {% assign es_err =
-site.data.i18n.es.error404 %} {% assign en_nav = site.data.i18n.en.nav %} {%
-assign es_nav = site.data.i18n.es.nav %} {% assign en_heading = en_err.heading |
-default: "GAME OVER — Continue?" %} {% assign es_heading = es_err.heading |
-default: "GAME OVER — ¿Continuar?" %} {% assign en_message = en_err.message |
-default: "This cartridge slot is empty." %} {% assign es_message =
-es_err.message | default: "Esta ranura de cartucho está vacía." %} {% assign
-en_countdown = en_err.countdown | default: "Returning to Title Screen in
-{seconds}…" %} {% assign es_countdown = es_err.countdown | default: "Volviendo a
-la pantalla de título en {seconds}…" %} {% assign en_continue =
-en_err.continue_btn | default: "Continue" %} {% assign es_continue =
-es_err.continue_btn | default: "Continuar" %} {% assign en_pause =
-en_err.pause_btn | default: "Pause" %} {% assign es_pause = es_err.pause_btn |
-default: "Pausar" %} {% assign en_resume = en_err.resume_btn | default: "Resume"
-%} {% assign es_resume = es_err.resume_btn | default: "Reanudar" %} {% assign
-en_paused = en_err.paused_status | default: "Countdown paused" %} {% assign
-es_paused = es_err.paused_status | default: "Cuenta regresiva en pausa" %} {%
-assign en_es_hint = en_err.es_hint | default: "¿Buscabas la versión en español?
-Ir al inicio" %}
+{% assign en_heading = en_err.heading | default: "GAME OVER — Continue?" %}
+{% assign es_heading = es_err.heading | default: "GAME OVER — ¿Continuar?" %}
+{% assign en_message = en_err.message | default: "This cartridge slot is empty." %}
+{% assign es_message = es_err.message | default: "Esta ranura de cartucho está vacía." %}
+{% assign en_countdown = en_err.countdown | default: "Returning to Title Screen in {seconds}…" %}
+{% assign es_countdown = es_err.countdown | default: "Volviendo a la pantalla de título en {seconds}…" %}
+{% assign en_continue = en_err.continue_btn | default: "Continue" %}
+{% assign es_continue = es_err.continue_btn | default: "Continuar" %}
+{% assign en_pause = en_err.pause_btn | default: "Pause" %}
+{% assign es_pause = es_err.pause_btn | default: "Pausar" %}
+{% assign en_resume = en_err.resume_btn | default: "Resume" %}
+{% assign es_resume = es_err.resume_btn | default: "Reanudar" %}
+{% assign en_paused = en_err.paused_status | default: "Countdown paused" %}
+{% assign es_paused = es_err.paused_status | default: "Cuenta regresiva en pausa" %}
+{% assign en_es_hint = en_err.es_hint | default: "¿Buscabas la versión en español? Ir al inicio" %}
 
 <section
   class="tr-gameover-stage tr-container"
@@ -51,26 +51,22 @@ Ir al inicio" %}
 >
   <div class="tr-gameover tr-panel">
     <p class="tr-gameover__eyebrow">
-      <span class="tr-badge tr-badge--coin"
-        >{{ en_err.code_label | default: "ERROR 404" }}</span
-      >
+      <span class="tr-badge tr-badge--coin">{{ en_err.code_label | default: "ERROR 404" }}</span>
     </p>
 
     <h1 class="tr-gameover__title" id="tr-gameover-title" data-gameover-title>
       {{ en_heading }}
     </h1>
 
-    <p class="tr-gameover__msg tr-prose" data-gameover-msg>{{ en_message }}</p>
+    <p class="tr-gameover__msg tr-prose" data-gameover-msg>
+      {{ en_message }}
+    </p>
 
     <div class="tr-gameover__timer js-only" data-countdown-wrap>
       {% capture seconds_token %}{seconds}{% endcapture %}
       <p class="tr-gameover__countdown">
-        <span data-countdown-label aria-live="off"
-          >{{ en_countdown | replace: seconds_token, '9' }}</span
-        >
-        <span class="tr-gameover__digits" data-countdown aria-live="off"
-          >9</span
-        >
+        <span data-countdown-label aria-live="off">{{ en_countdown | replace: seconds_token, '9' }}</span>
+        <span class="tr-gameover__digits" data-countdown aria-live="off">9</span>
       </p>
       <button
         type="button"

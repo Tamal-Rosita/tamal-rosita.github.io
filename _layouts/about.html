@@ -164,14 +164,8 @@ layout: base
           </div>
 
           <div class="tr-player-tile__avatar" aria-hidden="true">
-            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--base" <img
-              class="tr-pixel tr-player-tile__img" src="{{ member.portrait | relative_url }}" width="64" height="64"
+            <img class="tr-pixel tr-player-tile__img" src="{{ member.portrait | relative_url }}" width="64" height="64"
               alt="" loading="lazy" decoding="async" />
-            {%- if member.portrait_idle and member.portrait_idle != '' -%}
-            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--idle"
-              src="{{ member.portrait_idle | relative_url }}" width="64" height="64" alt="" loading="lazy"
-              decoding="async" />
-            {%- endif -%}
           </div>
 
           <h3 class="tr-player-tile__name">{{ member.name }}</h3>

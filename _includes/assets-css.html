@@ -1,21 +1,9 @@
-<style>
-  @layer reset, tokens, base, layout, components, themes, pages, fx, utilities;
-</style>
+<style>@layer reset, tokens, base, layout, components, themes, pages, fx, utilities;</style>
 {% for item in site.data.assets.css %}
-<link
-  rel="stylesheet"
-  href="{{ item.href | relative_url }}"
-  {%
-  if
-  item.media
-  %}
-  media="{{ item.media }}"
-  {%
-  endif
-  %}
-/>
-{% endfor %} {% assign resolved_page_css = page.page_css | default:
-layout.page_css %} {% if resolved_page_css %} {% assign page_css_path =
-resolved_page_css | prepend: '/assets/css/pages/' | append: '.css' %}
+<link rel="stylesheet" href="{{ item.href | relative_url }}"{% if item.media %} media="{{ item.media }}"{% endif %} />
+{% endfor %}
+{% assign resolved_page_css = page.page_css | default: layout.page_css %}
+{% if resolved_page_css %}
+{% assign page_css_path = resolved_page_css | prepend: '/assets/css/pages/' | append: '.css' %}
 <link rel="stylesheet" href="{{ page_css_path | relative_url }}" />
 {% endif %}

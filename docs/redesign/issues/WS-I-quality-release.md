@@ -170,7 +170,7 @@
 ### TR-I4 — Cross-browser & device pass
 
 - **Priority:** P1 | **Size:** M | **Wave:** 3 | **Lane:** L8 | **Depends:** W2 | **Closes:** –
-- **Status:** review <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** wip <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Verify visual fidelity, WebGL rendering, interactive controls, and modern CSS features across target desktop and mobile browsers/devices, documenting known platform risks and any fallbacks or bug fixes required.
 
@@ -226,7 +226,7 @@
 - **Priority:** P0 | **Size:** M | **Wave:** 3 | **Lane:** L8 | **Depends:** W2 | **Closes:** –
 - **Status:** done <!-- agents update: todo | wip | review | done | blocked -->
 
-**Goal.** Finalise maintainer and contributor documentation, archive annotated screenshots of the finished build, ensure zero unwaived placeholders remain, and record the v2.0.0 changelog before cutover.
+**Goal.** Finalise maintainer and contributor documentation, archive annotated screenshots of the finished build, ensure zero unwaived placeholders remain, and record the v0.4.0 changelog before cutover.
 
 **Context.** `../05-assets.md §5` blocks cutover if any placeholder remains without owner waiver, while the repo's root `README.md` and `docs/*-walkthrough.md` still describe the legacy v1 layout, categories, and flat `assets/` layout.
 
@@ -237,29 +237,29 @@
    - Adding news (`_data/news.yml`), jams (`_data/jams.yml`), console specs (`_data/console.yml` if created in `TR-H4`), trophies (`_data/trophies.yml`), team/collaborators (`_data/team.yml`, `_data/collaborations.yml`), and translations (`_data/i18n/{en,es}.yml` namespaces).
    - Running asset pipelines (`tools/optimize-images.mjs`, `tools/make-og.mjs`, `_source/` discipline) and all `tools/` QA commands + thresholds from `TR-I1` (verify whether `npm run contrast` exists or update `§5` to reference `npm run test:a11y`).
    - Updating vendored three.js (`assets/vendor/three/VERSION.md`), optional `fx.bundle.js` (`TR-E10`), theme tokens (`assets/css/tokens.css`, `themes/*.css`), release checklist (`§8`), and troubleshooting (`§9`).
-2. **Annotated screenshots:** run `npm run test:visual` on the near-final build and store clean, annotated screenshots per page (`/`, `/projects/`, `/projects/naia/`, `/console/`, `/about`, `/404.html`, plus `/news/` and `/styleguide/` if shipped) × themes (`night`, `dmg`, `day`) × tiers (`0`, `1`, `2`) under `docs/redesign/screenshots/v2.0.0/` (`../08-qa-a11y-perf.md §5`) with an index Markdown or contact sheets noting what each frame verifies (never place screenshots in `assets/`).
+2. **Annotated screenshots:** run `npm run test:visual` on the near-final build and store clean, annotated screenshots per page (`/`, `/projects/`, `/projects/naia/`, `/console/`, `/about`, `/404.html`, plus `/news/` and `/styleguide/` if shipped) × themes (`night`, `dmg`, `day`) × tiers (`0`, `1`, `2`) under `docs/redesign/screenshots/v0.4.0/` (`../08-qa-a11y-perf.md §5`) with an index Markdown or contact sheets noting what each frame verifies (never place screenshots in `assets/`).
 3. **Placeholder audit:** inspect `docs/redesign/placeholders.md` and run repo-wide search (`placeholder`, `TODO`, `FIXME`, `lorem`, `chayanne.png`, old `wip-landing-page`) across `_layouts/`, `_includes/`, `_projects/`, `_data/`, and `assets/`.
    - Confirm every temporary asset (`H-01` console photos, `H-02` ES screenshots, `T-01` team portraits, temporary game covers) has been replaced by final owner/approved assets, **or** holds an explicit owner waiver documented in both `docs/redesign/placeholders.md` and `../10-decisions.md`.
    - Fail `TR-I5` until `docs/redesign/placeholders.md` has 0 unwaived entries (`../05-assets.md §5`).
 4. **Update root `README.md` and `docs/*-walkthrough.md`:**
    - Rewrite root `README.md` to reflect the v2 directory layout (`_data/news.yml`, `_data/jams.yml`, `_data/nav.yml`, `_data/assets.yml`, `_data/trophies.yml`, `_projects/` `ref` schema, `assets/img/`, `assets/css/`, `assets/js/`, `tools/` checks, Docker & `npm run` commands, and v2 architecture overview).
    - Update `docs/jekyll-walkthrough.md` and `docs/localization-walkthrough.md` (either update with v2 structures—`base.html`/`library.html`/`game.html`, `ref`-based EN/ES pairing, namespaced `_data/i18n/{en,es}.yml`—or mark legacy v1 sections clearly superseded and point to `docs/redesign/09-maintenance.md`, fixing stale typos like `/es/proyects` and missing paths).
-5. **Changelog entry:** update `docs/redesign/09-maintenance.md §10` (`v2.0.0` row with release date and final summary), add a `v2.0.0` entry to `../10-decisions.md` ("Change log of this plan"), and update `docs/redesign/README.md` status board to Wave 3 ready for cutover.
+5. **Changelog entry:** update `docs/redesign/09-maintenance.md §11` (`v0.4.0` row with release date and final summary), add a `v0.4.0` entry to `../10-decisions.md` ("Change log of this plan"), and update `docs/redesign/README.md` status board to Wave 3 ready for cutover.
 
-**Files (owns).** `docs/redesign/09-maintenance.md`, `docs/redesign/placeholders.md` (verify/update), `docs/redesign/screenshots/v2.0.0/**`, `README.md`, `docs/jekyll-walkthrough.md`, `docs/localization-walkthrough.md`, `../10-decisions.md` (changelog entry). _Reads:_ `../04-technical-architecture.md`, `../05-assets.md §5`, `../06-backlog.md`, `../08-qa-a11y-perf.md §5`, `tools/README.md`.
+**Files (owns).** `docs/redesign/09-maintenance.md`, `docs/redesign/placeholders.md` (verify/update), `docs/redesign/screenshots/v0.4.0/**`, `README.md`, `docs/jekyll-walkthrough.md`, `docs/localization-walkthrough.md`, `../10-decisions.md` (changelog entry). _Reads:_ `../04-technical-architecture.md`, `../05-assets.md §5`, `../06-backlog.md`, `../08-qa-a11y-perf.md §5`, `tools/README.md`.
 
 **Acceptance.**
 
 - [ ] `docs/redesign/09-maintenance.md` is complete and accurate against the implemented `redesign` files and `tools/` scripts.
-- [ ] `docs/redesign/screenshots/v2.0.0/` contains annotated screenshots covering every shipped page, all 3 themes, and Tiers 0/1/2 (zero screenshots added inside `assets/`).
+- [ ] `docs/redesign/screenshots/v0.4.0/` contains annotated screenshots covering every shipped page, all 3 themes, and Tiers 0/1/2 (zero screenshots added inside `assets/`).
 - [ ] `docs/redesign/placeholders.md` is empty or contains 100 % owner-waived entries with matching `10-decisions.md` notes, and repo scan finds 0 unwaived placeholders.
-- [ ] `README.md`, `docs/jekyll-walkthrough.md`, `docs/localization-walkthrough.md`, and the changelog entry match the v2 architecture with no broken file links.
+- [ ] `README.md`, `docs/jekyll-walkthrough.md`, `docs/localization-walkthrough.md`, and the changelog entry match the v0.4.0 architecture with no broken file links.
 
 **Fallback / a11y notes.** N/A (documentation & asset audit; screenshot set verifies Tier 0/1/2 and `night`/`dmg`/`day` visual parity).
 
 **Out of scope.** Creating missing artwork or replacing placeholders directly (request owner/L6 assets); editing application CSS/JS/Liquid code.
 
-**Handoff.** Provide clean placeholder audit, `09-maintenance.md`, and `v2.0.0` screenshot index as required prerequisites to `TR-I7`.
+**Handoff.** Provide clean placeholder audit, `09-maintenance.md`, and `v0.4.0` screenshot index as required prerequisites to `TR-I7`.
 
 ---
 
@@ -310,7 +310,7 @@
 - **Priority:** P0 | **Size:** S | **Wave:** 3 | **Lane:** L8 | **Depends:** I2, I3, I5, I6 | **Closes:** F-12, F-15, F-17
 - **Status:** review <!-- agents update: todo | wip | review | done | blocked -->
 
-**Goal.** Remove all legacy v1 stylesheets, scripts, includes, and unoptimised duplicate assets on `redesign`, confirm all legacy URLs and `CNAME` remain intact, pass every automated and manual gate, merge the release PR to `main`, and tag `v2.0.0`.
+**Goal.** Remove all legacy v0.3.x stylesheets, scripts, includes, and unoptimised duplicate assets on `redesign`, confirm all legacy URLs and `CNAME` remain intact, pass every automated and manual gate, merge the release PR to `main`, and tag `v0.4.0`.
 
 **Context.** Per `D-01` (`../10-decisions.md`), live `main` has remained untouched while all work progressed on `redesign`. A single verified cutover closes `F-12`, `F-15`, `F-17` cleanly with a zero-downtime rollback path.
 
@@ -346,32 +346,32 @@
    - `npm run test:visual`
    - `node tools/backlog-stats.mjs`
 6. **Tag pre-cutover `main` & open Release PR (`redesign` → `main`):**
-   - Tag current `main` (e.g., `v1.0.0-pre-redesign`) for clean reference.
-   - Open PR titled `Release v2.0.0 — Night Arcade Website Redesign` containing: full verification checklist (pasted command results, links to `docs/redesign/results/fallbacks-*.md`, `a11y-*.md`, `perf-*.md`, `compat-*.md`, clean `placeholders.md`, `screenshots/v2.0.0/`), list of deleted legacy files, URL parity check, and the **Rollback plan**:
+   - Tag current `main` (e.g., `v0.3.2-pre-redesign`) for clean reference.
+   - Open PR titled `Release v0.4.0 — Night Arcade Website Redesign` containing: full verification checklist (pasted command results, links to `docs/redesign/results/fallbacks-*.md`, `a11y-*.md`, `perf-*.md`, `compat-*.md`, clean `placeholders.md`, `screenshots/v0.4.0/`), list of deleted legacy files, URL parity check, and the **Rollback plan**:
      ```bash
      # If critical regression appears on tamalrosita.com after merge:
      git checkout main && git pull
      git revert -m 1 <merge-commit-sha>   # or revert single commit if squash-merged
-     git push origin main                 # GitHub Pages auto-rebuilds v1 in ~1-2 min
+     git push origin main                 # GitHub Pages auto-rebuilds v0.3.x in ~1-2 min
      # Tag hotfix/rollback note and log S0 incident before re-attempting cutover
      ```
-7. **Merge, live smoke check & tag `v2.0.0`:** after owner/reviewer approves and merges PR to `main`, wait for GitHub Pages deploy, verify HTTP 200 on `https://tamalrosita.com/` and all listed legacy + new URLs (`/console/`, `/404.html`, `/feed.xml`, `/sitemap.xml`), verify 0 console errors and `CNAME` active, then push annotated tag `git tag -a v2.0.0 -m "Tamal Rosita v2.0.0 redesign" && git push origin v2.0.0`.
+7. **Merge, live smoke check & tag `v0.4.0`:** after owner/reviewer approves and merges PR to `main`, wait for GitHub Pages deploy, verify HTTP 200 on `https://tamalrosita.com/` and all listed legacy + new URLs (`/console/`, `/404.html`, `/feed.xml`, `/sitemap.xml`), verify 0 console errors and `CNAME` active, then push annotated tag `git tag -a v0.4.0 -m "Tamal Rosita v0.4.0 redesign" && git push origin v0.4.0`.
 
-**Files (owns).** Deletions of legacy files listed in Step 2; `redirect_from` additions only if required; `docs/redesign/06-backlog.md` final `done` status sweep; git tag `v2.0.0`. _Reads:_ `CNAME`, `_config.yml`, `docs/redesign/results/*`, `docs/redesign/placeholders.md`.
+**Files (owns).** Deletions of legacy files listed in Step 2; `redirect_from` additions only if required; `docs/redesign/06-backlog.md` final `done` status sweep; git tag `v0.4.0`. _Reads:_ `CNAME`, `_config.yml`, `docs/redesign/results/*`, `docs/redesign/placeholders.md`.
 
 **Acceptance.**
 
 - [ ] All legacy `style.css`, `main.js`, old `_includes/*`, old `_layouts/*`, `_data/categories.yml`, and unoptimised duplicate `assets/` files are deleted with 0 dangling references.
-- [ ] Every legacy URL listed in Step 3 plus new v2 URLs (`/console/`, `/404.html`, `/feed.xml`) returns HTTP 200 (or valid redirect) in `_site/` and on live `tamalrosita.com`.
+- [ ] Every legacy URL listed in Step 3 plus new v0.4.0 URLs (`/console/`, `/404.html`, `/feed.xml`) returns HTTP 200 (or valid redirect) in `_site/` and on live `tamalrosita.com`.
 - [ ] `CNAME` (`tamalrosita.com`) is completely unchanged (`git diff main -- CNAME` empty).
 - [ ] All 9 automated checks (`build:site`, `lint:links`, `check:assets`, `check:i18n`, `check:games`, `test:a11y`, `test:lh`, `test:visual`, `backlog-stats.mjs`) pass on the final PR commit.
-- [ ] Release PR from `redesign` → `main` merged with verified checklist + tested rollback instructions, and `v2.0.0` tag pushed after live smoke verification.
+- [ ] Release PR from `redesign` → `main` merged with verified checklist + tested rollback instructions, and `v0.4.0` tag pushed after live smoke verification.
 
 **Fallback / a11y notes.** Final PR check confirms Tier 0 (`?fx=0`), Tier 1, Tier 2, all 3 themes, and WCAG 2.2 AA gates remain green on the exact merged commit.
 
 **Out of scope.** Last-minute feature additions or styling tweaks on the cutover PR; deleting `_source/` source masters.
 
-**Handoff.** Hand off `v2.0.0` release timestamp, merge SHA, and live baseline snapshot to `TR-I8` for the 2-week post-launch review.
+**Handoff.** Hand off `v0.4.0` release timestamp, merge SHA, and live baseline snapshot to `TR-I8` for the 2-week post-launch review.
 
 ---
 
@@ -380,13 +380,13 @@
 - **Priority:** P2 | **Size:** S | **Wave:** – | **Lane:** L8 | **Depends:** I7 | **Closes:** –
 - **Status:** todo <!-- agents update: todo | wip | review | done | blocked -->
 
-**Goal.** Measure real-world engagement, performance, rendering tier distribution, and site health 14 days after `v2.0.0` launch, compare against pre-launch baselines and UX targets, and prioritise follow-up improvements.
+**Goal.** Measure real-world engagement, performance, rendering tier distribution, and site health 14 days after `v0.4.0` launch, compare against pre-launch baselines and UX targets, and prioritise follow-up improvements.
 
-**Context.** Redesign goals (`../02-ux-strategy-and-ia.md §1, §9`) rely on comparing live telemetry after `v2.0.0` (`TR-I7`) against the 90-day baseline in `../01-audit.md §4` to validate engagement gains and verify WebGL FX isn't forcing users onto fallback tiers.
+**Context.** Redesign goals (`../02-ux-strategy-and-ia.md §1, §9`) rely on comparing live telemetry after `v0.4.0` (`TR-I7`) against the 90-day baseline in `../01-audit.md §4` to validate engagement gains and verify WebGL FX isn't forcing users onto fallback tiers.
 
 **Do.**
 
-1. Wait ~14 days post-`v2.0.0` launch (`TR-I7`), then pull 14-day metrics from GA4 (or chosen `D-09` analytics provider), CrUX / PageSpeed Insights, and Google Search Console:
+1. Wait ~14 days post-`v0.4.0` launch (`TR-I7`), then pull 14-day metrics from GA4 (or chosen `D-09` analytics provider), CrUX / PageSpeed Insights, and Google Search Console:
    - Compare engagement metrics against `../01-audit.md §4` baseline and `../02-ux-strategy-and-ia.md §9` targets: average engagement time per session (`+50 %`), pages/session (`+40 %`), returning-user rate (`+25 %`), `itch_click` outbound CTR (`+60 %`), mobile p75 LCP (`≤ 2.0 s`), and Lighthouse Accessibility (`≥ 95`).
 2. Inspect **FX tier & preference distributions**:
    - Aggregate `fx_tier` events (`0 / 1 / 2 / 3`) split by `source` (`auto`, `user`, `governor`). Flag if `governor` downgrades or manual `fx=0/1` switches exceed ~15 % of Tier 2+ sessions (signals shader/bundle weight is too aggressive → prioritise `TR-E10` `esbuild` bundle or shader simplification).
@@ -408,7 +408,7 @@
 
 **Out of scope.** Unapproved architecture changes or direct hotfixes without creating tracked issues.
 
-**Handoff.** Present `docs/redesign/results/post-launch-2w-<date>.md` and prioritized follow-up backlog to project owner for v2.1 planning.
+**Handoff.** Present `docs/redesign/results/post-launch-2w-<date>.md` and prioritized follow-up backlog to project owner for `v0.5.0` planning (see `../11-v04-to-v10-roadmap.md`).
 
 ---
 

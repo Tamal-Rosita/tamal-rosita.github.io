@@ -366,7 +366,7 @@
     --tr-icon-size: 1.05rem;
   }
 
-  html[data-theme="day"] .tr-hero-social {
+  :where(html[data-theme="day"]) .tr-hero-social {
     background: color-mix(in srgb, var(--tr-surface) 90%, transparent);
     border-color: color-mix(in srgb, var(--tr-border) 75%, transparent);
     box-shadow: 0 2px 6px rgba(42, 26, 51, 0.1);

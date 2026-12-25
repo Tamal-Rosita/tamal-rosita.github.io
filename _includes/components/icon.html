@@ -1,36 +1,5 @@
 {% if include.name -%}
-<span
-  class="tr-icon tr-icon--{{ include.name }}{% if include.class %} {{ include.class }}{% endif %}"
-  {%
-  if
-  include.label
-  %}
-  role="img"
-  aria-label="{{ include.label | escape }}"
-  {%
-  else
-  %}
-  aria-hidden="true"
-  {%
-  endif
-  %}
-></span>
+<span class="tr-icon tr-icon--{{ include.name }}{% if include.class %} {{ include.class }}{% endif %}"{% if include.label %} role="img" aria-label="{{ include.label | escape }}"{% else %} aria-hidden="true"{% endif %}></span>
 {%- elsif include.url -%}
-<span
-  class="tr-icon{% if include.class %} {{ include.class }}{% endif %}"
-  style="--icon: url('{{ include.url | relative_url }}');"
-  {%
-  if
-  include.label
-  %}
-  role="img"
-  aria-label="{{ include.label | escape }}"
-  {%
-  else
-  %}
-  aria-hidden="true"
-  {%
-  endif
-  %}
-></span>
+<span class="tr-icon{% if include.class %} {{ include.class }}{% endif %}" style="--icon: url('{{ include.url | relative_url }}');"{% if include.label %} role="img" aria-label="{{ include.label | escape }}"{% else %} aria-hidden="true"{% endif %}></span>
 {%- endif -%}

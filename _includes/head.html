@@ -1,76 +1,37 @@
-{% assign head_lang = page.lang | default: 'en' %} {% assign i18n_page =
-site.data.i18n[head_lang][page.i18n_key] %} {% assign page_title = page.title |
-default: i18n_page.title %} {% assign page_description = page.description |
-default: i18n_page.description | default: site.description %} {% if page_title
-and page_title != site.title %} {% assign full_title = page_title | append: " –
-" | append: site.title %} {% else %} {% assign full_title = site.title %} {%
-endif %}
+{% assign head_lang = page.lang | default: 'en' %}
+{% assign i18n_page = site.data.i18n[head_lang][page.i18n_key] %}
+{% assign page_title = page.title | default: i18n_page.title %}
+{% assign page_description = page.description | default: i18n_page.description | default: site.description %}
+{% if page_title and page_title != site.title %}
+  {% assign full_title = page_title | append: " – " | append: site.title %}
+{% else %}
+  {% assign full_title = site.title %}
+{% endif %}
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{{ full_title }}</title>
-<meta
-  name="description"
-  content="{{ page_description | strip_html | normalize_whitespace | escape }}"
-/>
-<meta name="theme-color" content="#1C0D2F" />
+<meta name="description" content="{{ page_description | strip_html | normalize_whitespace | escape }}" />
+<meta name="theme-color" content="#E78889" />
 
 {% for href in site.data.assets.preload_fonts %}
-<link
-  rel="preload"
-  as="font"
-  type="font/woff2"
-  href="{{ href | relative_url }}"
-  crossorigin
-/>
-{% endfor %} {% if page.layout == 'home' %}
-<link
-  rel="preload"
-  as="image"
-  type="image/webp"
-  href="{{ '/assets/img/hero/hero-static-540x960.webp' | relative_url }}"
-  media="(max-width: 767px)"
-  fetchpriority="high"
-/>
-<link
-  rel="preload"
-  as="image"
-  type="image/webp"
-  href="{{ '/assets/img/hero/hero-static-960.webp' | relative_url }}"
-  imagesrcset="{{ '/assets/img/hero/hero-static-480.webp' | relative_url }} 480w, {{ '/assets/img/hero/hero-static-960.webp' | relative_url }} 960w, {{ '/assets/img/hero/hero-static-1920.webp' | relative_url }} 1920w"
-  imagesizes="100vw"
-  media="(min-width: 768px)"
-  fetchpriority="high"
-/>
-{% endif %} {% include head-boot.html %} {% include assets-css.html %}
+<link rel="preload" as="font" type="font/woff2" href="{{ href | relative_url }}" crossorigin />
+{% endfor %}
+{% if page.layout == 'home' %}
+<link rel="preload" as="image" type="image/webp" href="{{ '/assets/img/hero/hero-static-540x960.webp' | relative_url }}" media="(max-width: 767px)" fetchpriority="high" />
+<link rel="preload" as="image" type="image/webp" href="{{ '/assets/img/hero/hero-static-960.webp' | relative_url }}" imagesrcset="{{ '/assets/img/hero/hero-static-480.webp' | relative_url }} 480w, {{ '/assets/img/hero/hero-static-960.webp' | relative_url }} 960w, {{ '/assets/img/hero/hero-static-1920.webp' | relative_url }} 1920w" imagesizes="100vw" media="(min-width: 768px)" fetchpriority="high" />
+{% endif %}
+
+{% include head-boot.html %}
+{% include assets-css.html %}
 
 <!-- Favicons -->
-<link
-  rel="icon"
-  href="{{ '/assets/img/icons/favicon.ico' | relative_url }}"
-  sizes="any"
-/>
-<link
-  rel="icon"
-  type="image/svg+xml"
-  href="{{ '/assets/img/icons/favicon.svg' | relative_url }}"
-/>
-<link
-  rel="icon"
-  type="image/png"
-  sizes="32x32"
-  href="{{ '/assets/img/icons/favicon-32.png' | relative_url }}"
-/>
-<link
-  rel="icon"
-  type="image/png"
-  sizes="16x16"
-  href="{{ '/assets/img/icons/favicon-16.png' | relative_url }}"
-/>
-<link
-  rel="apple-touch-icon"
-  sizes="180x180"
-  href="{{ '/assets/img/icons/apple-touch-icon.png' | relative_url }}"
-/>
-<link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}" />
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/img/icons/favicon.svg' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/icons/favicon-32.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/img/icons/favicon-16.png' | relative_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/img/icons/apple-touch-icon.png' | relative_url }}">
+<link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}">
 
-{% include seo.html %} {% include analytics.html %}
+{% include seo.html %}
+
+{% include analytics.html %}

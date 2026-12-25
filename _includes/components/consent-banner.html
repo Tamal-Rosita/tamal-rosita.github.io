@@ -1,6 +1,6 @@
-{% if site.google_analytics %} {% assign c_lang = page.lang | default: 'en' %}
-{% assign c_t = site.data.i18n[c_lang].analytics | default:
-site.data.i18n.en.analytics %}
+{% if site.google_analytics %}
+{% assign c_lang = page.lang | default: 'en' %}
+{% assign c_t = site.data.i18n[c_lang].analytics | default: site.data.i18n.en.analytics %}
 <aside
   class="tr-consent tr-panel js-only"
   data-consent-banner
@@ -10,22 +10,13 @@ site.data.i18n.en.analytics %}
 >
   <div class="tr-consent__inner">
     <p class="tr-consent__text">
-      {{ c_t.banner_text | default: 'Allow privacy-friendly analytics (no ads,
-      no PII) to help us improve Tamal Rosita?' }}
+      {{ c_t.banner_text | default: 'Allow privacy-friendly analytics (no ads, no PII) to help us improve Tamal Rosita?' }}
     </p>
     <div class="tr-consent__actions">
-      <button
-        type="button"
-        class="tr-btn tr-btn--primary tr-btn--sm"
-        data-consent-accept
-      >
+      <button type="button" class="tr-btn tr-btn--primary tr-btn--sm" data-consent-accept>
         {{ c_t.accept | default: 'Accept' }}
       </button>
-      <button
-        type="button"
-        class="tr-btn tr-btn--secondary tr-btn--sm"
-        data-consent-decline
-      >
+      <button type="button" class="tr-btn tr-btn--secondary tr-btn--sm" data-consent-decline>
         {{ c_t.decline | default: 'Decline' }}
       </button>
     </div>

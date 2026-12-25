@@ -163,7 +163,7 @@ Run wave-by-wave from `redesign` using isolated `workspace="share"` subagents (o
 - **Wave 2 (Build-out — up to 7–8 parallel lanes):**
   Fan out `L1`, `L2`, `L3`, `L4`, `L5`, `L6`, `L7`, and `L8` (`TR-I1` test harness) in parallel `workspace="share"` branches. Because file ownership (`06-backlog.md §5`) is disjoint across lanes, merges into `redesign` stay conflict-free (only append-only `_data/assets.yml` and namespaced `_data/i18n/*.yml` need trivial merges).
 - **Wave 3 (Integrate, QA & Cutover):**
-  Merge Wave 2 lanes → run integration tasks (`TR-C8`, `TR-D6`, `TR-E8..E10`, `TR-I6`) → run `L8` full QA (`TR-I2 → TR-I3 → TR-I4 → TR-I5 → TR-I7`) → PR `redesign` → `main` + tag `v2.0.0`.
+  Merge Wave 2 lanes → run integration tasks (`TR-C8`, `TR-D6`, `TR-E8..E10`, `TR-I6`) → run `L8` full QA (`TR-I2 → TR-I3 → TR-I4 → TR-I5 → TR-I7`) → PR `redesign` → `main` + tag `v0.4.0`.
 
 ### 10.3 Mode B: Multi-provider / separate Antigravity windows with Git worktrees
 

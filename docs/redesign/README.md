@@ -1,6 +1,6 @@
 # Tamal Rosita — Website Redesign Plan ("Boot into the Tamal Station")
 
-> **Status:** Wave 1 & Wave 2 complete · Wave 3 complete & cutover-ready on `redesign` (`62` done, `3` review [`TR-I3`, `TR-I4`, `TR-I7`], `1` blocked [`TR-F2b` awaiting `D-02b`], `2` todo [`TR-E10`, `TR-I8`] — 2026-12-24) · created 2026-12-09
+> **Status:** `v0.4.0` alpha redesign — Wave 1 & Wave 2 complete · Wave 3 complete & cutover-ready on `redesign` (`62` done, `1` wip [`TR-I4`], `2` review [`TR-I3`, `TR-I7`], `1` blocked [`TR-F2b` awaiting `D-02b`], `2` todo [`TR-E10`, `TR-I8`] — 2026-12-25) · created 2026-12-09
 > This folder is the single place where the redesign is planned, delegated, documented and later maintained. Jekyll ignores it (`docs/` is excluded in `_config.yml`).
 
 ## 1. The idea in 60 seconds
@@ -27,7 +27,8 @@ The studio's three public surfaces — **itch.io profile**, **EmulationStation b
 | 08  | [QA, a11y & performance](08-qa-a11y-perf.md)             | test matrix, fallback verification, budgets protocol                                                                                                                                                                                                                                                                                                                                                                                                   | QA                       |
 | 09  | [Maintenance guide](09-maintenance.md)                   | how to run/extend the site afterwards (living)                                                                                                                                                                                                                                                                                                                                                                                                         | owner, maintainers       |
 | 10  | [Decisions & open questions](10-decisions.md)            | binding decisions + owner questions with defaults                                                                                                                                                                                                                                                                                                                                                                                                      | owner, leads             |
-| –   | [Completion summary (2026-12-25)](summary-2026-12-25.md) | full recap of delivered work & remaining owner items                                                                                                                                                                                                                                                                                                                                                                                                   | owner, team              |
+| 11  | [v0.4 → v1.0 Roadmap & Plans](11-v04-to-v10-roadmap.md)  | repo cleanup & `docs/` reorg, `95/100` mobile perf plan, mascot artist brief, post-launch review & `v1.0.0` milestones                                                                                                                                                                                                                                                                                                                                 | owner, team, agents      |
+| –   | [Completion summary (2026-12-25)](summary-2026-12-25.md) | full recap of delivered `v0.4.0` work & remaining owner items                                                                                                                                                                                                                                                                                                                                                                                          | owner, team              |
 
 ## 3. Wave 0 — owner prerequisites (≈ 10 minutes, before delegating)
 
@@ -55,14 +56,14 @@ flowchart TB
 
 ## 5. Current status board
 
-Maintained in [06-backlog.md](06-backlog.md#2-master-issue-table) (single source of truth). Wave 1 (`11/11`) and Wave 2 (`41/41`) are complete; Wave 3 implementation, QA reports, legacy cleanup, and documentation are complete on `redesign` (`62` done, `3` review, `1` blocked, `2` deferred/post-launch `todo`).
+Maintained in [06-backlog.md](06-backlog.md#2-master-issue-table) (single source of truth). Wave 1 (`11/11`) and Wave 2 (`41/41`) are complete; Wave 3 implementation, QA reports, legacy cleanup, and documentation are complete on `redesign` (`62` done, `1` wip, `2` review, `1` blocked, `2` deferred/post-launch `todo`).
 
-| Wave                    | Status                                                                                                                                                                   |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0 — Owner prerequisites | ☑ done (2026-12-10)                                                                                                                                                      |
-| 1 — Foundation          | ☑ done (2026-12-10)                                                                                                                                                      |
-| 2 — Build-out           | ☑ done (`41/41` done — 2026-12-13)                                                                                                                                       |
-| 3 — Integrate & cutover | ◐ cutover-ready (`TR-I2`/`I5`/`I6`/`D6`/`G3`/`G5`/`H5`/`E8`/`E9` done; `TR-I3`/`I4`/`I7` in `review`; `TR-F2b` `blocked` on `D-02b`; `TR-E10`/`I8` deferred/post-launch) |
+| Wave                    | Status                                                                                                                                                                               |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0 — Owner prerequisites | ☑ done (2026-12-10)                                                                                                                                                                  |
+| 1 — Foundation          | ☑ done (2026-12-10)                                                                                                                                                                  |
+| 2 — Build-out           | ☑ done (`41/41` done — 2026-12-13)                                                                                                                                                   |
+| 3 — Integrate & cutover | ◐ cutover-ready (`TR-I2`/`I5`/`I6`/`D6`/`G3`/`G5`/`H5`/`E8`/`E9` done; `TR-I4` `wip`; `TR-I3`/`I7` `review`; `TR-F2b` `blocked` on `D-02b`; `TR-E10`/`I8` deferred/post-launch) |
 
 ## 6. Things worth knowing up front
 

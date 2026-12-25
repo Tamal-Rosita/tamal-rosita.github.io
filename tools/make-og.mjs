@@ -188,9 +188,14 @@ async function saveCard(page, baseName) {
   const pngPath = path.join(OUT_DIR, `${baseName}.png`);
   const webpPath = path.join(OUT_DIR, `${baseName}.webp`);
 
-  await sharp(rawPng)
-    .png({ palette: true, quality: 90, compressionLevel: 9 })
-    .toFile(pngPath);
+  // Prefer standard 24-bit RGB PNG for maximum compatibility across Discord/Slack/Bluesky/iMessage;
+  // fall back to palette quantization only if needed to stay under the 250 KB ceiling.
+  await sharp(rawPng).png({ compressionLevel: 9 }).toFile(pngPath);
+  if (fs.statSync(pngPath).size > MAX_BYTES) {
+    await sharp(rawPng)
+      .png({ palette: true, quality: 90, compressionLevel: 9 })
+      .toFile(pngPath);
+  }
   await sharp(rawPng).webp({ quality: 84 }).toFile(webpPath);
 
   const pngSize = fs.statSync(pngPath).size;
@@ -222,27 +227,33 @@ async function main() {
       deviceScaleFactor: 1,
     });
 
-    // 1. Default studio card
-    const defaultHtml = baseShell(
-      fontCss,
-      `<div class="default-wrap">
-        <img class="default-mascot" src="${mascotUri}" alt="" />
-        <h1 class="default-title">TAMAL ROSITA</h1>
-        <p class="default-sub">Experimental Games for Weird Souls.</p>
-      </div>`,
-    );
-    await page.setContent(defaultHtml, { waitUntil: "load" });
-    await page.evaluate(() => document.fonts.ready);
-    const hasJersey = await page.evaluate(() =>
-      document.fonts.check('48px "Jersey 15"'),
-    );
-    if (!hasJersey) {
-      throw new Error(
-        "Jersey 15 font failed to load in Chromium — aborting OG card generation.",
+    // 1. Default studio cards (EN & ES)
+    const defaultCards = [
+      { baseName: "default", sub: "Experimental Games for Weird Souls." },
+      { baseName: "default-es", sub: "Juegos Experimentales para Almas Raras." },
+    ];
+    for (const card of defaultCards) {
+      const defaultHtml = baseShell(
+        fontCss,
+        `<div class="default-wrap">
+          <img class="default-mascot" src="${mascotUri}" alt="" />
+          <h1 class="default-title">TAMAL ROSITA</h1>
+          <p class="default-sub">${esc(card.sub)}</p>
+        </div>`,
       );
+      await page.setContent(defaultHtml, { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      const hasJersey = await page.evaluate(() =>
+        document.fonts.check('48px "Jersey 15"'),
+      );
+      if (!hasJersey) {
+        throw new Error(
+          "Jersey 15 font failed to load in Chromium — aborting OG card generation.",
+        );
+      }
+      await saveCard(page, card.baseName);
+      count += 1;
     }
-    await saveCard(page, "default");
-    count += 1;
 
     // 2. Per-game EN/ES cards
     const files = fs

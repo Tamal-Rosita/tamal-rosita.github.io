@@ -56,7 +56,7 @@
          aria-hidden="true"
          decoding="async"
        />
-       <p class="tr-boot__typed" aria-hidden="true">TAMAL STATION BIOS v2.0</p>
+       <p class="tr-boot__typed" aria-hidden="true">TAMAL STATION BIOS v0.4</p>
      </div>
      <div class="tr-boot__footer">
        <span class="tr-boot__hint" aria-hidden="true"
@@ -91,7 +91,7 @@
    home:
      boot:
        aria: "Studio intro sequence"
-       typed: "TAMAL STATION BIOS v2.0"
+       typed: "TAMAL STATION BIOS v0.4"
        hint: "Press any key or tap to skip"
        skip: "SKIP ▶"
    ```
@@ -107,7 +107,7 @@ Desktop (1280×800)                          Mobile (360×740)
 |         (steaming tamal)           |      |   (steaming tamal)   |
 |          [ B-01 mascot ]           |      |     [B-01 mascot]    |
 |          [ TAMAL ROSITA ]          |      |    [TAMAL ROSITA]    |
-|      TAMAL STATION BIOS v2.0_      |      |  TAMAL STATION BIOS_ |
+|      TAMAL STATION BIOS v0.4_      |      |  TAMAL STATION BIOS_ |
 |                                    |      |                      |
 |  Press any key or tap  [ SKIP ▶ ]  |      | Tap to skip [SKIP ▶] |
 +------------------------------------+      +----------------------+
@@ -603,7 +603,7 @@ Desktop (1280×800)                          Mobile (360×740)
 | |2026-03-10| |2026-02-01| |2026..| |      | |2026-03-10 [JAM]  | |
 | |[JAM][NEW]| |[CONSOLE] | |[REL] | |      | |            [NEW] | |
 | |NAIA out! | |Pi handheld| |Site | |      | |NAIA out on itch! | |
-| |Play our  | |First boot| |v2.0  | |      | |Play our MGWJ 26  | |
+| |Play our  | |First boot| |v0.4  | |      | |Play our MGWJ 26  | |
 | |MGWJ game.| |demo video| |soon! | |      | |adventure now.    | |
 | +----------+ +----------+ +------+ |      | +------------------+ |
 +------------------------------------+      | |2026-02-01 [CON]  | |
