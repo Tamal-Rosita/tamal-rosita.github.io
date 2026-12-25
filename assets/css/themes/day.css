@@ -1,0 +1,48 @@
+@layer themes {
+  html[data-theme="day"] {
+    --tr-bg: #f6eee3;
+    --tr-surface: #eadfd0;
+    --tr-bg-deep: #e5d9c8;
+    --tr-border: #8c7760;
+    --tr-text: #2a1a33;
+    --tr-text-2: #513a5e;
+    --tr-text-3: #634b70;
+    --tr-accent: #9a3f58;
+    --tr-accent-press: #7a2d43;
+    --tr-on-accent: #fefefc;
+    --tr-accent-hi: #c96d85;
+    --tr-bevel-hi: var(--tr-accent-hi);
+    --tr-accent-2: #7a4626;
+    --tr-info: #3e4885;
+    --tr-focus: #3e4885;
+    --tr-coin: #4a526b;
+    --tr-ok: #3b5e08;
+    --tr-grid: #8d5ca8;
+    --tr-sky-horizon: #eadfd0;
+  }
+
+  @media (prefers-color-scheme: light) {
+    html.no-js:not([data-theme="dmg"]),
+    :root:not([data-theme="night"]):not([data-theme="dmg"]) {
+      --tr-bg: #f6eee3;
+      --tr-surface: #eadfd0;
+      --tr-bg-deep: #e5d9c8;
+      --tr-border: #8c7760;
+      --tr-text: #2a1a33;
+      --tr-text-2: #513a5e;
+      --tr-text-3: #634b70;
+      --tr-accent: #9a3f58;
+      --tr-accent-press: #7a2d43;
+      --tr-on-accent: #fefefc;
+      --tr-accent-hi: #c96d85;
+      --tr-bevel-hi: var(--tr-accent-hi);
+      --tr-accent-2: #7a4626;
+      --tr-info: #3e4885;
+      --tr-focus: #3e4885;
+      --tr-coin: #4a526b;
+      --tr-ok: #3b5e08;
+      --tr-grid: #8d5ca8;
+      --tr-sky-horizon: #eadfd0;
+    }
+  }
+}

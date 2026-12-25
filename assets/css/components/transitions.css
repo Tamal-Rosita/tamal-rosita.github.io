@@ -1,0 +1,179 @@
+/*
+ * transitions.css — Cross-document View Transitions, smooth-scroll gating,
+ * and stepped pixel-dissolve `[data-reveal]` scroll choreography (TR-B4).
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@layer fx {
+  @keyframes tr-vt-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes tr-vt-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root) {
+      animation: tr-vt-out 160ms var(--tr-ease-step, steps(4, end)) both;
+    }
+
+    ::view-transition-new(root) {
+      animation: tr-vt-in 220ms var(--tr-ease-step, steps(4, end)) both;
+    }
+
+    html[data-motion="full"] .tr-hud {
+      view-transition-name: tr-hud-nav;
+    }
+  }
+
+  html[data-motion="reduced"]::view-transition-old(root),
+  html[data-motion="reduced"]::view-transition-new(root) {
+    animation-duration: 80ms;
+    animation-timing-function: linear;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 80ms;
+      animation-timing-function: linear;
+    }
+  }
+
+  @keyframes tr-reveal-in {
+    0% {
+      opacity: 0;
+      transform: translateY(var(--tr-space-2, 8px));
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0% 50%,
+        transparent 50% 100%
+      );
+      mask-image: linear-gradient(to bottom, #000 0% 50%, transparent 50% 100%);
+      -webkit-mask-size: 100% 200%;
+      mask-size: 100% 200%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: 0 100%;
+      mask-position: 0 100%;
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0% 50%,
+        transparent 50% 100%
+      );
+      mask-image: linear-gradient(to bottom, #000 0% 50%, transparent 50% 100%);
+      -webkit-mask-size: 100% 200%;
+      mask-size: 100% 200%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: 0 0%;
+      mask-position: 0 0%;
+    }
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    -webkit-mask-image: none;
+    mask-image: none;
+    transform: none;
+  }
+
+  html.js[data-motion="full"] [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(var(--tr-space-2, 8px));
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0% 50%,
+      transparent 50% 100%
+    );
+    mask-image: linear-gradient(to bottom, #000 0% 50%, transparent 50% 100%);
+    -webkit-mask-size: 100% 200%;
+    mask-size: 100% 200%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+
+  html.js[data-motion="full"]
+    [data-reveal="visible"]:not([data-reveal-instant="true"]) {
+    animation-name: tr-reveal-in;
+    animation-duration: 320ms;
+    animation-timing-function: var(--tr-ease-step, steps(4, end));
+    animation-delay: min(calc(var(--tr-reveal-i, 0) * 40ms), 160ms);
+    animation-fill-mode: backwards;
+  }
+}
+
+@layer utilities {
+  html[data-motion="full"] {
+    scroll-behavior: smooth;
+  }
+
+  html[data-motion="reduced"] {
+    scroll-behavior: auto;
+  }
+
+  html:not(.js) [data-reveal],
+  html[data-motion="reduced"] [data-reveal] {
+    opacity: 1;
+    -webkit-mask-image: none;
+    mask-image: none;
+    transform: none;
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+
+    [data-reveal] {
+      opacity: 1 !important;
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+      transform: none !important;
+      animation: none !important;
+    }
+  }
+
+  @media print {
+    [data-reveal] {
+      opacity: 1 !important;
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+      transform: none !important;
+      animation: none !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [data-reveal] {
+      opacity: 1 !important;
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+      transform: none !important;
+      animation: none !important;
+    }
+  }
+}

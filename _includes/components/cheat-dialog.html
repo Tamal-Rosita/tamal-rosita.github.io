@@ -1,0 +1,52 @@
+{% assign ch_lang = page.lang | default: 'en' %}
+{% assign ch_t = site.data.i18n[ch_lang].trophy.cheats | default: site.data.i18n.en.trophy.cheats %}
+{% assign ch_common = site.data.i18n[ch_lang].common | default: site.data.i18n.en.common %}
+{% assign ch_konami_toast = site.data.i18n[ch_lang].toast.konami | default: '↑↑↓↓←→←→BA — Konami Code activated!' %}
+<dialog
+  class="tr-dialog tr-panel tr-cheat-dialog js-only"
+  data-cheat-dialog
+  data-konami-toast="{{ ch_konami_toast | escape }}"
+  aria-labelledby="tr-cheat-title"
+>
+  <div class="tr-dialog__frame">
+    <header class="tr-dialog__header">
+      <h2 id="tr-cheat-title" class="tr-dialog__title">{{ ch_t.title | default: 'Secret Codes & Shortcuts' }}</h2>
+      <button
+        type="button"
+        class="tr-btn tr-btn--secondary tr-btn--sm tr-dialog__close"
+        data-cheat-close
+        aria-label="{{ ch_common.close | default: 'Close' | escape }}"
+      >
+        {% include components/icon.html name="close" %}
+        <span>{{ ch_common.close | default: 'Close' }}</span>
+      </button>
+    </header>
+
+    <div class="tr-panel__body tr-dialog__body tr-stack">
+      <p class="tr-cheat-dialog__intro">{{ ch_t.intro | default: 'Handy shortcuts and hidden arcade secrets tucked inside Tamal Station.' }}</p>
+      <ul class="tr-cheat-list">
+        <li class="tr-cheat-list__item" data-cheat-trophy="konami">
+          <kbd class="tr-cheat-list__key">↑ ↑ ↓ ↓ ← → ← → B A</kbd>
+          <span class="tr-cheat-list__desc">{{ ch_t.konami | default: 'Konami Code — rainbow arcade mode + secret trophy' }}</span>
+          <span class="tr-badge tr-badge--lang" data-cheat-status>{{ ch_t.locked | default: 'Locked' }}</span>
+        </li>
+        <li class="tr-cheat-list__item">
+          <kbd class="tr-cheat-list__key">Boop</kbd>
+          <span class="tr-cheat-list__desc">{{ ch_t.mascot | default: 'Tap the tamal mascot on Home for steam puffs & blips' }}</span>
+        </li>
+        <li class="tr-cheat-list__item">
+          <kbd class="tr-cheat-list__key">O</kbd>
+          <span class="tr-cheat-list__desc">{{ ch_t.options | default: 'Open Options (theme, FX tier, motion, sound, CRT)' }}</span>
+        </li>
+        <li class="tr-cheat-list__item">
+          <kbd class="tr-cheat-list__key">← / →</kbd>
+          <span class="tr-cheat-list__desc">{{ ch_t.carousel | default: 'Flip cartridges in the Game Select carousel' }}</span>
+        </li>
+        <li class="tr-cheat-list__item">
+          <kbd class="tr-cheat-list__key">?</kbd>
+          <span class="tr-cheat-list__desc">{{ ch_t.help | default: 'Open this cheat-code reference sheet' }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</dialog>

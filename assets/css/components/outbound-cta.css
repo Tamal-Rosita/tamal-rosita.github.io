@@ -1,0 +1,64 @@
+@layer components {
+  .tr-outbound-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--tr-space-2);
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .tr-outbound-cta__label {
+    line-height: 1.1;
+  }
+
+  .tr-outbound-cta__arrow {
+    font-size: 0.85em;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .tr-btn--icon {
+    min-width: 44px;
+    min-height: 44px;
+    padding: var(--tr-space-2);
+    gap: var(--tr-space-1);
+    background: var(--tr-surface);
+    color: var(--tr-text);
+    border-color: var(--tr-border);
+    box-shadow:
+      inset 2px 2px 0 var(--tr-border),
+      2px 2px 0 var(--tr-bg-deep);
+  }
+
+  .tr-btn--icon:hover:not(:disabled):not([aria-disabled="true"]) {
+    border-color: var(--tr-accent);
+    box-shadow:
+      inset 2px 2px 0 var(--tr-border),
+      3px 3px 0 var(--tr-bg-deep);
+  }
+
+  .tr-btn--icon:active:not(:disabled):not([aria-disabled="true"]) {
+    box-shadow: none;
+  }
+
+  .tr-btn--icon .tr-outbound-cta__arrow {
+    font-size: 0.75em;
+  }
+
+  /* Dedicated pixel social icons live in assets/img/ui/icons/ (wired in icon.css) */
+
+  @media (forced-colors: active) {
+    .tr-btn--icon,
+    .tr-outbound-cta {
+      background: ButtonFace;
+      color: ButtonText;
+      border: 2px solid ButtonText;
+    }
+
+    .tr-btn--icon .tr-icon,
+    .tr-outbound-cta .tr-icon {
+      background-color: ButtonText;
+    }
+  }
+}

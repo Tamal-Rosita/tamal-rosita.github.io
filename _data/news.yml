@@ -1,0 +1,51 @@
+- id: "2026-12-station-reboot"
+  date: "2026-12-09"
+  tag: "devlog"
+  title:
+    en: "Welcome to the Tamal Station"
+    es: "Bienvenido a Tamal Station"
+  text:
+    en: "New Night Arcade home, full 15-game catalog, and our custom Raspberry Pi consoles & handhelds."
+    es: "Nuevo hogar Night Arcade, catálogo completo de 15 juegos y nuestras consolas y portátiles en Raspberry Pi."
+  link:
+    en: "/console/"
+    es: "/es/console/"
+
+- id: "2026-03-naia-mgwj"
+  date: "2026-03-10"
+  tag: "jam"
+  title:
+    en: "NAIA released for Mini Game Work Jam 2026"
+    es: "NAIA publicado para Mini Game Work Jam 2026"
+  text:
+    en: "Explore prehistoric Yucatán in our newest GB Studio Game Boy adventure, playable in browser."
+    es: "Explora el Yucatán prehistórico en nuestra nueva aventura de Game Boy hecha en GB Studio, jugable en navegador."
+  link:
+    en: "/projects/naia/"
+    es: "/es/projects/naia/"
+
+- id: "2025-11-dani-pilot"
+  date: "2025-11-02"
+  tag: "release"
+  title:
+    en: "Dani: Mi Verdad – Episode 0 Pilot prototype"
+    es: "Dani: Mi Verdad – Prototipo Episodio 0 (Piloto)"
+  text:
+    en: "Our 3D visual novel inspired by classic Mexican soap operas debuted for Día de Muertos Jam 2025."
+    es: "Nuestra novela visual 3D inspirada en telenovelas mexicanas debutó para la Game Jam Día de Muertos 2025."
+  link:
+    en: "/projects/dani-mi-verdad-e0/"
+    es: "/es/projects/dani-mi-verdad-e0/"
+
+- id: "2025-06-boturini-mgwj"
+  date: "2025-06-15"
+  tag: "jam"
+  title:
+    en: "El Tesoro de Boturini arrives on Game Boy"
+    es: "El Tesoro de Boturini llega a Game Boy"
+  text:
+    en: "Hunt for missing codices across a top-down pixel-art museum adventure built in GB Studio."
+    es: "Busca códices perdidos en una aventura pixel art de museo hecha en GB Studio."
+  link:
+    en: "/projects/el-tesoro-de-boturini/"
+    es: "/es/projects/el-tesoro-de-boturini/"

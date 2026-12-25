@@ -1,0 +1,230 @@
+@layer fx {
+  /* Tier 1 Canvas-2D starfield inside [data-fx-canvas="hero"] */
+  .tr-fx-stars2d {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  html[data-fx="0"] .tr-fx-stars2d,
+  html.is-hero-fx-ready .tr-fx-stars2d,
+  html[data-fx-ready="true"] .tr-fx-stars2d {
+    display: none;
+  }
+
+  /* Tier 1 CSS steam sprite over hero mascot */
+  @keyframes tr-steam-rise {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    25% {
+      transform: translateY(calc(var(--tr-px) * -2));
+      opacity: 0.65;
+    }
+    75% {
+      transform: translateY(calc(var(--tr-px) * -6));
+      opacity: 0.35;
+    }
+    100% {
+      transform: translateY(calc(var(--tr-px) * -8));
+      opacity: 0;
+    }
+  }
+
+  .tr-hero__steam,
+  .tr-steam {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 22%;
+    width: calc(var(--tr-px) * 16);
+    height: calc(var(--tr-px) * 14);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  html[data-fx="1"]:not([data-motion="reduced"]):not(.is-hero-fx-ready):not(
+      [data-fx-ready="true"]
+    )
+    .tr-hero__steam,
+  html[data-fx="1"]:not([data-motion="reduced"]):not(.is-hero-fx-ready):not(
+      [data-fx-ready="true"]
+    )
+    .tr-steam {
+    display: block;
+  }
+
+  .tr-hero__steam::before,
+  .tr-hero__steam::after,
+  .tr-steam::before,
+  .tr-steam::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: calc(var(--tr-px) * 2);
+    height: calc(var(--tr-px) * 2);
+    background: var(--tr-text-2);
+    box-shadow:
+      calc(var(--tr-px) * -1) calc(var(--tr-px) * -2) 0 var(--tr-text-2),
+      calc(var(--tr-px) * 1) calc(var(--tr-px) * -4) 0 var(--tr-text-2),
+      0 calc(var(--tr-px) * -6) 0 var(--tr-text-2);
+    animation: tr-steam-rise 2.4s steps(4, end) infinite;
+    will-change: transform, opacity;
+  }
+
+  .tr-hero__steam::before,
+  .tr-steam::before {
+    left: calc(var(--tr-px) * 4);
+  }
+
+  .tr-hero__steam::after,
+  .tr-steam::after {
+    right: calc(var(--tr-px) * 4);
+    animation-delay: -1.2s;
+  }
+
+  .tr-hero__steam.is-paused::before,
+  .tr-hero__steam.is-paused::after,
+  .tr-steam.is-paused::before,
+  .tr-steam.is-paused::after {
+    animation-play-state: paused;
+  }
+
+  html[data-fx="0"] .tr-hero__steam,
+  html[data-fx="0"] .tr-steam,
+  html[data-motion="reduced"] .tr-hero__steam,
+  html[data-motion="reduced"] .tr-steam,
+  html.is-hero-fx-ready .tr-hero__steam,
+  html.is-hero-fx-ready .tr-steam,
+  html[data-fx-ready="true"] .tr-hero__steam,
+  html[data-fx-ready="true"] .tr-steam {
+    display: none;
+  }
+
+  /* Tier 1 behind-text CRT vignette & scanlines (z-index: 0 < --tr-z-content: 1) */
+  .tr-crt-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 2px,
+        rgba(0, 0, 0, 0.22) 2px,
+        rgba(0, 0, 0, 0.22) 4px
+      ),
+      radial-gradient(
+        ellipse at center,
+        transparent 58%,
+        rgba(0, 0, 0, 0.45) 100%
+      );
+    opacity: calc(var(--tr-crt-strength, 0.6) * 0.45);
+  }
+
+  html[data-crt="0"] .tr-crt-overlay,
+  html[data-fx="0"] .tr-crt-overlay,
+  html[data-fx-ready="true"] .tr-crt-overlay {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tr-hero__steam,
+    .tr-steam {
+      display: none !important;
+    }
+
+    .tr-hero__steam::before,
+    .tr-hero__steam::after,
+    .tr-steam::before,
+    .tr-steam::after {
+      animation: none !important;
+    }
+  }
+
+  /* Tier 2/3 shared WebGL canvas & debug overlay (TR-E1) */
+  .tr-fx-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .tr-fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  /* Keep sub-page Bayer dither backdrop subtle so unboxed text maintains WCAG AA contrast */
+  .tr-fx-canvas--bg {
+    opacity: 0.42;
+  }
+
+  html[data-theme="dmg"] .tr-fx-canvas--bg,
+  html[data-theme="day"] .tr-fx-canvas--bg {
+    opacity: 0.14;
+  }
+
+  html[data-fx="0"] .tr-fx-canvas,
+  html[data-fx="1"] .tr-fx-canvas {
+    display: none;
+  }
+
+  .tr-fx-debug {
+    position: fixed;
+    right: var(--tr-space-3, 12px);
+    bottom: calc(var(--tr-tabbar-h, 64px) + var(--tr-space-3, 12px));
+    z-index: var(--tr-z-toast, 90);
+    padding: 8px 10px;
+    background: color-mix(in srgb, var(--tr-bg-deep, #150e28) 90%, transparent);
+    border: 2px solid var(--tr-border, #402563);
+    color: var(--tr-text, #fefefc);
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    pointer-events: none;
+    white-space: pre;
+  }
+
+  @media (min-width: 768px) {
+    .tr-fx-debug {
+      bottom: var(--tr-space-3, 12px);
+    }
+  }
+
+  @media print {
+    .tr-fx-canvas,
+    .tr-fx-debug,
+    .tr-fx-stars2d,
+    .tr-hero__steam,
+    .tr-steam,
+    .tr-crt-overlay {
+      display: none !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tr-fx-canvas,
+    .tr-fx-debug,
+    .tr-fx-stars2d,
+    .tr-hero__steam,
+    .tr-steam,
+    .tr-crt-overlay {
+      display: none !important;
+    }
+  }
+}

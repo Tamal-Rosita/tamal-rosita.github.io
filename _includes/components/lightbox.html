@@ -1,0 +1,87 @@
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[lang] -%}
+{%- assign game_t = i18n.game -%}
+{%- assign common_t = i18n.common -%}
+
+{%- if lang == 'es' -%}
+  {%- assign fallback_title = 'Capturas' -%}
+  {%- assign fallback_prev = 'Captura anterior' -%}
+  {%- assign fallback_next = 'Siguiente captura' -%}
+  {%- assign fallback_close = 'Cerrar visor' -%}
+  {%- assign fallback_close_short = 'Cerrar' -%}
+  {%- assign fallback_counter = 'Captura {current} de {total}' -%}
+{%- else -%}
+  {%- assign fallback_title = 'Screenshots' -%}
+  {%- assign fallback_prev = 'Previous screenshot' -%}
+  {%- assign fallback_next = 'Next screenshot' -%}
+  {%- assign fallback_close = 'Close lightbox' -%}
+  {%- assign fallback_close_short = 'Close' -%}
+  {%- assign fallback_counter = 'Screenshot {current} of {total}' -%}
+{%- endif -%}
+
+{%- assign lb_title = game_t.screenshots_heading | default: fallback_title -%}
+{%- assign lb_prev = game_t.lightbox_prev | default: fallback_prev -%}
+{%- assign lb_next = game_t.lightbox_next | default: fallback_next -%}
+{%- assign lb_close = game_t.lightbox_close | default: fallback_close -%}
+{%- assign lb_close_short = common_t.close | default: fallback_close_short -%}
+{%- assign lb_counter = game_t.lightbox_counter | default: fallback_counter -%}
+
+<dialog
+  class="tr-lightbox tr-panel js-only"
+  data-lightbox
+  aria-modal="true"
+  aria-labelledby="tr-lightbox-title"
+>
+  <div class="tr-lightbox__frame">
+    <header class="tr-lightbox__header">
+      <h2 class="tr-lightbox__title" id="tr-lightbox-title" data-lightbox-title>{{ lb_title | escape }}</h2>
+      <p
+        class="tr-lightbox__counter"
+        aria-live="polite"
+        aria-atomic="true"
+        data-lightbox-counter
+        data-counter-pattern="{{ lb_counter | escape }}"
+      >
+        <span aria-hidden="true" data-lightbox-counter-short>1 / 1</span>
+        <span class="tr-sr-only" data-lightbox-counter-sr></span>
+      </p>
+      <button
+        type="button"
+        class="tr-btn tr-btn--secondary tr-btn--sm tr-lightbox__close"
+        data-lightbox-close
+        aria-label="{{ lb_close | escape }}"
+        data-sfx="back"
+      >
+        {% include components/icon.html name="close" %}
+        <span class="tr-lightbox__close-label">{{ lb_close_short | escape }}</span>
+      </button>
+    </header>
+
+    <div class="tr-lightbox__body">
+      <button
+        type="button"
+        class="tr-btn tr-btn--secondary tr-lightbox__nav tr-lightbox__nav--prev"
+        data-lightbox-prev
+        aria-label="{{ lb_prev | escape }}"
+      >
+        <span aria-hidden="true">◀</span>
+      </button>
+
+      <figure class="tr-lightbox__stage" data-lightbox-stage>
+        <div class="tr-lightbox__mat" data-lightbox-mat>
+          <img class="tr-lightbox__img" data-lightbox-img alt="">
+        </div>
+        <figcaption class="tr-lightbox__caption" data-lightbox-caption></figcaption>
+      </figure>
+
+      <button
+        type="button"
+        class="tr-btn tr-btn--secondary tr-lightbox__nav tr-lightbox__nav--next"
+        data-lightbox-next
+        aria-label="{{ lb_next | escape }}"
+      >
+        <span aria-hidden="true">▶</span>
+      </button>
+    </div>
+  </div>
+</dialog>

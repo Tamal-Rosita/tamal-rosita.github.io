@@ -1,0 +1,105 @@
+---
+layout: base
+permalink: /404.html
+lang: en
+noindex: true
+sitemap: false
+page_css: 404
+i18n_key: error404
+title: "GAME OVER"
+description: "This cartridge slot is empty — continue back to Tamal Rosita."
+---
+{% assign en_err = site.data.i18n.en.error404 %}
+{% assign es_err = site.data.i18n.es.error404 %}
+{% assign en_nav = site.data.i18n.en.nav %}
+{% assign es_nav = site.data.i18n.es.nav %}
+
+{% assign en_heading = en_err.heading | default: "GAME OVER — Continue?" %}
+{% assign es_heading = es_err.heading | default: "GAME OVER — ¿Continuar?" %}
+{% assign en_message = en_err.message | default: "This cartridge slot is empty." %}
+{% assign es_message = es_err.message | default: "Esta ranura de cartucho está vacía." %}
+{% assign en_countdown = en_err.countdown | default: "Returning to Title Screen in {seconds}…" %}
+{% assign es_countdown = es_err.countdown | default: "Volviendo a la pantalla de título en {seconds}…" %}
+{% assign en_continue = en_err.continue_btn | default: "Continue" %}
+{% assign es_continue = es_err.continue_btn | default: "Continuar" %}
+{% assign en_pause = en_err.pause_btn | default: "Pause" %}
+{% assign es_pause = es_err.pause_btn | default: "Pausar" %}
+{% assign en_resume = en_err.resume_btn | default: "Resume" %}
+{% assign es_resume = es_err.resume_btn | default: "Reanudar" %}
+{% assign en_paused = en_err.paused_status | default: "Countdown paused" %}
+{% assign es_paused = es_err.paused_status | default: "Cuenta regresiva en pausa" %}
+{% assign en_es_hint = en_err.es_hint | default: "¿Buscabas la versión en español? Ir al inicio" %}
+
+<section
+  class="tr-gameover-stage tr-container"
+  aria-labelledby="tr-gameover-title"
+  data-gameover
+  data-es-heading="{{ es_heading | escape }}"
+  data-es-message="{{ es_message | escape }}"
+  data-es-countdown="{{ es_countdown | escape }}"
+  data-es-continue="{{ es_continue | escape }}"
+  data-es-games="{{ es_nav.games | default: 'Juegos' | escape }}"
+  data-es-pause="{{ es_pause | escape }}"
+  data-es-resume="{{ es_resume | escape }}"
+  data-es-paused="{{ es_paused | escape }}"
+  data-en-countdown="{{ en_countdown | escape }}"
+  data-en-pause="{{ en_pause | escape }}"
+  data-en-resume="{{ en_resume | escape }}"
+  data-en-paused="{{ en_paused | escape }}"
+  data-es-home="{{ '/es/' | relative_url }}"
+  data-es-projects="{{ '/es/projects/' | relative_url }}"
+>
+  <div class="tr-gameover tr-panel">
+    <p class="tr-gameover__eyebrow">
+      <span class="tr-badge tr-badge--coin">{{ en_err.code_label | default: "ERROR 404" }}</span>
+    </p>
+
+    <h1 class="tr-gameover__title" id="tr-gameover-title" data-gameover-title>
+      {{ en_heading }}
+    </h1>
+
+    <p class="tr-gameover__msg tr-prose" data-gameover-msg>
+      {{ en_message }}
+    </p>
+
+    <div class="tr-gameover__timer js-only" data-countdown-wrap>
+      {% capture seconds_token %}{seconds}{% endcapture %}
+      <p class="tr-gameover__countdown">
+        <span data-countdown-label aria-live="off">{{ en_countdown | replace: seconds_token, '9' }}</span>
+        <span class="tr-gameover__digits" data-countdown aria-live="off">9</span>
+      </p>
+      <button
+        type="button"
+        class="tr-btn tr-btn--ghost tr-btn--sm"
+        data-countdown-pause
+        aria-pressed="false"
+      >
+        {{ en_pause }}
+      </button>
+    </div>
+
+    <div class="tr-gameover__actions tr-cluster">
+      <a
+        class="tr-btn tr-btn--primary"
+        href="{{ '/' | relative_url }}"
+        data-gameover-home
+        data-sfx="select"
+      >
+        {{ en_continue }}
+      </a>
+      <a
+        class="tr-btn tr-btn--secondary"
+        href="{{ '/projects/' | relative_url }}"
+        data-gameover-games
+      >
+        {{ en_nav.games | default: "Games" }}
+      </a>
+    </div>
+
+    <p class="tr-gameover__es-hint" data-gameover-es-hint>
+      <a href="{{ '/es/' | relative_url }}" hreflang="es" lang="es">
+        {{ en_es_hint }}
+      </a>
+    </p>
+  </div>
+</section>

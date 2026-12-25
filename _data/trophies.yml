@@ -1,0 +1,79 @@
+# 8 cosmetic studio trophies (TR-G1 / A-20).
+# Icons live under assets/img/ui/trophies/trophy-<id>.png (+ trophy-locked.png).
+
+- id: first-boot
+  order: 1
+  secret: false
+  icon: /assets/img/ui/trophies/trophy-first-boot.png
+  title:
+    en: "First Boot"
+    es: "Primer Encendido"
+  desc:
+    en: "Power on the Tamal Station for the first time."
+    es: "Enciende la Tamal Station por primera vez."
+
+- id: theme-hopper
+  order: 2
+  secret: false
+  icon: /assets/img/ui/trophies/trophy-theme-hopper.png
+  title:
+    en: "Theme Hopper"
+    es: "Cambia-Temas"
+  desc:
+    en: "Try all 3 palettes: Night Arcade, Game Boy DMG, and Daylight."
+    es: "Prueba las 3 paletas: Noche Arcade, Game Boy DMG y Día."
+
+- id: cart-collector
+  order: 3
+  secret: false
+  icon: /assets/img/ui/trophies/trophy-cart-collector.png
+  title:
+    en: "Cart Collector"
+    es: "Coleccionista"
+  desc:
+    en: "Inspect 5 different game cartridges."
+    es: "Explora 5 cartuchos de juego distintos."
+
+- id: night-owl
+  order: 4
+  secret: false
+  icon: /assets/img/ui/trophies/trophy-night-owl.png
+  title:
+    en: "Night Owl"
+    es: "Búho Nocturno"
+  desc:
+    en: "Visit the arcade between 00:00 and 04:59 local time."
+    es: "Visita el arcade entre las 00:00 y las 04:59 hora local."
+
+- id: konami
+  order: 5
+  secret: true
+  icon: /assets/img/ui/trophies/trophy-konami.png
+  title:
+    en: "Konami Code"
+    es: "Código Konami"
+  desc:
+    en: "Enter the legendary secret code."
+    es: "Introduce el legendario código secreto."
+
+- id: explorer
+  order: 6
+  secret: false
+  icon: /assets/img/ui/trophies/trophy-explorer.png
+  title:
+    en: "Station Explorer"
+    es: "Explorador"
+  desc:
+    en: "Visit Home, Games, Console, and About."
+    es: "Visita Inicio, Juegos, Consola y Nosotros."
+
+- id: completionist
+  order: 7
+  secret: false
+  icon: /assets/img/ui/trophies/trophy-completionist.png
+  title:
+    en: "Completionist"
+    es: "Completista"
+  desc:
+    en: "Unlock all other 6 trophies on the shelf."
+    es: "Desbloquea los otros 6 trofeos de la vitrina."

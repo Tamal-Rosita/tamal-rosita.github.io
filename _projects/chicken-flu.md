@@ -1,0 +1,43 @@
+---
+layout: game
+ref: chicken-flu
+lang: en
+title: Chicken Flu!
+tagline: Up to 4-player local party chaos escaping the infected scientist
+description: Global Game Jam 2018 entry — Transmission.
+cover: /assets/img/covers/chicken-flu.webp
+cover_focus: 50% 50%
+cover_pixel: false
+screenshots: []
+platform:
+  - pc
+engine: Unity
+console: generic
+type: jam
+year: 2018
+jam:
+  name: GGJ
+  year: 2018
+  theme: Transmission
+status: jam
+play_url: https://tamalrosita.itch.io/chicken-flu
+source_url: null
+featured: false
+order: 15
+players: 1–4 (local multiplayer)
+controls: WASD, Arrow keys, + up to 2 Joysticks
+languages:
+  - en
+playtime: 5 min
+accent: "--tr-ok-400"
+credits:
+  - role: Authors
+    name: Tamal Rosita & Seb Porthoz
+license: null
+itch_only: false
+hidden: false
+og_image: /assets/img/og/chicken-flu-en.png
+permalink: /projects/chicken-flu/
+---
+
+**Chicken Flu!** — Created at Centro de Cultura Digital (Mermelada de Juegos) for Global Game Jam 2018 (*Transmission*). Gather up to 4 local players and outrun the infected scientist before the chicken flu spreads!

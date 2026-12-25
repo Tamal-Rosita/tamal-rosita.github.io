@@ -1,0 +1,85 @@
+# Ordered asset manifest consumed by _includes/assets-css.html and _includes/head.html
+# Slots allow parallel Wave 1/2 lanes to register files without touching layouts.
+
+preload_fonts:
+  - /assets/fonts/jersey-15-latin.woff2
+  - /assets/fonts/atkinson-hyperlegible-400-latin.woff2
+
+css:
+  # [slot: fonts]
+  - href: /assets/css/fonts.css
+    layer: base
+
+  - href: /assets/css/reset.css
+    layer: reset
+  - href: /assets/css/tokens.css
+    layer: tokens
+  - href: /assets/css/base.css
+    layer: base
+  - href: /assets/css/layout.css
+    layer: layout
+
+  # [slot: components]
+  - href: /assets/css/components/button.css
+    layer: components
+  - href: /assets/css/components/panel.css
+    layer: components
+  - href: /assets/css/components/badge.css
+    layer: components
+  - href: /assets/css/components/section-head.css
+    layer: components
+  - href: /assets/css/components/toast.css
+    layer: components
+  - href: /assets/css/components/icon.css
+    layer: components
+  - href: /assets/css/components/hud-nav.css
+    layer: components
+  - href: /assets/css/components/bottom-tabs.css
+    layer: components
+  - href: /assets/css/components/footer.css
+    layer: components
+  - href: /assets/css/components/settings-dialog.css
+    layer: components
+  - href: /assets/css/components/cartridge.css
+    layer: components
+  - href: /assets/css/components/game-card.css
+    layer: components
+  - href: /assets/css/components/outbound-cta.css
+    layer: components
+  - href: /assets/css/components/boot-overlay.css
+    layer: components
+  - href: /assets/css/components/carousel.css
+    layer: components
+  - href: /assets/css/components/player-select.css
+    layer: components
+  - href: /assets/css/components/button-hints.css
+    layer: components
+  - href: /assets/css/components/lightbox.css
+    layer: components
+  - href: /assets/css/components/trophy-shelf.css
+    layer: components
+  - href: /assets/css/components/consent-banner.css
+    layer: components
+  - href: /assets/css/components/cheat-dialog.css
+    layer: components
+
+  - href: /assets/css/themes/night.css
+    layer: themes
+  - href: /assets/css/themes/dmg.css
+    layer: themes
+  - href: /assets/css/themes/day.css
+    layer: themes
+
+  # [slot: pages]
+
+  # [slot: fx]
+  - href: /assets/css/fx.css
+    layer: fx
+  - href: /assets/css/components/transitions.css
+    layer: fx
+
+  - href: /assets/css/print.css
+    layer: utilities
+    media: print
+
+js: []

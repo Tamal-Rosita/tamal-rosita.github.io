@@ -1,0 +1,118 @@
+@layer base {
+  body {
+    background: var(--tr-bg);
+    color: var(--tr-text);
+    font-family: var(--tr-font-body);
+    font-size: var(--tr-text-md);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  main {
+    position: relative;
+    z-index: var(--tr-z-content);
+  }
+
+  .tr-pixel {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--tr-font-ui);
+    font-weight: 400;
+    line-height: 1.1;
+    text-shadow: 2px 2px 0 var(--tr-bg-deep);
+  }
+
+  h1 {
+    font-size: var(--tr-text-h1);
+  }
+
+  h2 {
+    font-size: var(--tr-text-h2);
+  }
+
+  h3 {
+    font-size: var(--tr-text-h3);
+  }
+
+  .tr-prose {
+    max-width: 65ch;
+  }
+
+  a {
+    color: var(--tr-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--tr-nav-h) + var(--tr-space-4));
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tr-focus);
+    outline-offset: 2px;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  html[data-motion="reduced"] {
+    scroll-behavior: auto !important;
+  }
+
+  html[data-motion="reduced"] *,
+  html[data-motion="reduced"] *::before,
+  html[data-motion="reduced"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  @media (forced-colors: active) {
+    html {
+      forced-color-adjust: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      text-shadow: none !important;
+      box-shadow: none !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid Highlight !important;
+      outline-offset: 2px;
+    }
+
+    .tr-panel,
+    .tr-badge,
+    .tr-toast {
+      border: 1px solid CanvasText !important;
+      background-image: none !important;
+    }
+  }
+}

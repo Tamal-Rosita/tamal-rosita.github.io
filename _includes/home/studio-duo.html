@@ -1,0 +1,95 @@
+{%- assign duo_lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[duo_lang] | default: site.data.i18n.en -%}
+{%- assign console_name = i18n.console.name | default: 'Tamal Station' -%}
+{%- assign cdata = site.data.console -%}
+{%- if duo_lang == 'es' -%}
+  {%- assign console_url = '/es/console/' -%}
+  {%- assign about_url = '/es/about' -%}
+  {%- assign duo_aria = 'Hardware y equipo' -%}
+  {%- assign station_alt = i18n.console.hero_image_alt | default: 'Prototipo portátil de Tamal Station en Raspberry Pi corriendo Batocera Linux' -%}
+{%- else -%}
+  {%- assign console_url = '/console/' -%}
+  {%- assign about_url = '/about' -%}
+  {%- assign duo_aria = 'Hardware and studio crew' -%}
+  {%- assign station_alt = i18n.console.hero_image_alt | default: 'Tamal Station Raspberry Pi handheld prototype running Batocera Linux' -%}
+{%- endif -%}
+{%- assign station_heading = i18n.home.station.heading | default: console_name | replace: '{name}', console_name -%}
+{%- assign station_lead = i18n.home.station.lead | replace: '{name}', console_name -%}
+{%- assign station_cta = i18n.home.station.cta | default: 'See {name}' | replace: '{name}', console_name -%}
+<section class="tr-section tr-studio-duo" id="studio-more" aria-label="{{ duo_aria }}" data-reveal>
+  <div class="tr-studio-duo__grid">
+    <article class="tr-duo-card tr-panel" id="station" aria-labelledby="station-heading">
+      <div class="tr-duo-card__media tr-duo-card__media--station">
+        <picture>
+          <source
+            type="image/avif"
+            srcset="{{ cdata.hero_image.avif_300 | relative_url }} 226w, {{ cdata.hero_image.avif_600 | relative_url }} 452w, {{ cdata.hero_image.avif_1200 | relative_url }} 904w"
+            sizes="(max-width: 767px) 92vw, 540px"
+          />
+          <source
+            type="image/webp"
+            srcset="{{ cdata.hero_image.webp_300 | relative_url }} 226w, {{ cdata.hero_image.webp_600 | relative_url }} 452w, {{ cdata.hero_image.webp_1200 | relative_url }} 904w"
+            sizes="(max-width: 767px) 92vw, 540px"
+          />
+          <img src="{{ cdata.hero_image.webp_600 | relative_url }}"
+               alt="{{ station_alt | escape }}"
+               width="{{ cdata.hero_image.width }}"
+               height="{{ cdata.hero_image.height }}"
+               loading="lazy"
+               decoding="async" />
+        </picture>
+      </div>
+
+      <div class="tr-duo-card__body">
+        <p class="tr-duo-card__eyebrow">{{ i18n.home.station.eyebrow }}</p>
+        <h2 class="tr-duo-card__title" id="station-heading">{{ station_heading }}</h2>
+        <p class="tr-duo-card__desc">{{ station_lead }}</p>
+
+        <div class="tr-duo-card__meta">
+          {% include components/badge.html text="Raspberry Pi" variant="platform" %}
+          {% include components/badge.html text="EmulationStation" variant="platform" %}
+        </div>
+
+        <div class="tr-duo-card__foot">
+          <a href="{{ console_url | relative_url }}"
+             class="tr-btn tr-btn--secondary tr-duo-card__cta"
+             data-sfx="select">
+            {{ station_cta }}
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="tr-duo-card tr-panel" id="team" aria-labelledby="team-heading">
+      <div class="tr-duo-card__media tr-duo-card__media--crew" aria-hidden="true">
+        <ul class="tr-duo-card__avatars">
+          {%- for member in site.data.team -%}
+            <li class="tr-duo-card__avatar" style="--player-accent: {{ member.accent | default: 'var(--tr-accent)' }};">
+              <img class="tr-pixel"
+                   src="{{ member.portrait | relative_url }}"
+                   width="64"
+                   height="64"
+                   alt=""
+                   loading="lazy"
+                   decoding="async" />
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="tr-duo-card__body">
+        <p class="tr-duo-card__eyebrow">{{ i18n.home.team.eyebrow }}</p>
+        <h2 class="tr-duo-card__title" id="team-heading">{{ i18n.home.team.heading }}</h2>
+        <p class="tr-duo-card__desc">{{ i18n.home.team.summary }}</p>
+
+        <div class="tr-duo-card__foot">
+          <a href="{{ about_url | relative_url }}"
+             class="tr-btn tr-btn--secondary tr-duo-card__cta"
+             data-sfx="select">
+            {{ i18n.home.team.about_cta }}
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /styleguide/
+Sitemap: https://tamalrosita.com/sitemap.xml

@@ -1,0 +1,43 @@
+---
+layout: game
+ref: chicken-flu
+lang: es
+title: Chicken Flu!
+tagline: Caos multijugador local de hasta 4 jugadores huyendo del científico
+description: Juego de la Global Game Jam 2018 — Transmisión.
+cover: /assets/img/covers/chicken-flu.webp
+cover_focus: 50% 50%
+cover_pixel: false
+screenshots: []
+platform:
+  - pc
+engine: Unity
+console: generic
+type: jam
+year: 2018
+jam:
+  name: GGJ
+  year: 2018
+  theme: Transmisión
+status: jam
+play_url: https://tamalrosita.itch.io/chicken-flu
+source_url: null
+featured: false
+order: 15
+players: 1–4 (multijugador local)
+controls: WASD, Flechas y hasta 2 mandos
+languages:
+  - en
+playtime: 5 min
+accent: "--tr-ok-400"
+credits:
+  - role: Autores
+    name: Tamal Rosita y Seb Porthoz
+license: null
+itch_only: false
+hidden: false
+og_image: /assets/img/og/chicken-flu-es.png
+permalink: /es/projects/chicken-flu/
+---
+
+**Chicken Flu!** — Creado en el Centro de Cultura Digital (Mermelada de Juegos) para la Global Game Jam 2018 (*Transmission*). Reúne hasta 4 jugadores en multijugador local y huye del científico infectado antes de que se transmita la gripe aviar.

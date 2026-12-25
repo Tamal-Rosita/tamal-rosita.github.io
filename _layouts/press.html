@@ -1,0 +1,177 @@
+---
+layout: base
+page_css: press
+---
+{% assign p_lang = page.lang | default: 'en' %}
+{% assign p_t = site.data.i18n[p_lang].press | default: site.data.i18n.en.press %}
+<div class="tr-container tr-press">
+  <header class="tr-press__header">
+    <p class="tr-eyebrow">{{ p_t.eyebrow | default: 'Media & Collaborators' }}</p>
+    <h1 class="tr-press__title">{{ p_t.title | default: 'Press Kit' }}</h1>
+    <p class="tr-press__lead">{{ p_t.description }}</p>
+  </header>
+
+  <section class="tr-panel" aria-labelledby="press-facts-heading">
+    <header class="tr-panel__header">
+      <h2 id="press-facts-heading" class="tr-panel__title">{{ p_t.facts_heading | default: 'Fact Sheet' }}</h2>
+    </header>
+    <div class="tr-panel__body">
+      <dl class="tr-press__facts">
+        <div class="tr-press__fact">
+          <dt>{{ p_t.fact_studio_label | default: 'Studio' }}</dt>
+          <dd>Tamal Rosita</dd>
+        </div>
+        <div class="tr-press__fact">
+          <dt>{{ p_t.fact_based_label | default: 'Based in' }}</dt>
+          <dd>{{ p_t.fact_based_value | default: 'Mexico' }}</dd>
+        </div>
+        <div class="tr-press__fact">
+          <dt>{{ p_t.fact_focus_label | default: 'Focus' }}</dt>
+          <dd>{{ p_t.fact_focus_value | default: 'Retro arcade, Game Boy & experimental indie games' }}</dd>
+        </div>
+        <div class="tr-press__fact">
+          <dt>{{ p_t.fact_platforms_label | default: 'Platforms' }}</dt>
+          <dd>Game Boy, Web, PC (Godot), Arduboy, VR</dd>
+        </div>
+        <div class="tr-press__fact">
+          <dt>{{ p_t.fact_website_label | default: 'Website' }}</dt>
+          <dd><a href="https://tamalrosita.com">https://tamalrosita.com</a></dd>
+        </div>
+        <div class="tr-press__fact">
+          <dt>{{ p_t.fact_contact_label | default: 'Social & Contact' }}</dt>
+          <dd><a href="https://discord.gg/5SpPfePuTS" target="_blank" rel="noopener noreferrer">Discord</a> · <a href="https://tamalrosita.itch.io" target="_blank" rel="noopener noreferrer">itch.io</a> · <a href="https://bsky.app/profile/tamalrosita.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a> · <a href="https://www.instagram.com/tamalrositagames/" target="_blank" rel="noopener noreferrer">Instagram</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="tr-panel" aria-labelledby="press-bio-heading">
+    <header class="tr-panel__header">
+      <h2 id="press-bio-heading" class="tr-panel__title">{{ p_t.bio_heading | default: 'Boilerplate Bio' }}</h2>
+    </header>
+    <div class="tr-panel__body tr-stack">
+      <div class="tr-press__bio-block">
+        <p class="tr-press__meta">{{ p_t.bio_short_label | default: 'One-sentence pitch' }}</p>
+        <p class="tr-press__bio-text" id="press-bio-short">{{ p_t.bio_short }}</p>
+        <button type="button" class="tr-btn tr-btn--secondary tr-btn--sm js-only" data-copy-target="#press-bio-short">{{ p_t.copy_bio | default: 'Copy text' }}</button>
+      </div>
+      <div class="tr-press__bio-block">
+        <p class="tr-press__meta">{{ p_t.bio_long_label | default: 'Standard description' }}</p>
+        <p class="tr-press__bio-text" id="press-bio-long">{{ p_t.bio_long }}</p>
+        <button type="button" class="tr-btn tr-btn--secondary tr-btn--sm js-only" data-copy-target="#press-bio-long">{{ p_t.copy_bio | default: 'Copy text' }}</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="press-logos-heading" class="tr-stack">
+    {% include components/section-head.html id="press-logos-heading" eyebrow=p_t.logos_eyebrow title=p_t.logos_heading %}
+    <div class="tr-press__assets">
+      <article class="tr-press__asset-card">
+        <div class="tr-press__preview">
+          <img src="{{ '/assets/img/brand/logo-wordmark-horiz-light-3x.png' | relative_url }}" alt="Tamal Rosita horizontal wordmark" class="tr-pixel" width="558" height="54" />
+        </div>
+        <p class="tr-press__meta">{{ p_t.logo_horiz | default: 'Horizontal Wordmark (Light)' }} · 558×54 PNG</p>
+        <a class="tr-btn tr-btn--secondary tr-btn--sm" href="{{ '/assets/img/brand/logo-wordmark-horiz-light-3x.png' | relative_url }}" download>PNG</a>
+      </article>
+      <article class="tr-press__asset-card">
+        <div class="tr-press__preview">
+          <img src="{{ '/assets/img/brand/logo-wordmark-stacked-light-3x.png' | relative_url }}" alt="Tamal Rosita stacked wordmark" class="tr-pixel" width="294" height="147" />
+        </div>
+        <p class="tr-press__meta">{{ p_t.logo_stacked | default: 'Stacked Wordmark (Light)' }} · 294×147 PNG</p>
+        <a class="tr-btn tr-btn--secondary tr-btn--sm" href="{{ '/assets/img/brand/logo-wordmark-stacked-light-3x.png' | relative_url }}" download>PNG</a>
+      </article>
+      <article class="tr-press__asset-card">
+        <div class="tr-press__preview">
+          <img src="{{ '/assets/img/brand/mascot-tamal-512.webp' | relative_url }}" alt="Tamal Rosita painted mascot" width="512" height="285" />
+        </div>
+        <p class="tr-press__meta">{{ p_t.logo_mascot | default: 'Painted Mascot (Transparent)' }} · 1024×569</p>
+        <div class="tr-press__actions">
+          <a class="tr-btn tr-btn--secondary tr-btn--sm" href="{{ '/assets/img/brand/mascot-tamal-1024.png' | relative_url }}" download>PNG</a>
+          <a class="tr-btn tr-btn--ghost tr-btn--sm" href="{{ '/assets/img/brand/mascot-tamal-1024.webp' | relative_url }}" download>WebP</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="press-palette-heading" class="tr-stack">
+    {% include components/section-head.html id="press-palette-heading" eyebrow=p_t.palette_eyebrow title=p_t.palette_heading %}
+    <ul class="tr-press__swatches">
+      <li class="tr-press__swatch">
+        <div class="tr-press__swatch-color tr-press__swatch-color--void" aria-hidden="true"></div>
+        <div class="tr-press__swatch-info"><span class="tr-press__swatch-name">Void</span><code class="tr-press__swatch-hex">#150E28</code></div>
+      </li>
+      <li class="tr-press__swatch">
+        <div class="tr-press__swatch-color tr-press__swatch-color--night" aria-hidden="true"></div>
+        <div class="tr-press__swatch-info"><span class="tr-press__swatch-name">Night</span><code class="tr-press__swatch-hex">#1C0D2F</code></div>
+      </li>
+      <li class="tr-press__swatch">
+        <div class="tr-press__swatch-color tr-press__swatch-color--panel" aria-hidden="true"></div>
+        <div class="tr-press__swatch-info"><span class="tr-press__swatch-name">Panel</span><code class="tr-press__swatch-hex">#27183A</code></div>
+      </li>
+      <li class="tr-press__swatch">
+        <div class="tr-press__swatch-color tr-press__swatch-color--grid" aria-hidden="true"></div>
+        <div class="tr-press__swatch-info"><span class="tr-press__swatch-name">Grid</span><code class="tr-press__swatch-hex">#7B3FBF</code></div>
+      </li>
+      <li class="tr-press__swatch">
+        <div class="tr-press__swatch-color tr-press__swatch-color--ink" aria-hidden="true"></div>
+        <div class="tr-press__swatch-info"><span class="tr-press__swatch-name">Ink</span><code class="tr-press__swatch-hex">#FEFEFC</code></div>
+      </li>
+      <li class="tr-press__swatch">
+        <div class="tr-press__swatch-color tr-press__swatch-color--coral" aria-hidden="true"></div>
+        <div class="tr-press__swatch-info"><span class="tr-press__swatch-name">Coral</span><code class="tr-press__swatch-hex">#E78889</code></div>
+      </li>
+      <li class="tr-press__swatch">
+        <div class="tr-press__swatch-color tr-press__swatch-color--husk" aria-hidden="true"></div>
+        <div class="tr-press__swatch-info"><span class="tr-press__swatch-name">Husk</span><code class="tr-press__swatch-hex">#D19574</code></div>
+      </li>
+      <li class="tr-press__swatch">
+        <div class="tr-press__swatch-color tr-press__swatch-color--plate" aria-hidden="true"></div>
+        <div class="tr-press__swatch-info"><span class="tr-press__swatch-name">Plate</span><code class="tr-press__swatch-hex">#AEB4E8</code></div>
+      </li>
+      <li class="tr-press__swatch">
+        <div class="tr-press__swatch-color tr-press__swatch-color--coin" aria-hidden="true"></div>
+        <div class="tr-press__swatch-info"><span class="tr-press__swatch-name">Starlight</span><code class="tr-press__swatch-hex">#E2E6F3</code></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="tr-panel" aria-labelledby="press-zip-heading">
+    <header class="tr-panel__header">
+      <h2 id="press-zip-heading" class="tr-panel__title">{{ p_t.zip_heading | default: 'Press Kit Bundle' }}</h2>
+    </header>
+    <div class="tr-panel__body tr-stack">
+      <p class="tr-press__meta">{{ p_t.zip_desc }}</p>
+      <div class="tr-press__actions">
+        <a class="tr-btn tr-btn--primary" href="{{ '/assets/downloads/tamal-rosita-press-kit.zip' | relative_url }}" download>
+          {{ p_t.download_zip | default: 'Download Press Kit' }} (.zip)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tr-press__rules" aria-labelledby="press-rules-heading">
+    <div class="tr-panel">
+      <header class="tr-panel__header">
+        <h2 id="press-rules-heading" class="tr-panel__title">{{ p_t.rules_do_heading | default: 'Please Do' }}</h2>
+      </header>
+      <div class="tr-panel__body">
+        <ul>
+          <li>{{ p_t.rules_do_1 }}</li>
+          <li>{{ p_t.rules_do_2 }}</li>
+          <li>{{ p_t.rules_do_3 }}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tr-panel">
+      <header class="tr-panel__header">
+        <h2 class="tr-panel__title">{{ p_t.rules_dont_heading | default: "Please Don't" }}</h2>
+      </header>
+      <div class="tr-panel__body">
+        <ul>
+          <li>{{ p_t.rules_dont_1 }}</li>
+          <li>{{ p_t.rules_dont_2 }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

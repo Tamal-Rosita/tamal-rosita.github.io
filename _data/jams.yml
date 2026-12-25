@@ -1,0 +1,119 @@
+# Save Files timeline — chronological game jam milestones (oldest -> newest)
+# Schema: id, slot, year, jam, jam_full.{en,es}, game_ref, fallback_title, fallback_url, platform, cover
+
+- id: ggj-2018-chicken-flu
+  slot: "01"
+  year: 2018
+  jam: "GGJ 2018"
+  jam_full:
+    en: "Global Game Jam 2018"
+    es: "Global Game Jam 2018"
+  game_ref: "chicken-flu"
+  fallback_title: "Chicken Flu!"
+  fallback_url: "https://tamalrosita.itch.io/chicken-flu"
+  platform: "pc"
+  cover: "/assets/img/covers/chicken-flu.webp"
+
+- id: ggj-2019-lighter
+  slot: "02"
+  year: 2019
+  jam: "GGJ 2019"
+  jam_full:
+    en: "Global Game Jam 2019"
+    es: "Global Game Jam 2019"
+  game_ref: "lighter"
+  fallback_title: "Lighter"
+  fallback_url: "https://tamalrosita.itch.io/lighter"
+  platform: "browser"
+  cover: "/assets/img/covers/lighter.webp"
+
+- id: ggj-2021-lost-in-the-deep
+  slot: "03"
+  year: 2021
+  jam: "GGJ 2021"
+  jam_full:
+    en: "Global Game Jam 2021"
+    es: "Global Game Jam 2021"
+  game_ref: "lost-in-the-deep"
+  fallback_title: "Lost in the Deep"
+  fallback_url: "https://tamalrosita.itch.io/lost-in-the-deep"
+  platform: "pc"
+  cover: "/assets/img/covers/lost-in-the-deep.webp"
+
+- id: ggj-2023-dye-my-roots-hex
+  slot: "04"
+  year: 2023
+  jam: "GGJ 2023"
+  jam_full:
+    en: "Global Game Jam 2023"
+    es: "Global Game Jam 2023"
+  game_ref: "dye-my-roots-hex"
+  fallback_title: "Dye my Roots HEX"
+  fallback_url: "https://tamalrosita.itch.io/dye-my-roots-hex"
+  platform: "console"
+  cover: "/assets/img/covers/dye-my-roots-hex.webp"
+
+- id: ggj-2024-dope-me-laugh
+  slot: "05"
+  year: 2024
+  jam: "GGJ 2024"
+  jam_full:
+    en: "Global Game Jam 2024"
+    es: "Global Game Jam 2024"
+  game_ref: "dope-me-laugh"
+  fallback_title: "Dope Me Laugh"
+  fallback_url: "https://tamalrosita.itch.io/dope-me-laugh"
+  platform: "browser"
+  cover: "/assets/img/covers/dope-me-laugh.webp"
+
+- id: mgwj-2025-el-tesoro-de-boturini
+  slot: "06"
+  year: 2025
+  jam: "MGWJ 2025"
+  jam_full:
+    en: "Mini Game Work Jam 2025"
+    es: "Mini Game Work Jam 2025"
+  game_ref: "el-tesoro-de-boturini"
+  fallback_title: "El Tesoro de Boturini"
+  fallback_url: "https://tamalrosita.itch.io/el-tesoro-de-boturini"
+  platform: "gameboy"
+  cover: "/assets/img/covers/el-tesoro-de-boturini.webp"
+
+- id: gjddm-2025-dani-mi-verdad-e0
+  slot: "07"
+  year: 2025
+  jam: "GJDDM 2025"
+  jam_full:
+    en: "Game Jam Día de Muertos 2025"
+    es: "Game Jam Día de Muertos 2025"
+  game_ref: "dani-mi-verdad-e0"
+  fallback_title: "Dani: Mi Verdad - Episode 0 (Pilot)"
+  fallback_url: "https://tamalrosita.itch.io/dani-mi-verdad-e0"
+  platform: "pc"
+  cover: "/assets/img/covers/dani-mi-verdad-e0.webp"
+
+- id: 1bit-jam-14-supermassive-whitehole
+  slot: "08"
+  year: 2026
+  jam: "1-BIT JAM 14"
+  jam_full:
+    en: "1-BIT JAM 14"
+    es: "1-BIT JAM 14"
+  game_ref: "supermassive-whitehole"
+  fallback_title: "Supermassive Whitehole"
+  fallback_url: "https://tamalrosita.itch.io/supermassive-whitehole"
+  platform: "arduboy"
+  cover: "/assets/img/covers/supermassive-whitehole.webp"
+
+- id: mgwj-2026-naia
+  slot: "09"
+  year: 2026
+  jam: "MGWJ 2026"
+  jam_full:
+    en: "Mini Game Work Jam 2026"
+    es: "Mini Game Work Jam 2026"
+  game_ref: "naia"
+  fallback_title: "NAIA"
+  fallback_url: "https://tamalrosita.itch.io/naia"
+  platform: "gameboy"
+  cover: "/assets/img/covers/naia.webp"

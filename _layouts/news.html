@@ -1,0 +1,126 @@
+---
+layout: base
+---
+{%- assign news_lang = page.lang | default: 'en' -%}
+{%- assign i18n = site.data.i18n[news_lang] -%}
+{%- assign i18n_news = i18n.news -%}
+{%- assign i18n_home_news = i18n.home.news -%}
+{%- assign i18n_common = i18n.common -%}
+{%- assign news_items = site.data.news | sort: 'date' | reverse -%}
+{%- if news_lang == 'es' -%}
+  {%- assign default_eyebrow = 'Bitácora' -%}
+  {%- assign default_feed = 'Feed Atom' -%}
+  {%- assign default_read_more = 'Ver más' -%}
+  {%- assign default_new = 'NUEVO' -%}
+{%- else -%}
+  {%- assign default_eyebrow = 'Devlog' -%}
+  {%- assign default_feed = 'Atom Feed' -%}
+  {%- assign default_read_more = 'Read more' -%}
+  {%- assign default_new = 'NEW' -%}
+{%- endif -%}
+{%- assign news_eyebrow = i18n_news.eyebrow | default: i18n_home_news.eyebrow | default: default_eyebrow -%}
+{%- assign news_feed_label = i18n_news.feed_cta | default: default_feed -%}
+{%- assign news_read_more = i18n_news.read_more | default: default_read_more -%}
+{%- assign news_new_badge = i18n_home_news.new_badge | default: default_new -%}
+
+<div class="tr-container tr-news-page" data-section="news">
+  <header class="tr-news-header">
+    <div class="tr-section-head">
+      <div class="tr-section-head__copy">
+        <span class="tr-section-head__eyebrow">{{ news_eyebrow }}</span>
+        <h1 class="tr-section-head__title">{{ i18n_news.title }}</h1>
+        <p class="tr-section-head__sub">{{ i18n_news.description }}</p>
+      </div>
+      <div class="tr-section-head__action">
+        <a
+          class="tr-btn tr-btn--secondary tr-btn--sm tr-news-feed-link"
+          href="{{ '/feed.xml' | relative_url }}"
+          type="application/atom+xml"
+          data-sfx="select"
+        >
+          {% include components/icon.html name="external" %}
+          <span>{{ news_feed_label }}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  {%- if news_items.size > 0 -%}
+    <ol class="tr-news-list tr-stack">
+      {%- for item in news_items -%}
+        {%- assign item_title = item.title[news_lang] | default: item.title.en -%}
+        {%- assign item_text = item.text[news_lang] | default: item.text.en -%}
+        {%- assign item_tag = item.tag | default: 'devlog' -%}
+        {%- assign tag_label = i18n_news.tags[item_tag] | default: i18n_home_news.tags[item_tag] | default: item_tag -%}
+        {%- assign item_url = '' -%}
+        {%- if item.link -%}
+          {%- if item.link[news_lang] -%}
+            {%- assign item_url = item.link[news_lang] -%}
+          {%- elsif item.link.en -%}
+            {%- assign item_url = item.link.en -%}
+          {%- elsif item.link contains '/' or item.link contains 'http' -%}
+            {%- assign item_url = item.link -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- assign item_is_external = false -%}
+        {%- if item_url contains '://' -%}
+          {%- assign item_is_external = true -%}
+        {%- endif -%}
+        {%- case item_tag -%}
+          {%- when 'release' -%}{%- assign tag_variant = 'ok' -%}
+          {%- when 'jam' -%}{%- assign tag_variant = 'jam' -%}
+          {%- when 'console' -%}{%- assign tag_variant = 'platform' -%}
+          {%- else -%}{%- assign tag_variant = 'lang' -%}
+        {%- endcase -%}
+        <li
+          class="tr-news-item tr-panel"
+          data-news-item
+          data-news-id="{{ item.id | escape }}"
+          data-news-date="{{ item.date | escape }}"
+        >
+          <article class="tr-news-item__inner">
+            <div class="tr-news-item__meta">
+              <time class="tr-news-item__date" datetime="{{ item.date }}">{{ item.date }}</time>
+              {% include components/badge.html text=tag_label variant=tag_variant %}
+              <span class="tr-badge tr-badge--coin" data-news-badge hidden>{{ news_new_badge }}</span>
+            </div>
+
+            <h2 class="tr-news-item__title">
+              {%- if item_url != '' -%}
+                <a
+                  class="tr-news-item__link"
+                  href="{% if item_is_external %}{{ item_url }}{% else %}{{ item_url | relative_url }}{% endif %}"
+                  {% if item_is_external %}target="_blank" rel="noopener noreferrer"{% endif %}
+                  data-sfx="select"
+                >{{ item_title }}{% if item_is_external %}<span class="tr-sr-only"> {{ i18n_common.external_hint | default: "(opens in new tab)" }}</span>{% endif %}</a>
+              {%- else -%}
+                {{ item_title }}
+              {%- endif -%}
+            </h2>
+
+            <p class="tr-news-item__text tr-prose">{{ item_text }}</p>
+
+            {%- if item_url != '' -%}
+              <div class="tr-news-item__footer">
+                <a
+                  class="tr-btn tr-btn--secondary tr-btn--sm tr-news-item__cta"
+                  href="{% if item_is_external %}{{ item_url }}{% else %}{{ item_url | relative_url }}{% endif %}"
+                  {% if item_is_external %}target="_blank" rel="noopener noreferrer"{% endif %}
+                  data-sfx="select"
+                >
+                  <span>{{ news_read_more }}</span>
+                  <span aria-hidden="true">{% if item_is_external %}↗{% else %}→{% endif %}</span>
+                  {% if item_is_external %}<span class="tr-sr-only">{{ i18n_common.external_hint | default: "(opens in new tab)" }}</span>{% endif %}
+                </a>
+              </div>
+            {%- endif -%}
+          </article>
+        </li>
+      {%- endfor -%}
+    </ol>
+  {%- else -%}
+    <div class="tr-panel tr-news-empty">
+      <p class="tr-panel__body tr-prose">{{ i18n_news.empty }}</p>
+    </div>
+  {%- endif -%}
+</div>

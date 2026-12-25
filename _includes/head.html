@@ -1,4 +1,5 @@
-{% assign i18n_page = site.data.i18n[page.lang][page.i18n_key] %}
+{% assign head_lang = page.lang | default: 'en' %}
+{% assign i18n_page = site.data.i18n[head_lang][page.i18n_key] %}
 {% assign page_title = page.title | default: i18n_page.title %}
 {% assign page_description = page.description | default: i18n_page.description | default: site.description %}
 {% if page_title and page_title != site.title %}
@@ -9,31 +10,28 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{{ full_title }}</title>
-<meta name="description" content="{{ page_description }}" />
-<link rel="canonical" href="{{ page.url | absolute_url }}" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap"
-  rel="stylesheet" />
-<link rel="stylesheet" href="{{ '/style.css' | relative_url }}" />
+<meta name="description" content="{{ page_description | strip_html | normalize_whitespace | escape }}" />
+<meta name="theme-color" content="#E78889" />
+
+{% for href in site.data.assets.preload_fonts %}
+<link rel="preload" as="font" type="font/woff2" href="{{ href | relative_url }}" crossorigin />
+{% endfor %}
+{% if page.layout == 'home' %}
+<link rel="preload" as="image" type="image/webp" href="{{ '/assets/img/hero/hero-static-540x960.webp' | relative_url }}" media="(max-width: 767px)" fetchpriority="high" />
+<link rel="preload" as="image" type="image/webp" href="{{ '/assets/img/hero/hero-static-960.webp' | relative_url }}" imagesrcset="{{ '/assets/img/hero/hero-static-480.webp' | relative_url }} 480w, {{ '/assets/img/hero/hero-static-960.webp' | relative_url }} 960w, {{ '/assets/img/hero/hero-static-1920.webp' | relative_url }} 1920w" imagesizes="100vw" media="(min-width: 768px)" fetchpriority="high" />
+{% endif %}
+
+{% include head-boot.html %}
+{% include assets-css.html %}
 
 <!-- Favicons -->
-<link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" sizes="any">
-<link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/img/icons/favicon.svg' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/icons/favicon-32.png' | relative_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/img/icons/favicon-16.png' | relative_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/img/icons/apple-touch-icon.png' | relative_url }}">
 <link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}">
 
-<!-- Open Graph / Facebook -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="{{ page.url | absolute_url }}">
-<meta property="og:title" content="{{ page_title | default: site.title }}">
-<meta property="og:description" content="{{ page_description }}">
-<meta property="og:image" content="{{ '/assets/tamal-rosita-logo.png' | absolute_url }}">
-
-<!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:url" content="{{ page.url | absolute_url }}">
-<meta property="twitter:title" content="{{ page_title | default: site.title }}">
-<meta property="twitter:description" content="{{ page_description }}">
-<meta property="twitter:image" content="{{ '/assets/tamal-rosita-logo.png' | absolute_url }}">
+{% include seo.html %}
 
 {% include analytics.html %}

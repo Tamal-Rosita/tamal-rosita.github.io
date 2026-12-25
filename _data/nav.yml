@@ -1,0 +1,36 @@
+# Canonical studio navigation routes (TR-B1)
+- id: home
+  ref: home
+  url_en: /
+  url_es: /es/
+  icon: home
+  i18n_key: home
+  hud: false
+  tab: true
+
+- id: games
+  ref: projects
+  url_en: /projects/
+  url_es: /es/projects/
+  icon: games
+  i18n_key: games
+  hud: true
+  tab: true
+
+- id: console
+  ref: console
+  url_en: /console/
+  url_es: /es/console/
+  icon: console
+  i18n_key: console
+  hud: true
+  tab: true
+
+- id: about
+  ref: about
+  url_en: /about
+  url_es: /es/about
+  icon: about
+  i18n_key: about
+  hud: true
+  tab: true

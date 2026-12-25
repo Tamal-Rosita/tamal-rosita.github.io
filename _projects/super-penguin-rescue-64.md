@@ -1,25 +1,50 @@
 ---
-layout: project
-title: Super Penguin Rescue 64
-description: "Rescue baby penguins thrown uncarefully from a cliff. Made with Godot."
-cover: /assets/spr64.png
-console: n64
-category: godot
-link: https://tamalrosita.itch.io/super-penguin-rescue-64
+layout: game
+ref: super-penguin-rescue-64
 lang: en
-tagline: "A pixel-perfect mini-game about saving baby penguins!"
+title: Super Penguin Rescue 64
+tagline: A pixel-perfect mini-game about saving baby penguins!
+description: Rescue baby penguins thrown carelessly from a cliff. Made with Godot.
+cover: /assets/img/covers/super-penguin-rescue-64.webp
+cover_focus: 50% 70%
+cover_pixel: false
+screenshots: []
+platform:
+  - console
+  - browser
+  - pc
+engine: Godot
+console: n64
+type: full
+year: 2022
+jam: null
+status: released
+play_url: https://tamalrosita.itch.io/super-penguin-rescue-64
+source_url: https://github.com/Tamal-Rosita/Super-Penguin-Rescue-64
+featured: true
+order: 3
+players: "1"
+controls: A / D or Left / Right arrows
+languages:
+  - en
+playtime: 5–10 min
+accent: "--tr-coral-400"
+credits:
+  - role: Lakitu [SM 64] 3D model
+    name: Hasksoft
+  - role: Penguin 3D model
+    name: alec pike
+license: Made with Godot. Third-party models belong to their respective authors; Tamal Rosita does not own rights to third-party media.
+itch_only: false
+hidden: false
+og_image: /assets/img/og/super-penguin-rescue-64-en.png
+permalink: /projects/super-penguin-rescue-64/
 ---
 
-**Super Penguin Rescue 64** - Evil Mario threw some slippery baby penguins off a cliff!!! Help our hero rescue those poor babies from death...
+**Super Penguin Rescue 64** — Evil Mario threw slippery baby penguins off a cliff! Help our hero catch them before they fall.
 
 ### Instructions
-1. Use A and D or arrows to move and catch as many penguins as you can!
 
-*Tested on Firefox. Note: This game won't work on Safari browser.*
+1. Use `A` and `D` or the Left / Right arrow keys to move and catch as many penguins as you can!
 
-### Credits
-- **Lakitu** [SM 64] - free 3D model by Hasksoft.
-- **Penguin** - free 3D model by alec pike.
-- **Repository**: [GitHub](https://github.com/Tamal-Rosita/Super-Penguin-Rescue-64)
-
-*Made with Godot. I do not own the rights of any of media content.*
+_Tested on Firefox. Note: this game does not work in Safari._

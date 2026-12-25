@@ -1,0 +1,91 @@
+{%- assign cta_lang = include.lang | default: page.lang | default: 'en' -%}
+{%- assign cta_i18n = site.data.i18n[cta_lang] | default: site.data.i18n.en -%}
+{%- assign external_hint = cta_i18n.common.external_hint | default: '(opens in new tab)' -%}
+{%- assign raw_platform = include.platform | default: 'itch' | downcase | strip -%}
+{%- assign cta_variant = include.variant | default: 'secondary' | downcase | strip -%}
+{%- if cta_variant != 'primary' and cta_variant != 'secondary' and cta_variant != 'icon' -%}
+  {%- assign cta_variant = 'secondary' -%}
+{%- endif -%}
+{%- assign cta_placement = include.placement | default: '' | strip -%}
+{%- assign wrap_li = false -%}
+{%- if include.list_items == true or include.item_wrapper == 'li' -%}
+  {%- assign wrap_li = true -%}
+{%- endif -%}
+
+{%- if raw_platform == 'all' -%}
+  {%- for social in site.data.socials -%}
+    {%- assign social_id = social.id | downcase | strip -%}
+    {%- if social_id == 'itchio' or social_id == 'itch' -%}
+      {%- assign norm_platform = 'itch' -%}
+      {%- assign icon_name = 'itchio' -%}
+    {%- else -%}
+      {%- assign norm_platform = social_id -%}
+      {%- assign icon_name = social_id -%}
+    {%- endif -%}
+    {%- assign target_url = social.url -%}
+    {%- assign cta_label = social.name | default: norm_platform -%}
+    {%- if target_url and target_url != '' -%}
+      {%- if wrap_li -%}<li>{%- endif -%}
+      <a
+        class="tr-btn tr-btn--{{ cta_variant }} tr-outbound-cta{% if include.class %} {{ include.class }}{% endif %}"
+        href="{{ target_url | escape }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-outbound="{{ norm_platform | escape }}"
+        {%- if cta_placement != '' %} data-outbound-placement="{{ cta_placement | escape }}"{% endif -%}
+        {%- if include.game_slug and include.game_slug != '' %} data-game-slug="{{ include.game_slug | escape }}"{% endif -%}
+        {%- if include.aria_label and include.aria_label != '' %} aria-label="{{ include.aria_label | escape }}"{% endif %}
+        data-sfx="select"
+      >
+        {%- include components/icon.html name=icon_name -%}
+        {%- if cta_variant == 'icon' -%}
+          <span class="tr-outbound-cta__arrow" aria-hidden="true">↗</span>
+          <span class="tr-sr-only">{{ cta_label }} {{ external_hint }}</span>
+        {%- else -%}
+          <span class="tr-outbound-cta__label">{{ cta_label }}</span>
+          <span class="tr-outbound-cta__arrow" aria-hidden="true">↗</span>
+          <span class="tr-sr-only"> {{ external_hint }}</span>
+        {%- endif -%}
+      </a>
+      {%- if wrap_li -%}</li>{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- if raw_platform == 'itchio' or raw_platform == 'itch' -%}
+    {%- assign norm_platform = 'itch' -%}
+    {%- assign social_id = 'itchio' -%}
+    {%- assign icon_name = 'itchio' -%}
+  {%- else -%}
+    {%- assign norm_platform = raw_platform -%}
+    {%- assign social_id = raw_platform -%}
+    {%- assign icon_name = raw_platform -%}
+  {%- endif -%}
+  {%- assign social = site.data.socials | where: 'id', social_id | first -%}
+  {%- assign target_url = include.url | default: social.url -%}
+  {%- assign cta_label = include.label | default: social.name | default: norm_platform -%}
+  {%- if target_url and target_url != '' -%}
+    {%- if wrap_li -%}<li>{%- endif -%}
+    <a
+      class="tr-btn tr-btn--{{ cta_variant }} tr-outbound-cta{% if include.class %} {{ include.class }}{% endif %}"
+      href="{{ target_url | escape }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-outbound="{{ norm_platform | escape }}"
+      {%- if cta_placement != '' %} data-outbound-placement="{{ cta_placement | escape }}"{% endif -%}
+      {%- if include.game_slug and include.game_slug != '' %} data-game-slug="{{ include.game_slug | escape }}"{% endif -%}
+      {%- if include.aria_label and include.aria_label != '' %} aria-label="{{ include.aria_label | escape }}"{% endif %}
+      data-sfx="select"
+    >
+      {%- include components/icon.html name=icon_name -%}
+      {%- if cta_variant == 'icon' -%}
+        <span class="tr-outbound-cta__arrow" aria-hidden="true">↗</span>
+        <span class="tr-sr-only">{{ cta_label }} {{ external_hint }}</span>
+      {%- else -%}
+        <span class="tr-outbound-cta__label">{{ cta_label }}</span>
+        <span class="tr-outbound-cta__arrow" aria-hidden="true">↗</span>
+        <span class="tr-sr-only"> {{ external_hint }}</span>
+      {%- endif -%}
+    </a>
+    {%- if wrap_li -%}</li>{%- endif -%}
+  {%- endif -%}
+{%- endif -%}

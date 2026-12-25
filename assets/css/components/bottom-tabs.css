@@ -1,0 +1,97 @@
+@layer components {
+  .tr-bottom-tabs {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: var(--tr-z-nav);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--tr-surface);
+    color: var(--tr-text);
+    border-top: 2px solid var(--tr-border);
+    box-shadow: 0 calc(var(--tr-px) * -1) 0 var(--tr-bg-deep);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .tr-bottom-tabs__link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 48px;
+    min-height: 48px;
+    padding: var(--tr-space-2) var(--tr-space-1);
+    color: var(--tr-text-2);
+    font-family: var(--tr-font-label);
+    font-size: 0.5rem;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  .tr-bottom-tabs__icon {
+    --tr-icon-size: 16px;
+  }
+
+  .tr-bottom-tabs__label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tr-bottom-tabs__link:hover,
+  .tr-bottom-tabs__link:focus-visible {
+    color: var(--tr-text);
+  }
+
+  .tr-bottom-tabs__link.is-active,
+  .tr-bottom-tabs__link[aria-current="page"] {
+    color: var(--tr-accent);
+    background: var(--tr-bg-deep);
+  }
+
+  .tr-bottom-tabs__link.is-active::before,
+  .tr-bottom-tabs__link[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 3px;
+    background: var(--tr-accent);
+  }
+
+  @media (max-width: 767px) {
+    body {
+      padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  @media (min-width: 768px), print {
+    .tr-bottom-tabs {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tr-bottom-tabs {
+      border-top: 2px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .tr-bottom-tabs__link.is-active::before,
+    .tr-bottom-tabs__link[aria-current="page"]::before {
+      background: Highlight;
+    }
+
+    .tr-bottom-tabs__link.is-active,
+    .tr-bottom-tabs__link[aria-current="page"] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

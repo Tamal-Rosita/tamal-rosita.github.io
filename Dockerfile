@@ -1,4 +1,4 @@
-FROM ruby:3.3-slim
+FROM ruby:3.4-slim
 
 ENV LANG=C.UTF-8 \
     LC_ALL=C.UTF-8 \
@@ -22,7 +22,7 @@ WORKDIR /srv/jekyll
 
 # Pre-install gems in the image layer for fast startup
 COPY Gemfile* ./
-RUN bundle install
+RUN gem install bundler -v 4.0.3 && bundle install
 
 # Copy entrypoint script into the image and ensure Unix line endings + executable bit
 COPY bin/entry_point.sh /usr/local/bin/entry_point.sh

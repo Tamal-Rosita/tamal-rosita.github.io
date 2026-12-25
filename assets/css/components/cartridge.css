@@ -1,0 +1,440 @@
+@layer components {
+  .tr-cart {
+    --tr-cart-shell: var(--tr-surface);
+    --tr-cart-shell-hi: var(--tr-border);
+    --tr-cart-shell-lo: var(--tr-bg-deep);
+    --tr-cart-trim: var(--tr-accent-2);
+    --tr-cart-w: 100%;
+    position: relative;
+    display: block;
+    width: var(--tr-cart-w);
+    max-width: 100%;
+    margin-inline: auto;
+    transition: transform var(--tr-dur-fast) var(--tr-ease-step);
+  }
+
+  .tr-cart--sm {
+    --tr-cart-w: 9rem;
+  }
+
+  .tr-cart--md {
+    --tr-cart-w: 13.5rem;
+  }
+
+  .tr-cart--lg {
+    --tr-cart-w: 18rem;
+  }
+
+  .tr-cart__shell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--tr-px) * 1.5);
+    padding: calc(var(--tr-px) * 3) calc(var(--tr-px) * 2.5)
+      calc(var(--tr-px) * 4);
+    background: var(--tr-cart-shell);
+    border: 2px solid var(--tr-cart-shell-hi);
+    box-shadow:
+      inset 2px 2px 0 var(--tr-cart-shell-hi),
+      inset -2px -2px 0 var(--tr-cart-shell-lo),
+      var(--tr-px) var(--tr-px) 0 var(--tr-bg-deep);
+  }
+
+  .tr-cart__grip,
+  .tr-cart__crest,
+  .tr-cart__pins,
+  .tr-cart__sprite {
+    display: block;
+    pointer-events: none;
+  }
+
+  .tr-cart__grip {
+    height: calc(var(--tr-px) * 2.5);
+    background: repeating-linear-gradient(
+      180deg,
+      var(--tr-cart-shell-lo) 0,
+      var(--tr-cart-shell-lo) 2px,
+      transparent 2px,
+      transparent 4px
+    );
+    border-bottom: 2px solid var(--tr-cart-shell-lo);
+  }
+
+  .tr-cart__crest {
+    display: none;
+  }
+
+  .tr-cart__label {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 10 / 9;
+    overflow: hidden;
+    background: var(--tr-bg-deep);
+    border: 2px solid var(--tr-cart-shell-lo);
+    box-shadow:
+      inset 0 0 0 1px var(--tr-cart-shell-hi),
+      0 2px 0 var(--tr-cart-shell-hi);
+  }
+
+  .tr-cart__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--tr-cover-focus, 50% 50%);
+  }
+
+  .tr-cart__pins {
+    position: relative;
+    height: calc(var(--tr-px) * 2);
+  }
+
+  /* Upgrade slot for TR-F3 80x96 PNG-8 cartridge sprites */
+  .tr-cart__sprite {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0;
+  }
+
+  /* ── Shell 1: Game Boy ─────────────────────────────────────────────── */
+  .tr-cart--gameboy {
+    --tr-cart-shell: #8e929e;
+    --tr-cart-shell-hi: #c0c4cf;
+    --tr-cart-shell-lo: #4d505c;
+    --tr-cart-trim: var(--tr-accent);
+  }
+
+  .tr-cart--gameboy .tr-cart__shell {
+    padding-top: calc(var(--tr-px) * 2.5);
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--tr-px) * 3) 0,
+      calc(100% - var(--tr-px) * 3) calc(var(--tr-px) * 2),
+      100% calc(var(--tr-px) * 2),
+      100% 100%,
+      0 100%
+    );
+  }
+
+  .tr-cart--gameboy .tr-cart__grip {
+    height: calc(var(--tr-px) * 3);
+    margin-inline: calc(var(--tr-px) * -0.5);
+    padding-inline: calc(var(--tr-px) * 2);
+    background:
+      linear-gradient(
+        90deg,
+        transparent 22%,
+        var(--tr-cart-shell) 22%,
+        var(--tr-cart-shell) 78%,
+        transparent 78%
+      ),
+      repeating-linear-gradient(
+        180deg,
+        var(--tr-cart-shell-lo) 0,
+        var(--tr-cart-shell-lo) 2px,
+        var(--tr-cart-shell-hi) 2px,
+        var(--tr-cart-shell-hi) 4px
+      );
+    border: 2px solid var(--tr-cart-shell-lo);
+  }
+
+  .tr-cart--gameboy .tr-cart__pins {
+    display: grid;
+    place-items: center;
+    height: calc(var(--tr-px) * 2.5);
+  }
+
+  .tr-cart--gameboy .tr-cart__pins::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: calc(var(--tr-px) * 1.5) solid transparent;
+    border-right: calc(var(--tr-px) * 1.5) solid transparent;
+    border-top: calc(var(--tr-px) * 2) solid var(--tr-cart-shell-lo);
+  }
+
+  /* ── Shell 2: Arcade PCB / Cart ────────────────────────────────────── */
+  .tr-cart--arcade {
+    --tr-cart-shell: #2b2640;
+    --tr-cart-shell-hi: #594d82;
+    --tr-cart-shell-lo: #141022;
+    --tr-cart-trim: var(--tr-accent);
+  }
+
+  .tr-cart--arcade .tr-cart__grip {
+    height: calc(var(--tr-px) * 2.5);
+    background: repeating-linear-gradient(
+      90deg,
+      var(--tr-accent) 0,
+      var(--tr-accent) calc(var(--tr-px) * 3),
+      var(--tr-accent-2) calc(var(--tr-px) * 3),
+      var(--tr-accent-2) calc(var(--tr-px) * 6)
+    );
+    border: 2px solid var(--tr-cart-shell-lo);
+  }
+
+  .tr-cart--arcade .tr-cart__pins {
+    height: calc(var(--tr-px) * 2.5);
+    margin-inline: calc(var(--tr-px) * 2);
+    background: repeating-linear-gradient(
+      90deg,
+      var(--tr-accent-2) 0,
+      var(--tr-accent-2) 3px,
+      var(--tr-cart-shell-lo) 3px,
+      var(--tr-cart-shell-lo) 6px
+    );
+    border: 2px solid var(--tr-cart-shell-lo);
+  }
+
+  /* ── Shell 3: N64 ──────────────────────────────────────────────────── */
+  .tr-cart--n64 {
+    --tr-cart-shell: #454354;
+    --tr-cart-shell-hi: #77748f;
+    --tr-cart-shell-lo: #23212e;
+    --tr-cart-trim: var(--tr-plate-300);
+  }
+
+  .tr-cart--n64 .tr-cart__shell {
+    padding-top: calc(var(--tr-px) * 4);
+  }
+
+  .tr-cart--n64 .tr-cart__crest {
+    display: block;
+    position: absolute;
+    top: calc(var(--tr-px) * -1.5);
+    left: 16%;
+    right: 16%;
+    height: calc(var(--tr-px) * 2.5);
+    background: var(--tr-cart-shell);
+    border: 2px solid var(--tr-cart-shell-hi);
+    border-bottom: 0;
+    box-shadow: inset 2px 2px 0 var(--tr-cart-shell-hi);
+  }
+
+  .tr-cart--n64 .tr-cart__grip {
+    height: calc(var(--tr-px) * 1.5);
+    margin-inline: calc(var(--tr-px) * 2);
+    background: var(--tr-cart-shell-lo);
+    border: 2px solid var(--tr-cart-shell-hi);
+  }
+
+  .tr-cart--n64 .tr-cart__pins {
+    height: calc(var(--tr-px) * 2);
+    background: linear-gradient(
+      90deg,
+      var(--tr-cart-shell-lo) 0,
+      var(--tr-cart-shell-lo) 18%,
+      transparent 18%,
+      transparent 82%,
+      var(--tr-cart-shell-lo) 82%
+    );
+  }
+
+  /* ── Shell 4: PC Floppy / Jewel Hybrid ─────────────────────────────── */
+  .tr-cart--pc {
+    --tr-cart-shell: #333b57;
+    --tr-cart-shell-hi: #6c78a6;
+    --tr-cart-shell-lo: #191e30;
+    --tr-cart-trim: var(--tr-info);
+  }
+
+  .tr-cart--pc .tr-cart__shell {
+    clip-path: polygon(
+      calc(var(--tr-px) * 2.5) 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 calc(var(--tr-px) * 2.5)
+    );
+  }
+
+  .tr-cart--pc .tr-cart__grip {
+    width: 62%;
+    height: calc(var(--tr-px) * 3.5);
+    margin-inline: auto;
+    background: linear-gradient(
+      90deg,
+      #a4aecc 0,
+      #a4aecc 58%,
+      var(--tr-cart-shell-lo) 58%,
+      var(--tr-cart-shell-lo) 82%,
+      #a4aecc 82%
+    );
+    border: 2px solid var(--tr-cart-shell-lo);
+  }
+
+  .tr-cart--pc .tr-cart__pins {
+    height: calc(var(--tr-px) * 1.5);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .tr-cart--pc .tr-cart__pins::before,
+  .tr-cart--pc .tr-cart__pins::after {
+    content: "";
+    width: calc(var(--tr-px) * 2);
+    height: calc(var(--tr-px) * 1.5);
+    background: var(--tr-cart-shell-lo);
+    border: 1px solid var(--tr-cart-shell-hi);
+  }
+
+  /* ── Shell 5: VR / Holo Cartridge ──────────────────────────────────── */
+  .tr-cart--vr {
+    --tr-cart-shell: #211d3b;
+    --tr-cart-shell-hi: var(--tr-info);
+    --tr-cart-shell-lo: #0f0b20;
+    --tr-cart-trim: var(--tr-accent);
+  }
+
+  .tr-cart--vr .tr-cart__shell {
+    clip-path: polygon(
+      calc(var(--tr-px) * 2) 0,
+      calc(100% - var(--tr-px) * 2) 0,
+      100% calc(var(--tr-px) * 2),
+      100% 100%,
+      0 100%,
+      0 calc(var(--tr-px) * 2)
+    );
+  }
+
+  .tr-cart--vr .tr-cart__grip {
+    height: calc(var(--tr-px) * 2);
+    background: linear-gradient(
+      90deg,
+      var(--tr-info) 0,
+      var(--tr-info) 30%,
+      var(--tr-cart-shell-lo) 30%,
+      var(--tr-cart-shell-lo) 70%,
+      var(--tr-accent) 70%
+    );
+    border: 2px solid var(--tr-cart-shell-lo);
+  }
+
+  .tr-cart--vr .tr-cart__pins {
+    height: calc(var(--tr-px) * 1.5);
+    margin-inline: 22%;
+    background: var(--tr-info);
+    border: 2px solid var(--tr-cart-shell-lo);
+  }
+
+  /* ── Shell 6: Generic Night Arcade ─────────────────────────────────── */
+  .tr-cart--generic {
+    --tr-cart-shell: var(--tr-surface);
+    --tr-cart-shell-hi: var(--tr-border);
+    --tr-cart-shell-lo: var(--tr-bg-deep);
+    --tr-cart-trim: var(--tr-accent);
+  }
+
+  .tr-cart--generic .tr-cart__pins {
+    height: calc(var(--tr-px) * 1.5);
+    margin-inline: 28%;
+    background: var(--tr-cart-shell-lo);
+    border: 1px solid var(--tr-cart-shell-hi);
+  }
+
+  /* ── Theme adaptations (DMG & Day) ─────────────────────────────────── */
+  html[data-theme="dmg"] .tr-cart {
+    --tr-cart-shell: #306230;
+    --tr-cart-shell-hi: #8bac0f;
+    --tr-cart-shell-lo: #0f380f;
+    --tr-cart-trim: #9bbc0f;
+  }
+
+  html[data-theme="dmg"] .tr-cart--arcade,
+  html[data-theme="dmg"] .tr-cart--vr {
+    --tr-cart-shell: #0f380f;
+  }
+
+  html[data-theme="dmg"] .tr-cart--gameboy .tr-cart__grip {
+    background:
+      linear-gradient(
+        90deg,
+        transparent 22%,
+        #306230 22%,
+        #306230 78%,
+        transparent 78%
+      ),
+      repeating-linear-gradient(
+        180deg,
+        #0f380f 0,
+        #0f380f 2px,
+        #8bac0f 2px,
+        #8bac0f 4px
+      );
+  }
+
+  html[data-theme="dmg"] .tr-cart--pc .tr-cart__grip {
+    background: linear-gradient(
+      90deg,
+      #9bbc0f 0,
+      #9bbc0f 58%,
+      #0f380f 58%,
+      #0f380f 82%,
+      #9bbc0f 82%
+    );
+  }
+
+  html[data-theme="day"] .tr-cart--gameboy {
+    --tr-cart-shell: #c8c4bc;
+    --tr-cart-shell-hi: #ece8e0;
+    --tr-cart-shell-lo: #6d6860;
+  }
+
+  html[data-theme="day"] .tr-cart--generic {
+    --tr-cart-shell: var(--tr-surface);
+    --tr-cart-shell-hi: var(--tr-border);
+    --tr-cart-shell-lo: #b7a48d;
+  }
+
+  /* ── Stepped idle bob (carousel / featured) ────────────────────────── */
+  @keyframes tr-cart-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(calc(var(--tr-px) * -1));
+    }
+  }
+
+  .tr-cart--bob,
+  .tr-game-card--carousel.is-selected .tr-cart {
+    animation: tr-cart-bob 1.2s steps(2, end) infinite;
+  }
+
+  html[data-fx="0"] .tr-cart--bob,
+  html[data-fx="0"] .tr-game-card--carousel.is-selected .tr-cart,
+  html[data-motion="reduced"] .tr-cart--bob,
+  html[data-motion="reduced"] .tr-game-card--carousel.is-selected .tr-cart {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tr-cart--bob,
+    .tr-game-card--carousel.is-selected .tr-cart {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tr-cart__shell,
+    .tr-cart__crest,
+    .tr-cart__label {
+      background: Canvas;
+      border: 2px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .tr-cart__shell {
+      clip-path: none;
+    }
+
+    .tr-cart__grip,
+    .tr-cart__pins {
+      border-color: CanvasText;
+    }
+  }
+}

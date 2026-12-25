@@ -1,0 +1,156 @@
+@layer components {
+  .tr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.55rem 1.2rem;
+    border-radius: 6px;
+    font-family: var(--tr-font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    background: var(--tr-accent);
+    color: var(--tr-on-accent);
+    border: 1px solid color-mix(in srgb, var(--tr-bevel-hi) 35%, transparent);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    transition:
+      transform var(--tr-dur-fast) var(--tr-ease-out),
+      box-shadow var(--tr-dur-fast) var(--tr-ease-out),
+      background-color var(--tr-dur-fast) var(--tr-ease-out),
+      border-color var(--tr-dur-fast) var(--tr-ease-out),
+      color var(--tr-dur-fast) var(--tr-ease-out);
+  }
+
+  .tr-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--tr-accent-hi);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  }
+
+  .tr-btn:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .tr-btn:focus-visible {
+    outline: 2px solid var(--tr-focus);
+    outline-offset: 2px;
+  }
+
+  .tr-btn--primary {
+    background: var(--tr-accent);
+    color: var(--tr-on-accent);
+    border-color: color-mix(in srgb, var(--tr-bevel-hi) 35%, transparent);
+  }
+
+  .tr-btn--secondary {
+    background: color-mix(in srgb, var(--tr-surface) 88%, transparent);
+    color: var(--tr-text);
+    border: 1px solid color-mix(in srgb, var(--tr-border) 90%, transparent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  }
+
+  .tr-btn--secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: var(--tr-surface);
+    border-color: var(--tr-accent);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  }
+
+  .tr-btn--secondary:active:not(:disabled):not([aria-disabled="true"]) {
+    box-shadow: none;
+  }
+
+  .tr-btn--ghost {
+    background: transparent;
+    color: var(--tr-text);
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .tr-btn--ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--tr-surface) 65%, transparent);
+    border-color: color-mix(in srgb, var(--tr-border) 70%, transparent);
+    box-shadow: none;
+  }
+
+  .tr-btn--ghost:active:not(:disabled):not([aria-disabled="true"]) {
+    box-shadow: none;
+  }
+
+  .tr-btn--sm {
+    min-height: 36px;
+    padding: 0.4rem 0.85rem;
+    font-size: var(--tr-text-sm);
+  }
+
+  html[data-theme="day"] .tr-btn {
+    box-shadow: 0 2px 8px rgba(42, 26, 51, 0.1);
+  }
+
+  html[data-theme="day"] .tr-btn--ghost {
+    box-shadow: none;
+  }
+
+  html[data-theme="dmg"] .tr-btn {
+    border-radius: 2px;
+    border-width: 2px;
+    border-color: var(--tr-border);
+    box-shadow: none;
+  }
+
+  html[data-theme="dmg"]
+    .tr-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+    box-shadow: none;
+  }
+
+  .tr-btn:disabled,
+  .tr-btn[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  @media (pointer: coarse) {
+    .tr-btn,
+    .tr-btn--sm {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tr-btn {
+      transition: none;
+    }
+
+    .tr-btn:hover:not(:disabled):not([aria-disabled="true"]),
+    .tr-btn:active:not(:disabled):not([aria-disabled="true"]) {
+      transform: none;
+    }
+  }
+
+  html[data-motion="reduced"] .tr-btn {
+    transition: none;
+  }
+
+  html[data-motion="reduced"]
+    .tr-btn:hover:not(:disabled):not([aria-disabled="true"]),
+  html[data-motion="reduced"]
+    .tr-btn:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: none;
+  }
+
+  @media (forced-colors: active) {
+    .tr-btn {
+      background: ButtonFace;
+      color: ButtonText;
+      border: 2px solid ButtonText;
+      box-shadow: none;
+    }
+  }
+}

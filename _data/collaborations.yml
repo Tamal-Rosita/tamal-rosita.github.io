@@ -1,8 +1,62 @@
+# Collaborating artists & friends shown on /about and /es/about.
+# Uses the exact same normalized 64x64 lossless WebP sprite spec, card size, layout, and responsive grid as The Team.
+
 - name: Cristian Téllez
+  initials: "CT"
+  role:
+    en: "Pixel Art & Characters"
+    es: "Pixel Art y Personajes"
+  bio:
+    en: "Expressive pixel characters, animations, and sprite direction."
+    es: "Personajes en pixel art, animaciones y dirección de sprites."
   url: https://www.behance.net/gallery/164885473/Pixel-Art-Characters
-- name: David el Astronomo
+  logo: /assets/img/collabs/cristian-tellez.webp
+  accent: "#E78889"
+
+- name: David Astronomo
+  initials: "DA"
+  role:
+    en: "Visual Art & Illustration"
+    es: "Arte Visual e Ilustración"
+  bio:
+    en: "Illustration, color worlds, and visual atmosphere."
+    es: "Ilustración, paletas de color y atmósferas visuales."
   url: https://www.instagram.com/4stronomo
+  logo: /assets/img/collabs/david-astronomo.webp
+  accent: "#AEB4E8"
+
+- name: Gary Roberts
+  initials: "GR"
+  role:
+    en: "3D Environment Artist & Stylized Generalist"
+    es: "Artista de Entornos 3D y Generalista Estilizado"
+  bio:
+    en: "Stylized 3D environments and worlds for games. Credits include Orcs Must Die! Deathtrap, Mythforce, and Soundfall."
+    es: "Entornos y mundos 3D estilizados para videojuegos. Créditos en Orcs Must Die! Deathtrap, Mythforce y Soundfall."
+  url: https://www.artstation.com/garmn
+  logo: /assets/img/collabs/gary-roberts.webp
+  accent: "#7CC4BF"
+
 - name: Koko Chanel
+  initials: "KC"
+  role:
+    en: "Music & Sound"
+    es: "Música y Sonido"
+  bio:
+    en: "Original soundtracks, synth textures, and audio atmosphere."
+    es: "Bandas sonoras originales, texturas synth y atmósfera sonora."
   url: https://soundcloud.com/koko-chanel-379185127
+  logo: /assets/img/collabs/koko-chanel.webp
+  accent: "#D19574"
+
 - name: Tramario
+  initials: "TR"
+  role:
+    en: "Creative Collaboration"
+    es: "Colaboración Creativa"
+  bio:
+    en: "Creative direction, visual experimentation, and studio collaborations."
+    es: "Dirección creativa, experimentación visual y colaboraciones."
   url: https://tramario.com/
+  logo: /assets/img/collabs/tramario.webp
+  accent: "#E2E6F3"

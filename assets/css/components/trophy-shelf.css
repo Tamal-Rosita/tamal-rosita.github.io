@@ -1,0 +1,178 @@
+@layer components {
+  .tr-trophy-shelf {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-3);
+  }
+
+  .tr-trophy-shelf__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tr-space-2);
+  }
+
+  .tr-trophy-shelf__heading {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--tr-space-2);
+    font-family: var(--tr-font-ui);
+    font-size: var(--tr-text-lg);
+    line-height: 1.1;
+    color: var(--tr-text);
+    text-shadow: none;
+  }
+
+  .tr-trophy-shelf__count {
+    flex-shrink: 0;
+  }
+
+  .tr-trophy-shelf__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: var(--tr-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tr-trophy-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--tr-space-2);
+    padding: var(--tr-space-2);
+    background: var(--tr-surface);
+    border: 2px solid var(--tr-border);
+    min-width: 0;
+  }
+
+  .tr-trophy-card.is-unlocked,
+  .tr-trophy-card[data-state="unlocked"] {
+    border-color: var(--tr-coin, var(--tr-coin-400));
+    background: var(--tr-bg-deep);
+  }
+
+  .tr-trophy-card__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: var(--tr-bg-deep);
+    border: 1px solid var(--tr-border);
+  }
+
+  .tr-trophy-card.is-unlocked .tr-trophy-card__media,
+  .tr-trophy-card[data-state="unlocked"] .tr-trophy-card__media {
+    border-color: var(--tr-coin, var(--tr-coin-400));
+  }
+
+  .tr-trophy-card__icon {
+    display: block;
+    width: 48px;
+    height: 48px;
+  }
+
+  .tr-trophy-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-1);
+    min-width: 0;
+  }
+
+  .tr-trophy-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tr-space-1);
+  }
+
+  .tr-trophy-card__title {
+    font-family: var(--tr-font-ui);
+    font-size: var(--tr-text-md);
+    line-height: 1.15;
+    color: var(--tr-text);
+  }
+
+  .tr-trophy-card.is-locked .tr-trophy-card__title,
+  .tr-trophy-card[data-state="locked"] .tr-trophy-card__title {
+    color: var(--tr-text-2);
+  }
+
+  .tr-trophy-card__status {
+    flex-shrink: 0;
+  }
+
+  .tr-trophy-card.is-unlocked .tr-trophy-card__status,
+  .tr-trophy-card[data-state="unlocked"] .tr-trophy-card__status {
+    color: var(--tr-coin, var(--tr-coin-400));
+    border-color: var(--tr-coin, var(--tr-coin-400));
+  }
+
+  .tr-trophy-card__desc {
+    margin: 0;
+    font-family: var(--tr-font-body);
+    font-size: var(--tr-text-xs);
+    line-height: 1.4;
+    color: var(--tr-text-2);
+  }
+
+  .tr-trophy-card__date {
+    margin: 0;
+    font-family: var(--tr-font-label);
+    font-size: 0.5rem;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+    color: var(--tr-coin, var(--tr-coin-400));
+  }
+
+  .tr-trophy-card__date[hidden] {
+    display: none;
+  }
+
+  .tr-toast--trophy {
+    border-color: var(--tr-coin, var(--tr-coin-400));
+    box-shadow:
+      var(--tr-px) var(--tr-px) 0 var(--tr-bg-deep),
+      inset 0 0 0 1px var(--tr-coin, var(--tr-coin-400));
+  }
+
+  @media (forced-colors: active) {
+    .tr-trophy-card {
+      border: 2px solid CanvasText;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    .tr-trophy-card.is-unlocked,
+    .tr-trophy-card[data-state="unlocked"] {
+      border-color: Highlight;
+    }
+
+    .tr-trophy-card__media {
+      border-color: CanvasText;
+      background: Canvas;
+    }
+
+    .tr-trophy-card__title,
+    .tr-trophy-card__desc,
+    .tr-trophy-card__date {
+      color: CanvasText;
+    }
+
+    .tr-trophy-card.is-unlocked .tr-trophy-card__status,
+    .tr-trophy-card[data-state="unlocked"] .tr-trophy-card__status {
+      color: Highlight;
+      border-color: Highlight;
+    }
+
+    .tr-toast--trophy {
+      border: 2px solid Highlight;
+    }
+  }
+}
