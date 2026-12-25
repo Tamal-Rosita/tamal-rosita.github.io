@@ -50,6 +50,6 @@
   bio:
     en: "Worlds, character silhouettes, and atmospheric storytelling."
     es: "Mundos, siluetas de personajes y narrativa con carácter."
-  portrait: /assets/img/team/placeholder-seb-porthoz.png
-  portrait_idle: /assets/img/team/placeholder-seb-porthoz-idle.png
+  portrait: /assets/img/team/seb-porthoz.png
+  portrait_idle: /assets/img/team/seb-porthoz-idle.png
   accent: "#E2E6F3"

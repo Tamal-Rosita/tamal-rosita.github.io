@@ -38,8 +38,8 @@
     en: "Original soundtracks, synth textures, and audio atmosphere."
     es: "Bandas sonoras originales, texturas synth y atmósfera sonora."
   url: https://soundcloud.com/koko-chanel-379185127
-  logo: ""
-  logo_idle: ""
+  logo: /assets/img/collabs/koko-chanel.png
+  logo_idle: /assets/img/collabs/koko-chanel-idle.png
   accent: "#D19574"
 
 - name: Tramario
@@ -51,6 +51,6 @@
     en: "Creative direction, visual experimentation, and studio collaborations."
     es: "Dirección creativa, experimentación visual y colaboraciones."
   url: https://tramario.com/
-  logo: ""
-  logo_idle: ""
+  logo: /assets/img/collabs/tramario.png
+  logo_idle: /assets/img/collabs/tramario-idle.png
   accent: "#E2E6F3"
