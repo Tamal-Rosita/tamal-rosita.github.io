@@ -1,5 +1,4 @@
 - id: caffeineworks
-  slot: "P1"
   name: CaffeineWorks
   url: https://caffeineworks.itch.io/
   role:
@@ -8,12 +7,10 @@
   bio:
     en: "Arcade mechanics, prototypes, and custom hardware."
     es: "Mecánicas arcade, prototipos y hardware propio."
-  portrait: /assets/img/team/caffeineworks.png
-  portrait_idle: /assets/img/team/caffeineworks-idle.png
+  portrait: /assets/img/team/caffeineworks.webp
   accent: "#E78889"
 
 - id: sakbe-corona
-  slot: "P2"
   name: Sakbe Corona
   url: https://tamalrosita.itch.io/
   role:
@@ -22,12 +19,10 @@
   bio:
     en: "Main visual artist, lead storytelling & narrative direction, and executive producer backing the studio."
     es: "Artista principal, líder de historia y narrativa, y productora ejecutiva que impulsa al estudio."
-  portrait: /assets/img/team/sakbe-corona.png
-  portrait_idle: /assets/img/team/sakbe-corona-idle.png
+  portrait: /assets/img/team/sakbe-corona.webp
   accent: "#AEB4E8"
 
 - id: jaime-hdz
-  slot: "P3"
   name: Jaime Hdz
   url: https://oxido.dev
   role:
@@ -36,12 +31,10 @@
   bio:
     en: "Retro cartridges, pixel craft, and Tamal Station builds."
     es: "Cartuchos retro, pixel art y armado de Tamal Station."
-  portrait: /assets/img/team/jaime-hdz.png
-  portrait_idle: /assets/img/team/jaime-hdz-idle.png
+  portrait: /assets/img/team/jaime-hdz.webp
   accent: "#D19574"
 
 - id: seb-porthoz
-  slot: "P4"
   name: Seb Porthoz
   url: https://portafolio-sebporthoz.my.canva.site/2026
   role:
@@ -50,6 +43,5 @@
   bio:
     en: "Worlds, character silhouettes, and atmospheric storytelling."
     es: "Mundos, siluetas de personajes y narrativa con carácter."
-  portrait: /assets/img/team/seb-porthoz.png
-  portrait_idle: /assets/img/team/seb-porthoz-idle.png
+  portrait: /assets/img/team/seb-porthoz.webp
   accent: "#E2E6F3"

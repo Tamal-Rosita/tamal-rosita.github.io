@@ -142,93 +142,7 @@ layout: base
     </ul>
   </section>
 
-  <!-- 3. Artistic Collaborations (prominent cards, logo-ready) -->
-  {%- if site.data.collaborations and site.data.collaborations.size > 0 -%}
-  <section class="tr-about-section tr-about-collabs" id="about-collaborations" aria-labelledby="about-collabs-heading">
-    {%- if lang == 'es' -%}
-    {%- assign collab_eyebrow = 'Artistas invitados' -%}
-    {%- else -%}
-    {%- assign collab_eyebrow = 'Guest Artists' -%}
-    {%- endif -%}
-    {% include components/section-head.html
-    id="about-collabs-heading"
-    heading_level="h2"
-    eyebrow=collab_eyebrow
-    title=a.collaborations_heading %}
-
-    <ul class="tr-player-grid">
-      {%- for collab in site.data.collaborations -%}
-      {%- assign collab_url = collab.url | default: '' | strip -%}
-      {%- assign collab_logo = collab.logo | default: '' | strip -%}
-      {%- assign collab_logo_idle = collab.logo_idle | default: '' | strip -%}
-      {%- assign collab_role = collab.role[lang] | default: collab.role.en | default: '' -%}
-      {%- assign collab_bio = collab.bio[lang] | default: collab.bio.en | default: '' -%}
-      {%- assign collab_accent = collab.accent | default: 'var(--tr-accent)' -%}
-      {%- assign collab_initials = collab.initials | default: collab.name | slice: 0, 2 | upcase -%}
-      <li class="tr-player-tile" style="--player-accent: {{ collab_accent }};">
-        {%- if collab_url != '' -%}
-        <a href="{{ collab_url }}" target="_blank" rel="noopener noreferrer" class="tr-player-tile__card tr-panel"
-          data-sfx="select">
-          <div class="tr-player-tile__top">
-            <span class="tr-player-tile__slot" aria-hidden="true">★</span>
-            <span class="tr-player-tile__ext" aria-hidden="true">↗</span>
-          </div>
-
-          <div class="tr-player-tile__avatar{% if collab_logo == '' %} tr-player-tile__avatar--logo{% endif %}" aria-hidden="true">
-            {%- if collab_logo != '' -%}
-            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--base" src="{{ collab_logo | relative_url }}" width="64" height="64" alt=""
-              loading="lazy" decoding="async" />
-            {%- if collab_logo_idle != '' -%}
-            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--idle" src="{{ collab_logo_idle | relative_url }}" width="64" height="64" alt=""
-              loading="lazy" decoding="async" />
-            {%- endif -%}
-            {%- else -%}
-            <span class="tr-player-tile__monogram">{{ collab_initials }}</span>
-            {%- endif -%}
-          </div>
-
-          <h3 class="tr-player-tile__name">{{ collab.name }}</h3>
-          {%- if collab_role != '' -%}
-          <p class="tr-player-tile__role">{{ collab_role }}</p>
-          {%- endif -%}
-          {%- if collab_bio != '' -%}
-          <p class="tr-player-tile__bio">{{ collab_bio }}</p>
-          {%- endif -%}
-          <span class="tr-sr-only"> {{ ext_hint }}</span>
-        </a>
-        {%- else -%}
-        <div class="tr-player-tile__card tr-panel">
-          <div class="tr-player-tile__top">
-            <span class="tr-player-tile__slot" aria-hidden="true">★</span>
-          </div>
-          <div class="tr-player-tile__avatar{% if collab_logo == '' %} tr-player-tile__avatar--logo{% endif %}" aria-hidden="true">
-            {%- if collab_logo != '' -%}
-            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--base" src="{{ collab_logo | relative_url }}" width="64" height="64" alt=""
-              loading="lazy" decoding="async" />
-            {%- if collab_logo_idle != '' -%}
-            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--idle" src="{{ collab_logo_idle | relative_url }}" width="64" height="64" alt=""
-              loading="lazy" decoding="async" />
-            {%- endif -%}
-            {%- else -%}
-            <span class="tr-player-tile__monogram">{{ collab_initials }}</span>
-            {%- endif -%}
-          </div>
-          <h3 class="tr-player-tile__name">{{ collab.name }}</h3>
-          {%- if collab_role != '' -%}
-          <p class="tr-player-tile__role">{{ collab_role }}</p>
-          {%- endif -%}
-          {%- if collab_bio != '' -%}
-          <p class="tr-player-tile__bio">{{ collab_bio }}</p>
-          {%- endif -%}
-        </div>
-        {%- endif -%}
-      </li>
-      {%- endfor -%}
-    </ul>
-  </section>
-  {%- endif -%}
-
-  <!-- 4. The Team (Core Team) -->
+  <!-- 3. The Team (Core Team) -->
   <section class="tr-about-section tr-player-select" id="about-team" aria-labelledby="about-team-heading">
     {% include components/section-head.html
     id="about-team-heading"
@@ -250,9 +164,9 @@ layout: base
           </div>
 
           <div class="tr-player-tile__avatar" aria-hidden="true">
-            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--base"
-              src="{{ member.portrait | relative_url }}" width="64" height="64" alt="" loading="lazy"
-              decoding="async" />
+            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--base" <img
+              class="tr-pixel tr-player-tile__img" src="{{ member.portrait | relative_url }}" width="64" height="64"
+              alt="" loading="lazy" decoding="async" />
             {%- if member.portrait_idle and member.portrait_idle != '' -%}
             <img class="tr-pixel tr-player-tile__img tr-player-tile__img--idle"
               src="{{ member.portrait_idle | relative_url }}" width="64" height="64" alt="" loading="lazy"
@@ -273,6 +187,86 @@ layout: base
       {%- endfor -%}
     </ul>
   </section>
+
+  <!-- 4. Artistic Collaborations (prominent cards, logo-ready) -->
+  {%- if site.data.collaborations and site.data.collaborations.size > 0 -%}
+  <section class="tr-about-section tr-about-collabs" id="about-collaborations" aria-labelledby="about-collabs-heading">
+    {%- if lang == 'es' -%}
+    {%- assign collab_eyebrow = 'Artistas invitados' -%}
+    {%- else -%}
+    {%- assign collab_eyebrow = 'Guest Artists' -%}
+    {%- endif -%}
+    {% include components/section-head.html
+    id="about-collabs-heading"
+    heading_level="h2"
+    eyebrow=collab_eyebrow
+    title=a.collaborations_heading %}
+
+    <ul class="tr-player-grid">
+      {%- for collab in site.data.collaborations -%}
+      {%- assign collab_url = collab.url | default: '' | strip -%}
+      {%- assign collab_logo = collab.logo | default: '' | strip -%}
+      {%- assign collab_role = collab.role[lang] | default: collab.role.en | default: '' -%}
+      {%- assign collab_bio = collab.bio[lang] | default: collab.bio.en | default: '' -%}
+      {%- assign collab_accent = collab.accent | default: 'var(--tr-accent)' -%}
+      {%- assign collab_initials = collab.initials | default: collab.name | slice: 0, 2 | upcase -%}
+      <li class="tr-player-tile" style="--player-accent: {{ collab_accent }};">
+        {%- if collab_url != '' -%}
+        <a href="{{ collab_url }}" target="_blank" rel="noopener noreferrer" class="tr-player-tile__card tr-panel"
+          data-sfx="select">
+          <div class="tr-player-tile__top">
+            <span class="tr-player-tile__slot" aria-hidden="true">★</span>
+            <span class="tr-player-tile__ext" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="tr-player-tile__avatar{% if collab_logo == '' %} tr-player-tile__avatar--logo{% endif %}"
+            aria-hidden="true">
+            {%- if collab_logo != '' -%}
+            <img class="tr-pixel tr-player-tile__img" src="{{ collab_logo | relative_url }}" width="64" height="64"
+              alt="" loading="lazy" decoding="async" />
+            {%- else -%}
+            <span class="tr-player-tile__monogram">{{ collab_initials }}</span>
+            {%- endif -%}
+          </div>
+
+          <h3 class="tr-player-tile__name">{{ collab.name }}</h3>
+          {%- if collab_role != '' -%}
+          <p class="tr-player-tile__role">{{ collab_role }}</p>
+          {%- endif -%}
+          {%- if collab_bio != '' -%}
+          <p class="tr-player-tile__bio">{{ collab_bio }}</p>
+          {%- endif -%}
+          <span class="tr-sr-only"> {{ ext_hint }}</span>
+        </a>
+        {%- else -%}
+        <div class="tr-player-tile__card tr-panel">
+          <div class="tr-player-tile__top">
+            <span class="tr-player-tile__slot" aria-hidden="true">★</span>
+          </div>
+          <div class="tr-player-tile__avatar{% if collab_logo == '' %} tr-player-tile__avatar--logo{% endif %}"
+            aria-hidden="true">
+            {%- if collab_logo != '' -%}
+            <img class="tr-pixel tr-player-tile__img" src="{{ collab_logo | relative_url }}" width="64" height="64"
+              alt="" loading="lazy" decoding="async" />
+            {%- else -%}
+            <span class="tr-player-tile__monogram">{{ collab_initials }}</span>
+            {%- endif -%}
+          </div>
+          <h3 class="tr-player-tile__name">{{ collab.name }}</h3>
+          {%- if collab_role != '' -%}
+          <p class="tr-player-tile__role">{{ collab_role }}</p>
+          {%- endif -%}
+          {%- if collab_bio != '' -%}
+          <p class="tr-player-tile__bio">{{ collab_bio }}</p>
+          {%- endif -%}
+        </div>
+        {%- endif -%}
+      </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+  {%- endif -%}
+
 
   <!-- 5. Game Jams ("Save Files") -->
   {% include home/save-files.html %}
