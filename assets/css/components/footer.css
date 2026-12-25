@@ -65,8 +65,7 @@
     gap: var(--tr-space-2);
   }
 
-  .tr-footer__lang,
-  .tr-footer__minigame {
+  .tr-footer__lang {
     min-width: 44px;
     min-height: 44px;
   }

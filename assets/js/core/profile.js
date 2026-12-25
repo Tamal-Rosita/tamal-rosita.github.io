@@ -39,7 +39,6 @@ function createEmptyProfile(nowMs = Date.now(), visits = 0) {
     lastVisit: nowIso,
     visits,
     trophies: {},
-    hiscores: { tamalCatch: 0 },
     seen: {},
     themes: {},
     sections: {}
@@ -52,7 +51,6 @@ function cloneProfile(profile) {
     lastVisit: profile.lastVisit,
     visits: profile.visits,
     trophies: { ...profile.trophies },
-    hiscores: { ...profile.hiscores },
     seen: { ...profile.seen },
     themes: { ...profile.themes },
     sections: { ...profile.sections }
@@ -83,22 +81,6 @@ function sanitizeTrophies(raw, nowMs) {
   return out;
 }
 
-function sanitizeHiscores(raw) {
-  const out = { tamalCatch: 0 };
-  if (!isPlainObject(raw)) return out;
-  for (const [k, v] of Object.entries(raw)) {
-    if (!k) continue;
-    const num = Number(v);
-    if (Number.isFinite(num) && num >= 0) {
-      out[k] = Math.floor(num);
-    }
-  }
-  if (!Number.isFinite(out.tamalCatch) || out.tamalCatch < 0) {
-    out.tamalCatch = 0;
-  }
-  return out;
-}
-
 function normalizeProfile(raw, nowMs = Date.now()) {
   const nowIso = new Date(nowMs).toISOString();
   if (!isPlainObject(raw)) {
@@ -115,7 +97,6 @@ function normalizeProfile(raw, nowMs = Date.now()) {
     lastVisit,
     visits,
     trophies: sanitizeTrophies(raw.trophies, nowMs),
-    hiscores: sanitizeHiscores(raw.hiscores),
     seen: sanitizeBoolMap(raw.seen),
     themes: sanitizeBoolMap(raw.themes),
     sections: sanitizeBoolMap(raw.sections)
@@ -320,25 +301,6 @@ export function recordSectionSeen(section) {
   }
   if (memoryProfile.sections[clean] !== true) {
     memoryProfile.sections[clean] = true;
-    writeProfileToStorage(memoryProfile);
-  }
-  return cloneProfile(memoryProfile);
-}
-
-/**
- * Record a mini-game high score if higher than the current best.
- */
-export function recordHiscore(gameId, score) {
-  ensureInitialized();
-  const cleanId = typeof gameId === 'string' ? gameId.trim() : '';
-  const num = Number(score);
-  if (!cleanId || !Number.isFinite(num) || num < 0) {
-    return cloneProfile(memoryProfile);
-  }
-  const cleanScore = Math.floor(num);
-  const current = Number(memoryProfile.hiscores[cleanId] || 0);
-  if (cleanScore > current) {
-    memoryProfile.hiscores[cleanId] = cleanScore;
     writeProfileToStorage(memoryProfile);
   }
   return cloneProfile(memoryProfile);

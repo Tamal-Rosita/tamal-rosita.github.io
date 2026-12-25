@@ -34,16 +34,6 @@
         {% include components/icon.html name="language" %}
         <span>{{ i18n.nav.lang_label }}</span>
       </a>
-
-      <button
-        type="button"
-        class="tr-btn tr-btn--primary tr-btn--sm js-only tr-footer__minigame"
-        data-game-launch="tamal-catch"
-        data-sfx="coin"
-      >
-        {% include components/icon.html name="coin" %}
-        <span>{{ footer_i18n.play_minigame | default: 'Play Tamal Catch' }}</span>
-      </button>
     </div>
   </div>
 
@@ -95,6 +85,6 @@
       </ul>
     </nav>
 
-    <p class="tr-footer__privacy">{{ footer_i18n.privacy_note | default: 'Preferences, trophies, and high scores stay in your browser storage and can be cleared anytime in Options.' }}</p>
+    <p class="tr-footer__privacy">{{ footer_i18n.privacy_note | default: 'Preferences and trophies stay in your browser storage and can be cleared anytime in Options.' }}</p>
   </div>
 </div>

@@ -585,10 +585,10 @@ async function setupEnv({
 // 1. _data/trophies.yml schema & icon assets verification
 // ---------------------------------------------------------------------------
 
-test('_data/trophies.yml defines all 8 trophies (A-20) with valid icons and EN/ES copy', () => {
+test('_data/trophies.yml defines all 7 trophies with valid icons and EN/ES copy', () => {
   const list = yaml.load(fs.readFileSync(trophiesYmlPath, 'utf8'));
   assert.ok(Array.isArray(list), '_data/trophies.yml must be a YAML array');
-  assert.equal(list.length, 8);
+  assert.equal(list.length, 7);
 
   const expectedIds = [
     'first-boot',
@@ -596,7 +596,6 @@ test('_data/trophies.yml defines all 8 trophies (A-20) with valid icons and EN/E
     'cart-collector',
     'night-owl',
     'konami',
-    'high-scorer',
     'explorer',
     'completionist'
   ];
@@ -641,7 +640,6 @@ test('profile.js captures previousVisit at session boundary, clamps future lastV
     const p1 = firstEnv.profile.getProfile();
     assert.equal(p1.visits, 1);
     assert.equal(firstEnv.profile.getPreviousVisit(), null);
-    assert.deepEqual(p1.hiscores, { tamalCatch: 0 });
     assert.deepEqual(p1.trophies, {});
     assert.equal(firstEnv.sessionStorage.getItem('tr.session.active'), '1');
   } finally {
@@ -658,7 +656,6 @@ test('profile.js captures previousVisit at session boundary, clamps future lastV
         lastVisit: futureIso,
         visits: 3,
         trophies: { 'first-boot': '2026-01-01T00:00:00.000Z' },
-        hiscores: { tamalCatch: 7 },
         seen: { naia: true },
         themes: { night: true },
         sections: { home: true }
@@ -675,14 +672,7 @@ test('profile.js captures previousVisit at session boundary, clamps future lastV
     const p2 = returnEnv.profile.getProfile();
     assert.equal(p2.visits, 4);
     assert.ok(Date.parse(p2.lastVisit) <= Date.now());
-    assert.equal(p2.hiscores.tamalCatch, 7);
     assert.equal(p2.seen.naia, true);
-
-    // Mutators preserve highest score and idempotent trophy timestamps
-    returnEnv.profile.recordHiscore('tamalCatch', 4);
-    assert.equal(returnEnv.profile.getProfile().hiscores.tamalCatch, 7);
-    returnEnv.profile.recordHiscore('tamalCatch', 15);
-    assert.equal(returnEnv.profile.getProfile().hiscores.tamalCatch, 15);
 
     assert.equal(returnEnv.profile.unlockTrophy('first-boot'), false);
     assert.equal(
@@ -704,7 +694,6 @@ test('profile.js captures previousVisit at session boundary, clamps future lastV
         lastVisit: '2026-12-10T12:00:00.000Z',
         visits: 4,
         trophies: {},
-        hiscores: { tamalCatch: 0 },
         seen: {},
         themes: {},
         sections: {}
@@ -727,7 +716,7 @@ test('profile.js captures previousVisit at session boundary, clamps future lastV
 // 3. All 8 trophy unlocks + completionist cascade + shelf DOM updates
 // ---------------------------------------------------------------------------
 
-test('trophies.js unlocks all 8 trophies via their triggers, cascades completionist, fires tr:trophy + coin + toast, and updates shelf DOM', async () => {
+test('trophies.js unlocks all 7 trophies via their triggers, cascades completionist, fires tr:trophy + coin + toast, and updates shelf DOM', async () => {
   const env = await setupEnv({
     withBootHost: true,
     sound: true,
@@ -799,22 +788,7 @@ test('trophies.js unlocks all 8 trophies via their triggers, cascades completion
     );
     assert.equal(konamiCard.querySelector('[data-trophy-date]').hidden, false);
 
-    // 5. high-scorer: chill mode or score < 10 does not unlock; arcade >= 10 unlocks
-    env.doc.dispatchEvent(
-      new MockCustomEvent('tr:minigame-score', { detail: { game: 'tamalCatch', score: 9, mode: 'arcade' } })
-    );
-    env.doc.dispatchEvent(
-      new MockCustomEvent('tr:minigame-score', { detail: { game: 'tamalCatch', score: 25, mode: 'chill' } })
-    );
-    assert.equal(env.trophies.isUnlocked('high-scorer'), false);
-
-    env.doc.dispatchEvent(
-      new MockCustomEvent('tr:minigame-score', { detail: { game: 'tamalCatch', score: 12, mode: 'arcade' } })
-    );
-    assert.equal(env.trophies.isUnlocked('high-scorer'), true);
-    assert.equal(env.profile.getProfile().hiscores.tamalCatch, 12);
-
-    // 6. explorer: 7th base trophy unlocks completionist automatically!
+    // 5. explorer: 6th base trophy unlocks completionist automatically!
     for (const sec of ['home', 'library', 'console']) {
       env.profile.recordSectionSeen(sec);
     }
@@ -836,23 +810,22 @@ test('trophies.js unlocks all 8 trophies via their triggers, cascades completion
       'theme-hopper',
       'cart-collector',
       'konami',
-      'high-scorer',
       'explorer',
       'completionist'
     ]);
 
-    // AudioContext played coin SFX and 8 role="status" toasts were emitted
+    // AudioContext played coin SFX and 7 role="status" toasts were emitted
     assert.equal(env.audio.played.length, 1);
-    assert.equal(env.audio.played[0].oscs.length, 8);
+    assert.equal(env.audio.played[0].oscs.length, 7);
 
     const toasts = env.doc.querySelectorAll('[role="status"]');
-    assert.equal(toasts.length, 8);
+    assert.equal(toasts.length, 7);
     assert.ok(toasts.every((t) => t.classList.contains('tr-toast--trophy')));
 
-    // Shelf displays 8 / 8 and getAll() returns all 8 unlocked
-    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (8 / 8)');
+    // Shelf displays 7 / 7 and getAll() returns all 7 unlocked
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (7 / 7)');
     const all = env.trophies.getAll();
-    assert.equal(all.length, 8);
+    assert.equal(all.length, 7);
     assert.ok(all.every((item) => item.unlocked && typeof item.unlockedAt === 'string'));
   } finally {
     env.restore();
@@ -938,14 +911,13 @@ test('profile.js and trophies.js operate cleanly with blocked localStorage & ses
 
     // Complete remaining trophies in memory
     env.doc.dispatchEvent(new MockCustomEvent('tr:konami'));
-    env.doc.dispatchEvent(new MockCustomEvent('tr:minigame-score', { detail: { score: 15, mode: 'arcade' } }));
     for (const s of ['home', 'library', 'console', 'about']) env.profile.recordSectionSeen(s);
     env.trophies.unlock('explorer');
     for (let i = 0; i < 5; i += 1) env.profile.recordGameSeen(`g-${i}`);
     env.trophies.unlock('cart-collector');
 
     assert.equal(env.trophies.isUnlocked('completionist'), true);
-    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (8 / 8)');
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (7 / 7)');
 
     // settings.reset({ all: true }) still wipes in-memory profile & shelf under blocked storage
     let blockedResetEvents = 0;
@@ -956,7 +928,7 @@ test('profile.js and trophies.js operate cleanly with blocked localStorage & ses
     assert.equal(blockedResetEvents, 1);
     assert.equal(env.trophies.isUnlocked('completionist'), false);
     assert.equal(env.trophies.isUnlocked('first-boot'), false);
-    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 8)');
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 7)');
   } finally {
     env.restore();
   }
@@ -966,14 +938,14 @@ test('profile.js and trophies.js operate cleanly with blocked localStorage & ses
 // 6. resetProfile() and settings.reset({ all: true })
 // ---------------------------------------------------------------------------
 
-test('resetProfile() and settings.reset({ all: true }) wipe tr.profile.v1, emit tr:profile-reset, and reset shelf to 0 / 8', async () => {
+test('resetProfile() and settings.reset({ all: true }) wipe tr.profile.v1, emit tr:profile-reset, and reset shelf to 0 / 7', async () => {
   const env = await setupEnv({ withBootHost: false });
   try {
     env.trophies.initTrophies({ now: new Date(2026, 11, 12, 10, 0, 0) });
     env.trophies.unlock('konami');
     assert.equal(env.trophies.isUnlocked('first-boot'), true);
     assert.equal(env.trophies.isUnlocked('konami'), true);
-    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (2 / 8)');
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (2 / 7)');
 
     let resetEvents = 0;
     env.doc.addEventListener('tr:profile-reset', () => {
@@ -991,7 +963,7 @@ test('resetProfile() and settings.reset({ all: true }) wipe tr.profile.v1, emit 
     assert.equal(env.localStorage.getItem('tr.profile.v1'), null);
     assert.equal(env.trophies.isUnlocked('konami'), false);
     assert.equal(env.trophies.isUnlocked('first-boot'), false);
-    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 8)');
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 7)');
     assert.equal(
       env.doc.querySelector('[data-trophy-card="konami"]').querySelector('[data-trophy-title]').textContent,
       '???'
@@ -999,21 +971,21 @@ test('resetProfile() and settings.reset({ all: true }) wipe tr.profile.v1, emit 
 
     // Re-unlock and test direct profile.resetProfile()
     env.trophies.unlock('konami');
-    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (1 / 8)');
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (1 / 7)');
     env.profile.resetProfile();
     assert.equal(resetEvents, 2);
     assert.equal(env.localStorage.getItem('tr.profile.v1'), null);
-    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 8)');
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 7)');
   } finally {
     env.restore();
   }
 });
 
 // ---------------------------------------------------------------------------
-// 7. Reset ordering, theme-hopper guard, synchronous post-reset tracking, and 8/8 re-unlock
+// 7. Reset ordering, theme-hopper guard, synchronous post-reset tracking, and 7/7 re-unlock
 // ---------------------------------------------------------------------------
 
-test('settings.reset({ all: true }) prevents spurious theme-hopper, keeps synchronous post-reset theme tracking, and allows full 8 / 8 re-unlock', async () => {
+test('settings.reset({ all: true }) prevents spurious theme-hopper, keeps synchronous post-reset theme tracking, and allows full 7 / 7 re-unlock', async () => {
   const env = await setupEnv({
     withBootHost: false,
     theme: 'dmg',
@@ -1043,7 +1015,7 @@ test('settings.reset({ all: true }) prevents spurious theme-hopper, keeps synchr
     assert.equal(env.trophies.isUnlocked('theme-hopper'), false);
     assert.equal(env.localStorage.getItem('tr.profile.v1'), null);
     assert.deepEqual(env.profile.getProfile().themes, {});
-    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 8)');
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 7)');
 
     // Synchronous theme switch right after settings.reset({ all: true }) still records dmg
     env.settings.set({ theme: 'dmg' });
@@ -1056,10 +1028,10 @@ test('settings.reset({ all: true }) prevents spurious theme-hopper, keeps synchr
     env.settings.set({ theme: 'dmg' });
     assert.equal(env.profile.getProfile().themes.dmg, true);
 
-    // Reset again, re-unlock all 7 base trophies -> cascades to completionist (8 / 8), then reset back to 0 / 8
+    // Reset again, re-unlock all 6 base trophies -> cascades to completionist (7 / 7), then reset back to 0 / 7
     env.settings.reset({ all: true });
     assert.equal(resetEvents, 3);
-    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 8)');
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 7)');
 
     for (const id of [
       'first-boot',
@@ -1067,20 +1039,19 @@ test('settings.reset({ all: true }) prevents spurious theme-hopper, keeps synchr
       'cart-collector',
       'night-owl',
       'konami',
-      'high-scorer',
       'explorer'
     ]) {
       env.trophies.unlock(id);
     }
     assert.equal(env.trophies.isUnlocked('completionist'), true);
-    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (8 / 8)');
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (7 / 7)');
 
     const beforeFinalReset = resetEvents;
     env.settings.reset({ all: true });
     assert.equal(resetEvents - beforeFinalReset, 1);
     assert.equal(env.trophies.isUnlocked('completionist'), false);
     assert.equal(env.localStorage.getItem('tr.profile.v1'), null);
-    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 8)');
+    assert.equal(env.doc.querySelector('[data-trophy-count]').textContent, 'Trophies (0 / 7)');
   } finally {
     env.restore();
   }

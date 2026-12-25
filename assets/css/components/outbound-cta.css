@@ -46,17 +46,7 @@
     font-size: 0.75em;
   }
 
-  /* Graceful mask fallback until TR-F4 provides dedicated social SVG sprites in icon.css */
-  .tr-outbound-cta .tr-icon--itchio {
-    -webkit-mask: var(--icon, url('../../img/ui/icons/games.svg')) no-repeat center / contain;
-    mask: var(--icon, url('../../img/ui/icons/games.svg')) no-repeat center / contain;
-  }
-
-  .tr-outbound-cta .tr-icon--instagram,
-  .tr-outbound-cta .tr-icon--tiktok {
-    -webkit-mask: var(--icon, url('../../img/ui/icons/external.svg')) no-repeat center / contain;
-    mask: var(--icon, url('../../img/ui/icons/external.svg')) no-repeat center / contain;
-  }
+  /* Dedicated pixel social icons live in assets/img/ui/icons/ (wired in icon.css) */
 
   @media (forced-colors: active) {
     .tr-btn--icon,

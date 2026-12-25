@@ -1,9 +1,6 @@
 /**
- * gameover-404.js — Runtime localization, accessible countdown, and
- * Tamal Catch soft-launch for `/404.html`.
+ * gameover-404.js — Runtime localization and accessible countdown for `/404.html`.
  */
-
-import { showToast } from '../ui/toast.js';
 
 function isReducedMotion() {
   if (typeof document !== 'undefined' && document.documentElement?.dataset?.motion === 'reduced') {
@@ -43,9 +40,6 @@ function applySpanishLocalization(root) {
     if (ds.esProjects) gamesEl.setAttribute('href', ds.esProjects);
   }
 
-  const coinLabelEl = root.querySelector('[data-gameover-coin-label]');
-  if (coinLabelEl && ds.esCoin) coinLabelEl.textContent = ds.esCoin;
-
   const pauseBtn = root.querySelector('[data-countdown-pause]');
   if (pauseBtn && ds.esPause) pauseBtn.textContent = ds.esPause;
 
@@ -84,8 +78,7 @@ export function initGameOver404({ root: providedRoot } = {}) {
     countdown: isEs ? ds.esCountdown : ds.enCountdown,
     pause: isEs ? ds.esPause : ds.enPause,
     resume: isEs ? ds.esResume : ds.enResume,
-    paused: isEs ? ds.esPaused : ds.enPaused,
-    comingSoon: isEs ? ds.esComingSoon : ds.enComingSoon
+    paused: isEs ? ds.esPaused : ds.enPaused
   };
 
   const homeEl = root.querySelector('[data-gameover-home]');
@@ -94,7 +87,6 @@ export function initGameOver404({ root: providedRoot } = {}) {
   const countdownLabelEl = root.querySelector('[data-countdown-label]');
   const countdownDigitsEl = root.querySelector('[data-countdown]');
   const pauseBtn = root.querySelector('[data-countdown-pause]');
-  const coinBtn = root.querySelector('[data-game-launch="tamal-catch"]');
 
   let secondsLeft = 9;
   let paused = false;
@@ -179,27 +171,10 @@ export function initGameOver404({ root: providedRoot } = {}) {
   };
   document.addEventListener('tr:settings', onSettingsChange);
 
-  const onCoinClick = async () => {
-    pauseCountdown();
-    void playOptionalSfx('coin');
-    try {
-      const mod = await import('../games/tamal-catch.js');
-      if (typeof mod?.openTamalCatchDialog === 'function') {
-        mod.openTamalCatchDialog(coinBtn);
-        return;
-      }
-    } catch {
-      // TR-G2 tamal-catch.js not yet implemented; fall back to toast.
-    }
-    showToast(copy.comingSoon || 'Tamal Catch mini-game coming soon!');
-  };
-  coinBtn?.addEventListener('click', onCoinClick);
-
   return () => {
     stopTimer();
     pauseBtn?.removeEventListener('click', onPauseClick);
     document.removeEventListener('click', onSettingsOrDialog);
     document.removeEventListener('tr:settings', onSettingsChange);
-    coinBtn?.removeEventListener('click', onCoinClick);
   };
 }

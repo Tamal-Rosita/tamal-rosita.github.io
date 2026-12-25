@@ -56,19 +56,8 @@
     en: "Enter the legendary secret code."
     es: "Introduce el legendario código secreto."
 
-- id: high-scorer
-  order: 6
-  secret: false
-  icon: /assets/img/ui/trophies/trophy-high-scorer.png
-  title:
-    en: "High Scorer"
-    es: "Récord Arcade"
-  desc:
-    en: "Score 10 or more points in Tamal Catch Arcade mode."
-    es: "Consigue 10 puntos o más en Tamal Catch modo Arcade."
-
 - id: explorer
-  order: 7
+  order: 6
   secret: false
   icon: /assets/img/ui/trophies/trophy-explorer.png
   title:
@@ -79,12 +68,12 @@
     es: "Visita Inicio, Juegos, Consola y Nosotros."
 
 - id: completionist
-  order: 8
+  order: 7
   secret: false
   icon: /assets/img/ui/trophies/trophy-completionist.png
   title:
     en: "Completionist"
     es: "Completista"
   desc:
-    en: "Unlock all other 7 trophies on the shelf."
-    es: "Desbloquea los otros 7 trofeos de la vitrina."
+    en: "Unlock all other 6 trophies on the shelf."
+    es: "Desbloquea los otros 6 trofeos de la vitrina."

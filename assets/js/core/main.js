@@ -161,31 +161,23 @@ function initPageEnhancements() {
   }
 }
 
-function initTamalCatchDelegation() {
+function initCopyDelegation() {
   if (typeof document === 'undefined') return;
   document.addEventListener('click', async (event) => {
     const copyBtn = event.target?.closest?.('[data-copy-target]');
-    if (copyBtn) {
-      const sel = copyBtn.getAttribute('data-copy-target');
-      const target = sel ? document.querySelector(sel) : null;
-      const text = target?.textContent?.trim();
-      if (text && typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-        try {
-          await navigator.clipboard.writeText(text);
-          const lang = (document.documentElement.lang || 'en').slice(0, 2);
-          showToast(lang === 'es' ? '¡Texto copiado!' : 'Copied!');
-        } catch {
-          // Clipboard may be restricted.
-        }
+    if (!copyBtn) return;
+    const sel = copyBtn.getAttribute('data-copy-target');
+    const target = sel ? document.querySelector(sel) : null;
+    const text = target?.textContent?.trim();
+    if (text && typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const lang = (document.documentElement.lang || 'en').slice(0, 2);
+        showToast(lang === 'es' ? '¡Texto copiado!' : 'Copied!');
+      } catch {
+        // Clipboard may be restricted.
       }
-      return;
     }
-
-    const trigger = event.target?.closest?.('[data-game-launch="tamal-catch"]');
-    if (!trigger || trigger.disabled || trigger.getAttribute('aria-disabled') === 'true') return;
-    event.preventDefault();
-    const { openTamalCatchDialog } = await import('../games/tamal-catch.js');
-    openTamalCatchDialog(trigger);
   });
 }
 
@@ -207,7 +199,7 @@ function boot() {
   initEasterEggs();
   initReveals();
   initPageEnhancements();
-  initTamalCatchDelegation();
+  initCopyDelegation();
   schedulePostLoadEnhancements();
 }
 

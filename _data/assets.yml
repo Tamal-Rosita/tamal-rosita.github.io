@@ -58,8 +58,6 @@ css:
     layer: components
   - href: /assets/css/components/trophy-shelf.css
     layer: components
-  - href: /assets/css/components/tamal-catch.css
-    layer: components
   - href: /assets/css/components/consent-banner.css
     layer: components
   - href: /assets/css/components/cheat-dialog.css

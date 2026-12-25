@@ -69,7 +69,7 @@ Append to `_data/news.yml` with `id`, `date` (`YYYY-MM-DD`), `tag` (`release|dev
 BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/tr-verify-site
 node tools/test-core.mjs && node tools/test-fx.mjs && node tools/test-sfx.mjs && \
   node tools/test-trophies.mjs && node tools/test-gamepad.mjs && \
-  node tools/test-tamal-catch.mjs && node tools/test-wave3.mjs
+  node tools/test-wave3.mjs
 node tools/contrast.mjs && node tools/optimize-images.mjs --check && \
   node tools/check-i18n.mjs && node tools/validate-games.mjs && \
   node tools/backlog-stats.mjs && \
@@ -97,5 +97,5 @@ Rollback on `main`: `git revert -m 1 <merge-commit-sha>` (or `git revert <sha>` 
 
 | Version | Date | Summary |
 |---|---|---|
-| v2.0.0 (cutover-ready on `redesign`) | 2026-12-24 | Full Night Arcade / Tamal Station redesign: 3 themes, tiered WebGL2 (`three@0.187.0` + CRT + 3D carousel + Bayer dither + Tier 3 bloom + transition overlay), Game Select, Console page, Press Kit, 31 EN/ES OG cards, consent-gated GA4, 8 trophies, Tamal Catch, Konami/`?` cheats, welcome-back badges, legacy v1 cleanup, full QA harness. |
+| v2.0.0 (cutover-ready on `redesign`) | 2026-12-24 | Full Night Arcade / Tamal Station redesign: 3 themes, tiered WebGL2 (`three@0.187.0` + CRT + 3D carousel + Bayer dither + Tier 3 bloom + transition overlay), hero socials & itch.io-first CTA hierarchy, Game Select, Console page, Press Kit, 31 EN/ES OG cards, consent-gated GA4, 7 trophies, Konami/`?` cheats, welcome-back badges, legacy v1 cleanup, full QA harness. |
 | v1.x | ≤ 2026-12-09 | Legacy Jekyll site with room/lamps metaphor (see git history) |

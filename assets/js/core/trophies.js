@@ -4,8 +4,8 @@
  * Implements `04-technical-architecture.md §4.3–4.5, §12 A-20` and `WS-G TR-G1`:
  * - Reads `#tr-trophies-data` JSON rendered by `_includes/components/trophy-shelf.html`
  *   with localized fallback metadata.
- * - Evaluates triggers for all 8 trophies (`first-boot`, `theme-hopper`,
- *   `cart-collector`, `night-owl`, `konami`, `high-scorer`, `explorer`,
+ * - Evaluates triggers for all 7 trophies (`first-boot`, `theme-hopper`,
+ *   `cart-collector`, `night-owl`, `konami`, `explorer`,
  *   `completionist`) plus `[data-trophy="id"]` click / `IntersectionObserver`.
  * - Dispatches `tr:trophy { id }`, triggers `'coin'` SFX, shows status toast,
  *   cascades `completionist`, and updates `[data-trophy-shelf]` safely without `innerHTML`.
@@ -20,7 +20,6 @@ const CORE_SECTIONS = ['home', 'library', 'console', 'about'];
 const REQUIRED_THEMES = ['night', 'dmg', 'day'];
 const COMPLETIONIST_ID = 'completionist';
 const CART_COLLECTOR_THRESHOLD = 5;
-const HIGH_SCORER_THRESHOLD = 10;
 
 const DEFAULT_LOCKED_ICON = '/assets/img/ui/trophies/trophy-locked.png';
 
@@ -81,19 +80,8 @@ const DEFAULT_DEFINITIONS = [
     }
   },
   {
-    id: 'high-scorer',
-    order: 6,
-    secret: false,
-    icon: '/assets/img/ui/trophies/trophy-high-scorer.png',
-    title: { en: 'High Scorer', es: 'Récord Arcade' },
-    desc: {
-      en: 'Score 10 or more points in Tamal Catch Arcade mode.',
-      es: 'Consigue 10 puntos o más en Tamal Catch modo Arcade.'
-    }
-  },
-  {
     id: 'explorer',
-    order: 7,
+    order: 6,
     secret: false,
     icon: '/assets/img/ui/trophies/trophy-explorer.png',
     title: { en: 'Station Explorer', es: 'Explorador' },
@@ -104,13 +92,13 @@ const DEFAULT_DEFINITIONS = [
   },
   {
     id: 'completionist',
-    order: 8,
+    order: 7,
     secret: false,
     icon: '/assets/img/ui/trophies/trophy-completionist.png',
     title: { en: 'Completionist', es: 'Completista' },
     desc: {
-      en: 'Unlock all other 7 trophies on the shelf.',
-      es: 'Desbloquea los otros 7 trofeos de la vitrina.'
+      en: 'Unlock all other 6 trophies on the shelf.',
+      es: 'Desbloquea los otros 6 trofeos de la vitrina.'
     }
   }
 ];
@@ -667,18 +655,6 @@ export function initTrophies(options = {}) {
     unlock('konami');
   };
 
-  const onMinigameScore = (event) => {
-    const detail = event?.detail;
-    if (!detail) return;
-    const score = Number(detail.score);
-    const mode = detail.mode;
-    if (!Number.isFinite(score) || mode === 'chill') return;
-    profile.recordHiscore(detail.game || 'tamalCatch', score);
-    if (score >= HIGH_SCORER_THRESHOLD) {
-      unlock('high-scorer');
-    }
-  };
-
   const onSelect = (event) => {
     const slug = event?.detail?.slug;
     if (slug) {
@@ -732,7 +708,6 @@ export function initTrophies(options = {}) {
   document.addEventListener('tr:settings', onSettings);
   document.addEventListener('tr:settings-reset', onSettingsReset);
   document.addEventListener('tr:konami', onKonami);
-  document.addEventListener('tr:minigame-score', onMinigameScore);
   document.addEventListener('tr:select', onSelect);
   document.addEventListener('click', onDocumentClick);
   document.addEventListener('tr:trophy', onTrophyEvent);
@@ -743,7 +718,6 @@ export function initTrophies(options = {}) {
     document.removeEventListener('tr:settings', onSettings);
     document.removeEventListener('tr:settings-reset', onSettingsReset);
     document.removeEventListener('tr:konami', onKonami);
-    document.removeEventListener('tr:minigame-score', onMinigameScore);
     document.removeEventListener('tr:select', onSelect);
     document.removeEventListener('click', onDocumentClick);
     document.removeEventListener('tr:trophy', onTrophyEvent);

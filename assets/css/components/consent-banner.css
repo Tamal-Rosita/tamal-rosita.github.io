@@ -6,7 +6,7 @@
     z-index: calc(var(--tr-z-toast, 90) - 5);
     max-width: 42rem;
     margin-inline: auto;
-    padding: var(--tr-space-3, 0.75rem) var(--tr-space-4, 1rem);
+    padding: var(--tr-space-2, 0.5rem) var(--tr-space-3, 0.75rem);
     background: var(--tr-surface);
     border: 2px solid var(--tr-border);
     box-shadow:

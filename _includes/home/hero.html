@@ -53,30 +53,28 @@
     <p class="tr-hero__tagline">{{ i18n.home.hero.tagline }}</p>
     <p class="tr-hero__sub">{{ i18n.home.hero.sub }}</p>
 
+    <div class="tr-hero__socials-wrap">
+      <p class="tr-hero__socials-label">{{ i18n.home.social_heading | default: 'Find Us' }}</p>
+      <ul class="tr-hero__socials" aria-label="{{ i18n.nav.footer.socials_label | default: 'Social links' }}">
+        {% include components/outbound-cta.html platform="all" placement="hero" variant="secondary" list_items=true class="tr-hero__social" %}
+      </ul>
+    </div>
+
     <div class="tr-hero__actions">
-      <a href="#games"
-         class="tr-btn tr-btn--primary tr-hero__start"
-         data-sfx="select">{{ i18n.home.hero.cta_start }}</a>
       <a href="{{ itch_url }}"
          target="_blank"
          rel="noopener noreferrer"
-         class="tr-btn tr-btn--secondary tr-hero__itch"
+         class="tr-btn tr-btn--primary tr-hero__itch"
          data-outbound="itch"
+         data-outbound-placement="hero"
          data-sfx="select">
         <span>{{ i18n.home.hero.cta_itch }}</span>
         <span aria-hidden="true">↗</span>
         <span class="tr-sr-only"> {{ i18n.common.external_hint | default: '(opens in new tab)' }}</span>
       </a>
-    </div>
-
-    <div class="tr-hero__hint js-only" data-hero-hint>
-      <button type="button"
-              class="tr-hero__hint-btn"
-              data-hero-hint-btn
-              data-sfx="select">
-        <span class="tr-hero__hint-arrow" aria-hidden="true">▶</span>
-        <span>{{ i18n.home.hero.press_key }}</span>
-      </button>
+      <a href="#games"
+         class="tr-btn tr-btn--secondary tr-hero__start"
+         data-sfx="select">{{ i18n.home.hero.cta_start }}</a>
     </div>
   </div>
 </section>
