@@ -13,8 +13,15 @@
 
   <picture class="tr-hero__fallback" data-fx-fallback aria-hidden="true">
     <source media="(max-width: 767px)"
+            srcset="{{ '/assets/img/hero/hero-static-540x960.avif' | relative_url }}"
+            type="image/avif" />
+    <source media="(max-width: 767px)"
             srcset="{{ '/assets/img/hero/hero-static-540x960.webp' | relative_url }}"
             type="image/webp" />
+    <source media="(min-width: 768px)"
+            srcset="{{ '/assets/img/hero/hero-static-480.avif' | relative_url }} 480w, {{ '/assets/img/hero/hero-static-960.avif' | relative_url }} 960w, {{ '/assets/img/hero/hero-static-1920.avif' | relative_url }} 1920w"
+            sizes="100vw"
+            type="image/avif" />
     <source media="(min-width: 768px)"
             srcset="{{ '/assets/img/hero/hero-static-480.webp' | relative_url }} 480w, {{ '/assets/img/hero/hero-static-960.webp' | relative_url }} 960w, {{ '/assets/img/hero/hero-static-1920.webp' | relative_url }} 1920w"
             sizes="100vw"

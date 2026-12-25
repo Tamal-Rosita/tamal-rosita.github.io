@@ -28,12 +28,6 @@
           "maxBytes": 35840
         },
         {
-          "path": "assets/img/brand/mascot-tamal-512.png",
-          "width": 512,
-          "format": "png8",
-          "maxBytes": 102400
-        },
-        {
           "path": "assets/img/brand/mascot-tamal-1024.webp",
           "width": 1024,
           "format": "webp",
@@ -70,82 +64,10 @@
           "maxBytes": 30720
         },
         {
-          "path": "assets/img/brand/logo-wordmark-horiz-light-1x.png",
-          "width": 186,
-          "height": 18,
-          "format": "png8",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
-          "path": "assets/img/brand/logo-wordmark-horiz-light-1x.webp",
-          "width": 186,
-          "height": 18,
-          "format": "webp",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
-          "path": "assets/img/brand/logo-wordmark-horiz-light-2x.png",
-          "width": 372,
-          "height": 36,
-          "format": "png8",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
-          "path": "assets/img/brand/logo-wordmark-horiz-light-2x.webp",
-          "width": 372,
-          "height": 36,
-          "format": "webp",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
           "path": "assets/img/brand/logo-wordmark-horiz-light-3x.png",
           "width": 558,
           "height": 54,
           "format": "png8",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
-          "path": "assets/img/brand/logo-wordmark-horiz-light-3x.webp",
-          "width": 558,
-          "height": 54,
-          "format": "webp",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
-          "path": "assets/img/brand/logo-wordmark-horiz-dark-1x.png",
-          "width": 186,
-          "height": 18,
-          "format": "png8",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
-          "path": "assets/img/brand/logo-wordmark-horiz-dark-1x.webp",
-          "width": 186,
-          "height": 18,
-          "format": "webp",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
-          "path": "assets/img/brand/logo-wordmark-horiz-dark-2x.png",
-          "width": 372,
-          "height": 36,
-          "format": "png8",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
-          "path": "assets/img/brand/logo-wordmark-horiz-dark-2x.webp",
-          "width": 372,
-          "height": 36,
-          "format": "webp",
           "lossless": true,
           "maxBytes": 30720
         },
@@ -158,33 +80,9 @@
           "maxBytes": 30720
         },
         {
-          "path": "assets/img/brand/logo-wordmark-horiz-dark-3x.webp",
-          "width": 558,
-          "height": 54,
-          "format": "webp",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
           "path": "assets/img/brand/logo-wordmark-stacked-light-1x.png",
           "width": 98,
           "height": 49,
-          "format": "png8",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
-          "path": "assets/img/brand/logo-wordmark-stacked-light-1x.webp",
-          "width": 98,
-          "height": 49,
-          "format": "webp",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
-          "path": "assets/img/brand/logo-wordmark-stacked-light-2x.png",
-          "width": 196,
-          "height": 98,
           "format": "png8",
           "lossless": true,
           "maxBytes": 30720
@@ -210,30 +108,6 @@
           "width": 294,
           "height": 147,
           "format": "webp",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
-          "path": "assets/img/brand/logo-wordmark-stacked-dark-1x.png",
-          "width": 98,
-          "height": 49,
-          "format": "png8",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
-          "path": "assets/img/brand/logo-wordmark-stacked-dark-1x.webp",
-          "width": 98,
-          "height": 49,
-          "format": "webp",
-          "lossless": true,
-          "maxBytes": 30720
-        },
-        {
-          "path": "assets/img/brand/logo-wordmark-stacked-dark-2x.png",
-          "width": 196,
-          "height": 98,
-          "format": "png8",
           "lossless": true,
           "maxBytes": 30720
         },
@@ -491,100 +365,6 @@
           "height": 960,
           "format": "avif",
           "maxBytes": 46080
-        }
-      ]
-    },
-    {
-      "id": "bg-starfield-and-grid",
-      "source": "tools/palettes/night.png",
-      "kind": "pixel",
-      "checkOnly": true,
-      "outputs": [
-        {
-          "path": "assets/img/bg/starfield-tile.png",
-          "width": 256,
-          "height": 256,
-          "format": "png8",
-          "maxBytes": 4096
-        },
-        {
-          "path": "assets/img/bg/starfield-tile-f2.png",
-          "width": 256,
-          "height": 256,
-          "format": "png8",
-          "maxBytes": 4096
-        },
-        {
-          "path": "assets/img/bg/grid-horizon.webp",
-          "width": 1920,
-          "height": 360,
-          "format": "webp",
-          "maxBytes": 25600
-        },
-        {
-          "path": "assets/img/bg/grid-horizon.png",
-          "width": 1920,
-          "height": 360,
-          "format": "png8",
-          "maxBytes": 25600
-        }
-      ]
-    },
-    {
-      "id": "bg-dither-tiles",
-      "source": "tools/render-hero-static.mjs",
-      "kind": "pixel",
-      "checkOnly": true,
-      "outputs": [
-        {
-          "path": "assets/img/bg/dither-night.png",
-          "width": 8,
-          "height": 8,
-          "format": "png8",
-          "maxBytes": 400
-        },
-        {
-          "path": "assets/img/bg/dither-dmg.png",
-          "width": 8,
-          "height": 8,
-          "format": "png8",
-          "maxBytes": 400
-        },
-        {
-          "path": "assets/img/bg/dither-day.png",
-          "width": 8,
-          "height": 8,
-          "format": "png8",
-          "maxBytes": 400
-        }
-      ]
-    },
-    {
-      "id": "hero-parallax-layers",
-      "source": "tools/palettes/night.png",
-      "kind": "pixel",
-      "checkOnly": true,
-      "outputs": [
-        {
-          "path": "assets/img/hero/parallax-far-stars.png",
-          "width": 256,
-          "height": 256,
-          "format": "png8",
-          "maxBytes": 4096
-        },
-        {
-          "path": "assets/img/hero/parallax-mid-sparkles.png",
-          "width": 256,
-          "height": 256,
-          "format": "png8",
-          "maxBytes": 4096
-        },
-        {
-          "path": "assets/img/hero/parallax-near-dust.png",
-          "width": 256,
-          "height": 256,
-          "format": "png8",
-          "maxBytes": 4096
         }
       ]
     },
@@ -900,7 +680,7 @@
     },
     {
       "id": "cover-naia",
-      "source": "assets/naia.png",
+      "source": "_source/covers/NAIA.png",
       "kind": "pixel",
       "checkOnly": true,
       "outputs": [

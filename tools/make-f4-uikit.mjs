@@ -14,7 +14,7 @@
  *   - C-03: assets/img/ui/badges/platform-{pc,vr,gb,browser,arduboy,arcade,jam}.{png,webp} (32x32)
  *   - U-07: assets/img/ui/trophies/trophy-{first-boot,theme-hopper,cart-collector,night-owl,konami,high-scorer,explorer,completionist,locked}.{png,webp} (24x24)
  *   - T-01: assets/img/team/jaime-hdz{,-idle}.{png,webp} & placeholder-{caffeineworks,d-corona,seb-porthoz}{,-idle}.{png,webp} (64x64)
- *   - Contact sheet: docs/redesign/approvals/F4-uikit-contact-sheet.png
+ *   - Contact sheet: docs/99-archive/v0.4-redesign/approvals/F4-uikit-contact-sheet.png
  *
  * Usage:
  *   node tools/make-f4-uikit.mjs
@@ -45,7 +45,7 @@ const RIBBONS_DIR = path.join(UI_DIR, "ribbons");
 const BADGES_DIR = path.join(UI_DIR, "badges");
 const TROPHIES_DIR = path.join(UI_DIR, "trophies");
 const TEAM_DIR = path.join(ROOT, "assets/img/team");
-const APPROVALS_DIR = path.join(ROOT, "docs/redesign/approvals");
+const APPROVALS_DIR = path.join(ROOT, "docs/99-archive/v0.4-redesign/approvals");
 
 const TMP_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "tr-f4-"));
 
@@ -2785,7 +2785,7 @@ async function generateContactSheet() {
     .png({ compressionLevel: 9 })
     .toFile(outPath);
   return {
-    file: "docs/redesign/approvals/F4-uikit-contact-sheet.png",
+    file: "docs/99-archive/v0.4-redesign/approvals/F4-uikit-contact-sheet.png",
     bytes: fs.statSync(outPath).size,
   };
 }

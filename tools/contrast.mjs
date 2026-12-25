@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * WCAG 2.1 contrast gate across Night, DMG, and Day themes.
- * Generates docs/redesign/approvals/F1-contrast-table.md and exits 0 on pass, 1 on failure.
+ * Generates docs/99-archive/v0.4-redesign/approvals/F1-contrast-table.md and exits 0 on pass, 1 on failure.
  * Zero external dependencies.
  */
 
@@ -13,7 +13,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const OUT_PATH = path.join(
   ROOT,
-  "docs/redesign/approvals/F1-contrast-table.md",
+  "docs/99-archive/v0.4-redesign/approvals/F1-contrast-table.md",
 );
 
 function hexToRgb(hex) {
