@@ -15,6 +15,8 @@ import { initNav } from '../ui/nav.js';
 import { initSettingsDialog } from '../ui/settings-dialog.js';
 import { initReveals } from '../ui/reveals.js';
 import { initOutboundTracking } from '../ui/outbound.js';
+import { initAnalytics } from './analytics.js';
+import { initEasterEggs } from '../ui/konami.js';
 
 const UNTRANSLATED_COPY = {
   en: "That page isn't in English yet — landed on Home.",
@@ -64,7 +66,10 @@ function schedulePostLoadEnhancements() {
   const ensureTrophies = () => {
     if (trophiesLoaded) return;
     trophiesLoaded = true;
-    void import('./trophies.js').then((m) => m.initTrophies?.());
+    void import('./trophies.js').then((m) => {
+      m.initTrophies?.();
+      void import('../ui/welcome-back.js').then((w) => w.initWelcomeBack?.());
+    });
   };
 
   document.addEventListener('click', (event) => {
@@ -75,6 +80,7 @@ function schedulePostLoadEnhancements() {
 
   const runIdle = () => {
     scheduleIdle(() => {
+      initAnalytics();
       ensureTrophies();
       const current = settings.get();
       void maybeLoadFX({ tier: current.fx, settings: current });
@@ -158,6 +164,23 @@ function initPageEnhancements() {
 function initTamalCatchDelegation() {
   if (typeof document === 'undefined') return;
   document.addEventListener('click', async (event) => {
+    const copyBtn = event.target?.closest?.('[data-copy-target]');
+    if (copyBtn) {
+      const sel = copyBtn.getAttribute('data-copy-target');
+      const target = sel ? document.querySelector(sel) : null;
+      const text = target?.textContent?.trim();
+      if (text && typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          const lang = (document.documentElement.lang || 'en').slice(0, 2);
+          showToast(lang === 'es' ? '¡Texto copiado!' : 'Copied!');
+        } catch {
+          // Clipboard may be restricted.
+        }
+      }
+      return;
+    }
+
     const trigger = event.target?.closest?.('[data-game-launch="tamal-catch"]');
     if (!trigger || trigger.disabled || trigger.getAttribute('aria-disabled') === 'true') return;
     event.preventDefault();
@@ -181,6 +204,7 @@ function boot() {
   initNav();
   initSettingsDialog();
   initOutboundTracking();
+  initEasterEggs();
   initReveals();
   initPageEnhancements();
   initTamalCatchDelegation();

@@ -71,7 +71,18 @@
           <a class="tr-footer__link" href="{{ news_url | relative_url }}"{% if page.url == news_url %} aria-current="page"{% endif %}>{{ i18n.nav.news }}</a>
         </li>
         <li>
+          <a class="tr-footer__link" href="{{ prefix | append: '/press/' | relative_url }}">{{ i18n.press.title | default: 'Press Kit' }}</a>
+        </li>
+        <li>
           <a class="tr-footer__link" href="{{ feed_url | relative_url }}">{{ footer_i18n.feed | default: 'Atom Feed' }}</a>
+        </li>
+        <li class="js-only">
+          <button
+            type="button"
+            class="tr-footer__link tr-footer__options"
+            data-cheat-open
+            aria-haspopup="dialog"
+          >?</button>
         </li>
         <li class="js-only">
           <button

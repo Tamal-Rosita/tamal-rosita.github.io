@@ -33,7 +33,7 @@ license: null
 itch_only: true
 sitemap: false
 hidden: false
-og_image: null
+og_image: /assets/img/og/manitas-es.png
 permalink: /es/projects/manitas/
 ---
 

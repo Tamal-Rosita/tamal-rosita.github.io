@@ -1,59 +1,76 @@
-# Tamal Rosita Website
+# Tamal Rosita Website (v2.0.0 — Tamal Station / Night Arcade)
 
 Official website for **Tamal Rosita**, built with **Jekyll** and hosted on **GitHub Pages** (`tamalrosita.com`).
 
-## Where Content Lives (Single Source of Truth)
+## Highlights
 
-You do **not** need to touch HTML or CSS to update site content. Each piece of information lives in one place:
+- **Boot into the Tamal Station** aesthetic with 3 themes (**Night Arcade**, **Game Boy DMG**, **Daylight**) resolved pre-paint.
+- **Tiered progressive enhancement (`0–3`):** full static HTML/CSS baseline (`Tier 0`), Canvas-2D/CSS fallback (`Tier 1`), lazy-loaded vendored `three.js` WebGL2 hero, 3D cartridge carousel, CRT shader, and sub-page Bayer dither (`Tier 2`), plus separable bloom & 2× scale (`Tier 3`).
+- **Bilingual EN/ES (`ref:` pairing):** `/`, `/projects/`, `/console/`, `/about`, `/news/`, `/press/`, `/404.html`, and `/es/*` mirrors with self-hosted fonts (`Jersey 15`, `Press Start 2P`, `Atkinson Hyperlegible`).
+- **Engagement & privacy:** consent-gated deferred GA4 (`tr.consent.v1`), local-only profile & 8 trophies (`tr.profile.v1`), Tamal Catch mini-game, Konami code / `?` cheat sheet, welcome-back toast & `NEW` badges, and full keyboard/gamepad navigation.
+
+## Where Content Lives (Single Source of Truth)
 
 | What you want to edit | File |
 |---|---|
+| Games / projects (15 EN/ES `ref` pairs) | `_projects/*.md` (`layout: game`) |
+| News / devlog + Atom feed (`/feed.xml`) | `_data/news.yml` |
+| Jam timeline | `_data/jams.yml` |
 | Team members | `_data/team.yml` |
 | Artistic collaborations | `_data/collaborations.yml` |
-| Studio social links (TikTok, Instagram, itch.io) | `_data/socials.yml` |
-| Game categories / engines | `_data/categories.yml` |
-| UI text, page titles, descriptions & translations | `_data/i18n/en.yml` and `_data/i18n/es.yml` |
-| Games / projects | `_projects/` (one `.md` file per language) |
-| Images, covers & icons | `assets/` |
-| Site URL, Google Analytics ID & Jekyll settings | `_config.yml` |
+| Tamal Station console specs & roadmap | `_data/console.yml` |
+| Studio social links | `_data/socials.yml` |
+| Trophies metadata (8 trophies) | `_data/trophies.yml` |
+| UI text & translations (14+ namespaces) | `_data/i18n/en.yml` and `_data/i18n/es.yml` |
+| Ordered CSS & font preload manifest | `_data/assets.yml` |
+| Optimized images, sprites, OG cards, press kit | `assets/img/`, `assets/video/`, `assets/downloads/` |
+| Site URL, GA ID, plugins & excludes | `_config.yml` |
 
-### Adding a New Game
+For full contributor workflows (adding games, themes, shaders, assets, OG cards, and troubleshooting), see [docs/redesign/09-maintenance.md](docs/redesign/09-maintenance.md).
 
-1. Put the game's cover image in `assets/` (e.g., `assets/my-game.png`).
-2. Create an English file `_projects/my-game.md`:
-   ```markdown
-   ---
-   layout: project
-   title: My Game
-   description: "Short summary shown on the Projects card."
-   tagline: "One-line subtitle shown on the game page."
-   cover: /assets/my-game.png
-   category: gameboy   # gameboy | godot | vrm
-   console: gameboy    # cartridge frame style: gameboy | n64 | tv
-   link: https://tamalrosita.itch.io/my-game
-   lang: en
-   ---
+## Local Development
 
-   Full game description in Markdown...
-   ```
-3. Create the matching Spanish file `_projects/es-my-game.md` with `lang: es` and `permalink: /es/projects/my-game/`.
-
-## Local Development with Docker
-
-Run the Jekyll development server without installing Ruby or Jekyll locally:
+### With Docker
 
 ```bash
 docker compose up
 ```
 
-Then open [http://localhost:4000](http://localhost:4000) in your browser. Edits to pages, styles, data files, and `_config.yml` reload automatically.
-
-If you update `Gemfile` or `Dockerfile`, rebuild the container image with:
+Open [http://localhost:4000](http://localhost:4000) in your browser. Changes reload automatically. Rebuild only when `Dockerfile` or `Gemfile` changes:
 
 ```bash
 docker compose up --build
 ```
 
+### With local Ruby & Bundler
+
+```bash
+BUNDLE_PATH=vendor/bundle bundle exec jekyll build --destination /tmp/tr-verify-site
+```
+
+## Quality & QA Commands (dev-only under `tools/`)
+
+```bash
+node tools/test-core.mjs
+node tools/test-fx.mjs
+node tools/test-sfx.mjs
+node tools/test-trophies.mjs
+node tools/test-gamepad.mjs
+node tools/test-tamal-catch.mjs
+node tools/test-wave3.mjs
+node tools/contrast.mjs
+node tools/optimize-images.mjs --check
+node tools/check-i18n.mjs
+node tools/validate-games.mjs
+node tools/backlog-stats.mjs
+node tools/check-assets.mjs --site-dir /tmp/tr-verify-site
+node tools/check-links.mjs --dir /tmp/tr-verify-site
+node tools/test-a11y.mjs --dir /tmp/tr-verify-site
+node tools/test-lh.mjs --dir /tmp/tr-verify-site --runs 3 --form-factor both
+node tools/test-visual.mjs --dir /tmp/tr-verify-site
+node tools/make-og.mjs --write-frontmatter
+```
+
 ## Deployment
 
-Push to `main` — GitHub Pages automatically builds and deploys the site using the `github-pages` gem (no custom CI/CD required).
+GitHub Pages deploys natively from the configured branch (`main` after release PR cutover, or `redesign` for staging preview) with zero CI build step. Dev files (`tools/`, `node_modules/`, `docs/`, `_source/`, `vendor/`) are excluded in `_config.yml`.

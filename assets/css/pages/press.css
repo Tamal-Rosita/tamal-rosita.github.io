@@ -1,0 +1,180 @@
+@layer pages {
+  .tr-press {
+    padding-block: var(--tr-space-8) var(--tr-space-12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-8);
+  }
+
+  .tr-press__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-3);
+  }
+
+  .tr-press__title {
+    margin: 0;
+  }
+
+  .tr-press__lead {
+    margin: 0;
+    max-width: 65ch;
+    color: var(--tr-text-2);
+    font-size: var(--tr-text-lg);
+  }
+
+  .tr-press__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--tr-space-4);
+    margin: 0;
+  }
+
+  .tr-press__fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-1);
+  }
+
+  .tr-press__fact dt {
+    font-family: var(--tr-font-label);
+    font-size: 0.75rem;
+    color: var(--tr-accent-2);
+    text-transform: uppercase;
+  }
+
+  .tr-press__fact dd {
+    margin: 0;
+    color: var(--tr-text);
+  }
+
+  .tr-press__bio-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--tr-space-3);
+  }
+
+  .tr-press__bio-text {
+    margin: 0;
+    max-width: 65ch;
+    color: var(--tr-text);
+    line-height: 1.6;
+    user-select: text;
+  }
+
+  .tr-press__assets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--tr-space-4);
+  }
+
+  .tr-press__asset-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-3);
+    padding: var(--tr-space-4);
+    background: var(--tr-surface);
+    border: 2px solid var(--tr-border);
+  }
+
+  .tr-press__preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+    padding: var(--tr-space-3);
+    background: #1C0D2F;
+    border: 2px solid var(--tr-border);
+  }
+
+  .tr-press__preview--light {
+    background: #F6EEE3;
+  }
+
+  .tr-press__preview img {
+    max-width: 100%;
+    max-height: 120px;
+    width: auto;
+    height: auto;
+  }
+
+  .tr-press__meta {
+    margin: 0;
+    font-size: var(--tr-text-sm);
+    color: var(--tr-text-2);
+  }
+
+  .tr-press__swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--tr-space-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tr-press__swatch {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--tr-border);
+    background: var(--tr-surface);
+  }
+
+  .tr-press__swatch-color {
+    height: 64px;
+    border-bottom: 2px solid var(--tr-border);
+  }
+
+  /* Explicit Night Arcade brand hexes preserved across night, dmg, and day themes */
+  .tr-press__swatch-color--void { background: #150E28; }
+  .tr-press__swatch-color--night { background: #1C0D2F; }
+  .tr-press__swatch-color--panel { background: #27183A; }
+  .tr-press__swatch-color--grid { background: #7B3FBF; }
+  .tr-press__swatch-color--ink { background: #FEFEFC; }
+  .tr-press__swatch-color--coral { background: #E78889; }
+  .tr-press__swatch-color--husk { background: #D19574; }
+  .tr-press__swatch-color--plate { background: #AEB4E8; }
+  .tr-press__swatch-color--coin { background: #E2E6F3; }
+
+  .tr-press__swatch-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-1);
+    padding: var(--tr-space-3);
+  }
+
+  .tr-press__swatch-name {
+    font-family: var(--tr-font-ui);
+    font-size: var(--tr-text-lg);
+    color: var(--tr-text);
+  }
+
+  .tr-press__swatch-hex {
+    font-family: var(--tr-font-label);
+    font-size: 0.75rem;
+    color: var(--tr-text-2);
+  }
+
+  .tr-press__rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--tr-space-4);
+  }
+
+  .tr-press__rules ul {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    color: var(--tr-text-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-2);
+  }
+
+  .tr-press__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tr-space-3);
+    align-items: center;
+  }
+}

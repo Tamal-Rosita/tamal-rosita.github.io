@@ -62,7 +62,7 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-D3 | Game page template | P0 | M | 2 | D1, D4, A7 | L3 | done |
 | TR-D4 | Cartridge & game-card components (all shells) | P0 | M | 2 | D1, A7 (soft F3) | L3 | done |
 | TR-D5 | Screenshot lightbox | P1 | S | 2 | D3 | L3 | done |
-| TR-D6 | Per-game OG card generator | P1 | M | 3 | D1, F2 | L3 | todo |
+| TR-D6 | Per-game OG card generator | P1 | M | 3 | D1, F2 | L3 | done |
 | **WS-E WebGL & Shaders** (`issues/WS-E-webgl.md`) |
 | TR-E1 | FX infrastructure: vendor three.js, renderer, low-res target, palette bridge, debug overlay | P0 | M | 2 | A4, A5 | L5 | done |
 | TR-E2 | Hero scene: sky, stars, perspective-grid shader | P0 | L | 2 | E1, F5 | L5 | done |
@@ -71,14 +71,14 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | TR-E5 | 3D cartridge carousel scene (+ foil shader) | P1 | L | 2 | E1, C3, F3 | L5 | done |
 | TR-E6 | Dithered palette background shader (sub-pages) | P1 | M | 2 | E1 | L5 | done |
 | TR-E7 | Performance governor, context-loss & fallback handoff | P0 | M | 2 | E1 | L5 | done |
-| TR-E8 | Channel-change transition overlay | P2 | S | 3 | E1, B4 | L5 | todo |
-| TR-E9 | Tier 3: bloom + higher render scale | P2 | S | 3 | E2, E7 | L5 | todo |
+| TR-E8 | Channel-change transition overlay | P2 | S | 3 | E1, B4 | L5 | done |
+| TR-E9 | Tier 3: bloom + higher render scale | P2 | S | 3 | E2, E7 | L5 | done |
 | TR-E10 | Tree-shaken FX bundle build (local esbuild, committed output) | P2 | S | 3 | E1–E7 | L5 | todo |
 | TR-E11 | Tier 1 fallback: canvas-2D starfield + CSS steam/CRT overlay | P0 | M | 2 | A4, A5, F5 | L5 | done |
 | **WS-F Art & Assets** (`issues/WS-F-art-assets.md`) |
 | TR-F1 | Palette finalisation, palette PNGs, owner approval pack | P0 | S | 1 | – | L6 | done |
 | TR-F2 | Brand set: mascot + wordmark exports | P0 | S | 1 | A1 | L6 | done |
-| TR-F2b | Mascot pixel-art sprite (needs owner approval) | P2 | M | 3 | F1, F2 | L6 | todo |
+| TR-F2b | Mascot pixel-art sprite (needs owner approval) | P2 | M | 3 | F1, F2 | L6 | blocked |
 | TR-F3 | Cartridge shells + console sprites | P0 | L | 2 | F1 | L6 | done |
 | TR-F4 | UI kit: icon set, glyphs, cursors, badges, trophies, CRT frame, portraits | P0 | L | 2 | F1 | L6 | done |
 | TR-F5 | Backgrounds & hero static pre-render (Tier 0 fallback) | P0 | M | 2 | F1, F2 | L6 | done |
@@ -89,24 +89,24 @@ Time estimate: **P0 ≈ 2 h wall-clock** with ~6 parallel lanes; **P0+P1 ≈ 2 h
 | **WS-G Engagement** (`issues/WS-G-engagement.md`) |
 | TR-G1 | Local profile + trophies engine + trophy shelf | P1 | M | 2 | A4, A6 | L2 | done |
 | TR-G2 | Mini-game "Tamal Catch" | P1 | L | 2 | A5, F8, G1 | L7 | done |
-| TR-G3 | Easter eggs: Konami, mascot click, cheat-code list | P1 | S | 3 | G1 | L2 | todo |
+| TR-G3 | Easter eggs: Konami, mascot click, cheat-code list | P1 | S | 3 | G1 | L2 | done |
 | TR-G4 | News data + devlog page + Atom feed | P0 | M | 2 | A5, H2 | L3 | done |
-| TR-G5 | Welcome-back toast & NEW badges | P1 | S | 3 | G1, G4 | L2 | todo |
+| TR-G5 | Welcome-back toast & NEW badges | P1 | S | 3 | G1, G4 | L2 | done |
 | TR-G6 | Outbound-CTA component (itch/Instagram/TikTok) + click events | P1 | S | 2 | B2 | L1 | done |
 | **WS-H Content & i18n** (`issues/WS-H-content-i18n.md`) |
 | TR-H1 | Voice guide + copy rewrite (EN/ES) | P0 | M | 2 | H2 | L3 | done |
 | TR-H2 | i18n structure: namespaces, pairing, fallbacks | P0 | S | 1 | A1 | L3 | done |
 | TR-H3 | About page redesign | P0 | M | 2 | A7, H1 (soft C7, F4) | L3 | done |
 | TR-H4 | Console page (`/console/`) | P0 | L | 2 | A7, F6, E1 (soft) | L7 | done |
-| TR-H5 | Press kit page | P2 | S | 3 | A7 | L3 | todo |
+| TR-H5 | Press kit page | P2 | S | 3 | A7 | L3 | done |
 | **WS-I Quality & Release** (`issues/WS-I-quality-release.md`) |
 | TR-I1 | Test harness: Lighthouse, axe, Playwright matrix, link & asset checkers | P0 | M | 2 | A1 | L8 | done |
-| TR-I2 | Fallback verification: no-JS, reduced-motion, no-WebGL, context loss | P0 | M | 3 | all Wave 2 P0 issues | L8 | todo |
-| TR-I3 | Performance budget verification & tuning | P0 | M | 3 | all Wave 2 P0 issues | L8 | todo |
-| TR-I4 | Cross-browser & device pass | P1 | M | 3 | all Wave 2 issues | L8 | todo |
-| TR-I5 | Docs finalisation, screenshots, placeholder audit | P0 | M | 3 | all Wave 2 issues | L8 | todo |
-| TR-I6 | Analytics events + consent handling | P0 | S | 3 | A5, D-09 (default applies) | L1 | todo |
-| TR-I7 | Cutover: remove legacy files, redirects check, release PR | P0 | S | 3 | I2, I3, I5, I6 | L8 | todo |
+| TR-I2 | Fallback verification: no-JS, reduced-motion, no-WebGL, context loss | P0 | M | 3 | all Wave 2 P0 issues | L8 | done |
+| TR-I3 | Performance budget verification & tuning | P0 | M | 3 | all Wave 2 P0 issues | L8 | review |
+| TR-I4 | Cross-browser & device pass | P1 | M | 3 | all Wave 2 issues | L8 | review |
+| TR-I5 | Docs finalisation, screenshots, placeholder audit | P0 | M | 3 | all Wave 2 issues | L8 | done |
+| TR-I6 | Analytics events + consent handling | P0 | S | 3 | A5, D-09 (default applies) | L1 | done |
+| TR-I7 | Cutover: remove legacy files, redirects check, release PR | P0 | S | 3 | I2, I3, I5, I6 | L8 | review |
 | TR-I8 | Post-launch review (2 weeks) | P2 | S | post-launch | I7 | L8 | todo |
 
 Counts: P0 = 44 · P1 = 18 · P2 = 6 (total 68; `tools/backlog-stats.mjs` from TR-I1 recomputes this from the table — keep it in sync).

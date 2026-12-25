@@ -23,7 +23,8 @@
 {%- elsif page.image.path and page.image.path != '' -%}
   {%- assign seo_og_image = page.image.path -%}
 {%- else -%}
-  {%- assign seo_og_image = '/assets/tamal-rosita-logo.png' -%}
+  {%- assign seo_og_image = '/assets/img/og/default.png' -%}
+  {%- assign seo_has_og_image = true -%}
 {%- endif -%}
 {%- assign seo_canonical = page.url | absolute_url -%}
 {%- assign seo_og_image_url = seo_og_image | absolute_url -%}

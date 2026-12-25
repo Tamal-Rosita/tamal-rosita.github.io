@@ -36,7 +36,7 @@ license: null
 itch_only: true
 sitemap: false
 hidden: false
-og_image: null
+og_image: /assets/img/og/dye-my-roots-hex-es.png
 permalink: /es/projects/dye-my-roots-hex/
 ---
 

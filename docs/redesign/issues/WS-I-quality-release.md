@@ -59,7 +59,7 @@
 
 ### TR-I2 — Fallback verification: no-JS, reduced-motion, no-WebGL, context loss
 - **Priority:** P0 | **Size:** M | **Wave:** 3 | **Lane:** L8 | **Depends:** most of W2 | **Closes:** F-14, F-22, F-24
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Prove that every page, interaction, and theme remains complete, readable, and WCAG 2.2 AA accessible when JS, WebGL2, motion, storage, or GPU performance fail or are disabled.
 
@@ -114,7 +114,7 @@
 
 ### TR-I3 — Performance budget verification & tuning
 - **Priority:** P0 | **Size:** M | **Wave:** 3 | **Lane:** L8 | **Depends:** W2 | **Closes:** F-16, F-19
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Verify the redesigned site meets every weight, speed, and frame-time budget in `../04-technical-architecture.md §9` under realistic mobile throttling, validate the runtime FX governor on a low-end profile, and log results against the `01-audit.md §4` baseline.
 
@@ -158,7 +158,7 @@
 
 ### TR-I4 — Cross-browser & device pass
 - **Priority:** P1 | **Size:** M | **Wave:** 3 | **Lane:** L8 | **Depends:** W2 | **Closes:** –
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Verify visual fidelity, WebGL rendering, interactive controls, and modern CSS features across target desktop and mobile browsers/devices, documenting known platform risks and any fallbacks or bug fixes required.
 
@@ -209,7 +209,7 @@
 
 ### TR-I5 — Docs finalisation, screenshots, placeholder audit
 - **Priority:** P0 | **Size:** M | **Wave:** 3 | **Lane:** L8 | **Depends:** W2 | **Closes:** –
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Finalise maintainer and contributor documentation, archive annotated screenshots of the finished build, ensure zero unwaived placeholders remain, and record the v2.0.0 changelog before cutover.
 
@@ -248,7 +248,7 @@
 
 ### TR-I6 — Analytics events + consent handling
 - **Priority:** P0 | **Size:** S | **Wave:** 3 | **Lane:** L1 | **Depends:** A5, D-09 (default applies if unanswered) | **Closes:** F-20
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Replace unconditional render-blocking Google Analytics with privacy-respecting, idle/consent-deferred analytics supporting the owner's `D-09` decision, firing the five redesigned product events with zero PII.
 
@@ -287,7 +287,7 @@
 
 ### TR-I7 — Cutover: remove legacy files, redirects check, release PR
 - **Priority:** P0 | **Size:** S | **Wave:** 3 | **Lane:** L8 | **Depends:** I2, I3, I5, I6 | **Closes:** F-12, F-15, F-17
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** review   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Remove all legacy v1 stylesheets, scripts, includes, and unoptimised duplicate assets on `redesign`, confirm all legacy URLs and `CNAME` remain intact, pass every automated and manual gate, merge the release PR to `main`, and tag `v2.0.0`.
 
@@ -388,5 +388,5 @@
 
 ## Bugs
 
-- [ ] S1 — `test:lh` (`TR-I6`): Eager `https://www.googletagmanager.com/gtag/js?id=G-JF510QX21V` (~185 KB transfer) in `_includes/analytics.html` causes `thirdPartyCount=1 > 0` across all 10 mobile/desktop audits and pushes `/about`, `/console/`, and `/projects/naia/` over the `250 KB` (`256,000 B`) first-load transfer budget — repro: `npm --prefix tools run test:lh` on `redesign` (`72d20db`) — found by QA (`TR-I1`) 2026-12-13
-- [ ] S1 — `test:lh` (`TR-I3`): Even excluding `gtag.js` (~185 KB), first-load transfer exceeds `256,000 B` on `/` (~373 KB mobile / ~412 KB desktop) and `/projects/` (~293 KB mobile / ~277 KB desktop), and mobile LCP (`2334–3163 ms`, `/` `perf=89`) exceeds `2000 ms` under Slow 4G + 4× CPU throttling — repro: `npm --prefix tools run test:lh` (`tools/reports/lh-summary.json`) — found by QA (`TR-I1`) 2026-12-13
+- [x] S1 — `test:lh` (`TR-I6`): Eager `https://www.googletagmanager.com/gtag/js?id=G-JF510QX21V` (~185 KB transfer) in `_includes/analytics.html` causes `thirdPartyCount=1 > 0` across all 10 mobile/desktop audits and pushes `/about`, `/console/`, and `/projects/naia/` over the `250 KB` (`256,000 B`) first-load transfer budget — repro: `npm --prefix tools run test:lh` on `redesign` (`72d20db`) — found by QA (`TR-I1`) 2026-12-13. **Fixed 2026-12-24 (`TR-I6`):** `thirdPartyCount=0` across all 10 mobile/desktop Lighthouse runs; `/about`, `/console/`, and `/projects/naia/` now under 250 KB mobile.
+- [ ] S2 — `test:lh` (`TR-I3`): First-load transfer exceeds `256,000 B` on `/` (`371 KB` mobile / `410 KB` desktop), `/projects/` (`291 KB` / `275 KB`), and desktop `/console/` (`257.6 KB`), and simulated Slow-4G mobile LCP is `2340–3171 ms` (`> 2000 ms`, all routes score `perf >= 90`, `a11y = 100`, `CLS <= 0.011`, desktop LCP `615–917 ms`) — see `docs/redesign/results/perf-2026-12-24.md`.

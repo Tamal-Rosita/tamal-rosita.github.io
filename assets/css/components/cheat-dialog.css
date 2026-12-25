@@ -1,0 +1,100 @@
+@layer components {
+  .tr-cheat-dialog__intro {
+    margin: 0;
+    color: var(--tr-text-2);
+    font-size: var(--tr-text-sm, 0.875rem);
+  }
+
+  .tr-cheat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--tr-space-2, 0.5rem);
+  }
+
+  .tr-cheat-list__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--tr-space-2, 0.5rem);
+    padding: var(--tr-space-2, 0.5rem) var(--tr-space-3, 0.75rem);
+    background: var(--tr-bg-deep);
+    border: 2px solid var(--tr-border);
+  }
+
+  .tr-cheat-list__item.is-unlocked {
+    border-color: var(--tr-ok, var(--tr-accent));
+  }
+
+  .tr-cheat-list__key {
+    font-family: var(--tr-font-label);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    background: var(--tr-surface);
+    border: 2px solid var(--tr-border);
+    color: var(--tr-coin, var(--tr-accent));
+  }
+
+  .tr-cheat-list__desc {
+    flex: 1 1 12rem;
+    font-size: var(--tr-text-sm, 0.875rem);
+    color: var(--tr-text);
+  }
+
+  /* Mascot boop puff (full motion vs reduced static badge) */
+  .tr-hero[data-puff="true"] .tr-hero__steam {
+    display: block;
+    filter: brightness(1.25);
+  }
+
+  html[data-motion="reduced"] .tr-hero[data-puff="true"]::after {
+    content: "♥";
+    position: absolute;
+    left: 50%;
+    top: 20%;
+    transform: translateX(-50%);
+    padding: 0.25rem 0.5rem;
+    background: var(--tr-surface);
+    border: 2px solid var(--tr-coin, var(--tr-accent));
+    color: var(--tr-accent);
+    font-size: 1rem;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* Konami mode (<= 0.1 Hz hue cycle, reduced-motion static highlight) */
+  @keyframes tr-konami-hue {
+    from {
+      filter: hue-rotate(0deg);
+    }
+    to {
+      filter: hue-rotate(360deg);
+    }
+  }
+
+  html[data-konami="active"][data-motion="full"] .tr-fx-canvas,
+  html[data-konami="active"][data-motion="full"] .tr-hud-nav__brand {
+    animation: tr-konami-hue 10s linear 1;
+  }
+
+  html[data-konami="active"][data-motion="full"] .tr-btn--primary {
+    border-color: var(--tr-coin-400, var(--tr-coin));
+  }
+
+  html[data-konami="active"][data-motion="reduced"] .tr-hud {
+    border-bottom: 4px solid var(--tr-coin-400, var(--tr-coin));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-konami="active"] .tr-fx-canvas,
+    html[data-konami="active"] .tr-hud-nav__brand {
+      animation: none !important;
+    }
+
+    html[data-konami="active"] .tr-hud {
+      border-bottom: 4px solid var(--tr-coin-400, var(--tr-coin));
+    }
+  }
+}

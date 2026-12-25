@@ -17,3 +17,11 @@
 | `assets/img/covers/placeholder-cover.webp` (`+ -160.webp`) | 10:9 Night Arcade fallback cover (`320×288`, 5.4 KB; `160×144`, 2.2 KB) originally used by the 11 `itch_only: true` catalog stubs in `_projects/` | `TR-F9` (cover normalisation from `_source/covers/` + `assets/naia.png`) / `D-11` | **Resolved (Wave 2 `TR-F9`)** — all 15 games now point to `/assets/img/covers/<ref>.webp`; placeholder files retained on disk as fallback for future entries |
 | `assets/img/consoles/console-station-{front,3q}.{png,webp}` | `128×128` PNG-8 & lossless WebP pixel sprites depicting the NESPi-style Batocera station (`D-05`) | `TR-F3` / `D-05` owner review on `docs/redesign/approvals/F3-shells-consoles-sheet.png` | **Provisional (`TR-F3`)** — awaiting `D-05` owner approval |
 | `assets/img/team/placeholder-{caffeineworks,d-corona,seb-porthoz}{,-idle}.{png,webp}` | `64×64` Night Arcade palette-tinted RPG silhouette avatars + 2nd idle frame for `CaffeineWorks`, `D. Corona`, and `Seb Porthoz` | `TR-F4` / `D-24` custom member portraits | **Active placeholder (`TR-F4`)** — consumed by `TR-C7` and `TR-H3` until custom portraits arrive |
+
+## Wave 3 Audit (`TR-I5`, 2026-12-24)
+
+- Scanned `_layouts/`, `_includes/`, `_projects/`, `_data/`, and `assets/`: zero unwaived `lorem`, `FIXME`, or legacy `chayanne.png` references remain.
+- Approved/waived items remaining for owner follow-up after preview:
+  1. `console-station-{front,3q}.{png,webp}` — provisional sprites awaiting optional `D-05` owner art tweak.
+  2. `placeholder-{caffeineworks,d-corona,seb-porthoz}{,-idle}.{png,webp}` — covered by `D-24a` (palette-tinted silhouette avatars approved until custom sprites arrive).
+  3. 128 `TBD-owner` optional metadata fields in `_projects/*.md` (non-blocking stubs; 2 existing `validate-games` year warnings on `super-penguin-rescue-64`).

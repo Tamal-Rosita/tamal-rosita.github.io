@@ -103,7 +103,7 @@
 
 ### TR-F2b — Mascot pixel-art sprite (needs owner approval)
 - **Priority:** P2 | **Size:** M | **Wave:** 3 | **Lane:** L6 | **Depends:** F1, F2 | **Closes:** –
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** blocked   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** *If and only if* the owner approves `D-02b`, produce a separate `32×32` and `64×64` animated pixel-art mascot sprite sheet for tiny UI accents (mini-game, badges, small HUD triggers) without altering the painterly hero mascot.
 

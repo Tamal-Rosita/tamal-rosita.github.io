@@ -488,7 +488,7 @@
 
 ### TR-E8 — Channel-change transition overlay
 - **Priority:** P2 | **Size:** S | **Wave:** 3 | **Lane:** L5 | **Depends:** TR-E1, TR-B4 | **Closes:** F-14
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Add an optional ≤ 250 ms TV channel-change static burst transition between internal pages on browsers without native View Transitions API support.
 
@@ -524,7 +524,7 @@
 
 ### TR-E9 — Tier 3: bloom + higher render scale
 - **Priority:** P2 | **Size:** S | **Wave:** 3 | **Lane:** L5 | **Depends:** TR-E2, TR-E7 | **Closes:** –
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Enable Tier 3 visual polish—2× internal render resolution (`--tr-px / 2`), denser hero particles, and a two-pass separable bloom highlight on the mascot rim, horizon glow, and featured foil—automatically gated by capability detection and `governor.js`.
 

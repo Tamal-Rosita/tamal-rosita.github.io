@@ -37,7 +37,7 @@ credits:
 license: "Hecho con Godot. Los modelos de terceros pertenecen a sus respectivos autores; Tamal Rosita no posee los derechos de los contenidos multimedia de terceros."
 itch_only: false
 hidden: false
-og_image: null
+og_image: /assets/img/og/super-penguin-rescue-64-es.png
 permalink: /es/projects/super-penguin-rescue-64/
 ---
 

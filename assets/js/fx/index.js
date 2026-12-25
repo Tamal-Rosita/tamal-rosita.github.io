@@ -13,6 +13,7 @@ import { createPaletteBridge } from './util/palette.js';
 import { create as createHeroScene } from './scenes/hero.js';
 import { create as createCarousel3dScene } from './scenes/carousel3d.js';
 import { create as createBgDitherScene } from './scenes/bg-dither.js';
+import { create as createTransitionScene } from './scenes/transition.js';
 import { createGovernor } from './governor.js';
 import crtShader from './shaders/crt.glsl.js';
 import * as settingsStore from '../core/settings.js';
@@ -147,6 +148,7 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
   let heroScene = null;
   let carouselScene = null;
   let bgScene = null;
+  let transitionScene = null;
   let crtMaterial = null;
   let governor = null;
   let debugEl = null;
@@ -222,6 +224,7 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     heroScene?.dispose?.();
     carouselScene?.dispose?.();
     bgScene?.dispose?.();
+    transitionScene?.dispose?.();
     crtMaterial?.dispose?.();
     pipeline?.dispose?.();
     paletteBridge?.dispose?.();
@@ -269,8 +272,10 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     const cfg = governor?.getConfig?.() || { scale: 1 };
     const trPx = readArtPixelSize(doc.documentElement);
     const internal = pipeline.resize(cssW, cssH, cfg.scale || 1, trPx);
+    pipeline.setBloomEnabled(Boolean(cfg.bloom && !isBgMode));
     renderer.setSize(internal.width, internal.height, false);
     heroScene?.resize?.(internal.width, internal.height);
+    transitionScene?.resize?.(internal.width, internal.height);
     if (carouselScene && carouselStageEl) {
       const rect = carouselStageEl.getBoundingClientRect?.();
       if (rect && rect.width > 0 && rect.height > 0) {
@@ -288,6 +293,7 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     heroScene?.setTheme?.(tokens);
     carouselScene?.setTheme?.(tokens);
     bgScene?.setTheme?.(tokens);
+    transitionScene?.setTheme?.(tokens);
     syncCanvasSize();
     if (currentSettings?.motion === 'reduced' || tokens.forcedColors) {
       drawOnce();
@@ -296,6 +302,8 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
 
   const crtUniforms = {
     uMap: { value: pipeline.getRenderTarget().texture },
+    uBloomMap: { value: pipeline.getRenderTarget().texture },
+    uBloomIntensity: { value: 0.0 },
     uResolution: { value: new THREE.Vector2(480, 270) },
     uTime: { value: 0 },
     uCurve: { value: 0.03 },
@@ -343,6 +351,7 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     onApplyLevel(cfg) {
       if (destroyed) return;
       crtEnabledByGov = cfg.crt !== false;
+      pipeline.setBloomEnabled(Boolean(cfg.bloom && !isBgMode));
       heroScene?.setParticlesScale?.(cfg.particlesScale ?? 1, cfg.tier ?? tier);
       syncPostPass();
       syncCanvasSize();
@@ -479,6 +488,9 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     if (bgScene) {
       bgScene.update(effectiveT, dtSec);
     }
+    if (transitionScene) {
+      transitionScene.update(effectiveT, dtSec);
+    }
 
     let renderedCarouselThisFrame = false;
 
@@ -511,6 +523,12 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
         renderer.setViewport(0, 0, targetSize.width, targetSize.height);
         renderer.setScissorTest(false);
         bgScene.render(targetSize);
+      }
+
+      if (transitionScene?.isActive?.()) {
+        renderer.setViewport(0, 0, targetSize.width, targetSize.height);
+        renderer.setScissorTest(false);
+        transitionScene.render(targetSize);
       }
     });
 
@@ -613,6 +631,7 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
     heroScene?.setMotion?.(currentSettings.motion);
     carouselScene?.setMotion?.(currentSettings.motion);
     bgScene?.setMotion?.(currentSettings.motion);
+    transitionScene?.setMotion?.(currentSettings.motion);
     syncPostPass();
     if (!shouldAnimate()) {
       stopLoop('static');
@@ -720,6 +739,16 @@ export async function mount({ root = document, tier = 2, settings = settingsStor
           gl?.getExtension?.('WEBGL_lose_context')?.loseContext?.();
         }
       }
+    });
+  }
+
+  // Optional TV channel-change transition overlay (TR-E8)
+  if (!destroyed) {
+    transitionScene = createTransitionScene({
+      renderer,
+      size: pipeline.getSize(),
+      theme: paletteBridge.tokens,
+      data: { motion: currentSettings?.motion || 'full' }
     });
   }
 

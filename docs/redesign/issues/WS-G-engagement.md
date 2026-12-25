@@ -118,7 +118,7 @@
 
 ### TR-G3 — Easter eggs: Konami, mascot click, cheat-code list
 - **Priority:** P1 | **Size:** S | **Wave:** 3 | **Lane:** L2 | **Depends:** G1 | **Closes:** –
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Implement `konami.js`, interactive hero mascot click puffs + SFX, and a `?` Cheat Codes `<dialog>` — all synchronized with `trophies.js` and strictly respecting reduced motion.
 
@@ -212,7 +212,7 @@
 
 ### TR-G5 — Welcome-back toast & NEW badges
 - **Priority:** P1 | **Size:** S | **Wave:** 3 | **Lane:** L2 | **Depends:** G1, G4 | **Closes:** F-04
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Greet returning visitors once per session via a localized status toast counting unread updates since `lastVisit`, and reveal `NEW` badges on qualifying news items while handling first visits, clock skew, and blocked storage cleanly.
 

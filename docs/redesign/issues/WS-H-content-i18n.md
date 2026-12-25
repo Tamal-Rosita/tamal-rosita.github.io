@@ -299,7 +299,7 @@
 
 ### TR-H5 — Press kit page
 - **Priority:** P2 | **Size:** S | **Wave:** 3 | **Lane:** L3 | **Depends:** A7 | **Closes:** –
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Create `/press/` and `/es/press/` offering press, collaborators, and event organizers one-click access to verified studio logos, colour palette swatches, EN/ES boilerplate bios, screenshot bundle zip, contact info, and usage guidelines.
 

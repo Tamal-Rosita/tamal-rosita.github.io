@@ -22,6 +22,8 @@ in vec2 vUv;
 out vec4 fragColor;
 
 uniform sampler2D uMap;
+uniform sampler2D uBloomMap;
+uniform float uBloomIntensity;
 uniform vec2 uResolution;
 uniform float uTime;
 uniform float uCurve;
@@ -68,6 +70,9 @@ void main() {
     sG.g,
     sB.a > 0.001 ? sB.b : sG.b
   );
+  if (uBloomIntensity > 0.001) {
+    col += texture(uBloomMap, cuv).rgb * uBloomIntensity;
+  }
 
   float scan = 0.5 + 0.5 * cos(cuv.y * uResolution.y * 6.2831853);
   col *= 1.0 - (uScan * s) * scan;

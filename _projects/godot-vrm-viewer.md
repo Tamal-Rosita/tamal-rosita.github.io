@@ -34,7 +34,7 @@ license: null
 itch_only: true
 sitemap: false
 hidden: false
-og_image: null
+og_image: /assets/img/og/godot-vrm-viewer-en.png
 permalink: /projects/godot-vrm-viewer/
 ---
 

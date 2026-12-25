@@ -35,7 +35,7 @@ license: null
 itch_only: true
 sitemap: false
 hidden: false
-og_image: null
+og_image: /assets/img/og/dope-me-laugh-es.png
 permalink: /es/projects/dope-me-laugh/
 ---
 

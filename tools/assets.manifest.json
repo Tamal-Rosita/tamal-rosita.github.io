@@ -52,46 +52,6 @@
       ]
     },
     {
-      "id": "legacy-tamal-rosita-logo",
-      "source": "_source/legacy/tamal-rosita-logo.png",
-      "kind": "painterly",
-      "outputs": [
-        { "path": "assets/tamal-rosita-logo.png", "width": 512, "height": 512, "fit": "inside", "format": "png8", "quality": 85, "maxBytes": 81920 }
-      ]
-    },
-    {
-      "id": "legacy-console-gameboy",
-      "source": "_source/legacy/console-gameboy.png",
-      "kind": "pixel",
-      "outputs": [
-        { "path": "assets/console-gameboy.png", "width": 256, "height": 256, "fit": "inside", "format": "png8", "quality": 90, "maxBytes": 81920 }
-      ]
-    },
-    {
-      "id": "legacy-godot-icon",
-      "source": "_source/legacy/godot-icon.png",
-      "kind": "painterly",
-      "outputs": [
-        { "path": "assets/godot-icon.png", "width": 256, "height": 256, "fit": "inside", "format": "png8", "quality": 85, "maxBytes": 81920 }
-      ]
-    },
-    {
-      "id": "legacy-vrm-icon",
-      "source": "_source/legacy/vrm-icon.png",
-      "kind": "painterly",
-      "outputs": [
-        { "path": "assets/vrm-icon.png", "width": 256, "height": 256, "fit": "inside", "format": "png8", "quality": 85, "maxBytes": 81920 }
-      ]
-    },
-    {
-      "id": "legacy-dani-cover",
-      "source": "_source/legacy/dani-cover.png",
-      "kind": "painterly",
-      "outputs": [
-        { "path": "assets/dani-cover.png", "width": 400, "fit": "inside", "format": "png8", "quality": 80, "maxBytes": 81920 }
-      ]
-    },
-    {
       "id": "console-gamepi-hardware",
       "source": "_source/consoles/GamePi_Custom_BatoceraLinux.jpg",
       "kind": "photo",

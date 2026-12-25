@@ -35,7 +35,7 @@ credits: []
 license: null
 itch_only: false
 hidden: false
-og_image: null
+og_image: /assets/img/og/naia-es.png
 permalink: /es/projects/naia/
 ---
 

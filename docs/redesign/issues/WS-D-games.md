@@ -383,7 +383,7 @@
 
 ### TR-D6 — Per-game OG card generator
 - **Priority:** P1 | **Size:** M | **Wave:** 3 | **Lane:** L3 | **Depends:** D1, F2 | **Closes:** F-07
-- **Status:** todo   <!-- agents update: todo | wip | review | done | blocked -->
+- **Status:** done   <!-- agents update: todo | wip | review | done | blocked -->
 
 **Goal.** Build `tools/make-og.mjs` using `sharp` and an SVG template to generate crisp 1200×630 Open Graph cards (studio default + per-game EN/ES cards) with Jersey 15 typography, and wire `og_image` into `_projects/*.md`.
 

@@ -49,3 +49,5 @@ No open blocking questions remain for Wave 1–2 (`D-02a`, `D-03`, and `D-24b` m
 | 2026-12-10 | Added decisions by owner on some of the open questions, others set to default. | Owner |
 | 2026-12-10 | Synced Wave 0 completion, branch convention (`redesign` + `tr/*`), and owner decisions across redesign docs. | Orchestrator |
 | 2026-12-10 | Wave 1 completed & contracts frozen (`04 §12 A-05` `crt: 60`/`volume: 0.6`, `A-12`, Day `--tr-bg-deep: #E5D9C8` & `--tr-border: #8C7760`); moved `D-02a`, `D-03`, and `D-24b` to Decided. | Orchestrator |
+| 2026-12-13 | Wave 2 completed (`41/41` done), `/projects/naia/` CLS fixed to `0`, shared 3D carousel canvas visibility & sub-page dither contrast fixed. | Orchestrator |
+| 2026-12-24 | Wave 3 completed on `redesign` (`TR-I6`, `TR-G3`, `TR-G5`, `TR-H5`, `TR-D6`, `TR-E8`, `TR-E9`, `TR-I2`, `TR-I3`, `TR-I4`, `TR-I5`, legacy v1 cleanup for `TR-I7`). `TR-F2b` remains `blocked` awaiting `D-02b` approval; `TR-E10` (`esbuild`) deferred P2; `TR-I7` PR merge to `main` & `TR-I8` post-launch review await owner. | Orchestrator |

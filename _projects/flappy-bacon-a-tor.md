@@ -33,7 +33,7 @@ license: null
 itch_only: true
 sitemap: false
 hidden: false
-og_image: null
+og_image: /assets/img/og/flappy-bacon-a-tor-en.png
 permalink: /projects/flappy-bacon-a-tor/
 ---
 
