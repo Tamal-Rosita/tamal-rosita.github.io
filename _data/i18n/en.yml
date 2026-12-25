@@ -74,7 +74,7 @@ home:
     mascot_boop: "Boop the tamal mascot"
   games:
     eyebrow: "Game Select"
-    heading: "Featured Cartridges"
+    heading: "Featured Games"
     all_cta: "Browse all games"
     carousel_label: "Featured games carousel"
     carousel_announce: "{title}, {index} of {total}"
@@ -105,8 +105,9 @@ home:
     pause: "Pause clip"
     play: "Play clip"
   jams:
-    eyebrow: "Save Files"
+    eyebrow: "Studio Journey"
     heading: "Game Jam Timeline"
+    file_prefix: "JAM"
     sub: "From Global Game Jam 2018 to Game Boy adventures in 2026."
     list_label: "Game jam milestones"
   team:

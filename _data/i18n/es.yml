@@ -74,7 +74,7 @@ home:
     mascot_boop: "Toca al tamalito"
   games:
     eyebrow: "Selección de juego"
-    heading: "Cartuchos destacados"
+    heading: "Juegos destacados"
     all_cta: "Ver todos los juegos"
     carousel_label: "Carrusel de juegos destacados"
     carousel_announce: "{title}, {index} de {total}"
@@ -105,8 +105,9 @@ home:
     pause: "Pausar clip"
     play: "Reproducir clip"
   jams:
-    eyebrow: "Partidas guardadas"
-    heading: "Historial de Game Jams"
+    eyebrow: "Nuestra trayectoria"
+    heading: "Línea de tiempo de Game Jams"
+    file_prefix: "JAM"
     sub: "De la Global Game Jam 2018 a nuestras aventuras de Game Boy en 2026."
     list_label: "Hitos de game jams"
   team:

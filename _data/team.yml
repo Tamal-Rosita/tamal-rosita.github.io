@@ -3,27 +3,27 @@
   name: CaffeineWorks
   url: https://caffeineworks.itch.io/
   role:
-    en: "Game Design & Code" # draft; confirm with owner per D-24
+    en: "Game Design & Code"
     es: "Diseño y Código"
   bio:
     en: "Arcade mechanics, prototypes, and custom hardware."
     es: "Mecánicas arcade, prototipos y hardware propio."
-  portrait: /assets/img/team/placeholder-caffeineworks.png
-  portrait_idle: /assets/img/team/placeholder-caffeineworks-idle.png
+  portrait: /assets/img/team/caffeineworks.png
+  portrait_idle: /assets/img/team/caffeineworks-idle.png
   accent: "#E78889"
 
-- id: d-corona
+- id: sakbe-corona
   slot: "P2"
-  name: D. Corona
-  url: https://dori.science/
+  name: Sakbe Corona
+  url: https://tamalrosita.itch.io/
   role:
-    en: "Code & Systems" # draft; confirm with owner per D-24
-    es: "Código y Sistemas"
+    en: "Lead Artist, Narrative & Executive Producer"
+    es: "Arte Principal, Narrativa y Productora Ejecutiva"
   bio:
-    en: "Interactive systems, game feel, and offbeat experiments."
-    es: "Sistemas interactivos, ritmo de juego y experimentos raros."
-  portrait: /assets/img/team/placeholder-d-corona.png
-  portrait_idle: /assets/img/team/placeholder-d-corona-idle.png
+    en: "Main visual artist, lead storytelling & narrative direction, and executive producer backing the studio."
+    es: "Artista principal, líder de historia y narrativa, y productora ejecutiva que impulsa al estudio."
+  portrait: /assets/img/team/sakbe-corona.png
+  portrait_idle: /assets/img/team/sakbe-corona-idle.png
   accent: "#AEB4E8"
 
 - id: jaime-hdz
@@ -31,7 +31,7 @@
   name: Jaime Hdz
   url: https://oxido.dev
   role:
-    en: "Game Dev & Hardware" # draft; confirm with owner per D-24
+    en: "Game Dev & Hardware"
     es: "Desarrollo y Hardware"
   bio:
     en: "Retro cartridges, pixel craft, and Tamal Station builds."
@@ -45,7 +45,7 @@
   name: Seb Porthoz
   url: https://portafolio-sebporthoz.my.canva.site/2026
   role:
-    en: "Visual Art & Story" # draft; confirm with owner per D-24
+    en: "Visual Art & Story"
     es: "Arte Visual y Narrativa"
   bio:
     en: "Worlds, character silhouettes, and atmospheric storytelling."

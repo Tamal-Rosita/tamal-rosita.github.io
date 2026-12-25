@@ -160,6 +160,7 @@ layout: base
       {%- for collab in site.data.collaborations -%}
       {%- assign collab_url = collab.url | default: '' | strip -%}
       {%- assign collab_logo = collab.logo | default: '' | strip -%}
+      {%- assign collab_logo_idle = collab.logo_idle | default: '' | strip -%}
       {%- assign collab_role = collab.role[lang] | default: collab.role.en | default: '' -%}
       {%- assign collab_bio = collab.bio[lang] | default: collab.bio.en | default: '' -%}
       {%- assign collab_accent = collab.accent | default: 'var(--tr-accent)' -%}
@@ -173,10 +174,14 @@ layout: base
             <span class="tr-player-tile__ext" aria-hidden="true">↗</span>
           </div>
 
-          <div class="tr-player-tile__avatar tr-player-tile__avatar--logo" aria-hidden="true">
+          <div class="tr-player-tile__avatar{% if collab_logo == '' %} tr-player-tile__avatar--logo{% endif %}" aria-hidden="true">
             {%- if collab_logo != '' -%}
-            <img class="tr-player-tile__logo-img" src="{{ collab_logo | relative_url }}" width="128" height="128" alt=""
+            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--base" src="{{ collab_logo | relative_url }}" width="64" height="64" alt=""
               loading="lazy" decoding="async" />
+            {%- if collab_logo_idle != '' -%}
+            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--idle" src="{{ collab_logo_idle | relative_url }}" width="64" height="64" alt=""
+              loading="lazy" decoding="async" />
+            {%- endif -%}
             {%- else -%}
             <span class="tr-player-tile__monogram">{{ collab_initials }}</span>
             {%- endif -%}
@@ -196,10 +201,14 @@ layout: base
           <div class="tr-player-tile__top">
             <span class="tr-player-tile__slot" aria-hidden="true">★</span>
           </div>
-          <div class="tr-player-tile__avatar tr-player-tile__avatar--logo" aria-hidden="true">
+          <div class="tr-player-tile__avatar{% if collab_logo == '' %} tr-player-tile__avatar--logo{% endif %}" aria-hidden="true">
             {%- if collab_logo != '' -%}
-            <img class="tr-player-tile__logo-img" src="{{ collab_logo | relative_url }}" width="128" height="128" alt=""
+            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--base" src="{{ collab_logo | relative_url }}" width="64" height="64" alt=""
               loading="lazy" decoding="async" />
+            {%- if collab_logo_idle != '' -%}
+            <img class="tr-pixel tr-player-tile__img tr-player-tile__img--idle" src="{{ collab_logo_idle | relative_url }}" width="64" height="64" alt=""
+              loading="lazy" decoding="async" />
+            {%- endif -%}
             {%- else -%}
             <span class="tr-player-tile__monogram">{{ collab_initials }}</span>
             {%- endif -%}

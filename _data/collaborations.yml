@@ -1,7 +1,7 @@
 # Collaborating artists & friends shown on /about and /es/about.
-# Uses the exact same card size, layout, and responsive grid as The Team.
-# To swap a placeholder for a real artist logo, drop the file in
-# assets/img/collabs/ and set `logo: /assets/img/collabs/<filename>.webp` (or .png/.svg).
+# Uses the exact same normalized 64x64 pixel sprite spec, card size, layout, and responsive grid as The Team.
+# To swap a placeholder for a real artist logo/sprite, drop a 64x64 sprite in
+# assets/img/collabs/ and set `logo:` (and optional `logo_idle:` for 2-frame hover animation).
 
 - name: Cristian Téllez
   initials: "CT"
@@ -13,9 +13,10 @@
     es: "Personajes en pixel art, animaciones y dirección de sprites."
   url: https://www.behance.net/gallery/164885473/Pixel-Art-Characters
   logo: ""
+  logo_idle: ""
   accent: "#E78889"
 
-- name: David el Astronomo
+- name: David Astronomo
   initials: "DA"
   role:
     en: "Visual Art & Illustration"
@@ -24,7 +25,8 @@
     en: "Illustration, color worlds, and visual atmosphere."
     es: "Ilustración, paletas de color y atmósferas visuales."
   url: https://www.instagram.com/4stronomo
-  logo: ""
+  logo: /assets/img/collabs/david-astronomo.png
+  logo_idle: /assets/img/collabs/david-astronomo-idle.png
   accent: "#AEB4E8"
 
 - name: Koko Chanel
@@ -37,6 +39,7 @@
     es: "Bandas sonoras originales, texturas synth y atmósfera sonora."
   url: https://soundcloud.com/koko-chanel-379185127
   logo: ""
+  logo_idle: ""
   accent: "#D19574"
 
 - name: Tramario
@@ -49,4 +52,5 @@
     es: "Dirección creativa, experimentación visual y colaboraciones."
   url: https://tramario.com/
   logo: ""
+  logo_idle: ""
   accent: "#E2E6F3"

@@ -161,62 +161,81 @@
   .tr-carousel__info {
     display: flex;
     flex-direction: column;
-    gap: var(--tr-space-3);
-    padding: var(--tr-space-4);
-    height: 268px;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.875rem 1rem;
     box-sizing: border-box;
     overflow: hidden;
   }
 
   @media (min-width: 640px) {
     .tr-carousel__info {
-      height: 224px;
-      padding: var(--tr-space-4) var(--tr-space-6);
+      gap: 0.625rem;
+      padding: 1rem 1.35rem;
     }
   }
 
   .tr-carousel__info-head {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--tr-space-2);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 3.15rem;
     flex-shrink: 0;
+  }
+
+  @media (min-width: 640px) {
+    .tr-carousel__info-head {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--tr-space-3);
+      min-height: 1.9rem;
+    }
   }
 
   .tr-carousel__info-title {
     margin: 0;
+    max-width: 100%;
     font-family: var(--tr-font-ui);
     font-size: var(--tr-text-h3);
     line-height: 1.15;
     color: var(--tr-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .tr-carousel__info-badges {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: var(--tr-space-1);
+    flex-shrink: 0;
+    overflow: hidden;
   }
 
   .tr-carousel__info-hook {
     margin: 0;
     font-family: var(--tr-font-body);
-    font-size: max(1rem, var(--tr-text-md));
-    line-height: 1.5;
+    font-size: 0.96875rem;
+    line-height: 1.45;
+    height: calc(2 * 1.45em);
     color: var(--tr-text-2);
-    max-width: 65ch;
+    max-width: 68ch;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
     overflow: hidden;
+    flex-shrink: 0;
   }
 
   .tr-carousel__info-actions {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     gap: var(--tr-space-3);
-    margin-top: auto;
+    min-height: 44px;
     flex-shrink: 0;
   }
 
