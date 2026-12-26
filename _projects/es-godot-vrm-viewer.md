@@ -10,15 +10,15 @@ cover_focus: 48% 45%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/godot-vrm-viewer/01-shot.webp
-    alt: Captura 1 de Godot VRM Viewer
+    alt: Vista previa del avatar VRM archlinux-chan con controles de luz e info del modelo
     width: 1152
     height: 648
   - src: /assets/img/screenshots/godot-vrm-viewer/02-shot.webp
-    alt: Captura 2 de Godot VRM Viewer
+    alt: Prueba de animaciones corporales con el panel de registro en vivo abierto
     width: 1152
     height: 648
   - src: /assets/img/screenshots/godot-vrm-viewer/03-shot.webp
-    alt: Captura 3 de Godot VRM Viewer
+    alt: Vista previa del avatar Low-Poly Godette con selector de expresiones faciales
     width: 1152
     height: 648
 platform:

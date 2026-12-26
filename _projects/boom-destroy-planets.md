@@ -10,23 +10,23 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/boom-destroy-planets/01-shot.webp
-    alt: BOOM! Destroy Planets screenshot 1
+    alt: Neon UFO intro screen advising players to play with sound on
     width: 1242
     height: 2208
   - src: /assets/img/screenshots/boom-destroy-planets/02-shot.webp
-    alt: BOOM! Destroy Planets screenshot 2
+    alt: Cockpit view displaying a musical cannon sequence above a purple planet
     width: 1242
     height: 2208
   - src: /assets/img/screenshots/boom-destroy-planets/03-shot.webp
-    alt: BOOM! Destroy Planets screenshot 3
+    alt: Dual laser cannons firing on the planet after repeating the sequence
     width: 1242
     height: 2208
   - src: /assets/img/screenshots/boom-destroy-planets/04-shot.webp
-    alt: BOOM! Destroy Planets screenshot 4
+    alt: Local results leaderboard screen against a starry space backdrop
     width: 1242
     height: 2208
   - src: /assets/img/screenshots/boom-destroy-planets/05-shot.webp
-    alt: BOOM! Destroy Planets screenshot 5
+    alt: Credits screen listing the student artists, audio, and dev team
     width: 1242
     height: 2208
 platform:

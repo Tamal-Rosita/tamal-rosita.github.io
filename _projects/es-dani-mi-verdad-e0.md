@@ -10,15 +10,15 @@ cover_focus: 45% 45%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/dani-mi-verdad-e0/01-shot.webp
-    alt: "Captura 1 de Dani: Mi Verdad - Episodio 0 (Piloto)"
+    alt: Dani en una estación de metro sombría junto a una cabeza olmeca
     width: 1280
     height: 723
   - src: /assets/img/screenshots/dani-mi-verdad-e0/02-shot.webp
-    alt: "Captura 2 de Dani: Mi Verdad - Episodio 0 (Piloto)"
+    alt: Escena dramática de telenovela dentro del teatro con Celia y Dani
     width: 1280
     height: 724
   - src: /assets/img/screenshots/dani-mi-verdad-e0/03-shot.webp
-    alt: "Captura 3 de Dani: Mi Verdad - Episodio 0 (Piloto)"
+    alt: Dani recorriendo el laberinto oscuro de cabezas olmecas
     width: 1280
     height: 724
 platform:

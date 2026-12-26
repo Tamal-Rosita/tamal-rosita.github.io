@@ -10,7 +10,7 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/chicken-flu/01-shot.webp
-    alt: Captura 1 de Chicken Flu!
+    alt: Cuatro científicos en una arena de laboratorio con medidores de salud abajo
     width: 1280
     height: 709
 platform:

@@ -10,7 +10,7 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/lost-in-the-deep/01-shot.webp
-    alt: Lost in the Deep screenshot 1
+    alt: Submarine spotlight scanning the dark ocean floor for missing machine parts
     width: 611
     height: 434
 platform:

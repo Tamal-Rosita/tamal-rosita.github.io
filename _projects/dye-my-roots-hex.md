@@ -10,19 +10,19 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/dye-my-roots-hex/01-shot.webp
-    alt: Dye my Roots HEX screenshot 1
+    alt: Miss Kelly introducing the hair salon shift at the start of the game
     width: 1280
     height: 755
   - src: /assets/img/screenshots/dye-my-roots-hex/02-shot.webp
-    alt: Dye my Roots HEX screenshot 2
+    alt: Miss Kelly explaining how to enter hex color codes to dye hair
     width: 1280
     height: 751
   - src: /assets/img/screenshots/dye-my-roots-hex/03-shot.webp
-    alt: Dye my Roots HEX screenshot 3
+    alt: A customer waiting in the salon chair with a color request bubble
     width: 1280
     height: 578
   - src: /assets/img/screenshots/dye-my-roots-hex/04-shot.webp
-    alt: Dye my Roots HEX screenshot 4
+    alt: Matching a dark gray hex code (#555555) with an 87.3% accuracy score
     width: 1013
     height: 458
 platform:

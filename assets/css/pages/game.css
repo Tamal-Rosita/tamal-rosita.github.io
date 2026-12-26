@@ -1136,15 +1136,26 @@
     gap: 0.6rem;
   }
 
+  /* Equalize ALL static and interactive badges inside the buybox chip row */
+  .tr-game-chips .tr-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 32px;
+    padding: 0 0.7rem;
+    font-size: 0.5625rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
   .tr-game-pop {
     position: relative;
+    display: inline-flex;
   }
 
   /* Chips reuse .tr-badge (+ --platform / --jam) so they match the static status badges */
   .tr-game-chip {
-    min-height: 36px;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.5625rem;
     cursor: pointer;
     transition:
       border-color var(--tr-dur-fast) var(--tr-ease-out),
@@ -1152,7 +1163,8 @@
   }
 
   .tr-game-chip__caret {
-    font-size: 0.6rem;
+    font-size: 0.5625rem;
+    line-height: 1;
     transition: transform var(--tr-dur-fast) var(--tr-ease-out);
   }
 

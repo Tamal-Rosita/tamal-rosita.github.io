@@ -10,19 +10,19 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/dye-my-roots-hex/01-shot.webp
-    alt: Captura 1 de Dye my Roots HEX
+    alt: Miss Kelly presentando el turno del salón de belleza al inicio del juego
     width: 1280
     height: 755
   - src: /assets/img/screenshots/dye-my-roots-hex/02-shot.webp
-    alt: Captura 2 de Dye my Roots HEX
+    alt: Miss Kelly explicando cómo escribir códigos hex para teñir cabello
     width: 1280
     height: 751
   - src: /assets/img/screenshots/dye-my-roots-hex/03-shot.webp
-    alt: Captura 3 de Dye my Roots HEX
+    alt: Una clienta esperando en la silla del salón con su pedido de color
     width: 1280
     height: 578
   - src: /assets/img/screenshots/dye-my-roots-hex/04-shot.webp
-    alt: Captura 4 de Dye my Roots HEX
+    alt: Igualando el tono gris (#555555) con un 87.3% de precisión
     width: 1013
     height: 458
 platform:

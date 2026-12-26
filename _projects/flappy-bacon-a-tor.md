@@ -10,15 +10,15 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/flappy-bacon-a-tor/01-shot.webp
-    alt: Flappy BACON-A-TOR screenshot 1
+    alt: Winged BACON-A-TOR burger gliding through the dark cave realm
     width: 880
     height: 420
   - src: /assets/img/screenshots/flappy-bacon-a-tor/02-shot.webp
-    alt: Flappy BACON-A-TOR screenshot 2
+    alt: Winged BACON-A-TOR flying past red pixel-art caverns in the hell realm
     width: 592
     height: 358
   - src: /assets/img/screenshots/flappy-bacon-a-tor/03-shot.webp
-    alt: Flappy BACON-A-TOR screenshot 3
+    alt: Winged BACON-A-TOR soaring through bright blue skies and clouds in heaven
     width: 592
     height: 386
 platform:

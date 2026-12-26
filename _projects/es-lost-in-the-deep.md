@@ -10,7 +10,7 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/lost-in-the-deep/01-shot.webp
-    alt: Captura 1 de Lost in the Deep
+    alt: El reflector del submarino explorando el fondo oscuro en busca de piezas
     width: 611
     height: 434
 platform:

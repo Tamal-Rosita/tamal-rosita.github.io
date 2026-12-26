@@ -10,12 +10,12 @@ cover_focus: 42% 50%
 cover_pixel: true
 screenshots:
   - src: /assets/img/screenshots/supermassive-whitehole/01-shot.webp
-    alt: Captura 1 de Supermassive Whitehole
+    alt: Corredor de 1 bit huyendo del agujero blanco sobre una cuadrícula en perspectiva
     width: 640
     height: 320
     pixel: true
   - src: /assets/img/screenshots/supermassive-whitehole/02-shot.webp
-    alt: Captura 2 de Supermassive Whitehole
+    alt: Pantalla de Game Over estilo Arduboy con puntaje, récord y tiempo sobrevivido
     width: 640
     height: 320
     pixel: true

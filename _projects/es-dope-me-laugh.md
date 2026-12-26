@@ -10,19 +10,19 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/dope-me-laugh/01-shot.webp
-    alt: Captura 1 de Dope Me Laugh
+    alt: Paciente cerdito dibujado a mano detrás de la receta junto al frasco de pastillas
     width: 1152
     height: 648
   - src: /assets/img/screenshots/dope-me-laugh/02-shot.webp
-    alt: Captura 2 de Dope Me Laugh
+    alt: Recepción del manicomio dibujada en carboncillo antes de iniciar el turno
     width: 1152
     height: 648
   - src: /assets/img/screenshots/dope-me-laugh/03-shot.webp
-    alt: Captura 3 de Dope Me Laugh
+    alt: Surtiendo la receta de pastillas mientras corre el reloj del turno
     width: 1152
     height: 648
   - src: /assets/img/screenshots/dope-me-laugh/04-shot.webp
-    alt: Captura 4 de Dope Me Laugh
+    alt: Un paciente llega al mostrador del manicomio al inicio del turno
     width: 1152
     height: 648
 platform:

@@ -10,15 +10,15 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/flappy-bacon-a-tor/01-shot.webp
-    alt: Captura 1 de Flappy BACON-A-TOR
+    alt: La hamburguesa alada BACON-A-TOR planeando por la cueva oscura
     width: 880
     height: 420
   - src: /assets/img/screenshots/flappy-bacon-a-tor/02-shot.webp
-    alt: Captura 2 de Flappy BACON-A-TOR
+    alt: BACON-A-TOR cruzando cavernas rojas de pixel art en el infierno
     width: 592
     height: 358
   - src: /assets/img/screenshots/flappy-bacon-a-tor/03-shot.webp
-    alt: Captura 3 de Flappy BACON-A-TOR
+    alt: BACON-A-TOR volando entre nubes y cielo azul en el cielo
     width: 592
     height: 386
 platform:

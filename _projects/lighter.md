@@ -10,11 +10,11 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/lighter/01-shot.webp
-    alt: Lighter screenshot 1
+    alt: Top-down view of the candle character guarding a lit room surrounded by darkness
     width: 1174
     height: 720
   - src: /assets/img/screenshots/lighter/02-shot.webp
-    alt: Lighter screenshot 2
+    alt: Lighter gothic title logo over a dark haunted mansion interior
     width: 354
     height: 251
 platform:

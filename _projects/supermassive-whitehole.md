@@ -10,12 +10,12 @@ cover_focus: 42% 50%
 cover_pixel: true
 screenshots:
   - src: /assets/img/screenshots/supermassive-whitehole/01-shot.webp
-    alt: Supermassive Whitehole screenshot 1
+    alt: 1-bit runner sprinting across a perspective grid away from the whitehole
     width: 640
     height: 320
     pixel: true
   - src: /assets/img/screenshots/supermassive-whitehole/02-shot.webp
-    alt: Supermassive Whitehole screenshot 2
+    alt: Arduboy-style Game Over screen showing score, record, and survival time
     width: 640
     height: 320
     pixel: true

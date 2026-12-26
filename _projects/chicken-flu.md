@@ -10,7 +10,7 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/chicken-flu/01-shot.webp
-    alt: Chicken Flu! screenshot 1
+    alt: Four scientists facing off in a biohazard lab arena with health gauges below
     width: 1280
     height: 709
 platform:

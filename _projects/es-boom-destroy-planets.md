@@ -10,23 +10,23 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/boom-destroy-planets/01-shot.webp
-    alt: Captura 1 de BOOM! Destroy Planets
+    alt: Pantalla inicial del ovni neón recomendando jugar con sonido
     width: 1242
     height: 2208
   - src: /assets/img/screenshots/boom-destroy-planets/02-shot.webp
-    alt: Captura 2 de BOOM! Destroy Planets
+    alt: Vista de cabina mostrando la secuencia musical de cañones sobre un planeta morado
     width: 1242
     height: 2208
   - src: /assets/img/screenshots/boom-destroy-planets/03-shot.webp
-    alt: Captura 3 de BOOM! Destroy Planets
+    alt: Doble disparo láser al planeta tras repetir la secuencia correctamente
     width: 1242
     height: 2208
   - src: /assets/img/screenshots/boom-destroy-planets/04-shot.webp
-    alt: Captura 4 de BOOM! Destroy Planets
+    alt: Pantalla de resultados locales sobre un fondo espacial estrellado
     width: 1242
     height: 2208
   - src: /assets/img/screenshots/boom-destroy-planets/05-shot.webp
-    alt: Captura 5 de BOOM! Destroy Planets
+    alt: Pantalla de créditos con el equipo de arte, audio y desarrollo
     width: 1242
     height: 2208
 platform:

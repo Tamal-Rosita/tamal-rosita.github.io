@@ -10,15 +10,15 @@ cover_focus: 45% 45%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/dani-mi-verdad-e0/01-shot.webp
-    alt: "Dani: Mi Verdad - Episode 0 (Pilot) screenshot 1"
+    alt: Dani standing in a dim subway station beside an Olmec head statue
     width: 1280
     height: 723
   - src: /assets/img/screenshots/dani-mi-verdad-e0/02-shot.webp
-    alt: "Dani: Mi Verdad - Episode 0 (Pilot) screenshot 2"
+    alt: Dramatic telenovela dialogue scene inside the theater with Celia and Dani
     width: 1280
     height: 724
   - src: /assets/img/screenshots/dani-mi-verdad-e0/03-shot.webp
-    alt: "Dani: Mi Verdad - Episode 0 (Pilot) screenshot 3"
+    alt: Dani exploring the dimly lit Olmec-head maze with the objective on screen
     width: 1280
     height: 724
 platform:

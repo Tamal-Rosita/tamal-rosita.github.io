@@ -10,19 +10,19 @@ cover_focus: 12% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/manitas/01-shot.webp
-    alt: Captura 1 de Mañitas (Early Access)
+    alt: Mañitas peleando en una calle con niebla, medidores brillantes y un círculo ritual
     width: 1280
     height: 720
   - src: /assets/img/screenshots/manitas/02-shot.webp
-    alt: Captura 2 de Mañitas (Early Access)
+    alt: Combo cuerpo a cuerpo contra enemigos con etiquetas de estado flotantes
     width: 1280
     height: 720
   - src: /assets/img/screenshots/manitas/03-shot.webp
-    alt: Captura 3 de Mañitas (Early Access)
+    alt: Enfrentando a un enorme jefe espectral azul en un callejón brumoso
     width: 1280
     height: 720
   - src: /assets/img/screenshots/manitas/04-shot.webp
-    alt: Captura 4 de Mañitas (Early Access)
+    alt: Render 3D del sombrero negro de ala ancha de Mañitas
     width: 895
     height: 501
 platform:

@@ -10,11 +10,11 @@ cover_focus: 50% 45%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/frutiger-escape/01-shot.webp
-    alt: Frutiger Escape screenshot 1
+    alt: Third-person target practice in a bright blue-and-white corporate test room
     width: 1102
     height: 620
   - src: /assets/img/screenshots/frutiger-escape/02-shot.webp
-    alt: Frutiger Escape screenshot 2
+    alt: Dialogue scene with Celia under a Frutiger Aero cloudy sky
     width: 1102
     height: 620
 platform:

@@ -10,19 +10,19 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/dope-me-laugh/01-shot.webp
-    alt: Dope Me Laugh screenshot 1
+    alt: Hand-drawn pig patient waiting behind a prescription list beside the colorful pill jar
     width: 1152
     height: 648
   - src: /assets/img/screenshots/dope-me-laugh/02-shot.webp
-    alt: Dope Me Laugh screenshot 2
+    alt: Empty charcoal-sketched asylum reception desk before the shift begins
     width: 1152
     height: 648
   - src: /assets/img/screenshots/dope-me-laugh/03-shot.webp
-    alt: Dope Me Laugh screenshot 3
+    alt: Checking off pills on the prescription sheet while the clock ticks
     width: 1152
     height: 648
   - src: /assets/img/screenshots/dope-me-laugh/04-shot.webp
-    alt: Dope Me Laugh screenshot 4
+    alt: A patient stepping up to the asylum desk at the start of the shift
     width: 1152
     height: 648
 platform:

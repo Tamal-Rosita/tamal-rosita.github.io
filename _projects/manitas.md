@@ -10,19 +10,19 @@ cover_focus: 12% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/manitas/01-shot.webp
-    alt: Mañitas (Early Access) screenshot 1
+    alt: Mañitas fighting enemies in a foggy street with glowing status gauges and a ritual circle
     width: 1280
     height: 720
   - src: /assets/img/screenshots/manitas/02-shot.webp
-    alt: Mañitas (Early Access) screenshot 2
+    alt: Close-quarters slash combo against street enemies with floating state labels
     width: 1280
     height: 720
   - src: /assets/img/screenshots/manitas/03-shot.webp
-    alt: Mañitas (Early Access) screenshot 3
+    alt: Facing a giant glowing blue spectral boss inside a misty alleyway
     width: 1280
     height: 720
   - src: /assets/img/screenshots/manitas/04-shot.webp
-    alt: Mañitas (Early Access) screenshot 4
+    alt: 3D model render of Mañitas' weathered black wide-brim hat
     width: 895
     height: 501
 platform:

@@ -10,15 +10,15 @@ cover_focus: 50% 70%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/super-penguin-rescue-64/01-shot.webp
-    alt: Captura 1 de Super Penguin Rescue 64
+    alt: Lakitu low-poly deslizándose en la nieve con una red para atrapar pingüinos bebé
     width: 640
     height: 480
   - src: /assets/img/screenshots/super-penguin-rescue-64/02-shot.webp
-    alt: Captura 2 de Super Penguin Rescue 64
+    alt: Mockup de caja estilo N64 de Super Penguin Rescue 64 (edición Batocera Linux)
     width: 1024
     height: 768
   - src: /assets/img/screenshots/super-penguin-rescue-64/03-shot.webp
-    alt: Captura 3 de Super Penguin Rescue 64
+    alt: Pantalla de fin de partida tras quedarse sin vidas en la nieve
     width: 640
     height: 480
 platform:

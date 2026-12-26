@@ -10,15 +10,15 @@ cover_focus: 50% 70%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/super-penguin-rescue-64/01-shot.webp
-    alt: Super Penguin Rescue 64 screenshot 1
+    alt: Low-poly Lakitu sliding on snow with a net to catch falling baby penguins
     width: 640
     height: 480
   - src: /assets/img/screenshots/super-penguin-rescue-64/02-shot.webp
-    alt: Super Penguin Rescue 64 screenshot 2
+    alt: Retro N64-style box art mockup for Super Penguin Rescue 64 (Batocera Linux edition)
     width: 1024
     height: 768
   - src: /assets/img/screenshots/super-penguin-rescue-64/03-shot.webp
-    alt: Super Penguin Rescue 64 screenshot 3
+    alt: Game over screen after running out of lives in the snowy arena
     width: 640
     height: 480
 platform:

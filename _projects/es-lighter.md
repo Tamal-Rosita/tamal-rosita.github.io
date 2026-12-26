@@ -10,11 +10,11 @@ cover_focus: 50% 50%
 cover_pixel: false
 screenshots:
   - src: /assets/img/screenshots/lighter/01-shot.webp
-    alt: Captura 1 de Lighter
+    alt: Vista cenital de la vela cuidando un cuarto iluminado rodeado de oscuridad
     width: 1174
     height: 720
   - src: /assets/img/screenshots/lighter/02-shot.webp
-    alt: Captura 2 de Lighter
+    alt: Logotipo gótico de Lighter sobre el interior oscuro de una mansión
     width: 354
     height: 251
 platform:
