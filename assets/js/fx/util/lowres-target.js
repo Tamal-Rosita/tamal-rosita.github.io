@@ -201,7 +201,11 @@ export function createLowResPipeline(
         bloomEnabled && bloomRtA ? 0.45 : 0.0;
     }
     if (mat?.uniforms?.uResolution?.value?.set) {
-      mat.uniforms.uResolution.value.set(targetSize.width, targetSize.height);
+      const s = targetSize.scale > 0 ? targetSize.scale : 1;
+      mat.uniforms.uResolution.value.set(
+        Math.max(1, Math.round(targetSize.width / s)),
+        Math.max(1, Math.round(targetSize.height / s)),
+      );
     }
   }
 

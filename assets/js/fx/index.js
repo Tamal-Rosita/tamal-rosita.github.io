@@ -293,14 +293,26 @@ export async function mount({
     const internal = pipeline.resize(cssW, cssH, cfg.scale || 1, trPx);
     pipeline.setBloomEnabled(Boolean(cfg.bloom && !isBgMode));
     renderer.setSize(internal.width, internal.height, false);
-    heroScene?.resize?.(internal.width, internal.height);
+    if (heroScene && heroContainer) {
+      const rect = heroContainer.getBoundingClientRect?.();
+      if (rect && rect.width > 0 && rect.height > 0) {
+        heroScene.resize?.(
+          Math.max(1, Math.round((rect.width / cssW) * internal.width)),
+          Math.max(1, Math.round((rect.height / cssH) * internal.height)),
+        );
+      } else {
+        heroScene.resize?.(internal.width, internal.height);
+      }
+    } else {
+      heroScene?.resize?.(internal.width, internal.height);
+    }
     transitionScene?.resize?.(internal.width, internal.height);
     if (carouselScene && carouselStageEl) {
       const rect = carouselStageEl.getBoundingClientRect?.();
       if (rect && rect.width > 0 && rect.height > 0) {
         carouselScene.resize?.(
-          Math.max(1, (rect.width / cssW) * internal.width),
-          Math.max(1, (rect.height / cssH) * internal.height),
+          Math.max(1, Math.round((rect.width / cssW) * internal.width)),
+          Math.max(1, Math.round((rect.height / cssH) * internal.height)),
         );
       } else {
         carouselScene.resize?.(internal.width, internal.height);
@@ -404,9 +416,33 @@ export async function mount({
   syncPostPass();
 
   if (heroContainer) {
+    const heroRect = heroContainer.getBoundingClientRect?.();
+    const curInternal = pipeline.getSize();
+    const cssW = Math.max(
+      1,
+      window.innerWidth || doc.documentElement.clientWidth || 1280,
+    );
+    const cssH = Math.max(
+      1,
+      window.innerHeight || doc.documentElement.clientHeight || 720,
+    );
+    const initialHeroSize =
+      heroRect && heroRect.width > 0 && heroRect.height > 0
+        ? {
+            width: Math.max(
+              1,
+              Math.round((heroRect.width / cssW) * curInternal.width),
+            ),
+            height: Math.max(
+              1,
+              Math.round((heroRect.height / cssH) * curInternal.height),
+            ),
+          }
+        : curInternal;
+
     heroScene = createHeroScene({
       renderer,
-      size: pipeline.getSize(),
+      size: initialHeroSize,
       theme: paletteBridge.tokens,
       data: {
         tier: govCfg.tier ?? tier,
@@ -507,7 +543,15 @@ export async function mount({
       debugCfg.frozenTime !== null ? debugCfg.frozenTime : tSec;
     crtUniforms.uTime.value = effectiveT;
 
+    const curTargetSize = pipeline.getSize();
+    const heroRegion = heroScene
+      ? computeSceneRegion(heroContainer, curTargetSize)
+      : null;
+
     if (heroScene) {
+      if (heroRegion) {
+        heroScene.resize(heroRegion.vw, heroRegion.vh);
+      }
       heroScene.update(effectiveT, dtSec, heroContainer);
     }
     if (carouselScene) {
@@ -529,7 +573,7 @@ export async function mount({
           renderer.setViewport(region.vx, region.vy, region.vw, region.vh);
           renderer.setScissor(region.sx, region.sy, region.sw, region.sh);
           renderer.setScissorTest(true);
-          heroScene.render(targetSize);
+          heroScene.render({ width: region.vw, height: region.vh });
           renderer.setScissorTest(false);
         }
       }
@@ -737,8 +781,21 @@ export async function mount({
     destroy,
 
     setTier(nextTier) {
-      heroScene?.setParticlesScale?.(nextTier >= 3 ? 1 : 1, nextTier);
+      currentSettings = settingsStore.get();
+      const cfg =
+        governor?.setTargetTier?.(
+          nextTier,
+          isUserOverridden(currentSettings),
+        ) || governor?.getConfig?.();
+      crtEnabledByGov = cfg?.crt !== false;
+      pipeline.setBloomEnabled(Boolean(cfg?.bloom && !isBgMode));
+      heroScene?.setParticlesScale?.(
+        cfg?.particlesScale ?? 1,
+        cfg?.tier ?? nextTier,
+      );
+      syncPostPass();
       syncCanvasSize();
+      drawOnce(0, 0);
     },
 
     setTheme() {

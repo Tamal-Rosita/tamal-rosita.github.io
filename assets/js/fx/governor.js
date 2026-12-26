@@ -11,7 +11,7 @@ export const LEVELS = Object.freeze({
     level: 4,
     tier: 3,
     bloom: true,
-    scale: 2,
+    scale: 1,
     particlesScale: 1,
     crt: true,
   }),
@@ -85,9 +85,10 @@ export function createGovernor({
   onApplyLevel,
   onFxOff,
 } = {}) {
-  const maxLevel = initialTier >= 3 ? 4 : 3;
+  let maxLevel = initialTier >= 3 ? 4 : 3;
+  let overridden = Boolean(isOverridden);
   let level = maxLevel;
-  if (!isOverridden) {
+  if (!overridden) {
     const saved = readSavedLevel(storage);
     if (saved !== null) {
       level = Math.min(maxLevel, Math.max(0, saved));
@@ -130,7 +131,19 @@ export function createGovernor({
     },
 
     isOverridden() {
-      return Boolean(isOverridden);
+      return overridden;
+    },
+
+    setTargetTier(nextTier, nextOverridden = overridden) {
+      maxLevel = Number(nextTier) >= 3 ? 4 : 3;
+      overridden = Boolean(nextOverridden);
+      slowStreak = 0;
+      fastStreak = 0;
+      const targetLevel = overridden ? maxLevel : Math.min(level || maxLevel, maxLevel);
+      if (targetLevel === level) {
+        return LEVELS[level];
+      }
+      return applyLevel(targetLevel, "tier");
     },
 
     resetWarmup(nowMs = 0) {
@@ -168,7 +181,7 @@ export function createGovernor({
       if (ema > SLOW_MS) {
         slowStreak += 1;
         fastStreak = 0;
-        if (slowStreak >= 3 && !isOverridden) {
+        if (slowStreak >= 3 && !overridden) {
           slowStreak = 0;
           hasDowngraded = true;
           return applyLevel(level - 1, "perf");
@@ -178,7 +191,7 @@ export function createGovernor({
         slowStreak = 0;
         if (
           fastStreak >= 10 &&
-          !isOverridden &&
+          !overridden &&
           !hasDowngraded &&
           !hasSteppedUp &&
           level < maxLevel

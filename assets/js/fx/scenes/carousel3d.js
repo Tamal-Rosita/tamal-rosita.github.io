@@ -110,7 +110,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
 
   const scene = new THREE.Scene();
   const aspect = Math.max(
-    0.25,
+    0.05,
     (size?.width || 480) / Math.max(1, size?.height || 270),
   );
   const camera = new THREE.PerspectiveCamera(38, aspect, 0.1, 40);
@@ -418,7 +418,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
     render(targetSize) {
       if (disposed) return;
       if (targetSize?.width > 0 && targetSize?.height > 0) {
-        const nextAspect = Math.max(0.25, targetSize.width / targetSize.height);
+        const nextAspect = Math.max(0.05, targetSize.width / targetSize.height);
         if (Math.abs(camera.aspect - nextAspect) > 1e-4) {
           camera.aspect = nextAspect;
           camera.updateProjectionMatrix();
@@ -429,7 +429,7 @@ export function create({ renderer, size, theme, data = {} } = {}) {
 
     resize(w, h) {
       if (disposed) return;
-      const nextAspect = Math.max(0.25, (w || 1) / Math.max(1, h || 1));
+      const nextAspect = Math.max(0.05, (w || 1) / Math.max(1, h || 1));
       if (Math.abs(camera.aspect - nextAspect) > 1e-4) {
         camera.aspect = nextAspect;
         camera.updateProjectionMatrix();

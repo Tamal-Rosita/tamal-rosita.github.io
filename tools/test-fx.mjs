@@ -223,6 +223,18 @@ test("governor locks downgrade when overridden and ignores blocked storage", asy
     startTimeMs: 0,
   });
   assert.equal(govUp.getLevel(), 3); // capped at maxLevel 3 for tier 2
+
+  // Live Tier 2 <-> Tier 3 switching keeps identical pixel scale (1) while toggling bloom
+  const { LEVELS } = await import("../assets/js/fx/governor.js");
+  assert.equal(LEVELS[4].scale, LEVELS[3].scale);
+  assert.equal(LEVELS[4].bloom, true);
+  assert.equal(LEVELS[3].bloom, false);
+  const switchedTo3 = gov.setTargetTier(3, true);
+  assert.equal(gov.getLevel(), 4);
+  assert.equal(switchedTo3.bloom, true);
+  const switchedTo2 = gov.setTargetTier(2, true);
+  assert.equal(gov.getLevel(), 3);
+  assert.equal(switchedTo2.bloom, false);
 });
 
 test("dither.glsl.js satisfies TR-E6 ALU-only GLSL3 contract and uniforms", async () => {

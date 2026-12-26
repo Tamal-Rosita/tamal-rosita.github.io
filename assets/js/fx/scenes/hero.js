@@ -283,10 +283,19 @@ export function create({ renderer, size, theme, data = {} }) {
   }));
 
   function updateMascotTransform(t, heroScrollProgress) {
-    const aspect = internalSize.width / Math.max(internalSize.height, 1);
+    const safeAspect = Math.max(
+      0.05,
+      internalSize.width / Math.max(internalSize.height, 1),
+    );
     const scaleDown = 1.0 - 0.15 * Math.max(0, Math.min(1, heroScrollProgress));
-    const baseHeight = (aspect < 1 ? 0.56 : 0.72) * scaleDown;
-    const baseWidth = (baseHeight * mascotAspect) / Math.max(aspect, 0.25);
+    let baseHeight = (safeAspect < 1 ? 0.56 : 0.72) * scaleDown;
+    let baseWidth = (baseHeight * mascotAspect) / safeAspect;
+    // Prevent horizontal clipping on narrow/tall portrait viewports while keeping exact aspect ratio
+    const maxWidth = 1.72 * scaleDown;
+    if (baseWidth > maxWidth) {
+      baseWidth = maxWidth;
+      baseHeight = (baseWidth * safeAspect) / mascotAspect;
+    }
 
     const isReduced = motion === "reduced";
     const bobPx = isReduced
@@ -344,7 +353,7 @@ export function create({ renderer, size, theme, data = {} }) {
 
       const cx = Math.round(rawX / pxStepX) * pxStepX;
       const cy = Math.round(rawY / pxStepY) * pxStepY;
-      const hw = (p.size * (0.8 + norm * 0.5)) / Math.max(aspect, 0.25);
+      const hw = (p.size * (0.8 + norm * 0.5)) / Math.max(aspect, 0.05);
       const hh = p.size * (0.8 + norm * 0.5);
 
       const vBase = i * 4;
