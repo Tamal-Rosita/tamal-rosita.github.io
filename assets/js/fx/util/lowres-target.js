@@ -47,16 +47,19 @@ export function readArtPixelSize(
 export function computeInternalSize(cssW, cssH, { trPx = 4, scale = 1 } = {}) {
   const px = Math.max(1, Math.min(8, Math.round(Number(trPx) || 4)));
   const s = Number.isFinite(scale) && scale > 0 ? scale : 1;
-  const maxW = s > 1 ? 1280 : Infinity;
-  const maxH = s > 1 ? 720 : Infinity;
-  const w = Math.max(
-    1,
-    Math.min(maxW, Math.floor((Math.max(1, cssW) * s) / px)),
-  );
-  const h = Math.max(
-    1,
-    Math.min(maxH, Math.floor((Math.max(1, cssH) * s) / px)),
-  );
+  const rawW = (Math.max(1, cssW) * s) / px;
+  const rawH = (Math.max(1, cssH) * s) / px;
+  let cap = 1;
+  if (s > 1) {
+    // Cap Tier 3 supersampled target within a 1280x720 (or 720x1280 portrait)
+    // bounding box uniformly so aspect ratio always matches Tier 2 / the viewport.
+    const isPortrait = rawH > rawW;
+    const maxW = isPortrait ? 720 : 1280;
+    const maxH = isPortrait ? 1280 : 720;
+    cap = Math.min(1, maxW / Math.max(1, rawW), maxH / Math.max(1, rawH));
+  }
+  const w = Math.max(1, Math.floor(rawW * cap));
+  const h = Math.max(1, Math.floor(rawH * cap));
   return { width: w, height: h, trPx: px, scale: s };
 }
 

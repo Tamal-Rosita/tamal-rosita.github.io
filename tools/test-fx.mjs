@@ -62,6 +62,18 @@ test("lowres-target computeInternalSize scales CSS pixels by --tr-px and scale",
     trPx: 8,
     scale: 0.5,
   });
+
+  // Tier 3 (scale: 2) caps uniformly to preserve viewport aspect ratio on portrait & non-16:9 screens
+  const portraitT3 = computeInternalSize(1080, 1920, { trPx: 2, scale: 2 });
+  assert.deepEqual(portraitT3, { width: 720, height: 1280, trPx: 2, scale: 2 });
+  assert.ok(Math.abs(portraitT3.width / portraitT3.height - 1080 / 1920) < 0.01);
+
+  const tallT3 = computeInternalSize(800, 1600, { trPx: 2, scale: 2 });
+  assert.ok(Math.abs(tallT3.width / tallT3.height - 800 / 1600) < 0.01);
+
+  const wide16x10T3 = computeInternalSize(1440, 900, { trPx: 2, scale: 2 });
+  assert.deepEqual(wide16x10T3, { width: 1152, height: 720, trPx: 2, scale: 2 });
+  assert.ok(Math.abs(wide16x10T3.width / wide16x10T3.height - 1440 / 900) < 0.01);
 });
 
 test("palette cssColorToLinearVec3 converts sRGB hex & rgb() into linear RGB accurately", async () => {
